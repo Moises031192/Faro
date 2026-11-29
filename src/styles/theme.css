@@ -133,6 +133,7 @@
   --shadow-elevation-sm: var(--semantic-elevation-sm);
   --shadow-elevation-md: var(--semantic-elevation-md);
   --shadow-elevation-lg: var(--semantic-elevation-lg);
+  --shadow-elevation-focus: var(--semantic-elevation-focus);
 
   /* component */
   --color-button-background-brand: var(--component-button-background-brand-default);
@@ -185,6 +186,7 @@
   --spacing-button-icon-size-md: var(--component-button-icon-size-md);
   --spacing-button-icon-size-lg: var(--component-button-icon-size-lg);
   --stroke-width-button-icon-stroke: var(--component-button-icon-stroke-default);
+  --shadow-button-elevation-focus: var(--component-button-elevation-focus);
   --color-input-background-neutral: var(--component-input-background-neutral-default);
   --color-input-background-neutral-disabled: var(--component-input-background-neutral-disabled);
   --color-input-text-neutral: var(--component-input-text-neutral-default);
@@ -236,6 +238,7 @@
   --spacing-input-icon-size-md: var(--component-input-icon-size-md);
   --spacing-input-icon-size-lg: var(--component-input-icon-size-lg);
   --stroke-width-input-icon-stroke: var(--component-input-icon-stroke-default);
+  --shadow-input-elevation-focus: var(--component-input-elevation-focus);
   --color-card-background-neutral: var(--component-card-background-neutral-default);
   --color-card-background-brand-subtle: var(--component-card-background-brand-subtle);
   --color-card-text-neutral: var(--component-card-text-neutral-default);

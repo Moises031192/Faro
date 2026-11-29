@@ -76,7 +76,8 @@ export function Input({
       <div
         className={cn(
           'flex items-center gap-input-gap border-input-border-width px-input-padding-x transition-colors',
-          'focus-within:outline-input-border-width-focus focus-within:outline-input-border-focus',
+          // Anillo de foco doble, igual que el del botón: el de color y un aro blanco por fuera.
+          'focus-within:outline-input-border-width-focus focus-within:outline-offset-input-border-width-focus focus-within:outline-input-border-focus focus-within:shadow-input-elevation-focus',
           disabled
             ? 'cursor-not-allowed bg-input-background-neutral-disabled'
             : 'bg-input-background-neutral',

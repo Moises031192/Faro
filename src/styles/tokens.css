@@ -137,7 +137,9 @@
   --primitive-shadow-offset-100: 1px;
   --primitive-shadow-offset-200: 2px;
   --primitive-shadow-offset-400: 4px;
+  --primitive-shadow-offset-600: 6px;
   --primitive-shadow-offset-800: 8px;
+  --primitive-shadow-blur-0: 0px;
   --primitive-shadow-blur-100: 1px;
   --primitive-shadow-blur-200: 2px;
   --primitive-shadow-blur-400: 4px;
@@ -263,6 +265,7 @@
   --semantic-elevation-sm: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-100) var(--primitive-shadow-blur-200) var(--primitive-shadow-offset-0) var(--primitive-shadow-color-5);
   --semantic-elevation-md: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-200) var(--primitive-shadow-blur-400) var(--primitive-shadow-offset-0) var(--primitive-shadow-color-10);
   --semantic-elevation-lg: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-800) var(--primitive-shadow-blur-1600) var(--primitive-shadow-offset-0) var(--primitive-shadow-color-10);
+  --semantic-elevation-focus: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-0) var(--primitive-shadow-blur-0) var(--primitive-shadow-offset-600) var(--primitive-color-white);
 
   /* component */
   --component-button-background-brand-default: var(--semantic-color-background-brand-default);
@@ -308,6 +311,7 @@
   --component-button-icon-size-md: var(--semantic-icon-size-lg);
   --component-button-icon-size-lg: var(--semantic-icon-size-xl);
   --component-button-icon-stroke-default: var(--semantic-icon-stroke-default);
+  --component-button-elevation-focus: var(--semantic-elevation-focus);
   --component-input-background-neutral-default: var(--semantic-color-background-neutral-default);
   --component-input-background-neutral-disabled: var(--semantic-color-background-neutral-disabled);
   --component-input-text-neutral-default: var(--semantic-color-text-neutral-default);
@@ -348,6 +352,7 @@
   --component-input-icon-size-md: var(--semantic-icon-size-lg);
   --component-input-icon-size-lg: var(--semantic-icon-size-xl);
   --component-input-icon-stroke-default: var(--semantic-icon-stroke-default);
+  --component-input-elevation-focus: var(--semantic-elevation-focus);
   --component-card-background-neutral-default: var(--semantic-color-background-neutral-default);
   --component-card-background-brand-subtle: var(--semantic-color-background-brand-subtle);
   --component-card-text-neutral-default: var(--semantic-color-text-neutral-default);

@@ -110,7 +110,9 @@ export function Button({
       aria-busy={loading || undefined}
       className={cn(
         'group inline-flex shrink-0 items-center justify-center rounded-button-radius font-button-font-weight transition-colors',
-        'focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-border-width-focus focus-visible:outline-button-border-focus',
+        // Anillo de foco doble: el de color (outline) y, por fuera, un aro blanco (sombra)
+        // para que se vea sobre cualquier fondo, también sobre el color de marca.
+        'focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-border-width-focus focus-visible:outline-button-border-focus focus-visible:shadow-button-elevation-focus',
         'disabled:pointer-events-none disabled:bg-button-background-neutral-disabled disabled:text-button-text-neutral-disabled',
         VARIANTES[variant],
         TAMANOS[size],

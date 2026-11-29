@@ -254,7 +254,7 @@ necesita un ADR nuevo.
 | **Espaciado** | `space.[talla]` | `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl` | `primitive.spacing` |
 | **Radio** | `radius.[talla]` | `none`, `sm`, `md`, `lg`, `xl`, `full` | `primitive.radius` |
 | **Grosor de borde** | `border-width.[uso]` | `default`, `strong`, `focus` | `primitive.border-width` |
-| **Sombra** | `elevation.[talla]` | `sm`, `md`, `lg` | Las piezas de `primitive.shadow` (regla 6 del formato) |
+| **Sombra** | `elevation.[talla]`, o `elevation.focus` para el aro blanco del anillo de foco | `sm`, `md`, `lg`, `focus` | Las piezas de `primitive.shadow` (regla 6 del formato) |
 | **Alto de pieza** | `size.[talla]` | `xs` (20px), `sm` (24px), `md` (32px), `lg` (40px), `xl` (48px) | `primitive.spacing` |
 | **Tamaño de icono** | `icon-size.[talla]` | `xs` (12px), `sm` (14px), `md` (16px), `lg` (18px), `xl` (20px) | `primitive.icon-size` |
 | **Grosor de icono** | `icon-stroke.[uso]` | `light`, `default`, `strong` | `primitive.stroke-width` |
