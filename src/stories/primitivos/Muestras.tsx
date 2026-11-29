@@ -1,6 +1,7 @@
 // Dibuja cada grupo de primitivos. Los datos salen de ./tokens.ts, que lee tokens/tokens.json:
 // ningún valor se copia aquí, así que si cambia el JSON, cambia la página.
 import type { CSSProperties, ReactNode } from 'react'
+import { IconHeartbeat } from '@tabler/icons-react'
 import { css, entradas, primitive, type Color, type Dimension, type Token } from './tokens'
 
 // El marco de la página también sale de los tokens.
@@ -302,6 +303,35 @@ export function Breakpoints() {
           />
         </Fila>
       ))}
+    </div>
+  )
+}
+
+/* ---------- Iconos ---------- */
+
+export function Iconos() {
+  const tamanos = entradas<Dimension>(primitive['icon-size'])
+  const grosores = entradas<number>(primitive['stroke-width'])
+  return (
+    <div style={{ display: 'grid', gap: 24 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'flex-end' }}>
+        {tamanos.map(([nombre, t]) => (
+          <div key={nombre} style={{ width: 96 }}>
+            <IconHeartbeat aria-hidden style={{ width: css.dim(t.$value), height: css.dim(t.$value), color: tinta }} />
+            <div style={{ ...etiqueta, marginTop: 4 }}>icon-size.{nombre}</div>
+            <div style={valor}>{detalleDim(t.$value)}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
+        {grosores.map(([nombre, t]) => (
+          <div key={nombre} style={{ width: 96 }}>
+            <IconHeartbeat aria-hidden stroke={t.$value} style={{ width: 32, height: 32, color: tinta }} />
+            <div style={{ ...etiqueta, marginTop: 4 }}>stroke-width.{nombre}</div>
+            <div style={valor}>{String(t.$value).replace('.', ',')}px</div>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

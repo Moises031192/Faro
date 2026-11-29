@@ -141,6 +141,7 @@ Cómo se escribe el `$value` en primitive según el tipo:
 | `dimension` | `{ "value": 0.25, "unit": "rem" }` |
 | `fontFamily` | Una lista de nombres: `["Inter", "sans-serif"]` |
 | `fontWeight` | Un número: `600` |
+| `number` | Un número sin unidad: `2` (el grosor de línea de un icono, en píxeles) |
 
 ---
 
@@ -217,8 +218,8 @@ component.[component].[propiedad].[talla | parte | default]
   Ejemplo: `component.button.background.brand.hover` →
   `{semantic.color.background.brand.hover}`.
 - **Medidas, tipografía y sombras**: la propiedad (`padding-x`, `padding`, `gap`,
-  `radius`, `border-width`, `font-size`, `line-height`, `font-weight`, `elevation`) y
-  después:
+  `radius`, `border-width`, `font-size`, `line-height`, `font-weight`, `elevation`,
+  `height`, `icon-size`, `icon-stroke`, `icon-box`) y después:
   - la **talla** del componente si cambia con ella (`sm`, `md`, `lg`):
     `component.button.padding-x.md` → `{semantic.space.lg}`;
   - el nombre de la **parte** si es de una parte concreta (`label`, `message`, `title`,
@@ -254,6 +255,9 @@ necesita un ADR nuevo.
 | **Radio** | `radius.[talla]` | `none`, `sm`, `md`, `lg`, `xl`, `full` | `primitive.radius` |
 | **Grosor de borde** | `border-width.[uso]` | `default`, `strong`, `focus` | `primitive.border-width` |
 | **Sombra** | `elevation.[talla]` | `sm`, `md`, `lg` | Las piezas de `primitive.shadow` (regla 6 del formato) |
+| **Alto de pieza** | `size.[talla]` | `xs` (20px), `sm` (24px), `md` (32px), `lg` (40px), `xl` (48px) | `primitive.spacing` |
+| **Tamaño de icono** | `icon-size.[talla]` | `xs` (12px), `sm` (14px), `md` (16px), `lg` (18px), `xl` (20px) | `primitive.icon-size` |
+| **Grosor de icono** | `icon-stroke.[uso]` | `light`, `default`, `strong` | `primitive.stroke-width` |
 
 Detalles:
 

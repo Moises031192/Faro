@@ -69,8 +69,21 @@ function propiedad(ruta) {
   return partes[2]
 }
 
-/** Utilidad de Tailwind para cada propiedad de espacio. */
-const UTILIDAD_ESPACIO = { space: 'p', padding: 'p', 'padding-x': 'px', 'padding-y': 'py', gap: 'gap' }
+/**
+ * Utilidad de Tailwind para cada propiedad que va a la escala de espacios de Tailwind
+ * (--spacing): rellenos, huecos, altos y tamaños de icono.
+ */
+const UTILIDAD_ESPACIO = {
+  space: 'p',
+  padding: 'p',
+  'padding-x': 'px',
+  'padding-y': 'py',
+  gap: 'gap',
+  size: 'h',
+  height: 'h',
+  'icon-size': 'size',
+  'icon-box': 'size',
+}
 
 /**
  * Las variables del bloque @theme que crea un token, y la clase principal que sale de
@@ -93,6 +106,7 @@ export function entradasDeTema(token) {
   if (tipo === 'fontWeight') return [{ variable: `--font-weight-${n}`, valor, clase: `font-${n}` }]
   if (p === 'font-size') return [{ variable: `--text-${n}`, valor, clase: `text-${n}` }]
   if (p === 'line-height') return [{ variable: `--leading-${n}`, valor, clase: `leading-${n}` }]
+  if (p === 'icon-stroke') return [{ variable: `--stroke-width-${n}`, valor, clase: `stroke-${n}` }]
   if (p === 'radius') return [{ variable: `--radius-${n}`, valor, clase: `rounded-${n}` }]
   if (p === 'border-width') {
     // Un grosor sirve para bordes y para el anillo de foco (outline) y su separación.

@@ -29,9 +29,9 @@ const ICONOS: Record<ButtonVariant, string> = {
 
 /** Alto, hueco entre icono y texto, y letra. */
 const TAMANOS: Record<ButtonSize, string> = {
-  sm: 'h-8 gap-button-gap-sm text-button-font-size-sm',
-  md: 'h-10 gap-button-gap-md text-button-font-size-md',
-  lg: 'h-12 gap-button-gap-lg text-button-font-size-lg',
+  sm: 'h-button-height-sm gap-button-gap-sm text-button-font-size-sm',
+  md: 'h-button-height-md gap-button-gap-md text-button-font-size-md',
+  lg: 'h-button-height-lg gap-button-gap-lg text-button-font-size-lg',
 }
 
 /** Relleno lateral cuando el botón lleva texto. */
@@ -43,12 +43,17 @@ const RELLENO: Record<ButtonSize, string> = {
 
 /** Sin texto el botón es cuadrado: mismo ancho que alto. */
 const CUADRADO: Record<ButtonSize, string> = {
-  sm: 'w-8',
-  md: 'w-10',
-  lg: 'w-12',
+  sm: 'w-button-height-sm',
+  md: 'w-button-height-md',
+  lg: 'w-button-height-lg',
 }
 
-const TAMANO_ICONO: Record<ButtonSize, number> = { sm: 16, md: 18, lg: 20 }
+/** Tamaño de los iconos y de la rueda de carga. */
+const TAMANO_ICONO: Record<ButtonSize, string> = {
+  sm: 'size-button-icon-size-sm',
+  md: 'size-button-icon-size-md',
+  lg: 'size-button-icon-size-lg',
+}
 
 type ButtonBase = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
   /** Qué peso visual tiene el botón. Por defecto: primary. */
@@ -85,18 +90,17 @@ export function Button({
   children,
   ...resto
 }: ButtonProps) {
-  const tamanoIcono = TAMANO_ICONO[size]
   const soloIcono = children === undefined
-  // Desactivado, el icono toma el color de desactivado igual que el texto.
-  const claseIcono = cn(ICONOS[variant], 'group-disabled:text-button-icon-neutral-disabled')
+  // Tamaño, grosor y color del icono. Desactivado, toma el color de desactivado como el texto.
+  const claseIcono = cn(
+    TAMANO_ICONO[size],
+    'stroke-button-icon-stroke',
+    ICONOS[variant],
+    'group-disabled:text-button-icon-neutral-disabled',
+  )
 
   const rueda = (
-    <IconLoader2
-      size={tamanoIcono}
-      stroke={2}
-      className={cn('animate-spin', claseIcono)}
-      aria-hidden="true"
-    />
+    <IconLoader2 className={cn('animate-spin', claseIcono)} aria-hidden="true" />
   )
 
   return (
@@ -119,13 +123,13 @@ export function Button({
       {loading
         ? rueda
         : IconLeft && (
-            <IconLeft size={tamanoIcono} stroke={2} className={claseIcono} aria-hidden="true" />
+            <IconLeft className={claseIcono} aria-hidden="true" />
           )}
 
       {children}
 
       {!loading && IconRight && (
-        <IconRight size={tamanoIcono} stroke={2} className={claseIcono} aria-hidden="true" />
+        <IconRight className={claseIcono} aria-hidden="true" />
       )}
     </button>
   )

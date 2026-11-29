@@ -383,12 +383,18 @@ const esMedida = (v: Valor): v is Dimension => typeof v === 'object' && 'unit' i
 function Vista({ propiedad, v }: { propiedad: string; v: Valor }) {
   const caja: CSSProperties = { width: 48, height: 28, background: fondo, border: `1px solid ${linea}`, borderRadius: 6 }
   if (esColor(v)) return <div style={{ ...caja, background: css.color(v) }} />
+  if (typeof v === 'number' && propiedad === 'icon-stroke')
+    return <IconHeartbeat aria-hidden stroke={v} style={{ width: 24, height: 24, color: tinta }} />
   if (typeof v === 'number') return <span style={{ fontFamily: sans, fontWeight: v, color: tinta }}>Aa</span>
   if (esMedida(v)) {
     if (propiedad === 'radius') return <div style={{ ...caja, border: `2px solid ${acento}`, borderRadius: css.dim(v) }} />
     if (propiedad === 'border-width') return <div style={{ ...caja, border: `${css.dim(v)} solid ${tinta}` }} />
     if (propiedad === 'font-size') return <span style={{ fontFamily: sans, fontSize: css.dim(v), color: tinta, lineHeight: 1 }}>Aa</span>
     if (propiedad === 'line-height') return null
+    if (propiedad === 'icon-size')
+      return <IconHeartbeat aria-hidden style={{ width: css.dim(v), height: css.dim(v), color: tinta }} />
+    if (propiedad === 'height' || propiedad === 'icon-box')
+      return <div style={{ ...caja, width: css.dim(v), height: css.dim(v), border: `2px solid ${acento}` }} />
     return <div style={{ height: 12, width: css.dim(v), background: acento, borderRadius: 2 }} />
   }
   const sombra = [v.offsetX, v.offsetY, v.blur, v.spread].map((d) => css.dim(d as Dimension)).join(' ')
@@ -400,6 +406,7 @@ function detalle(v: Valor): string {
   if (esColor(v)) return v.hex
   if (typeof v === 'number') return String(v)
   if (esMedida(v)) return v.unit === 'px' && v.value === 9999 ? '9999px' : `${css.px(v)}px`
+  if (typeof v === 'number') return String(v)
   return 'sombra'
 }
 
@@ -451,6 +458,59 @@ export function TokensDeComponente({ nombre }: { nombre: Exclude<keyof typeof co
           })}
         </div>
       ))}
+    </div>
+  )
+}
+
+/* ---------- Altos ---------- */
+
+export function Altos() {
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'flex-end' }}>
+      {hojas(semantic.size, 'semantic.size').map((h) => {
+        const d = resolver<Dimension>(h.alias)
+        return (
+          <div key={h.ruta} style={{ width: 180 }}>
+            <div style={{ height: css.dim(d), width: css.dim(d), background: acento, borderRadius: 4 }} />
+            <div style={{ marginTop: 6 }}>
+              <Ficha hoja={h} valorFinal={detalleDim(d)} />
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+/* ---------- Iconos ---------- */
+
+export function IconosSemanticos() {
+  const tamanos = hojas(semantic['icon-size'], 'semantic.icon-size')
+  const grosores = hojas(semantic['icon-stroke'], 'semantic.icon-stroke')
+  return (
+    <div style={{ display: 'grid', gap: 24 }}>
+      <Rejilla ancho="10rem">
+        {tamanos.map((h) => {
+          const d = resolver<Dimension>(h.alias)
+          return (
+            <div key={h.ruta}>
+              <IconHeartbeat aria-hidden style={{ width: css.dim(d), height: css.dim(d), color: tinta }} />
+              <Ficha hoja={h} valorFinal={detalleDim(d)} />
+            </div>
+          )
+        })}
+      </Rejilla>
+      <Rejilla ancho="10rem">
+        {grosores.map((h) => {
+          const g = resolver<number>(h.alias)
+          return (
+            <div key={h.ruta}>
+              <IconHeartbeat aria-hidden stroke={g} style={{ width: 32, height: 32, color: tinta }} />
+              <Ficha hoja={h} valorFinal={`${String(g).replace('.', ',')}px`} />
+            </div>
+          )
+        })}
+      </Rejilla>
     </div>
   )
 }

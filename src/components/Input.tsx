@@ -7,19 +7,24 @@ export type InputSize = 'sm' | 'md' | 'lg'
 // Todos los colores, medidas y letras salen de los tokens de component.input
 // (tokens/tokens.json). Las clases se generan con «npm run tokens».
 
-const TAMANOS: Record<InputSize, string> = {
-  sm: 'h-8 rounded-input-radius-sm text-input-font-size-sm',
-  md: 'h-10 rounded-input-radius-md text-input-font-size-md',
-  lg: 'h-12 rounded-input-radius-lg text-input-font-size-lg',
+/** Alto y esquinas de la caja que rodea al campo. */
+const CAJA: Record<InputSize, string> = {
+  sm: 'h-input-height-sm rounded-input-radius-sm',
+  md: 'h-input-height-md rounded-input-radius-md',
+  lg: 'h-input-height-lg rounded-input-radius-lg',
 }
 
-const TAMANO_ICONO: Record<InputSize, number> = { sm: 16, md: 18, lg: 20 }
+/** Tamaño de la letra escrita. */
+const TEXTO: Record<InputSize, string> = {
+  sm: 'text-input-font-size-sm',
+  md: 'text-input-font-size-md',
+  lg: 'text-input-font-size-lg',
+}
 
-/** Hueco a la izquierda para que el texto no se monte sobre el icono. */
-const SANGRIA_CON_ICONO: Record<InputSize, string> = {
-  sm: 'pl-8',
-  md: 'pl-10',
-  lg: 'pl-11',
+const TAMANO_ICONO: Record<InputSize, string> = {
+  sm: 'size-input-icon-size-sm',
+  md: 'size-input-icon-size-md',
+  lg: 'size-input-icon-size-lg',
 }
 
 export interface InputProps
@@ -64,14 +69,27 @@ export function Input({
         </label>
       )}
 
-      <div className="relative">
+      {/*
+        La caja lleva el borde, el fondo y el anillo de foco. Dentro, el icono y el campo
+        van uno al lado del otro, así el texto nunca se monta sobre el icono.
+      */}
+      <div
+        className={cn(
+          'flex items-center gap-input-gap border-input-border-width px-input-padding-x transition-colors',
+          'focus-within:outline-input-border-width-focus focus-within:outline-input-border-focus',
+          disabled
+            ? 'cursor-not-allowed bg-input-background-neutral-disabled'
+            : 'bg-input-background-neutral',
+          hayError ? 'border-input-border-error' : 'border-input-border-neutral-strong',
+          CAJA[size],
+        )}
+      >
         {Icon && (
           <Icon
-            size={TAMANO_ICONO[size]}
-            stroke={2}
             aria-hidden="true"
             className={cn(
-              'pointer-events-none absolute top-1/2 left-input-padding-x -translate-y-1/2',
+              'pointer-events-none shrink-0 stroke-input-icon-stroke',
+              TAMANO_ICONO[size],
               hayError ? 'text-input-icon-error' : 'text-input-icon-neutral-subtle',
             )}
           />
@@ -82,13 +100,10 @@ export function Input({
           aria-invalid={hayError || undefined}
           aria-describedby={mensaje ? idMensaje : undefined}
           className={cn(
-            'block w-full border-input-border-width bg-input-background-neutral px-input-padding-x font-input-font-weight text-input-text-neutral transition-colors',
+            'h-full min-w-0 flex-1 bg-transparent font-input-font-weight text-input-text-neutral outline-none',
             'placeholder:text-input-text-neutral-subtle',
-            'focus:outline-input-border-width-focus focus:outline-input-border-focus',
-            'disabled:cursor-not-allowed disabled:bg-input-background-neutral-disabled disabled:text-input-text-neutral-disabled',
-            hayError ? 'border-input-border-error' : 'border-input-border-neutral-strong',
-            TAMANOS[size],
-            Icon && SANGRIA_CON_ICONO[size],
+            'disabled:cursor-not-allowed disabled:text-input-text-neutral-disabled',
+            TEXTO[size],
             className,
           )}
           {...resto}
