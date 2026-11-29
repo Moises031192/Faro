@@ -17,6 +17,9 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   interactive?: boolean
 }
 
+// Todos los colores, medidas, letras y sombras salen de los tokens de component.card
+// (tokens/tokens.json). Las clases se generan con «npm run tokens».
+
 export function Card({
   title,
   description,
@@ -33,26 +36,28 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-xl border border-gray-200 bg-white shadow-sm',
+        'rounded-card-radius border-card-border-width border-card-border-neutral bg-card-background-neutral shadow-card-elevation',
         interactive &&
-          'cursor-pointer transition-colors hover:border-teal-300 hover:shadow-md',
+          'cursor-pointer transition-colors hover:border-card-border-brand-hover hover:shadow-card-elevation-hover',
         className,
       )}
       {...resto}
     >
       {hayCabecera && (
-        <div className="flex items-start gap-3 p-5">
+        <div className="flex items-start gap-card-gap p-card-padding">
           {Icon && (
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-card-radius-icon bg-card-background-brand-subtle text-card-icon-brand">
               <Icon size={20} stroke={1.8} aria-hidden="true" />
             </span>
           )}
           <div className="min-w-0 flex-1">
             {title && (
-              <h3 className="text-base font-semibold text-gray-900">{title}</h3>
+              <h3 className="text-card-font-size-title text-card-text-neutral">{title}</h3>
             )}
             {description && (
-              <p className="mt-0.5 text-sm text-gray-600">{description}</p>
+              <p className="mt-card-gap-description text-card-font-size-description text-card-text-neutral-subtle">
+                {description}
+              </p>
             )}
           </div>
           {action && <div className="shrink-0">{action}</div>}
@@ -60,13 +65,15 @@ export function Card({
       )}
 
       {children && (
-        <div className={cn('px-5 pb-5', !hayCabecera && 'pt-5')}>
+        <div className={cn('px-card-padding pb-card-padding', !hayCabecera && 'pt-card-padding')}>
           {children}
         </div>
       )}
 
       {footer && (
-        <div className="border-t border-gray-200 px-5 py-3">{footer}</div>
+        <div className="border-t-card-border-width border-card-border-neutral px-card-padding py-card-padding-footer">
+          {footer}
+        </div>
       )}
     </div>
   )

@@ -276,7 +276,28 @@ hay variantes por modo ni valores para el modo oscuro.
 
 ---
 
-## 6. Lista de comprobación para un token nuevo
+## 6. Del JSON al código
+
+Después de cambiar `tokens.json`, ejecuta:
+
+```bash
+npm run tokens
+```
+
+Genera tres archivos que no se editan a mano (ADR-004):
+
+- `src/styles/tokens.css`: una variable CSS por token (`--semantic-space-md`…).
+- `src/styles/theme.css`: las clases de Tailwind de los tokens semantic y component.
+- `docs/tokens.md`: la tabla de cada token con su clase.
+
+La clase es la utilidad de Tailwind más el nombre del token, sin el nivel, sin la
+categoría y sin el `default` final: `bg-background-brand`, `text-heading`, `p-space-md`,
+`bg-button-background-brand`. Para comprobar que los archivos están al día sin
+escribirlos: `npm run tokens -- --check`.
+
+---
+
+## 7. Lista de comprobación para un token nuevo
 
 Antes de abrir la PR, revisa que el token:
 
@@ -295,3 +316,4 @@ Antes de abrir la PR, revisa que el token:
 - [ ] Si es component, su nombre sigue «Los tokens del nivel component» (sección 3) y su
       descripción dice para qué sirve en el componente.
 - [ ] Su nombre no es también el de un grupo: si hacía falta, se ha usado `default`.
+- [ ] Se ha ejecutado `npm run tokens` y `npm run tokens -- --check` pasa.
