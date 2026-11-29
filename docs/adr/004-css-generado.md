@@ -1,6 +1,6 @@
 # ADR-004 · El CSS generado y las clases de Tailwind de los tokens
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado
 - **Fecha:** 2026-11-29
 - **Cambia:** [ADR-001](001-alcance.md), principio 1: el nombre del CSS generado
 
