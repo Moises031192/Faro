@@ -1,6 +1,6 @@
 # ADR-003 · Roles `brand` y `error`, y el anillo de foco sin role
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado
 - **Fecha:** 2026-11-29
 - **Cambia:** [ADR-002](002-tokens-tres-niveles.md), la lista de roles y la fórmula para
   nombrar los colores
