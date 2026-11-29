@@ -65,7 +65,11 @@ export function Colores() {
               gap: 12,
             }}
           >
-            {entradas<Color>(paleta).map(([paso, token]) => (
+            {/* Un color suelto (como white) es un solo token, no una paleta. */}
+            {('$value' in paleta
+              ? [['', paleta as unknown as Token<Color>] as const]
+              : entradas<Color>(paleta)
+            ).map(([paso, token]) => (
               <div key={paso}>
                 <div
                   style={{
@@ -76,7 +80,7 @@ export function Colores() {
                   }}
                 />
                 <div style={{ ...etiqueta, marginTop: 6, fontWeight: 600 }}>
-                  {nombre}-{paso}
+                  {paso ? `${nombre}-${paso}` : nombre}
                 </div>
                 <div style={valor}>{token.$value.hex}</div>
                 <div style={valor}>{textoColor(token.$value)}</div>

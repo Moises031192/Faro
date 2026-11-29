@@ -274,9 +274,6 @@ Detalles:
 Faro solo tiene modo claro (ADR-002), así que cada token tiene **un único `$value`**. No
 hay variantes por modo ni valores para el modo oscuro.
 
-**Pendiente:** hoy la mayoría de los tokens de `primitive` solo tienen `$description` en
-su grupo. Hay que añadírsela a cada uno.
-
 ---
 
 ## 6. Lista de comprobación para un token nuevo
