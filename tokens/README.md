@@ -27,7 +27,7 @@ component   →   semantic   →   primitive
 | --- | --- | --- | --- |
 | **primitive** | Los valores en bruto, sin significado: la paleta, la escala de espacios… | Un valor real (un color, una medida) | `primitive.color.brand.700` = #0F766E |
 | **semantic** | El papel de un valor en la interfaz, sin saber en qué componente se usa | Siempre un alias a un token **primitive** | `semantic.color.background.brand.default` → `{primitive.color.brand.700}` |
-| **component** | Qué valor usa cada parte de un componente concreto | Siempre un alias a un token **semantic** | `component.button.primary.background.default` → `{semantic.color.background.brand.default}` |
+| **component** | Qué valor usa cada parte de un componente concreto | Siempre un alias a un token **semantic** | `component.button.background.brand.default` → `{semantic.color.background.brand.default}` |
 
 Un **alias** es un token que no guarda un valor propio: apunta a otro token y toma su
 valor. Si cambia el token al que apunta, el alias cambia con él.
@@ -119,12 +119,12 @@ también entienden Figma y otras herramientas). Lo que cuenta de este formato:
   },
   "component": {
     "button": {
-      "primary": {
-        "background": {
-          "$type": "color",
+      "background": {
+        "$type": "color",
+        "brand": {
           "default": {
             "$value": "{semantic.color.background.brand.default}",
-            "$description": "Fondo del botón principal en reposo."
+            "$description": "Fondo del botón primary en reposo."
           }
         }
       }
@@ -201,27 +201,40 @@ Incumplen la fórmula:
 - `semantic.color.background.available.default`: «Disponible» no es un role. Usa
   `neutral` (ADR-001, principio 5).
 
-### Los colores en el nivel component
+### Los tokens del nivel component
 
-El nivel component repite las partes de la fórmula, cambiando `category` y `role` por el
-componente y su variante:
+El nivel component se nombra igual que semantic, con el nombre del componente delante y
+sin la categoría `color`:
 
 ```
-component.[component].[variant].[element].[modifier].[state]
+component.[component].[element].[role].[modifier].[state]
+component.[component].[propiedad].[talla | parte | default]
 ```
 
-- `component` es el nombre del componente en minúsculas: `button`, `badge`, `input`,
-  `card`.
-- `variant` es una de las variantes del componente, de la lista del principio 4 del
-  ADR-001 (`primary`, `secondary`, `ghost`, `danger`…). Si el componente no tiene
-  variantes, se omite.
-- `element`, `modifier` y `state` usan las mismas listas que en semantic, y también
-  terminan en `default` cuando hace falta.
+- `component` es el nombre del componente en minúsculas: `button`, `input`, `card`,
+  `badge`.
+- **Colores**: `element`, `role`, `modifier` y `state` usan las listas de semantic.
+  Ejemplo: `component.button.background.brand.hover` →
+  `{semantic.color.background.brand.hover}`.
+- **Medidas, tipografía y sombras**: la propiedad (`padding-x`, `padding`, `gap`,
+  `radius`, `border-width`, `font-size`, `line-height`, `font-weight`, `elevation`) y
+  después:
+  - la **talla** del componente si cambia con ella (`sm`, `md`, `lg`):
+    `component.button.padding-x.md` → `{semantic.space.lg}`;
+  - el nombre de la **parte** si es de una parte concreta (`label`, `message`, `title`,
+    `description`, `footer`, `icon`): `component.input.font-size.label`;
+  - `default` si solo hay un valor: `component.button.radius.default`.
 
-Ejemplo: `component.button.danger.background.hover` →
-`{semantic.color.background.error.hover}`. Los nombres de las variantes no tienen por qué
-coincidir con los roles: la variante `primary` usa el role `brand`, la variante `danger`
-usa el role `error`, y variantes como `secondary` o `ghost` solo existen en component.
+  Así cada propiedad es un grupo con un solo `$type` (regla 2 del formato).
+- **El role es el del semántico, no la variante del componente.** La variante `primary`
+  usa los tokens `brand`, la variante `danger` usa los `error` (ADR-003), y variantes como
+  `secondary` o `ghost` usan los `neutral`. La descripción de cada token dice qué
+  variante lo usa.
+- **El estado puede ser del componente.** Si el componente cambia en un estado que el
+  semántico no tiene, el token lleva el estado del componente y apunta al semántico que
+  toca: `component.card.border.brand.hover` → `{semantic.color.border.brand.default}`.
+- Solo hay token para lo que **cambia algo**: si el botón ghost no tiene fondo en
+  reposo, no hay token para ese fondo.
 
 ### Ampliar una lista
 
@@ -281,5 +294,7 @@ Antes de abrir la PR, revisa que el token:
       un grupo) y del mismo tipo.
 - [ ] Si es compuesto (como una sombra), cada pieza es un alias del nivel de abajo.
 - [ ] Si es un color, su nombre sigue la fórmula y usa solo palabras de las listas.
-- [ ] Si no es un color, su nombre sigue la tabla de la sección 4.
+- [ ] Si es semantic y no es un color, su nombre sigue la tabla de la sección 4.
+- [ ] Si es component, su nombre sigue «Los tokens del nivel component» (sección 3) y su
+      descripción dice para qué sirve en el componente.
 - [ ] Su nombre no es también el de un grupo: si hacía falta, se ha usado `default`.

@@ -3,7 +3,19 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { IconHeartbeat } from '@tabler/icons-react'
 import { css, primitive, type Color, type Dimension } from '../primitivos/tokens'
-import { contraste, hojas, porRuta, resolver, semantic, sinLlaves, type Alias, type Hoja, type Sombra } from './tokens'
+import {
+  component,
+  contraste,
+  hojas,
+  porRuta,
+  resolver,
+  semantic,
+  sinLlaves,
+  valorFinal,
+  type Alias,
+  type Hoja,
+  type Sombra,
+} from './tokens'
 
 /* ---------- Marco de la página ---------- */
 
@@ -341,5 +353,87 @@ export function Elevaciones() {
           )
         })}
     </Rejilla>
+  )
+}
+
+/* ---------- Tokens de componente ---------- */
+
+type Valor = Color | Dimension | number | Record<keyof Sombra, Color | Dimension>
+
+const esColor = (v: Valor): v is Color => typeof v === 'object' && 'colorSpace' in v
+const esMedida = (v: Valor): v is Dimension => typeof v === 'object' && 'unit' in v
+
+/** Una muestra pequeña del valor final, según la propiedad del componente. */
+function Vista({ propiedad, v }: { propiedad: string; v: Valor }) {
+  const caja: CSSProperties = { width: 48, height: 28, background: fondo, border: `1px solid ${linea}`, borderRadius: 6 }
+  if (esColor(v)) return <div style={{ ...caja, background: css.color(v) }} />
+  if (typeof v === 'number') return <span style={{ fontFamily: sans, fontWeight: v, color: tinta }}>Aa</span>
+  if (esMedida(v)) {
+    if (propiedad === 'radius') return <div style={{ ...caja, border: `2px solid ${acento}`, borderRadius: css.dim(v) }} />
+    if (propiedad === 'border-width') return <div style={{ ...caja, border: `${css.dim(v)} solid ${tinta}` }} />
+    if (propiedad === 'font-size') return <span style={{ fontFamily: sans, fontSize: css.dim(v), color: tinta, lineHeight: 1 }}>Aa</span>
+    if (propiedad === 'line-height') return null
+    return <div style={{ height: 12, width: css.dim(v), background: acento, borderRadius: 2 }} />
+  }
+  const sombra = [v.offsetX, v.offsetY, v.blur, v.spread].map((d) => css.dim(d as Dimension)).join(' ')
+  return <div style={{ ...caja, border: 'none', boxShadow: `${sombra} ${css.color(v.color as Color)}` }} />
+}
+
+/** El valor final en texto: el hexadecimal de un color, los píxeles de una medida… */
+function detalle(v: Valor): string {
+  if (esColor(v)) return v.hex
+  if (typeof v === 'number') return String(v)
+  if (esMedida(v)) return v.unit === 'px' && v.value === 9999 ? '9999px' : `${css.px(v)}px`
+  return 'sombra'
+}
+
+export function TokensDeComponente({ nombre }: { nombre: Exclude<keyof typeof component, '$description'> }) {
+  const lista = hojas(component[nombre], `component.${nombre}`)
+  const grupos = new Map<string, Hoja[]>()
+  for (const h of lista) {
+    const propiedad = h.ruta.split('.')[2]
+    grupos.set(propiedad, [...(grupos.get(propiedad) ?? []), h])
+  }
+  return (
+    <div>
+      <div style={{ ...valor, fontFamily: sans, fontSize: 14 }}>
+        {(component[nombre] as { $description: string }).$description}
+      </div>
+      {[...grupos].map(([propiedad, grupo]) => (
+        <div key={propiedad}>
+          <Titulo>{propiedad}</Titulo>
+          {grupo.map((h) => {
+            const v = valorFinal(h.alias) as Valor
+            return (
+              <div
+                key={h.ruta}
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(16rem, 100%), 1fr))',
+                  gap: 12,
+                  alignItems: 'center',
+                  padding: '8px 0',
+                  borderBottom: `1px solid ${linea}`,
+                }}
+              >
+                <div>
+                  <div style={{ ...etiqueta, fontWeight: 600 }}>{h.ruta.replace(/^component\./, '')}</div>
+                  <div style={{ ...valor, fontFamily: sans, marginTop: 2 }}>{h.descripcion}</div>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <div style={{ width: 64, display: 'flex', justifyContent: 'center' }}>
+                    <Vista propiedad={propiedad} v={v} />
+                  </div>
+                  <div>
+                    <div style={etiqueta}>→ {sinLlaves(h.alias).replace(/^semantic\./, '')}</div>
+                    <div style={valor}>{detalle(v)}</div>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      ))}
+    </div>
   )
 }

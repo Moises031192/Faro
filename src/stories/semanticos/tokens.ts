@@ -12,6 +12,9 @@ export type Hoja = { ruta: string; alias: string; descripcion: string }
 /** La capa semantic de tokens/tokens.json. */
 export const semantic = json.semantic
 
+/** La capa component de tokens/tokens.json. */
+export const component = json.component
+
 type Grupo = { [clave: string]: unknown }
 
 /** Busca un token por su ruta completa: «primitive.color.gray.50». */
@@ -24,6 +27,17 @@ export const sinLlaves = (alias: string) => alias.replace(/^\{|\}$/g, '')
 
 /** El valor del primitivo al que apunta un alias. */
 export const resolver = <T,>(alias: string): T => porRuta<{ $value: T }>(sinLlaves(alias)).$value
+
+/** El valor final de un alias: sigue la cadena de alias (component → semantic → primitive). */
+export function valorFinal(alias: string): unknown {
+  const v = porRuta<{ $value: unknown }>(sinLlaves(alias)).$value
+  if (typeof v === 'string' && v.startsWith('{')) return valorFinal(v)
+  // Un token compuesto (como una sombra): se resuelve cada pieza.
+  if (typeof v === 'object' && v !== null && !('colorSpace' in v) && !('unit' in v)) {
+    return Object.fromEntries(Object.entries(v).map(([pieza, a]) => [pieza, valorFinal(a as string)]))
+  }
+  return v
+}
 
 /** Todas las hojas (tokens) de un grupo, en el orden en que están escritas en el JSON. */
 export function hojas(grupo: object, prefijo: string): Hoja[] {
