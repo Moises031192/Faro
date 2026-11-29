@@ -23,8 +23,8 @@ import {
 
 Los primitivos son la capa más básica de los tokens de Faro DS: los valores en bruto,
 sin significado (un gris, un tamaño, un radio). Los componentes **no** los usan
-directamente: más adelante habrá una capa con nombres que dicen su papel
-(`primary`, `surface`, `danger`…) que apuntará a estos valores.
+directamente: los [semánticos](?path=/docs/fundamentos-semánticos--docs) les dan un
+papel (el fondo de la página, el texto de un error…) apuntando a estos valores.
 
 Todo sale del bloque `primitive` de `tokens/tokens.json`, escrito en formato DTCG (el
 estándar de design tokens del W3C, que también entiende Figma). Los valores son los de Tailwind, salvo `color.brand` y la familia
