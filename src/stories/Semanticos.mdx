@@ -9,6 +9,7 @@ import {
   Radios,
   Grosores,
   Elevaciones,
+  TokensDeComponente,
 } from './semanticos/Muestras'
 
 {/*
@@ -93,3 +94,30 @@ Cada elevación es una sombra montada con las piezas de `primitive.shadow`: desp
 desenfoque y color.
 
 <Elevaciones />
+
+## Tokens de componente
+
+El nivel de encima: qué usa cada parte de cada componente. Cada token apunta a un
+semántico de esta página, nunca a un primitivo. Se nombran igual que los semánticos, con
+el componente delante: `button.background.brand.hover` apunta a
+`color.background.brand.hover`. Las medidas van por tamaño (`sm`, `md`, `lg`), por parte
+(`label`, `footer`…) o en `default` si solo hay una.
+
+Debajo de cada token: para qué sirve en el componente y el semántico al que apunta, con
+su valor final.
+
+### Button
+
+<TokensDeComponente nombre="button" />
+
+### Input
+
+<TokensDeComponente nombre="input" />
+
+### Card
+
+<TokensDeComponente nombre="card" />
+
+### Badge
+
+<TokensDeComponente nombre="badge" />
