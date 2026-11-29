@@ -1,6 +1,6 @@
 # ADR-002 · Tokens en tres niveles, nombre de los colores y solo modo claro
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado
 - **Fecha:** 2026-11-29
 - **Cambia:** [ADR-001](001-alcance.md): el principio 1 («Todo valor visual sale de un
   token»), el punto «Modo claro y modo oscuro» del alcance y las comprobaciones en modo
