@@ -5,10 +5,11 @@ visual con nombre propio: en vez de escribir «#0F766E» se escribe «el fondo d
 botones principales». Todos viven en un solo archivo, [`tokens.json`](tokens.json), y
 todo token nuevo sigue las reglas de este manual.
 
-Las decisiones de fondo están en dos ADR (registros de decisión):
+Las decisiones de fondo están en tres ADR (registros de decisión):
 [ADR-001](../docs/adr/001-alcance.md), donde está el principio «todo valor visual sale de
-un token», y [ADR-002](../docs/adr/002-tokens-tres-niveles.md), que fija los tres niveles
-y la fórmula para nombrar los colores. Si este manual y un ADR dicen cosas distintas,
+un token»; [ADR-002](../docs/adr/002-tokens-tres-niveles.md), que fija los tres niveles
+y la fórmula para nombrar los colores; y [ADR-003](../docs/adr/003-roles-brand-error.md),
+que da a los roles sus nombres actuales. Si este manual y un ADR dicen cosas distintas,
 manda el ADR.
 
 ---
@@ -25,8 +26,8 @@ component   →   semantic   →   primitive
 | Nivel | Qué guarda | Su `$value` es… | Ejemplo |
 | --- | --- | --- | --- |
 | **primitive** | Los valores en bruto, sin significado: la paleta, la escala de espacios… | Un valor real (un color, una medida) | `primitive.color.brand.700` = #0F766E |
-| **semantic** | El papel de un valor en la interfaz, sin saber en qué componente se usa | Siempre un alias a un token **primitive** | `semantic.color.background.primary.default` → `{primitive.color.brand.700}` |
-| **component** | Qué valor usa cada parte de un componente concreto | Siempre un alias a un token **semantic** | `component.button.primary.background.default` → `{semantic.color.background.primary.default}` |
+| **semantic** | El papel de un valor en la interfaz, sin saber en qué componente se usa | Siempre un alias a un token **primitive** | `semantic.color.background.brand.default` → `{primitive.color.brand.700}` |
+| **component** | Qué valor usa cada parte de un componente concreto | Siempre un alias a un token **semantic** | `component.button.primary.background.default` → `{semantic.color.background.brand.default}` |
 
 Un **alias** es un token que no guarda un valor propio: apunta a otro token y toma su
 valor. Si cambia el token al que apunta, el alias cambia con él.
@@ -83,6 +84,10 @@ también entienden Figma y otras herramientas). Lo que cuenta de este formato:
    a una medida.
 5. **Un nombre es un token o un grupo, nunca las dos cosas.** Si un grupo necesita un
    valor «normal» además de sus variantes, ese valor es un token hijo llamado `default`.
+6. **Un token compuesto se monta con alias.** Algunos tipos de DTCG, como `shadow`,
+   tienen un `$value` con varias piezas (`color`, `offsetX`, `offsetY`, `blur`,
+   `spread`). En semantic y en component, cada pieza es un alias del nivel de abajo, del
+   tipo que le toca: el `color`, a un color; las medidas, a una medida.
 
 ### Así se ve en el archivo
 
@@ -103,7 +108,7 @@ también entienden Figma y otras herramientas). Lo que cuenta de este formato:
     "color": {
       "$type": "color",
       "background": {
-        "primary": {
+        "brand": {
           "default": {
             "$value": "{primitive.color.brand.700}",
             "$description": "Fondo de los elementos principales, como el botón de la acción más importante."
@@ -118,7 +123,7 @@ también entienden Figma y otras herramientas). Lo que cuenta de este formato:
         "background": {
           "$type": "color",
           "default": {
-            "$value": "{semantic.color.background.primary.default}",
+            "$value": "{semantic.color.background.brand.default}",
             "$description": "Fondo del botón principal en reposo."
           }
         }
@@ -155,20 +160,24 @@ como los nombres que usa el código (ADR-001, «Idioma»).
 | --- | --- | --- | --- |
 | **category** | ¿Qué tipo de token es? | Sí | `color` |
 | **element** | ¿Qué se pinta? | Sí | `background` (fondos), `text` (textos), `icon` (iconos), `border` (bordes y anillo de foco) |
-| **role** | ¿Qué significa? | Sí | `neutral`, `primary`, `info`, `success`, `warning`, `danger` |
-| **modifier** | ¿Con qué intensidad? | No | `subtle` (más suave), `strong` (más intenso), `inverse` (para usar sobre un fondo del color contrario) |
+| **role** | ¿Qué significa? | Sí | `neutral`, `brand`, `info`, `success`, `warning`, `error` |
+| **modifier** | ¿Con qué intensidad? | No | `subtle` (más suave), `strong` (más intenso), `inverted` (para usar sobre un fondo intenso o del color contrario) |
 | **state** | ¿En qué momento de la interacción? | No | `hover` (ratón encima), `pressed` (pulsado), `focus` (con el foco del teclado), `disabled` (desactivado), `selected` (elegido) |
 
 **Qué significa cada role.** Los cuatro de estado tienen el significado fijo del
 principio 5 del ADR-001: `success` (algo ha ido bien o está en rango), `info` (un dato
-neutro), `warning` (hay que atenderlo pronto) y `danger` (un problema o una acción que no
-se puede deshacer). `primary` es el color de marca para la acción más importante, y
+neutro), `warning` (hay que atenderlo pronto) y `error` (un problema o una acción que no
+se puede deshacer). `brand` es el color de marca para la acción más importante, y
 `neutral` es todo lo demás: fondos de página, textos normales, bordes.
+
+**La única excepción: `color.border.focus`.** El anillo de foco (el borde que marca el
+elemento activo al navegar con el teclado) no tiene role, porque es el mismo en todos
+los elementos (ADR-003).
 
 **Cuándo se escribe `default`.** Si no hay modificador ni estado, o si hace falta el
 valor «normal» al lado de sus variantes, el último segmento es `default`. Así un nombre
 nunca es a la vez token y grupo (regla 5 del formato), y todo color tiene al menos
-cuatro partes.
+cuatro partes, salvo la excepción de `color.border.focus`.
 
 ### Ejemplos
 
@@ -177,16 +186,15 @@ cuatro partes.
 | `semantic.color.background.neutral.default` | Fondo de la página |
 | `semantic.color.text.neutral.default` | Texto normal |
 | `semantic.color.text.neutral.subtle` | Texto secundario, como una fecha o una ayuda |
-| `semantic.color.background.primary.default` | Fondo de la acción principal |
-| `semantic.color.background.primary.hover` | El mismo fondo con el ratón encima |
-| `semantic.color.text.primary.inverse` | Texto sobre un fondo `primary` |
-| `semantic.color.background.danger.subtle.default` | Fondo suave de un aviso de error |
-| `semantic.color.background.danger.subtle.hover` | Ese fondo suave con el ratón encima |
-| `semantic.color.border.primary.focus` | Anillo de foco al navegar con el teclado |
+| `semantic.color.background.brand.default` | Fondo de la acción principal |
+| `semantic.color.background.brand.hover` | El mismo fondo con el ratón encima |
+| `semantic.color.text.brand.inverted` | Texto sobre el fondo `brand` |
+| `semantic.color.background.error.subtle` | Fondo suave de un aviso de error |
+| `semantic.color.border.focus` | Anillo de foco al navegar con el teclado |
 
 Incumplen la fórmula:
 
-- `semantic.color.primary`: le faltan `element` y el último segmento.
+- `semantic.color.brand`: le faltan `element` y el último segmento.
 - `semantic.color.button-background`: un nombre de componente no va en semantic.
 - `semantic.color.background.green.default`: `green` es un color, no un significado. Los
   colores van en primitive.
@@ -205,14 +213,15 @@ component.[component].[variant].[element].[modifier].[state]
 - `component` es el nombre del componente en minúsculas: `button`, `badge`, `input`,
   `card`.
 - `variant` es una de las variantes del componente, de la lista del principio 4 del
-  ADR-001 (`primary`, `secondary`, `ghost`…). Si el componente no tiene variantes, se
-  omite.
+  ADR-001 (`primary`, `secondary`, `ghost`, `danger`…). Si el componente no tiene
+  variantes, se omite.
 - `element`, `modifier` y `state` usan las mismas listas que en semantic, y también
   terminan en `default` cuando hace falta.
 
-Ejemplo: `component.button.secondary.border.hover` →
-`{semantic.color.border.primary.hover}`. Variantes como `secondary` o `ghost` solo
-existen en component: en semantic se construyen con los roles de la tabla.
+Ejemplo: `component.button.danger.background.hover` →
+`{semantic.color.background.error.hover}`. Los nombres de las variantes no tienen por qué
+coincidir con los roles: la variante `primary` usa el role `brand`, la variante `danger`
+usa el role `error`, y variantes como `secondary` o `ghost` solo existen en component.
 
 ### Ampliar una lista
 
@@ -221,14 +230,33 @@ se añade la palabra a la lista de este manual en la misma PR, explicando por qu
 servía ninguna. Un role nuevo cambia el significado de los colores de estado, así que
 necesita un ADR nuevo.
 
-### Los demás tokens
+---
 
-Por ahora la fórmula solo cubre los colores. Cuando se creen tokens semantic de
-espacios, radios, sombras o tipografía, su fórmula se añadirá a este manual.
+## 4. Cómo se nombran los demás tokens semantic
+
+| Grupo | Forma del nombre | Valores | Apunta a |
+| --- | --- | --- | --- |
+| **Tipografía** | `typography.[propiedad].[estilo]` | propiedad: `font-size`, `line-height`, `font-weight`. estilo: `display`, `heading`, `title`, `body`, `label`, `caption` | `primitive.font-size`, `primitive.line-height` y `primitive.font-weight` |
+| **Espaciado** | `space.[talla]` | `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl` | `primitive.spacing` |
+| **Radio** | `radius.[talla]` | `none`, `sm`, `md`, `lg`, `xl`, `full` | `primitive.radius` |
+| **Grosor de borde** | `border-width.[uso]` | `default`, `strong`, `focus` | `primitive.border-width` |
+| **Sombra** | `elevation.[talla]` | `sm`, `md`, `lg` | Las piezas de `primitive.shadow` (regla 6 del formato) |
+
+Detalles:
+
+- **Cada estilo de texto tiene sus tres tokens**, uno en cada propiedad:
+  `typography.font-size.body`, `typography.line-height.body` y
+  `typography.font-weight.body`. Van agrupados por propiedad, y no por estilo, para que
+  cada grupo tenga un solo `$type` (regla 2 del formato).
+- **La altura de renglón siempre es una medida** de la escala `primitive.line-height`,
+  nunca una proporción como `1.5`.
+- **No hay tokens de layout** (anchos de columna, rejillas, breakpoints) en semantic.
+- Las tallas van siempre en este orden, de menor a mayor: `none`, `2xs`, `xs`, `sm`,
+  `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl`, `full`.
 
 ---
 
-## 4. Un solo modo
+## 5. Un solo modo
 
 Faro solo tiene modo claro (ADR-002), así que cada token tiene **un único `$value`**. No
 hay variantes por modo ni valores para el modo oscuro.
@@ -238,7 +266,7 @@ su grupo. Hay que añadírsela a cada uno.
 
 ---
 
-## 5. Lista de comprobación para un token nuevo
+## 6. Lista de comprobación para un token nuevo
 
 Antes de abrir la PR, revisa que el token:
 
@@ -251,5 +279,7 @@ Antes de abrir la PR, revisa que el token:
 - [ ] Si es component, su `$value` es un alias a un token semantic.
 - [ ] Los alias tienen la forma `"{ruta.completa.del.token}"`, apuntan a un token (no a
       un grupo) y del mismo tipo.
+- [ ] Si es compuesto (como una sombra), cada pieza es un alias del nivel de abajo.
 - [ ] Si es un color, su nombre sigue la fórmula y usa solo palabras de las listas.
+- [ ] Si no es un color, su nombre sigue la tabla de la sección 4.
 - [ ] Su nombre no es también el de un grupo: si hacía falta, se ha usado `default`.

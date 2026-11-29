@@ -1,0 +1,95 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import {
+  Fondos,
+  Textos,
+  Iconos,
+  BordesDeColor,
+  Tipografia,
+  Espacios,
+  Radios,
+  Grosores,
+  Elevaciones,
+} from './semanticos/Muestras'
+
+{/*
+  Esta página no tiene valores propios a propósito.
+  Todo lo que se ve sale del bloque «semantic» de tokens/tokens.json.
+*/}
+
+<Meta title="Fundamentos/Semánticos" />
+
+# Semánticos
+
+Los semánticos son el nivel de los tokens que dice **para qué sirve** cada valor: el fondo
+de la página, el texto secundario, el borde de un error. No guardan valores propios:
+cada uno es un alias (un token que apunta a otro y toma su valor) a un
+[primitivo](?path=/docs/fundamentos-primitivos--docs).
+
+Todo sale del bloque `semantic` de `tokens/tokens.json`. Debajo de cada muestra está el
+nombre del token (sin el `semantic.` del principio), la flecha hacia el primitivo al que
+apunta y para qué sirve. Cómo se nombran y cómo se escriben está en `tokens/README.md`.
+
+## Color
+
+Los colores se nombran con esta fórmula:
+
+```
+[category].[element].[role].[modifier].[state]
+```
+
+Es decir: qué se pinta (`background`, `text`, `icon`, `border`), qué significa (`neutral`, `brand`,
+`info`, `success`, `warning`, `error`) y, si hace falta, con qué intensidad o en qué
+momento (`subtle`, `inverted`, `hover`…). El valor normal se llama `default`.
+
+### Fondos
+
+<Fondos />
+
+### Texto
+
+Cada texto aparece sobre los fondos en los que se usa, con su contraste. La norma
+WCAG 2.2 AA pide al menos 4,5:1 para el texto. El texto desactivado no tiene mínimo.
+
+<Textos />
+
+### Iconos
+
+Igual que el texto, pero un icono solo necesita un contraste de 3:1.
+
+<Iconos />
+
+### Bordes
+
+`border.focus` es el anillo que marca el elemento activo al navegar con el teclado. Se
+dibuja por fuera, con el grosor `border-width.focus`.
+
+<BordesDeColor />
+
+## Tipografía
+
+Seis estilos de texto. Cada uno tiene tres tokens: `typography.font-size`,
+`typography.line-height` (siempre una altura de la escala, nunca una proporción) y
+`typography.font-weight`.
+
+<Tipografia />
+
+## Espaciado
+
+Tallas de espacio de `none` a `4xl`. Cada barra mide lo que vale el token.
+
+<Espacios />
+
+## Radios
+
+<Radios />
+
+## Grosores de borde
+
+<Grosores />
+
+## Sombras
+
+Cada elevación es una sombra montada con las piezas de `primitive.shadow`: desplazamiento,
+desenfoque y color.
+
+<Elevaciones />
