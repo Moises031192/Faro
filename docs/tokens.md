@@ -156,6 +156,7 @@ CSS en `src/styles/tokens.css`.
 | `elevation.sm` | `shadow-elevation-sm` | varias piezas | Elevación pequeña, para tarjetas sobre la página. |
 | `elevation.md` | `shadow-elevation-md` | varias piezas | Elevación media, para menús y elementos que se despliegan. |
 | `elevation.lg` | `shadow-elevation-lg` | varias piezas | Elevación grande, para diálogos y paneles que tapan la pantalla. |
+| `elevation.focus` | `shadow-elevation-focus` | varias piezas | Aro blanco del anillo de foco doble: rodea el anillo de color por fuera para que se vea sobre cualquier fondo. |
 
 ## Componentes
 
@@ -204,6 +205,7 @@ CSS en `src/styles/tokens.css`.
 | `button.icon-size.md` | `size-button-icon-size-md` | `semantic.icon-size.lg` | Iconos del botón md. |
 | `button.icon-size.lg` | `size-button-icon-size-lg` | `semantic.icon-size.xl` | Iconos del botón lg. |
 | `button.icon-stroke.default` | `stroke-button-icon-stroke` | `semantic.icon-stroke.default` | Grosor de línea de los iconos del botón. |
+| `button.elevation.focus` | `shadow-button-elevation-focus` | `semantic.elevation.focus` | Aro blanco por fuera del anillo de foco del botón al llegar con el teclado. |
 | `input.background.neutral.default` | `bg-input-background-neutral` | `semantic.color.background.neutral.default` | Fondo del campo. |
 | `input.background.neutral.disabled` | `bg-input-background-neutral-disabled` | `semantic.color.background.neutral.disabled` | Fondo del campo desactivado. |
 | `input.text.neutral.default` | `text-input-text-neutral` | `semantic.color.text.neutral.default` | Texto escrito en el campo y etiqueta de encima. |
@@ -244,6 +246,7 @@ CSS en `src/styles/tokens.css`.
 | `input.icon-size.md` | `size-input-icon-size-md` | `semantic.icon-size.lg` | Icono del campo md. |
 | `input.icon-size.lg` | `size-input-icon-size-lg` | `semantic.icon-size.xl` | Icono del campo lg. |
 | `input.icon-stroke.default` | `stroke-input-icon-stroke` | `semantic.icon-stroke.default` | Grosor de línea del icono del campo. |
+| `input.elevation.focus` | `shadow-input-elevation-focus` | `semantic.elevation.focus` | Aro blanco por fuera del anillo de foco del campo mientras se escribe en él. |
 | `card.background.neutral.default` | `bg-card-background-neutral` | `semantic.color.background.neutral.default` | Fondo de la tarjeta. |
 | `card.background.brand.subtle` | `bg-card-background-brand-subtle` | `semantic.color.background.brand.subtle` | Fondo del recuadro del icono de la cabecera. |
 | `card.text.neutral.default` | `text-card-text-neutral` | `semantic.color.text.neutral.default` | Título de la tarjeta. |
