@@ -1,0 +1,75 @@
+{
+  "$description": "Reglas de contraste de los tokens semantic. No se escriben parejas sueltas: cada regla cruza un patrón de nombres (los colores de delante) con un grupo de fondos. «npm run contrast» genera todas las parejas, calcula su contraste y lo guarda en docs/contraste.md. Los nombres van sin el nivel «semantic.».",
+  "$comment": "Patrones: «*» es una parte del nombre (lo que hay entre dos puntos) y «**» es cualquier número de partes. Un token de texto, icono o borde nuevo entra solo en su regla por su nombre; un fondo nuevo hay que añadirlo a su grupo.",
+  "groups": {
+    "background-light": {
+      "$description": "Fondos claros: llevan encima texto e iconos normales (los que no son inverted).",
+      "tokens": [
+        "color.background.neutral.default",
+        "color.background.neutral.subtle",
+        "color.background.neutral.strong",
+        "color.background.neutral.hover",
+        "color.background.neutral.pressed",
+        "color.background.neutral.disabled",
+        "color.background.brand.subtle",
+        "color.background.info.subtle",
+        "color.background.success.subtle",
+        "color.background.warning.subtle",
+        "color.background.error.subtle"
+      ]
+    },
+    "background-strong": {
+      "$description": "Fondos fuertes: llevan encima texto e iconos inverted.",
+      "tokens": [
+        "color.background.neutral.inverted",
+        "color.background.brand.default",
+        "color.background.brand.hover",
+        "color.background.brand.pressed",
+        "color.background.info.default",
+        "color.background.success.default",
+        "color.background.warning.default",
+        "color.background.error.default",
+        "color.background.error.hover",
+        "color.background.error.pressed"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "name": "Texto normal sobre fondos claros",
+      "kind": "text",
+      "min": 4.5,
+      "foreground": { "match": "color.text.**", "exclude": ["**.inverted"] },
+      "background": "background-light"
+    },
+    {
+      "name": "Texto inverted sobre fondos fuertes",
+      "kind": "text",
+      "min": 4.5,
+      "foreground": { "match": "color.text.**.inverted" },
+      "background": "background-strong"
+    },
+    {
+      "name": "Bordes de controles y anillo de foco sobre fondos claros",
+      "kind": "ui",
+      "min": 3,
+      "foreground": { "match": "color.border.**", "exclude": ["color.border.neutral.default"] },
+      "background": "background-light",
+      "$comment": "color.border.neutral.default queda fuera porque es decorativo: separa zonas y no hace falta verlo para usar nada."
+    },
+    {
+      "name": "Iconos normales sobre fondos claros",
+      "kind": "ui",
+      "min": 3,
+      "foreground": { "match": "color.icon.**", "exclude": ["**.inverted"] },
+      "background": "background-light"
+    },
+    {
+      "name": "Iconos inverted sobre fondos fuertes",
+      "kind": "ui",
+      "min": 3,
+      "foreground": { "match": "color.icon.**.inverted" },
+      "background": "background-strong"
+    }
+  ]
+}

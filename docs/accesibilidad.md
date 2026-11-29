@@ -57,8 +57,10 @@ principio 1 del ADR-001 prohíbe.
 - [ ] El texto sobre un fondo intenso (como el botón principal) usa el token
       `inverted`.
 - [ ] El panel *Accessibility* de Storybook no muestra infracciones de contraste.
-- [ ] Iconos con significado, bordes de los campos y anillo de foco llegan a 3:1. Se
-      mide con un comprobador de contraste si el token es nuevo.
+- [ ] Iconos con significado, bordes de los campos y anillo de foco llegan a 3:1.
+- [ ] Si la PR cambia un color o añade un fondo, `npm run contrast` está ejecutado y
+      [`docs/contraste.md`](contraste.md) no tiene parejas nuevas que no pasen. Un fondo
+      nuevo se añade a su grupo en `tokens/contrast-pairs.json`.
 - [ ] El estado desactivado (`disabled`) es la única excepción: la norma no le pide
       contraste, pero sigue usando su token.
 
