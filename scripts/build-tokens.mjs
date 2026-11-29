@@ -131,6 +131,9 @@ final: \`semantic.color.background.brand.default\` se llama ${ejemplo('semantic.
 | Radio | \`rounded-\` | \`rounded-radius-md\`, \`rounded-button-radius\` |
 | Grosor de borde | \`border-\` (\`outline-\` y \`outline-offset-\` para el foco) | \`border-border-width\`, \`outline-border-width-focus\` |
 | Sombra | \`shadow-\` | \`shadow-elevation-md\` |
+| Alto de una pieza | \`h-\` (y \`w-\` o \`size-\` para ancho y alto) | \`h-size-lg\`, \`h-button-height-md\` |
+| Tamaño de icono | \`size-\` (ancho y alto a la vez) | \`size-icon-size-md\`, \`size-button-icon-size-md\` |
+| Grosor de línea de icono | \`stroke-\` | \`stroke-icon-stroke\`, \`stroke-button-icon-stroke\` |
 
 La tabla de abajo enseña la utilidad más habitual, pero el mismo nombre sirve con otras
 utilidades del mismo tipo: un color también funciona con \`text-\`, \`border-\` o \`fill-\`,

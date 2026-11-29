@@ -6,19 +6,15 @@ página «Estado», así que no hay que tocar dos sitios.
 
 Una columna en ✅ significa que el componente ya cumple esa casilla, y ❌ que todavía no.
 
-Solo tokens: todos los colores, espacios, radios, bordes, letras, sombras y medidas
-del componente salen de sus tokens de componente (tokens/tokens.json), sin clases de
-la paleta ni de las escalas de Tailwind ni números sueltos.
+Solo tokens: todos los colores, espacios, radios, bordes, letras, sombras, altos y
+tamaños de icono del componente salen de sus tokens de componente (tokens/tokens.json),
+sin clases de la paleta ni de las escalas de Tailwind ni números sueltos. Las clases que
+solo colocan las piezas (flex, items-center, w-full, min-w-0…) no cuentan, porque no
+pintan nada.
 
 | Componente | Storybook | Solo tokens |
 | --- | --- | --- |
-| Badge | ✅ | ❌ |
-| Button | ✅ | ❌ |
-| Card | ✅ | ❌ |
-| Input | ✅ | ❌ |
-
-Por qué todavía no hay ✅ en «Solo tokens»: los colores, espacios, radios, bordes, letras
-y sombras ya salen de tokens en los cuatro, pero quedan medidas que aún no tienen token
-semántico. Son el alto de botones, campos y etiquetas (h-8, h-10…), el ancho de los
-botones de solo icono (w-8…), el recuadro del icono de Card (size-9), el hueco que deja
-el icono dentro de Input (pl-8…) y el tamaño y grosor de los iconos.
+| Badge | ✅ | ✅ |
+| Button | ✅ | ✅ |
+| Card | ✅ | ✅ |
+| Input | ✅ | ✅ |

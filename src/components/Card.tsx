@@ -46,8 +46,8 @@ export function Card({
       {hayCabecera && (
         <div className="flex items-start gap-card-gap p-card-padding">
           {Icon && (
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-card-radius-icon bg-card-background-brand-subtle text-card-icon-brand">
-              <Icon size={20} stroke={1.8} aria-hidden="true" />
+            <span className="flex size-card-icon-box shrink-0 items-center justify-center rounded-card-radius-icon bg-card-background-brand-subtle text-card-icon-brand">
+              <Icon className="size-card-icon-size stroke-card-icon-stroke" aria-hidden="true" />
             </span>
           )}
           <div className="min-w-0 flex-1">

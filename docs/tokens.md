@@ -28,6 +28,9 @@ final: `semantic.color.background.brand.default` se llama `background-brand`.
 | Radio | `rounded-` | `rounded-radius-md`, `rounded-button-radius` |
 | Grosor de borde | `border-` (`outline-` y `outline-offset-` para el foco) | `border-border-width`, `outline-border-width-focus` |
 | Sombra | `shadow-` | `shadow-elevation-md` |
+| Alto de una pieza | `h-` (y `w-` o `size-` para ancho y alto) | `h-size-lg`, `h-button-height-md` |
+| Tamaño de icono | `size-` (ancho y alto a la vez) | `size-icon-size-md`, `size-button-icon-size-md` |
+| Grosor de línea de icono | `stroke-` | `stroke-icon-stroke`, `stroke-button-icon-stroke` |
 
 La tabla de abajo enseña la utilidad más habitual, pero el mismo nombre sirve con otras
 utilidades del mismo tipo: un color también funciona con `text-`, `border-` o `fill-`,
@@ -137,6 +140,19 @@ CSS en `src/styles/tokens.css`.
 | `border-width.default` | `border-border-width` | `primitive.border-width.1` | Grosor normal de los bordes. |
 | `border-width.strong` | `border-border-width-strong` | `primitive.border-width.2` | Borde más grueso, para destacar un elemento elegido. |
 | `border-width.focus` | `outline-border-width-focus` | `primitive.border-width.2` | Grosor del anillo de foco. |
+| `size.xs` | `h-size-xs` | `primitive.spacing.500` | 20px. Alto de las piezas más pequeñas, como una etiqueta pequeña. |
+| `size.sm` | `h-size-sm` | `primitive.spacing.600` | 24px. Alto de una etiqueta mediana. Es también el mínimo de una zona pulsable. |
+| `size.md` | `h-size-md` | `primitive.spacing.800` | 32px. Alto de un control pequeño. |
+| `size.lg` | `h-size-lg` | `primitive.spacing.1000` | 40px. Alto de un control mediano, el habitual. |
+| `size.xl` | `h-size-xl` | `primitive.spacing.1200` | 48px. Alto de un control grande. |
+| `icon-size.xs` | `size-icon-size-xs` | `primitive.icon-size.300` | Icono muy pequeño, dentro de una etiqueta pequeña. |
+| `icon-size.sm` | `size-icon-size-sm` | `primitive.icon-size.350` | Icono pequeño, dentro de una etiqueta mediana. |
+| `icon-size.md` | `size-icon-size-md` | `primitive.icon-size.400` | Icono de los controles pequeños. |
+| `icon-size.lg` | `size-icon-size-lg` | `primitive.icon-size.450` | Icono de los controles medianos. |
+| `icon-size.xl` | `size-icon-size-xl` | `primitive.icon-size.500` | Icono de los controles grandes y de las cabeceras. |
+| `icon-stroke.light` | `stroke-icon-stroke-light` | `primitive.stroke-width.175` | Línea fina, para iconos grandes o decorativos. |
+| `icon-stroke.default` | `stroke-icon-stroke` | `primitive.stroke-width.200` | Línea normal de los iconos. |
+| `icon-stroke.strong` | `stroke-icon-stroke-strong` | `primitive.stroke-width.225` | Línea gruesa, para que los iconos pequeños se lean bien. |
 | `elevation.sm` | `shadow-elevation-sm` | varias piezas | Elevación pequeña, para tarjetas sobre la página. |
 | `elevation.md` | `shadow-elevation-md` | varias piezas | Elevación media, para menús y elementos que se despliegan. |
 | `elevation.lg` | `shadow-elevation-lg` | varias piezas | Elevación grande, para diálogos y paneles que tapan la pantalla. |
@@ -170,6 +186,9 @@ CSS en `src/styles/tokens.css`.
 | `button.padding-x.sm` | `px-button-padding-x-sm` | `semantic.space.md` | Relleno lateral del botón sm. |
 | `button.padding-x.md` | `px-button-padding-x-md` | `semantic.space.lg` | Relleno lateral del botón md. |
 | `button.padding-x.lg` | `px-button-padding-x-lg` | `semantic.space.xl` | Relleno lateral del botón lg. |
+| `button.height.sm` | `h-button-height-sm` | `semantic.size.md` | Alto del botón sm. |
+| `button.height.md` | `h-button-height-md` | `semantic.size.lg` | Alto del botón md. |
+| `button.height.lg` | `h-button-height-lg` | `semantic.size.xl` | Alto del botón lg. |
 | `button.gap.sm` | `gap-button-gap-sm` | `semantic.space.xs` | Hueco entre icono y etiqueta del botón sm. |
 | `button.gap.md` | `gap-button-gap-md` | `semantic.space.sm` | Hueco entre icono y etiqueta del botón md. |
 | `button.gap.lg` | `gap-button-gap-lg` | `semantic.space.sm` | Hueco entre icono y etiqueta del botón lg. |
@@ -181,6 +200,10 @@ CSS en `src/styles/tokens.css`.
 | `button.line-height.md` | `leading-button-line-height-md` | `semantic.typography.line-height.label` | Altura de renglón del botón md. |
 | `button.line-height.lg` | `leading-button-line-height-lg` | `semantic.typography.line-height.body` | Altura de renglón del botón lg. |
 | `button.font-weight.default` | `font-button-font-weight` | `semantic.typography.font-weight.label` | Grosor de letra de la etiqueta en todos los tamaños. |
+| `button.icon-size.sm` | `size-button-icon-size-sm` | `semantic.icon-size.md` | Iconos del botón sm. |
+| `button.icon-size.md` | `size-button-icon-size-md` | `semantic.icon-size.lg` | Iconos del botón md. |
+| `button.icon-size.lg` | `size-button-icon-size-lg` | `semantic.icon-size.xl` | Iconos del botón lg. |
+| `button.icon-stroke.default` | `stroke-button-icon-stroke` | `semantic.icon-stroke.default` | Grosor de línea de los iconos del botón. |
 | `input.background.neutral.default` | `bg-input-background-neutral` | `semantic.color.background.neutral.default` | Fondo del campo. |
 | `input.background.neutral.disabled` | `bg-input-background-neutral-disabled` | `semantic.color.background.neutral.disabled` | Fondo del campo desactivado. |
 | `input.text.neutral.default` | `text-input-text-neutral` | `semantic.color.text.neutral.default` | Texto escrito en el campo y etiqueta de encima. |
@@ -195,6 +218,9 @@ CSS en `src/styles/tokens.css`.
 | `input.border-width.default` | `border-input-border-width` | `semantic.border-width.default` | Grosor del borde del campo. |
 | `input.border-width.focus` | `outline-input-border-width-focus` | `semantic.border-width.focus` | Grosor del anillo de foco. |
 | `input.padding-x.default` | `px-input-padding-x` | `semantic.space.md` | Relleno lateral del campo en todos los tamaños. También separa el icono del borde. |
+| `input.height.sm` | `h-input-height-sm` | `semantic.size.md` | Alto del campo sm. |
+| `input.height.md` | `h-input-height-md` | `semantic.size.lg` | Alto del campo md. |
+| `input.height.lg` | `h-input-height-lg` | `semantic.size.xl` | Alto del campo lg. |
 | `input.gap.default` | `gap-input-gap` | `semantic.space.sm` | Hueco entre el icono y el texto escrito. |
 | `input.gap.label` | `gap-input-gap-label` | `semantic.space.xs` | Hueco entre la etiqueta y el campo. |
 | `input.gap.message` | `gap-input-gap-message` | `semantic.space.xs` | Hueco entre el campo y el mensaje de ayuda o de error. |
@@ -214,6 +240,10 @@ CSS en `src/styles/tokens.css`.
 | `input.font-weight.default` | `font-input-font-weight` | `semantic.typography.font-weight.body` | Grosor de letra del texto escrito en el campo. |
 | `input.font-weight.label` | `font-input-font-weight-label` | `semantic.typography.font-weight.label` | Grosor de letra de la etiqueta. |
 | `input.font-weight.message` | `font-input-font-weight-message` | `semantic.typography.font-weight.caption` | Grosor de letra del mensaje. |
+| `input.icon-size.sm` | `size-input-icon-size-sm` | `semantic.icon-size.md` | Icono del campo sm. |
+| `input.icon-size.md` | `size-input-icon-size-md` | `semantic.icon-size.lg` | Icono del campo md. |
+| `input.icon-size.lg` | `size-input-icon-size-lg` | `semantic.icon-size.xl` | Icono del campo lg. |
+| `input.icon-stroke.default` | `stroke-input-icon-stroke` | `semantic.icon-stroke.default` | Grosor de línea del icono del campo. |
 | `card.background.neutral.default` | `bg-card-background-neutral` | `semantic.color.background.neutral.default` | Fondo de la tarjeta. |
 | `card.background.brand.subtle` | `bg-card-background-brand-subtle` | `semantic.color.background.brand.subtle` | Fondo del recuadro del icono de la cabecera. |
 | `card.text.neutral.default` | `text-card-text-neutral` | `semantic.color.text.neutral.default` | Título de la tarjeta. |
@@ -230,12 +260,15 @@ CSS en `src/styles/tokens.css`.
 | `card.gap.description` | `gap-card-gap-description` | `semantic.space.2xs` | Hueco entre el título y la descripción. |
 | `card.radius.default` | `rounded-card-radius` | `semantic.radius.lg` | Redondeo de las esquinas de la tarjeta. |
 | `card.radius.icon` | `rounded-card-radius-icon` | `semantic.radius.md` | Redondeo del recuadro del icono de la cabecera. |
+| `card.icon-box.default` | `size-card-icon-box` | `semantic.size.lg` | Ancho y alto del recuadro del icono de la cabecera. |
 | `card.font-size.title` | `text-card-font-size-title` | `semantic.typography.font-size.title` | Tamaño de letra del título. |
 | `card.font-size.description` | `text-card-font-size-description` | `semantic.typography.font-size.body` | Tamaño de letra de la descripción. |
 | `card.line-height.title` | `leading-card-line-height-title` | `semantic.typography.line-height.title` | Altura de renglón del título. |
 | `card.line-height.description` | `leading-card-line-height-description` | `semantic.typography.line-height.body` | Altura de renglón de la descripción. |
 | `card.font-weight.title` | `font-card-font-weight-title` | `semantic.typography.font-weight.title` | Grosor de letra del título. |
 | `card.font-weight.description` | `font-card-font-weight-description` | `semantic.typography.font-weight.body` | Grosor de letra de la descripción. |
+| `card.icon-size.default` | `size-card-icon-size` | `semantic.icon-size.xl` | Icono de la cabecera. |
+| `card.icon-stroke.default` | `stroke-card-icon-stroke` | `semantic.icon-stroke.light` | Línea fina, porque el icono es grande. |
 | `card.elevation.default` | `shadow-card-elevation` | `semantic.elevation.sm` | Sombra de la tarjeta en reposo. |
 | `card.elevation.hover` | `shadow-card-elevation-hover` | `semantic.elevation.md` | Sombra de la tarjeta pulsable con el ratón encima. |
 | `badge.background.neutral.subtle` | `bg-badge-background-neutral-subtle` | `semantic.color.background.neutral.subtle` | Fondo de la etiqueta neutral. |
@@ -261,6 +294,8 @@ CSS en `src/styles/tokens.css`.
 | `badge.border-width.default` | `border-badge-border-width` | `semantic.border-width.default` | Grosor del borde de la etiqueta. |
 | `badge.padding-x.sm` | `px-badge-padding-x-sm` | `semantic.space.sm` | Relleno lateral de la etiqueta sm. |
 | `badge.padding-x.md` | `px-badge-padding-x-md` | `semantic.space.md` | Relleno lateral de la etiqueta md. |
+| `badge.height.sm` | `h-badge-height-sm` | `semantic.size.xs` | Alto de la etiqueta sm. |
+| `badge.height.md` | `h-badge-height-md` | `semantic.size.sm` | Alto de la etiqueta md. |
 | `badge.gap.sm` | `gap-badge-gap-sm` | `semantic.space.xs` | Hueco entre icono y texto de la etiqueta sm. |
 | `badge.gap.md` | `gap-badge-gap-md` | `semantic.space.xs` | Hueco entre icono y texto de la etiqueta md. |
 | `badge.radius.default` | `rounded-badge-radius` | `semantic.radius.full` | Redondeo de la etiqueta: extremos redondos, en forma de píldora. |
@@ -269,3 +304,6 @@ CSS en `src/styles/tokens.css`.
 | `badge.line-height.sm` | `leading-badge-line-height-sm` | `semantic.typography.line-height.caption` | Altura de renglón de la etiqueta sm. |
 | `badge.line-height.md` | `leading-badge-line-height-md` | `semantic.typography.line-height.label` | Altura de renglón de la etiqueta md. |
 | `badge.font-weight.default` | `font-badge-font-weight` | `semantic.typography.font-weight.label` | Grosor de letra de la etiqueta en todos los tamaños. |
+| `badge.icon-size.sm` | `size-badge-icon-size-sm` | `semantic.icon-size.xs` | Icono de la etiqueta sm. |
+| `badge.icon-size.md` | `size-badge-icon-size-md` | `semantic.icon-size.sm` | Icono de la etiqueta md. |
+| `badge.icon-stroke.default` | `stroke-badge-icon-stroke` | `semantic.icon-stroke.strong` | Línea gruesa, para que el icono pequeño se lea bien. |

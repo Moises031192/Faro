@@ -117,6 +117,19 @@
   --border-width-border-width-focus: var(--semantic-border-width-focus);
   --outline-width-border-width-focus: var(--semantic-border-width-focus);
   --outline-offset-border-width-focus: var(--semantic-border-width-focus);
+  --spacing-size-xs: var(--semantic-size-xs);
+  --spacing-size-sm: var(--semantic-size-sm);
+  --spacing-size-md: var(--semantic-size-md);
+  --spacing-size-lg: var(--semantic-size-lg);
+  --spacing-size-xl: var(--semantic-size-xl);
+  --spacing-icon-size-xs: var(--semantic-icon-size-xs);
+  --spacing-icon-size-sm: var(--semantic-icon-size-sm);
+  --spacing-icon-size-md: var(--semantic-icon-size-md);
+  --spacing-icon-size-lg: var(--semantic-icon-size-lg);
+  --spacing-icon-size-xl: var(--semantic-icon-size-xl);
+  --stroke-width-icon-stroke-light: var(--semantic-icon-stroke-light);
+  --stroke-width-icon-stroke: var(--semantic-icon-stroke-default);
+  --stroke-width-icon-stroke-strong: var(--semantic-icon-stroke-strong);
   --shadow-elevation-sm: var(--semantic-elevation-sm);
   --shadow-elevation-md: var(--semantic-elevation-md);
   --shadow-elevation-lg: var(--semantic-elevation-lg);
@@ -151,6 +164,9 @@
   --spacing-button-padding-x-sm: var(--component-button-padding-x-sm);
   --spacing-button-padding-x-md: var(--component-button-padding-x-md);
   --spacing-button-padding-x-lg: var(--component-button-padding-x-lg);
+  --spacing-button-height-sm: var(--component-button-height-sm);
+  --spacing-button-height-md: var(--component-button-height-md);
+  --spacing-button-height-lg: var(--component-button-height-lg);
   --spacing-button-gap-sm: var(--component-button-gap-sm);
   --spacing-button-gap-md: var(--component-button-gap-md);
   --spacing-button-gap-lg: var(--component-button-gap-lg);
@@ -165,6 +181,10 @@
   --leading-button-line-height-md: var(--component-button-line-height-md);
   --leading-button-line-height-lg: var(--component-button-line-height-lg);
   --font-weight-button-font-weight: var(--component-button-font-weight-default);
+  --spacing-button-icon-size-sm: var(--component-button-icon-size-sm);
+  --spacing-button-icon-size-md: var(--component-button-icon-size-md);
+  --spacing-button-icon-size-lg: var(--component-button-icon-size-lg);
+  --stroke-width-button-icon-stroke: var(--component-button-icon-stroke-default);
   --color-input-background-neutral: var(--component-input-background-neutral-default);
   --color-input-background-neutral-disabled: var(--component-input-background-neutral-disabled);
   --color-input-text-neutral: var(--component-input-text-neutral-default);
@@ -183,6 +203,9 @@
   --outline-width-input-border-width-focus: var(--component-input-border-width-focus);
   --outline-offset-input-border-width-focus: var(--component-input-border-width-focus);
   --spacing-input-padding-x: var(--component-input-padding-x-default);
+  --spacing-input-height-sm: var(--component-input-height-sm);
+  --spacing-input-height-md: var(--component-input-height-md);
+  --spacing-input-height-lg: var(--component-input-height-lg);
   --spacing-input-gap: var(--component-input-gap-default);
   --spacing-input-gap-label: var(--component-input-gap-label);
   --spacing-input-gap-message: var(--component-input-gap-message);
@@ -209,6 +232,10 @@
   --font-weight-input-font-weight: var(--component-input-font-weight-default);
   --font-weight-input-font-weight-label: var(--component-input-font-weight-label);
   --font-weight-input-font-weight-message: var(--component-input-font-weight-message);
+  --spacing-input-icon-size-sm: var(--component-input-icon-size-sm);
+  --spacing-input-icon-size-md: var(--component-input-icon-size-md);
+  --spacing-input-icon-size-lg: var(--component-input-icon-size-lg);
+  --stroke-width-input-icon-stroke: var(--component-input-icon-stroke-default);
   --color-card-background-neutral: var(--component-card-background-neutral-default);
   --color-card-background-brand-subtle: var(--component-card-background-brand-subtle);
   --color-card-text-neutral: var(--component-card-text-neutral-default);
@@ -229,6 +256,7 @@
   --spacing-card-gap-description: var(--component-card-gap-description);
   --radius-card-radius: var(--component-card-radius-default);
   --radius-card-radius-icon: var(--component-card-radius-icon);
+  --spacing-card-icon-box: var(--component-card-icon-box-default);
   --text-card-font-size-title: var(--component-card-font-size-title);
   --text-card-font-size-title--line-height: var(--component-card-line-height-title);
   --text-card-font-size-title--font-weight: var(--component-card-font-weight-title);
@@ -239,6 +267,8 @@
   --leading-card-line-height-description: var(--component-card-line-height-description);
   --font-weight-card-font-weight-title: var(--component-card-font-weight-title);
   --font-weight-card-font-weight-description: var(--component-card-font-weight-description);
+  --spacing-card-icon-size: var(--component-card-icon-size-default);
+  --stroke-width-card-icon-stroke: var(--component-card-icon-stroke-default);
   --shadow-card-elevation: var(--component-card-elevation-default);
   --shadow-card-elevation-hover: var(--component-card-elevation-hover);
   --color-badge-background-neutral-subtle: var(--component-badge-background-neutral-subtle);
@@ -266,6 +296,8 @@
   --outline-offset-badge-border-width: var(--component-badge-border-width-default);
   --spacing-badge-padding-x-sm: var(--component-badge-padding-x-sm);
   --spacing-badge-padding-x-md: var(--component-badge-padding-x-md);
+  --spacing-badge-height-sm: var(--component-badge-height-sm);
+  --spacing-badge-height-md: var(--component-badge-height-md);
   --spacing-badge-gap-sm: var(--component-badge-gap-sm);
   --spacing-badge-gap-md: var(--component-badge-gap-md);
   --radius-badge-radius: var(--component-badge-radius-default);
@@ -276,4 +308,7 @@
   --leading-badge-line-height-sm: var(--component-badge-line-height-sm);
   --leading-badge-line-height-md: var(--component-badge-line-height-md);
   --font-weight-badge-font-weight: var(--component-badge-font-weight-default);
+  --spacing-badge-icon-size-sm: var(--component-badge-icon-size-sm);
+  --spacing-badge-icon-size-md: var(--component-badge-icon-size-md);
+  --stroke-width-badge-icon-stroke: var(--component-badge-icon-stroke-default);
 }

@@ -31,11 +31,14 @@ const ICONOS: Record<BadgeVariant, string> = {
 }
 
 const TAMANOS: Record<BadgeSize, string> = {
-  sm: 'h-5 gap-badge-gap-sm px-badge-padding-x-sm text-badge-font-size-sm',
-  md: 'h-6 gap-badge-gap-md px-badge-padding-x-md text-badge-font-size-md',
+  sm: 'h-badge-height-sm gap-badge-gap-sm px-badge-padding-x-sm text-badge-font-size-sm',
+  md: 'h-badge-height-md gap-badge-gap-md px-badge-padding-x-md text-badge-font-size-md',
 }
 
-const TAMANO_ICONO: Record<BadgeSize, number> = { sm: 12, md: 14 }
+const TAMANO_ICONO: Record<BadgeSize, string> = {
+  sm: 'size-badge-icon-size-sm',
+  md: 'size-badge-icon-size-md',
+}
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   /** Color según lo que se quiera comunicar. Por defecto: neutral. */
@@ -65,7 +68,10 @@ export function Badge({
       {...resto}
     >
       {Icon && (
-        <Icon size={TAMANO_ICONO[size]} stroke={2.2} className={ICONOS[variant]} aria-hidden="true" />
+        <Icon
+          className={cn(TAMANO_ICONO[size], 'stroke-badge-icon-stroke', ICONOS[variant])}
+          aria-hidden="true"
+        />
       )}
       {children}
     </span>
