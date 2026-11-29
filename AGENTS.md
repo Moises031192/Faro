@@ -31,5 +31,5 @@ Todo lo que se haga aquí debe servir a esa app: interfaces claras, accesibles y
 
 | ADR | Qué decide | Estado |
 | --- | --- | --- |
-| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué es Faro DS, qué queda fuera y sus cinco principios comprobables | Aceptado (el principio 1 lo amplía el ADR-002) |
-| [ADR-002 · Tokens en tres niveles y nombre de los colores](docs/adr/002-tokens-tres-niveles.md) | Los tokens pasan a tener tres niveles (primitive, semantic y component) y los colores se nombran con una fórmula fija | Propuesto |
+| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué es Faro DS, qué queda fuera y sus cinco principios comprobables | Aceptado (el ADR-002 cambia el principio 1 y quita el modo oscuro) |
+| [ADR-002 · Tokens en tres niveles, nombre de los colores y solo modo claro](docs/adr/002-tokens-tres-niveles.md) | Los tokens pasan a tener tres niveles (primitive, semantic y component), los colores se nombran con una fórmula fija y el modo oscuro queda fuera del alcance | Propuesto |

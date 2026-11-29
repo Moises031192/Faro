@@ -1,9 +1,10 @@
-# ADR-002 · Tokens en tres niveles y nombre de los colores
+# ADR-002 · Tokens en tres niveles, nombre de los colores y solo modo claro
 
 - **Estado:** Propuesto
 - **Fecha:** 2026-11-29
-- **Amplía:** [ADR-001](001-alcance.md), principio 1 («Todo valor visual sale de un
-  token»)
+- **Cambia:** [ADR-001](001-alcance.md): el principio 1 («Todo valor visual sale de un
+  token»), el punto «Modo claro y modo oscuro» del alcance y las comprobaciones en modo
+  oscuro del principio 3
 
 ---
 
@@ -20,6 +21,12 @@ dos salidas: cambiar un token semántico, y con él todos los componentes que lo
 escribir el valor a mano, que el principio 1 prohíbe. Además, el ADR-001 no dice cómo se
 nombran los tokens semánticos. Sus ejemplos mezclan formas distintas (`primary`,
 `text-muted`), y cada persona o agente que añada uno puede inventar la suya.
+
+Por último, el ADR-001 incluye el modo oscuro desde el principio: cada token con un
+valor para el modo claro y otro para el oscuro. Eso duplica el trabajo de cada color,
+obliga a comprobar los contrastes dos veces y deja abierta una pregunta: cómo se
+escriben los dos valores en DTCG, que no tiene una forma estándar para los modos. Todo
+ese esfuerzo se dedica a una variante que hoy no es prioritaria para Faro.
 
 ## Decisión
 
@@ -58,6 +65,19 @@ El detalle, con las listas de palabras, los ejemplos y la lista de comprobación
 nuevas en una PR normal. Un role nuevo, o un cambio de la fórmula o de los niveles,
 necesita un ADR nuevo.
 
+### Solo modo claro
+
+Faro tiene **un solo modo, el claro**. El modo oscuro queda fuera del alcance:
+
+- Cada token tiene un único valor.
+- Las comprobaciones del principio 3 del ADR-001 se hacen solo en modo claro.
+- Se descarta el paso 4 de los siguientes pasos del ADR-001 (el selector de modo claro
+  y oscuro en Storybook).
+
+Si más adelante se quiere el modo oscuro, hará falta un ADR nuevo. Los tres niveles lo
+facilitan: bastaría con dar un segundo valor a los tokens semantic, sin tocar los
+tokens de component ni los componentes.
+
 ## Consecuencias
 
 ### Lo que ganamos
@@ -66,13 +86,15 @@ necesita un ADR nuevo.
   papel en toda la app y un component cambia solo un componente.
 - **Nombres previsibles.** Con la fórmula, quien busca «el texto secundario» sabe que se
   llama `semantic.color.text.neutral.subtle` sin abrir el archivo.
+- **Menos trabajo por color.** Con un solo modo, cada color se diseña y se comprueba una
+  vez, y los tokens semantic se pueden crear ya.
 
 ### Lo que cuesta
 
 - **Más tokens.** Cada color de cada componente necesita su token de component, aunque
   muchos apunten al mismo semantic.
-- **Una decisión más antes de crear los semantic:** cómo se escriben en DTCG los dos
-  valores de cada token, el del modo claro y el del oscuro. Queda pendiente en el manual.
+- **Sin modo oscuro.** Quien tenga el móvil en modo oscuro verá Faro en claro, también
+  de noche o si le molesta la luz.
 - **Los primitive actuales no cumplen aún la regla del `$description`**: la mayoría solo
   la tienen en su grupo y hay que añadírsela a cada token.
 
@@ -80,7 +102,7 @@ necesita un ADR nuevo.
 
 El paso 1 del ADR-001 («completar `tokens/tokens.json`») pasa a ser:
 
-1. Decidir cómo se escriben el modo claro y el oscuro, y apuntarlo en el manual.
-2. Añadir `$description` a cada token primitive.
-3. Crear el bloque `semantic` de color siguiendo la fórmula.
-4. Crear el bloque `component` de los cuatro componentes actuales.
+1. Añadir `$description` a cada token primitive.
+2. Crear el bloque `semantic` de color siguiendo la fórmula, con un solo valor por
+   token.
+3. Crear el bloque `component` de los cuatro componentes actuales.

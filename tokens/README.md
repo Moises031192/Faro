@@ -228,14 +228,13 @@ espacios, radios, sombras o tipografía, su fórmula se añadirá a este manual.
 
 ---
 
-## 4. Pendiente
+## 4. Un solo modo
 
-- **Modo claro y modo oscuro.** El ADR-001 pide que cada token semantic tenga un valor
-  para el modo claro y otro para el oscuro. Este manual todavía no fija cómo se escriben
-  los dos valores en el archivo. Hay que decidirlo, y añadirlo aquí, antes de crear el
-  bloque `semantic` en `tokens.json`.
-- **Descripciones de los primitive.** Hoy la mayoría de los tokens de `primitive` solo
-  tienen `$description` en su grupo. Hay que añadirles la suya a cada uno.
+Faro solo tiene modo claro (ADR-002), así que cada token tiene **un único `$value`**. No
+hay variantes por modo ni valores para el modo oscuro.
+
+**Pendiente:** hoy la mayoría de los tokens de `primitive` solo tienen `$description` en
+su grupo. Hay que añadírsela a cada uno.
 
 ---
 
