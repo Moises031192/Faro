@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { IconHeartbeat } from '@tabler/icons-react'
 import { css, primitive, type Color, type Dimension } from '../primitivos/tokens'
 import {
+  claseDe,
   component,
   contraste,
   hojas,
@@ -40,11 +41,24 @@ const destino = (alias: string) => sinLlaves(alias).replace(/^primitive\./, '')
 
 const detalleDim = (d: Dimension) => (d.unit === 'rem' ? `${d.value}rem · ${css.px(d)}px` : `${d.value}px`)
 
-/** El nombre del token, a qué primitivo apunta y su descripción. */
+/** La clase de Tailwind del token, resaltada para que se vea qué escribir en el código. */
+function Clase({ ruta }: { ruta: string }) {
+  const clase = claseDe(ruta)
+  if (!clase) return null
+  return (
+    <div style={{ ...etiqueta, color: acento, overflowWrap: 'anywhere' }}>
+      <span style={{ color: tintaSuave }}>clase </span>
+      {clase}
+    </div>
+  )
+}
+
+/** El nombre del token, su clase, a qué primitivo apunta y su descripción. */
 function Ficha({ hoja, valorFinal }: { hoja: Hoja; valorFinal?: string }) {
   return (
     <div>
       <div style={{ ...etiqueta, fontWeight: 600 }}>{nombre(hoja)}</div>
+      <Clase ruta={hoja.ruta} />
       <div style={valor}>
         → {destino(hoja.alias)}
         {valorFinal ? ` · ${valorFinal}` : ''}
@@ -231,6 +245,7 @@ export function Tipografia() {
           >
             <div>
               <div style={{ ...etiqueta, fontSize: 14, fontWeight: 600 }}>{estilo}</div>
+              <Clase ruta={`semantic.typography.font-size.${estilo}`} />
               {partes.map(({ propiedad, hoja }, i) => {
                 const v = [tam, renglon, peso][i]
                 return (
@@ -343,6 +358,7 @@ export function Elevaciones() {
                 }}
               />
               <div style={{ ...etiqueta, fontWeight: 600, marginTop: 16 }}>elevation.{clave}</div>
+              <Clase ruta={`semantic.elevation.${clave}`} />
               {(Object.keys(v) as (keyof Sombra)[]).map((pieza) => (
                 <div key={pieza} style={valor}>
                   {pieza} → {destino(v[pieza])}
@@ -418,6 +434,7 @@ export function TokensDeComponente({ nombre }: { nombre: Exclude<keyof typeof co
               >
                 <div>
                   <div style={{ ...etiqueta, fontWeight: 600 }}>{h.ruta.replace(/^component\./, '')}</div>
+                  <Clase ruta={h.ruta} />
                   <div style={{ ...valor, fontFamily: sans, marginTop: 2 }}>{h.descripcion}</div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>

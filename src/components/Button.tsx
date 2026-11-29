@@ -5,29 +5,40 @@ import { cn } from '../lib/cn'
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
+// Todos los colores, medidas y letras salen de los tokens de component.button
+// (tokens/tokens.json). Las clases se generan con «npm run tokens».
+
 const VARIANTES: Record<ButtonVariant, string> = {
   primary:
-    'bg-teal-600 text-white hover:bg-teal-700 active:bg-teal-800 outline-teal-600',
+    'bg-button-background-brand text-button-text-brand-inverted hover:bg-button-background-brand-hover active:bg-button-background-brand-pressed',
   secondary:
-    'border border-gray-300 bg-white text-gray-800 hover:bg-gray-50 active:bg-gray-100 outline-gray-500',
+    'border-button-border-width border-button-border-neutral-strong bg-button-background-neutral text-button-text-neutral hover:bg-button-background-neutral-hover active:bg-button-background-neutral-pressed',
   ghost:
-    'text-gray-700 hover:bg-gray-100 active:bg-gray-200 outline-gray-500',
+    'text-button-text-neutral hover:bg-button-background-neutral-hover active:bg-button-background-neutral-pressed',
   danger:
-    'bg-red-600 text-white hover:bg-red-700 active:bg-red-800 outline-red-600',
+    'bg-button-background-error text-button-text-error-inverted hover:bg-button-background-error-hover active:bg-button-background-error-pressed',
 }
 
-/** Alto, hueco entre icono y texto, y redondeo de las esquinas. */
+/** Color de los iconos y de la rueda de carga en cada variante. */
+const ICONOS: Record<ButtonVariant, string> = {
+  primary: 'text-button-icon-brand-inverted',
+  secondary: 'text-button-icon-neutral',
+  ghost: 'text-button-icon-neutral',
+  danger: 'text-button-icon-error-inverted',
+}
+
+/** Alto, hueco entre icono y texto, y letra. */
 const TAMANOS: Record<ButtonSize, string> = {
-  sm: 'h-8 gap-1.5 rounded-full text-sm',
-  md: 'h-10 gap-2 rounded-full text-sm',
-  lg: 'h-12 gap-2 rounded-full text-base',
+  sm: 'h-8 gap-button-gap-sm text-button-font-size-sm',
+  md: 'h-10 gap-button-gap-md text-button-font-size-md',
+  lg: 'h-12 gap-button-gap-lg text-button-font-size-lg',
 }
 
 /** Relleno lateral cuando el botón lleva texto. */
 const RELLENO: Record<ButtonSize, string> = {
-  sm: 'px-3',
-  md: 'px-4',
-  lg: 'px-6',
+  sm: 'px-button-padding-x-sm',
+  md: 'px-button-padding-x-md',
+  lg: 'px-button-padding-x-lg',
 }
 
 /** Sin texto el botón es cuadrado: mismo ancho que alto. */
@@ -76,12 +87,14 @@ export function Button({
 }: ButtonProps) {
   const tamanoIcono = TAMANO_ICONO[size]
   const soloIcono = children === undefined
+  // Desactivado, el icono toma el color de desactivado igual que el texto.
+  const claseIcono = cn(ICONOS[variant], 'group-disabled:text-button-icon-neutral-disabled')
 
   const rueda = (
     <IconLoader2
       size={tamanoIcono}
       stroke={2}
-      className="animate-spin"
+      className={cn('animate-spin', claseIcono)}
       aria-hidden="true"
     />
   )
@@ -92,9 +105,9 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cn(
-        'inline-flex shrink-0 items-center justify-center font-medium transition-colors',
-        'focus-visible:outline-2 focus-visible:outline-offset-2',
-        'disabled:pointer-events-none disabled:opacity-50',
+        'group inline-flex shrink-0 items-center justify-center rounded-button-radius font-button-font-weight transition-colors',
+        'focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-border-width-focus focus-visible:outline-button-border-focus',
+        'disabled:pointer-events-none disabled:bg-button-background-neutral-disabled disabled:text-button-text-neutral-disabled',
         VARIANTES[variant],
         TAMANOS[size],
         soloIcono ? CUADRADO[size] : RELLENO[size],
@@ -106,13 +119,13 @@ export function Button({
       {loading
         ? rueda
         : IconLeft && (
-            <IconLeft size={tamanoIcono} stroke={2} aria-hidden="true" />
+            <IconLeft size={tamanoIcono} stroke={2} className={claseIcono} aria-hidden="true" />
           )}
 
       {children}
 
       {!loading && IconRight && (
-        <IconRight size={tamanoIcono} stroke={2} aria-hidden="true" />
+        <IconRight size={tamanoIcono} stroke={2} className={claseIcono} aria-hidden="true" />
       )}
     </button>
   )

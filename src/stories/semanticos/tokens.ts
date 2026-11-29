@@ -2,6 +2,7 @@
 // Aquí no se dibuja nada: eso lo hace Muestras.tsx.
 import json from '../../../tokens/tokens.json'
 import type { Color } from '../primitivos/tokens'
+import { clasesPorToken } from '../../../scripts/tokens-lib.mjs'
 
 export type Alias = { $value: string; $description: string }
 export type Sombra = Record<'color' | 'offsetX' | 'offsetY' | 'blur' | 'spread', string>
@@ -14,6 +15,10 @@ export const semantic = json.semantic
 
 /** La capa component de tokens/tokens.json. */
 export const component = json.component
+
+/** La clase de Tailwind de cada token, con las mismas reglas que «npm run tokens». */
+const clases = clasesPorToken(json)
+export const claseDe = (ruta: string) => clases.get(ruta) ?? ''
 
 type Grupo = { [clave: string]: unknown }
 

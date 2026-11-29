@@ -10,17 +10,29 @@ export type BadgeVariant =
   | 'danger'
 export type BadgeSize = 'sm' | 'md'
 
+// Todos los colores, medidas y letras salen de los tokens de component.badge
+// (tokens/tokens.json). La variante danger usa los tokens del role error (ADR-003).
+
 const VARIANTES: Record<BadgeVariant, string> = {
-  neutral: 'bg-gray-100 text-gray-700 ring-gray-200',
-  info: 'bg-blue-50 text-blue-700 ring-blue-200',
-  success: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
-  warning: 'bg-amber-50 text-amber-800 ring-amber-200',
-  danger: 'bg-red-50 text-red-700 ring-red-200',
+  neutral: 'bg-badge-background-neutral-subtle text-badge-text-neutral border-badge-border-neutral',
+  info: 'bg-badge-background-info-subtle text-badge-text-info border-badge-border-info',
+  success: 'bg-badge-background-success-subtle text-badge-text-success border-badge-border-success',
+  warning: 'bg-badge-background-warning-subtle text-badge-text-warning border-badge-border-warning',
+  danger: 'bg-badge-background-error-subtle text-badge-text-error border-badge-border-error',
+}
+
+/** Color del icono en cada variante. */
+const ICONOS: Record<BadgeVariant, string> = {
+  neutral: 'text-badge-icon-neutral',
+  info: 'text-badge-icon-info',
+  success: 'text-badge-icon-success',
+  warning: 'text-badge-icon-warning',
+  danger: 'text-badge-icon-error',
 }
 
 const TAMANOS: Record<BadgeSize, string> = {
-  sm: 'h-5 gap-1 px-2 text-xs',
-  md: 'h-6 gap-1.5 px-2.5 text-sm',
+  sm: 'h-5 gap-badge-gap-sm px-badge-padding-x-sm text-badge-font-size-sm',
+  md: 'h-6 gap-badge-gap-md px-badge-padding-x-md text-badge-font-size-md',
 }
 
 const TAMANO_ICONO: Record<BadgeSize, number> = { sm: 12, md: 14 }
@@ -45,7 +57,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full font-medium ring-1 ring-inset',
+        'inline-flex items-center rounded-badge-radius border-badge-border-width font-badge-font-weight',
         VARIANTES[variant],
         TAMANOS[size],
         className,
@@ -53,7 +65,7 @@ export function Badge({
       {...resto}
     >
       {Icon && (
-        <Icon size={TAMANO_ICONO[size]} stroke={2.2} aria-hidden="true" />
+        <Icon size={TAMANO_ICONO[size]} stroke={2.2} className={ICONOS[variant]} aria-hidden="true" />
       )}
       {children}
     </span>

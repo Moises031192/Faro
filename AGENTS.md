@@ -31,6 +31,7 @@ Todo lo que se haga aquí debe servir a esa app: interfaces claras, accesibles y
 
 | ADR | Qué decide | Estado |
 | --- | --- | --- |
-| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué es Faro DS, qué queda fuera y sus cinco principios comprobables | Aceptado (el ADR-002 cambia el principio 1 y quita el modo oscuro) |
+| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué es Faro DS, qué queda fuera y sus cinco principios comprobables | Aceptado (el ADR-002 cambia el principio 1 y quita el modo oscuro; el ADR-004 cambia el nombre del CSS generado) |
 | [ADR-002 · Tokens en tres niveles, nombre de los colores y solo modo claro](docs/adr/002-tokens-tres-niveles.md) | Los tokens pasan a tener tres niveles (primitive, semantic y component), los colores se nombran con una fórmula fija y el modo oscuro queda fuera del alcance | Aceptado (el ADR-003 cambia dos roles y añade una excepción a la fórmula) |
 | [ADR-003 · Roles `brand` y `error`, y el anillo de foco sin role](docs/adr/003-roles-brand-error.md) | Los roles `primary` y `danger` de los tokens pasan a llamarse `brand` y `error`, y `color.border.focus` no lleva role | Aceptado |
+| [ADR-004 · El CSS generado y las clases de Tailwind de los tokens](docs/adr/004-css-generado.md) | `npm run tokens` genera `src/styles/tokens.css`, `src/styles/theme.css` y `docs/tokens.md`, y cada clase es la utilidad de Tailwind más el nombre del token | Propuesto |

@@ -1,1 +1,5 @@
 @import 'tailwindcss' theme(static);
+
+/* Tokens de Faro DS, generados desde tokens/tokens.json con «npm run tokens». */
+@import './styles/tokens.css';
+@import './styles/theme.css';
