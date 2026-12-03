@@ -153,7 +153,19 @@ puede leer. Sale de una de estas tres fuentes, por este orden de preferencia:
 3. **Un `aria-label`**: un texto que no se ve pero que el lector lee. Solo cuando no hay
    texto visible, como en un botón que es solo un icono.
 
-En Faro DS, un `Button` sin texto no compila sin `aria-label` (ADR-001, principio 3).
+En Faro DS, TypeScript (el comprobador que revisa el código antes de ejecutarlo) no
+deja crear un componente sin nombre:
+
+| Componente | De dónde sale el nombre | Qué avisa TypeScript |
+| --- | --- | --- |
+| `Button` | Su texto. Si es solo un icono, `aria-label` o `aria-labelledby` | Botón vacío, o solo icono sin `aria-label` |
+| `Input` | `label`. Si no hay sitio para una etiqueta visible, `aria-label` o `aria-labelledby` | Campo sin ninguno de los tres, o con `label` y `aria-label` a la vez |
+| `Card` pulsable | Su `title` | Tarjeta pulsable sin título |
+| `Badge` | Su texto (no es interactiva, pero el icono se oculta al lector) | Etiqueta sin texto |
+
+Además, el panel *Accessibility* de Storybook revisa cada historia y marca como
+fallida la que tenga un elemento sin nombre. Ojo: ese panel da por bueno el
+`placeholder` como nombre de un campo, y esta guía no, así que eso se revisa a mano.
 
 ### Correcto
 
@@ -187,7 +199,8 @@ En Faro DS, un `Button` sin texto no compila sin `aria-label` (ADR-001, principi
 - [ ] Cada botón, enlace y campo tiene un nombre al inspeccionarlo en la pestaña de
       accesibilidad del navegador.
 - [ ] Los botones solo con icono llevan `aria-label`.
-- [ ] Todo campo usa la prop `label`; `placeholder` no sustituye a la etiqueta.
+- [ ] Todo campo usa la prop `label`; `placeholder` no sustituye a la etiqueta. Solo si
+      no hay sitio para una etiqueta visible, usa `aria-label`.
 - [ ] El nombre dice qué hace o qué pide («Borrar nota», no «Icono papelera» ni «Pulsa
       aquí»).
 - [ ] Si hay texto visible, el nombre empieza por ese mismo texto, para que quien usa
