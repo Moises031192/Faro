@@ -20,9 +20,13 @@ accesibilidad de Storybook no marca fallos en ninguna de sus historias. El texto
 desactivado no llega a 4,5:1 sobre los fondos grises, pero la norma no pide contraste a lo
 desactivado.
 
-| Componente | Storybook | Solo tokens | Accesibilidad |
-| --- | --- | --- | --- |
-| Badge | ✅ | ✅ | ✅ |
-| Button | ✅ | ✅ | ✅ |
-| Card | ✅ | ✅ | ✅ |
-| Input | ✅ | ✅ | ✅ |
+Contrato: el componente tiene su ficha en contracts/ (por ejemplo, contracts/button.json),
+que cumple el esquema contracts/contract.schema.json y solo nombra tokens que existen en
+tokens/tokens.json.
+
+| Componente | Storybook | Solo tokens | Accesibilidad | Contrato |
+| --- | --- | --- | --- | --- |
+| Badge | ✅ | ✅ | ✅ | ✅ |
+| Button | ✅ | ✅ | ✅ | ✅ |
+| Card | ✅ | ✅ | ✅ | ✅ |
+| Input | ✅ | ✅ | ✅ | ✅ |
