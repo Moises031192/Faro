@@ -77,7 +77,9 @@ export function Input({
         className={cn(
           'flex items-center gap-input-gap border-input-border-width px-input-padding-x transition-colors',
           // Anillo de foco doble, igual que el del botón: el de color y un aro blanco por fuera.
-          'focus-within:outline-input-border-width-focus focus-within:outline-offset-input-border-width-focus focus-within:outline-input-border-focus focus-within:shadow-input-elevation-focus',
+          // Usa el mismo criterio que el botón (:focus-visible). En un campo de texto el
+          // navegador lo activa también al hacer clic, porque se escribe con el teclado.
+          'has-[input:focus-visible]:outline-input-border-width-focus has-[input:focus-visible]:outline-offset-input-border-width-focus has-[input:focus-visible]:outline-input-border-focus has-[input:focus-visible]:shadow-input-elevation-focus',
           disabled
             ? 'cursor-not-allowed bg-input-background-neutral-disabled'
             : 'bg-input-background-neutral',

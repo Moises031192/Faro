@@ -215,6 +215,9 @@ export function ComponentsPreview() {
             title="Revisión dental"
             description="Jueves 12, a las 17:30"
             interactive
+            onClick={() => {
+              // En la app, aquí se abriría la cita.
+            }}
           >
             <p className="text-sm text-gray-600">
               Clínica Sanz · Calle Mayor 14. Pulsa para ver la cita.

@@ -274,6 +274,7 @@ CSS en `src/styles/tokens.css`.
 | `card.icon-stroke.default` | `stroke-card-icon-stroke` | `semantic.icon-stroke.light` | Línea fina, porque el icono es grande. |
 | `card.elevation.default` | `shadow-card-elevation` | `semantic.elevation.sm` | Sombra de la tarjeta en reposo. |
 | `card.elevation.hover` | `shadow-card-elevation-hover` | `semantic.elevation.md` | Sombra de la tarjeta pulsable con el ratón encima. |
+| `card.elevation.focus` | `shadow-card-elevation-focus` | `semantic.elevation.focus` | Aro blanco por fuera del anillo de foco de la tarjeta pulsable al llegar con el teclado. |
 | `badge.background.neutral.subtle` | `bg-badge-background-neutral-subtle` | `semantic.color.background.neutral.subtle` | Fondo de la etiqueta neutral. |
 | `badge.background.info.subtle` | `bg-badge-background-info-subtle` | `semantic.color.background.info.subtle` | Fondo de la etiqueta info. |
 | `badge.background.success.subtle` | `bg-badge-background-success-subtle` | `semantic.color.background.success.subtle` | Fondo de la etiqueta success. |

@@ -274,6 +274,7 @@
   --stroke-width-card-icon-stroke: var(--component-card-icon-stroke-default);
   --shadow-card-elevation: var(--component-card-elevation-default);
   --shadow-card-elevation-hover: var(--component-card-elevation-hover);
+  --shadow-card-elevation-focus: var(--component-card-elevation-focus);
   --color-badge-background-neutral-subtle: var(--component-badge-background-neutral-subtle);
   --color-badge-background-info-subtle: var(--component-badge-background-info-subtle);
   --color-badge-background-success-subtle: var(--component-badge-background-success-subtle);

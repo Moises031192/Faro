@@ -1,8 +1,8 @@
-import type { HTMLAttributes, ReactNode } from 'react'
+import type { HTMLAttributes, MouseEventHandler, ReactNode } from 'react'
 import type { TablerIcon } from '@tabler/icons-react'
 import { cn } from '../lib/cn'
 
-export interface CardProps extends HTMLAttributes<HTMLDivElement> {
+interface CardBase extends Omit<HTMLAttributes<HTMLDivElement>, 'onClick' | 'title'> {
   /** Título de la tarjeta. */
   title?: string
   /** Frase corta bajo el título. */
@@ -13,9 +13,38 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   action?: ReactNode
   /** Zona inferior separada por una línea. */
   footer?: ReactNode
-  /** Resalta el borde al pasar el ratón. Úsalo si la tarjeta es pulsable. */
-  interactive?: boolean
 }
+
+/**
+ * Una tarjeta pulsable tiene que poder usarse con el teclado, así que su título pasa a
+ * ser un botón (con onClick) o un enlace (con href) que ocupa toda la tarjeta.
+ * TypeScript avisa si falta el título o la acción.
+ */
+type CardPulsable = {
+  /** La tarjeta entera se puede pulsar: con el ratón, con Tab + Enter o con Espacio. */
+  interactive: true
+  title: string
+} & (
+  | { /** Qué pasa al pulsarla. */ onClick: MouseEventHandler<HTMLButtonElement>; href?: never }
+  | { /** Adónde lleva al pulsarla. */ href: string; onClick?: never }
+)
+
+type CardFija = {
+  interactive?: false
+  title?: string
+  onClick?: never
+  href?: never
+}
+
+export type CardProps = CardBase & (CardPulsable | CardFija)
+
+// La parte pulsable se estira sobre toda la tarjeta con un ::after, y el anillo de foco
+// doble se dibuja en ese ::after: por dentro el de color y por fuera el aro blanco.
+const PULSABLE = cn(
+  'cursor-pointer text-left outline-none',
+  'after:absolute after:inset-space-none after:rounded-card-radius',
+  'focus-visible:after:outline-card-border-width-focus focus-visible:after:outline-offset-card-border-width-focus focus-visible:after:outline-card-border-focus focus-visible:after:shadow-card-elevation-focus',
+)
 
 // Todos los colores, medidas, letras y sombras salen de los tokens de component.card
 // (tokens/tokens.json). Las clases se generan con «npm run tokens».
@@ -27,18 +56,32 @@ export function Card({
   action,
   footer,
   interactive = false,
+  onClick,
+  href,
   className,
   children,
   ...resto
 }: CardProps) {
   const hayCabecera = Boolean(title || description || Icon || action)
 
+  const titulo = !interactive ? (
+    title
+  ) : href !== undefined ? (
+    <a href={href} className={PULSABLE}>
+      {title}
+    </a>
+  ) : (
+    <button type="button" onClick={onClick} className={PULSABLE}>
+      {title}
+    </button>
+  )
+
   return (
     <div
       className={cn(
         'rounded-card-radius border-card-border-width border-card-border-neutral bg-card-background-neutral shadow-card-elevation',
         interactive &&
-          'cursor-pointer transition-colors hover:border-card-border-brand-hover hover:shadow-card-elevation-hover',
+          'relative transition-colors hover:border-card-border-brand-hover hover:shadow-card-elevation-hover',
         className,
       )}
       {...resto}
@@ -52,7 +95,7 @@ export function Card({
           )}
           <div className="min-w-0 flex-1">
             {title && (
-              <h3 className="text-card-font-size-title text-card-text-neutral">{title}</h3>
+              <h3 className="text-card-font-size-title text-card-text-neutral">{titulo}</h3>
             )}
             {description && (
               <p className="mt-card-gap-description text-card-font-size-description text-card-text-neutral-subtle">
@@ -60,7 +103,8 @@ export function Card({
               </p>
             )}
           </div>
-          {action && <div className="shrink-0">{action}</div>}
+          {/* «relative» deja la acción por encima de la parte pulsable: se pulsa por separado. */}
+          {action && <div className="relative shrink-0">{action}</div>}
         </div>
       )}
 
@@ -71,7 +115,7 @@ export function Card({
       )}
 
       {footer && (
-        <div className="border-t-card-border-width border-card-border-neutral px-card-padding py-card-padding-footer">
+        <div className="relative border-t-card-border-width border-card-border-neutral px-card-padding py-card-padding-footer">
           {footer}
         </div>
       )}

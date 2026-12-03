@@ -8,6 +8,8 @@ import {
 import { Badge } from './Badge'
 import { Button } from './Button'
 import { Card } from './Card'
+import { expect, fn, userEvent, within } from 'storybook/test'
+import { empezarDesdeFuera, tabHasta } from '../stories/teclado'
 
 const meta = {
   title: 'Componentes/Card',
@@ -33,7 +35,9 @@ const meta = {
 } satisfies Meta<typeof Card>
 
 export default meta
-type Story = StoryObj<typeof meta>
+// Con typeof Card y no typeof meta: las props de Card cambian según «interactive», y así
+// cada historia puede elegir si la tarjeta es fija o pulsable.
+type Story = StoryObj<typeof Card>
 
 /** Toca los controles de abajo para probar cualquier combinación. */
 export const Playground: Story = {}
@@ -110,6 +114,10 @@ export const ConPie: Story = {
   ),
 }
 
+/**
+ * Con `interactive`, el título pasa a ser un botón (`onClick`) o un enlace (`href`) que
+ * cubre toda la tarjeta: se pulsa con el ratón o con Tab + Enter.
+ */
 export const Pulsable: Story = {
   render: () => (
     <Card
@@ -117,10 +125,65 @@ export const Pulsable: Story = {
       title="Revisión dental"
       description="Jueves 12, a las 17:30"
       interactive
+      onClick={fn()}
     >
       <p className="text-sm text-gray-600">
-        Clínica Sanz · Calle Mayor 14. Pasa el ratón por encima.
+        Clínica Sanz · Calle Mayor 14. Pasa el ratón por encima o llega con Tab.
       </p>
     </Card>
   ),
+}
+
+/**
+ * Prueba de teclado: Tab llega a la tarjeta pulsable (el anillo doble rodea la tarjeta
+ * entera), Enter y Espacio la pulsan, y después llega por separado a su acción y a su
+ * pie. La tarjeta que es un enlace también se alcanza.
+ */
+export const Teclado: Story = {
+  args: { onClick: fn() },
+  render: (args) => (
+    <div className="space-y-4">
+      <Card
+        icon={IconCalendarEvent}
+        title="Revisión dental"
+        description="Jueves 12, a las 17:30"
+        interactive
+        onClick={args.onClick!}
+        action={
+          <Button size="sm" variant="ghost">
+            Cambiar
+          </Button>
+        }
+        footer={
+          <Button size="sm" variant="secondary">
+            Cómo llegar
+          </Button>
+        }
+      >
+        <p className="text-sm text-gray-600">Clínica Sanz · Calle Mayor 14.</p>
+      </Card>
+      <Card
+        icon={IconFlask}
+        title="Análisis de sangre"
+        description="2 de noviembre"
+        interactive
+        href="#analisis"
+      />
+    </div>
+  ),
+  play: async ({ args, canvasElement }) => {
+    const lienzo = within(canvasElement)
+    empezarDesdeFuera()
+
+    const tarjeta = lienzo.getByRole('button', { name: 'Revisión dental' })
+    // El anillo se dibuja en el ::after que cubre toda la tarjeta.
+    await tabHasta(tarjeta, { pseudo: '::after' })
+    await userEvent.keyboard('{Enter}')
+    await userEvent.keyboard(' ')
+    await expect(args.onClick).toHaveBeenCalledTimes(2)
+
+    await tabHasta(lienzo.getByRole('button', { name: 'Cambiar' }))
+    await tabHasta(lienzo.getByRole('button', { name: 'Cómo llegar' }))
+    await tabHasta(lienzo.getByRole('link', { name: 'Análisis de sangre' }), { pseudo: '::after' })
+  },
 }

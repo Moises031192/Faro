@@ -380,6 +380,7 @@
   --component-card-icon-stroke-default: var(--semantic-icon-stroke-light);
   --component-card-elevation-default: var(--semantic-elevation-sm);
   --component-card-elevation-hover: var(--semantic-elevation-md);
+  --component-card-elevation-focus: var(--semantic-elevation-focus);
   --component-badge-background-neutral-subtle: var(--semantic-color-background-neutral-subtle);
   --component-badge-background-info-subtle: var(--semantic-color-background-info-subtle);
   --component-badge-background-success-subtle: var(--semantic-color-background-success-subtle);
