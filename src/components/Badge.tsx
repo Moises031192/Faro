@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from 'react'
+import type { HTMLAttributes, ReactNode } from 'react'
 import type { TablerIcon } from '@tabler/icons-react'
 import { cn } from '../lib/cn'
 
@@ -47,6 +47,11 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   size?: BadgeSize
   /** Icono opcional de Tabler, delante del texto. */
   icon?: TablerIcon
+  /**
+   * El texto de la etiqueta. Es obligatorio: el icono es decorativo y se oculta al
+   * lector de pantalla, y el color nunca es la única señal (docs/accesibilidad.md).
+   */
+  children: Exclude<ReactNode, null | undefined | boolean>
 }
 
 export function Badge({

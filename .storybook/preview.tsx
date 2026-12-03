@@ -17,8 +17,11 @@ const preview: Preview = {
         order: ['Estado', 'Fundamentos', 'Componentes'],
       },
     },
+    // El complemento de accesibilidad revisa cada historia y enseña sus fallos en el
+    // panel «Accessibility». Con 'error', un fallo marca la historia como fallida en vez
+    // de dejarlo como aviso pendiente (ADR-001, principio 3).
     a11y: {
-      test: 'todo',
+      test: 'error',
     },
   },
 }

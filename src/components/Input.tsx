@@ -27,10 +27,8 @@ const TAMANO_ICONO: Record<InputSize, string> = {
   lg: 'size-input-icon-size-lg',
 }
 
-export interface InputProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
-  /** Etiqueta visible encima del campo. */
-  label?: string
+interface InputBase
+  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'aria-label' | 'aria-labelledby'> {
   /** Texto de ayuda bajo el campo. Se oculta si hay error. */
   hint?: string
   /** Mensaje de error. Pinta el campo en rojo y sustituye al hint. */
@@ -40,6 +38,28 @@ export interface InputProps
   /** Alto y tipografía del campo. Por defecto: md. */
   size?: InputSize
 }
+
+/**
+ * Todo campo necesita un nombre que lea el lector de pantalla (regla 3 de
+ * docs/accesibilidad.md). Lo normal es la etiqueta visible, `label`. Solo si el diseño
+ * no tiene sitio para ella, el nombre va en `aria-label` (un texto que no se ve) o en
+ * `aria-labelledby` (el id de un texto que ya está en pantalla). El placeholder no
+ * sirve: desaparece al escribir. TypeScript avisa si falta el nombre, y no deja poner
+ * `aria-label` si ya hay `label`, para que lo que se oye sea lo mismo que se ve.
+ */
+type ConEtiqueta = {
+  /** Etiqueta visible encima del campo. */
+  label: string
+  'aria-label'?: never
+  'aria-labelledby'?: never
+}
+
+type SinEtiquetaVisible = { label?: undefined } & (
+  | { /** Nombre del campo cuando no hay etiqueta visible. */ 'aria-label': string; 'aria-labelledby'?: never }
+  | { /** Id del texto en pantalla que nombra al campo. */ 'aria-labelledby': string; 'aria-label'?: never }
+)
+
+export type InputProps = InputBase & (ConEtiqueta | SinEtiquetaVisible)
 
 export function Input({
   label,

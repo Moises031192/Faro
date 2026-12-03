@@ -25,7 +25,9 @@ const meta = {
 } satisfies Meta<typeof Input>
 
 export default meta
-type Story = StoryObj<typeof meta>
+// Con typeof Input y no typeof meta: las props de Input cambian según haya etiqueta
+// visible (label) o no (aria-label), y así cada historia puede usar cualquiera de las dos.
+type Story = StoryObj<typeof Input>
 
 /** Toca los controles de abajo para probar cualquier combinación. */
 export const Playground: Story = {}
@@ -38,6 +40,17 @@ export const Tamanos: Story = {
       <Input size="md" label="Mediano" placeholder="1 comprimido" />
       <Input size="lg" label="Grande" placeholder="1 comprimido" />
     </div>
+  ),
+}
+
+/**
+ * Sin etiqueta visible: solo cuando el diseño no tiene sitio para ella, como un buscador
+ * con su icono. El nombre va en `aria-label`; el lector lo lee aunque no se vea.
+ */
+export const SinEtiquetaVisible: Story = {
+  name: 'Sin etiqueta visible',
+  render: () => (
+    <Input aria-label="Buscar medicación" icon={IconSearch} placeholder="Ibuprofeno..." />
   ),
 }
 
