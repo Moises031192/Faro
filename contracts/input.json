@@ -1,0 +1,274 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Input",
+  "file": "src/components/Input.tsx",
+  "import": "import { Input } from '../components'",
+  "purpose": "Campo de una línea para escribir un dato (un nombre, un correo, una dosis, una búsqueda), con su etiqueta, una ayuda opcional y su mensaje de error.",
+  "neverUseFor": [
+    "Textos largos de varias líneas, como una nota de la consulta: hace falta un campo de varias líneas, que Faro DS todavía no tiene.",
+    "Elegir entre opciones fijas: hace falta un selector, una casilla o un grupo de opciones, que Faro DS todavía no tiene.",
+    "Mostrar un dato que no se puede cambiar: muéstralo como texto, no como un campo desactivado."
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Etiqueta visible encima del campo y su nombre accesible. Es lo normal; solo se omite si hay aria-label o aria-labelledby, y no se puede usar a la vez que ellos.",
+      "inherited": false
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto de ayuda bajo el campo. Se oculta si hay error.",
+      "inherited": false
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Mensaje de error bajo el campo. Pinta el borde y el icono de error y sustituye al hint.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "TablerIcon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler dentro del campo, a la izquierda, pasado como componente: icon={IconSearch}.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Alto, esquinas, letra e icono del campo. Sustituye al atributo size de HTML.",
+      "inherited": false
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Nombre del campo cuando no hay etiqueta visible, como en un buscador. Obligatorio sin label si no hay aria-labelledby.",
+      "inherited": true
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Id de un texto en pantalla que nombra al campo. Alternativa a aria-label cuando no hay label.",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": "useId()",
+      "required": false,
+      "description": "Id del <input>. Si falta, se crea uno automático para unirlo a su etiqueta y a su mensaje.",
+      "inherited": true
+    },
+    {
+      "name": "type",
+      "type": "HTMLInputTypeAttribute",
+      "default": "text",
+      "required": false,
+      "description": "Tipo de dato del campo: text, email, tel, search, number…",
+      "inherited": true
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Ejemplo de lo que se escribe. Desaparece al escribir: nunca sustituye a la etiqueta.",
+      "inherited": true
+    },
+    {
+      "name": "value",
+      "type": "string | number | readonly string[]",
+      "default": null,
+      "required": false,
+      "description": "Valor del campo cuando lo controla la pantalla, junto con onChange.",
+      "inherited": true
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | number | readonly string[]",
+      "default": null,
+      "required": false,
+      "description": "Valor inicial del campo cuando no lo controla la pantalla.",
+      "inherited": true
+    },
+    {
+      "name": "onChange",
+      "type": "ChangeEventHandler<HTMLInputElement>",
+      "default": null,
+      "required": false,
+      "description": "Qué pasa cada vez que cambia lo escrito.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Desactiva el campo: fondo y texto de desactivado, cursor de no permitido y fuera del orden del tabulador.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases extra. Se aplican al <input> de dentro, no a la caja ni al bloque entero.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "focus-visible",
+        "description": "Al entrar en el campo aparece el anillo de foco doble alrededor de la caja. Como en un campo se escribe con el teclado, también aparece al hacer clic."
+      }
+    ],
+    "authored": [
+      {
+        "name": "error",
+        "prop": "error",
+        "description": "Borde e icono de error, mensaje de error bajo el campo en lugar del hint y aria-invalid en el <input>."
+      },
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "Fondo y texto de desactivado, cursor de no permitido, y el tabulador se lo salta."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "div",
+      "optional": false,
+      "description": "Bloque que agrupa etiqueta, campo y mensaje. Ocupa todo el ancho."
+    },
+    {
+      "part": "label",
+      "element": "label",
+      "optional": true,
+      "description": "Etiqueta visible, unida al campo por su id. Solo con la prop label."
+    },
+    {
+      "part": "field",
+      "element": "div",
+      "optional": false,
+      "description": "Caja del campo: fondo, borde, esquinas y anillo de foco. Pone el icono y el <input> uno al lado del otro."
+    },
+    {
+      "part": "icon",
+      "element": "svg (Tabler, icon)",
+      "optional": true,
+      "description": "Icono a la izquierda del texto. Oculto al lector de pantalla."
+    },
+    {
+      "part": "input",
+      "element": "input",
+      "optional": false,
+      "description": "El campo donde se escribe. Recibe el foco y los atributos de HTML."
+    },
+    {
+      "part": "message",
+      "element": "p",
+      "optional": true,
+      "description": "Mensaje bajo el campo: el error si lo hay y, si no, la ayuda. Unido al campo con aria-describedby."
+    }
+  ],
+  "tokens": [
+    "component.input.background.neutral.default",
+    "component.input.background.neutral.disabled",
+    "component.input.text.neutral.default",
+    "component.input.text.neutral.subtle",
+    "component.input.text.neutral.disabled",
+    "component.input.text.error.default",
+    "component.input.icon.neutral.subtle",
+    "component.input.icon.error.default",
+    "component.input.border.neutral.strong",
+    "component.input.border.error.default",
+    "component.input.border.focus",
+    "component.input.border-width.default",
+    "component.input.border-width.focus",
+    "component.input.padding-x.default",
+    "component.input.height.sm",
+    "component.input.height.md",
+    "component.input.height.lg",
+    "component.input.gap.default",
+    "component.input.gap.label",
+    "component.input.gap.message",
+    "component.input.radius.sm",
+    "component.input.radius.md",
+    "component.input.radius.lg",
+    "component.input.font-size.sm",
+    "component.input.font-size.md",
+    "component.input.font-size.lg",
+    "component.input.font-size.label",
+    "component.input.font-size.message",
+    "component.input.line-height.sm",
+    "component.input.line-height.md",
+    "component.input.line-height.lg",
+    "component.input.line-height.label",
+    "component.input.line-height.message",
+    "component.input.font-weight.default",
+    "component.input.font-weight.label",
+    "component.input.font-weight.message",
+    "component.input.icon-size.sm",
+    "component.input.icon-size.md",
+    "component.input.icon-size.lg",
+    "component.input.icon-stroke.default",
+    "component.input.elevation.focus"
+  ],
+  "a11y": {
+    "role": "textbox",
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Lleva el foco al campo y muestra el anillo doble alrededor de la caja. Se salta los desactivados."
+      },
+      {
+        "key": "Shift+Tab",
+        "action": "Lleva el foco al elemento pulsable anterior."
+      }
+    ],
+    "notes": [
+      "El role es textbox con los tipos de texto (text, email, tel); otros tipos cambian el role que anuncia el navegador (search da searchbox, number da spinbutton).",
+      "Nombre accesible (regla 3): sale de label. Sin etiqueta visible necesita aria-label o aria-labelledby; TypeScript no deja crearlo sin ninguno, ni con label y aria-label a la vez. El placeholder no cuenta como nombre, aunque el panel de accesibilidad de Storybook lo dé por bueno: eso se revisa a mano.",
+      "El mensaje de ayuda o de error está unido al campo con aria-describedby, y con error el campo lleva aria-invalid.",
+      "No depender solo del color (regla 6): el error siempre se dice con el texto de error, no solo con el borde rojo.",
+      "Lectura con lector de pantalla (regla 4): el icono lleva aria-hidden.",
+      "Teclado (regla 2): es un <input> nativo. El anillo de foco aparece también al hacer clic, la excepción que la guía permite a los campos de texto. La historia «Teclado» de Storybook pasa.",
+      "Contraste (regla 1, docs/contraste.md): pasan el texto, el placeholder, la ayuda, el error, el icono, el borde (4,83:1) y el anillo de foco. La única que no llega es el texto desactivado sobre el fondo desactivado (4,39:1 de 4,5:1), que la norma no exige.",
+      "Zona táctil (regla 5): mide al menos 32 px de alto (size sm).",
+      "Panel de accesibilidad de Storybook: sin fallos en sus 9 historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Colocarlo con clases de colocación en el elemento que lo rodea, según ADR-001, principio 2, regla 5.",
+      "Elegir tamaño, icono, tipo de dato, ayuda y error entre lo que ya ofrece."
+    ],
+    "mustEscalateToDS": [
+      "Un tamaño, un estado o un icono al final del campo (iconEnd) nuevos.",
+      "Cualquier cambio de color, alto, borde, radio, letra o icono: se cambia en sus tokens de component.input.",
+      "Props nuevas o cambios de nombre de label, hint y error (ADR-001, principio 4).",
+      "Campos de otro tipo (varias líneas, selector, casilla), que serían componentes nuevos."
+    ]
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Button",
+  "file": "src/components/Button.tsx",
+  "import": "import { Button } from '../components'",
+  "purpose": "Lanza una acción en la pantalla actual: guardar, enviar, añadir, borrar. Es un <button> de verdad, con texto, con iconos o solo con un icono.",
+  "neverUseFor": [
+    "Navegar a otra página o a otra dirección: eso es un enlace (<a>). Faro DS todavía no tiene Link.",
+    "Mostrar un estado o una categoría que no se pulsa: usa Badge.",
+    "Hacer pulsable una tarjeta entera: usa Card con interactive.",
+    "Una acción que no se puede deshacer pintada con primary: usa la variante danger (ADR-001, principio 5)."
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "'primary' | 'secondary' | 'ghost' | 'danger'",
+      "default": "primary",
+      "required": false,
+      "description": "Peso visual del botón: primary para la acción principal, secondary y ghost para las demás, danger para lo que no se puede deshacer.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Alto, rellenos, letra e icono del botón.",
+      "inherited": false
+    },
+    {
+      "name": "iconLeft",
+      "type": "TablerIcon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler a la izquierda del texto, pasado como componente: iconLeft={IconPlus}. Sin texto, es el único icono del botón.",
+      "inherited": false
+    },
+    {
+      "name": "iconRight",
+      "type": "TablerIcon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler a la derecha del texto. Se oculta mientras carga.",
+      "inherited": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Muestra una rueda girando en lugar del icono izquierdo y deja de responder, sin perder el foco.",
+      "inherited": false
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Ocupa todo el ancho disponible. No tiene efecto en un botón solo con icono.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "Exclude<ReactNode, null | undefined | boolean>",
+      "default": null,
+      "required": false,
+      "description": "Texto del botón y su nombre accesible. Si falta, el botón es solo un icono y aria-label o aria-labelledby pasa a ser obligatorio.",
+      "inherited": false
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Nombre que lee el lector de pantalla. Obligatorio en un botón sin texto si no hay aria-labelledby.",
+      "inherited": true
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Id de un texto en pantalla que nombra al botón. Alternativa a aria-label en un botón sin texto.",
+      "inherited": true
+    },
+    {
+      "name": "type",
+      "type": "'button' | 'submit' | 'reset'",
+      "default": "button",
+      "required": false,
+      "description": "Tipo del botón en un formulario. Por defecto button, no submit como en HTML: solo envía si se pide.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Desactiva el botón: se pinta en gris, no responde y el tabulador se lo salta.",
+      "inherited": true
+    },
+    {
+      "name": "onClick",
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "default": null,
+      "required": false,
+      "description": "Qué pasa al pulsarlo con el ratón, con Enter o con Espacio. No se llama mientras carga.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases extra para el <button>. En una pantalla, solo clases de colocación (ADR-001, principio 2, regla 5).",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "hover",
+        "description": "Con el ratón encima, el fondo se oscurece un paso. ghost, que no tiene fondo en reposo, toma el fondo neutral de hover."
+      },
+      {
+        "name": "pressed",
+        "description": "Mientras se pulsa, el fondo se oscurece otro paso."
+      },
+      {
+        "name": "focus-visible",
+        "description": "Al llegar con el teclado aparece el anillo de foco doble: el de color por dentro y un aro blanco por fuera. Al hacer clic con el ratón no aparece."
+      }
+    ],
+    "authored": [
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "Fondo, texto e iconos en gris de desactivado, sin respuesta al ratón y fuera del orden del tabulador."
+      },
+      {
+        "name": "loading",
+        "prop": "loading",
+        "description": "La rueda sustituye al icono izquierdo y se oculta el derecho; se pinta como desactivado pero sigue recibiendo el foco, y el lector oye «(cargando)» tras el texto."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "button",
+      "optional": false,
+      "description": "El botón: fondo, borde (en secondary), esquinas redondas y anillo de foco."
+    },
+    {
+      "part": "icon-start",
+      "element": "svg (Tabler, iconLeft)",
+      "optional": true,
+      "description": "Icono a la izquierda del texto, o el único icono si no hay texto. Oculto al lector de pantalla."
+    },
+    {
+      "part": "spinner",
+      "element": "svg (Tabler, IconLoader2)",
+      "optional": true,
+      "description": "Rueda que gira mientras carga, en el sitio del icono izquierdo. Oculta al lector de pantalla."
+    },
+    {
+      "part": "label",
+      "element": "texto (children)",
+      "optional": true,
+      "description": "Texto del botón. Sin él, el botón es cuadrado y solo muestra el icono."
+    },
+    {
+      "part": "loading-text",
+      "element": "span (sr-only)",
+      "optional": true,
+      "description": "Texto que no se ve, «(cargando)», para el lector de pantalla. Solo con texto y loading."
+    },
+    {
+      "part": "icon-end",
+      "element": "svg (Tabler, iconRight)",
+      "optional": true,
+      "description": "Icono a la derecha del texto. Oculto al lector de pantalla y mientras carga."
+    }
+  ],
+  "tokens": [
+    "component.button.background.brand.default",
+    "component.button.background.brand.hover",
+    "component.button.background.brand.pressed",
+    "component.button.background.neutral.default",
+    "component.button.background.neutral.hover",
+    "component.button.background.neutral.pressed",
+    "component.button.background.neutral.disabled",
+    "component.button.background.error.default",
+    "component.button.background.error.hover",
+    "component.button.background.error.pressed",
+    "component.button.text.brand.inverted",
+    "component.button.text.neutral.default",
+    "component.button.text.neutral.disabled",
+    "component.button.text.error.inverted",
+    "component.button.icon.brand.inverted",
+    "component.button.icon.neutral.default",
+    "component.button.icon.neutral.disabled",
+    "component.button.icon.error.inverted",
+    "component.button.border.neutral.strong",
+    "component.button.border.focus",
+    "component.button.border-width.default",
+    "component.button.border-width.focus",
+    "component.button.padding-x.sm",
+    "component.button.padding-x.md",
+    "component.button.padding-x.lg",
+    "component.button.height.sm",
+    "component.button.height.md",
+    "component.button.height.lg",
+    "component.button.gap.sm",
+    "component.button.gap.md",
+    "component.button.gap.lg",
+    "component.button.radius.default",
+    "component.button.font-size.sm",
+    "component.button.font-size.md",
+    "component.button.font-size.lg",
+    "component.button.line-height.sm",
+    "component.button.line-height.md",
+    "component.button.line-height.lg",
+    "component.button.font-weight.default",
+    "component.button.icon-size.sm",
+    "component.button.icon-size.md",
+    "component.button.icon-size.lg",
+    "component.button.icon-stroke.default",
+    "component.button.elevation.focus"
+  ],
+  "a11y": {
+    "role": "button",
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Lleva el foco al botón y muestra el anillo doble. Se salta los desactivados; el que está cargando sí recibe el foco."
+      },
+      {
+        "key": "Shift+Tab",
+        "action": "Lleva el foco al elemento pulsable anterior."
+      },
+      {
+        "key": "Enter",
+        "action": "Pulsa el botón. No hace nada mientras carga."
+      },
+      {
+        "key": "Space",
+        "action": "Pulsa el botón. No hace nada mientras carga."
+      }
+    ],
+    "notes": [
+      "Nombre accesible (regla 3): sale del texto. Un botón solo con icono necesita aria-label o aria-labelledby; TypeScript no deja crearlo sin ninguno.",
+      "Lectura con lector de pantalla (regla 4): los iconos y la rueda llevan aria-hidden. Mientras carga, el botón añade «(cargando)» al texto y marca aria-busy y aria-disabled; en un botón solo con icono, su aria-label tiene que decirlo («Guardando»).",
+      "Teclado (regla 2): es un <button> nativo. Mientras carga no se desactiva del todo, para que quien usa el teclado no pierda el foco al pulsarlo. La historia «Teclado» de Storybook pasa.",
+      "Contraste (regla 1, docs/contraste.md): pasan todas sus parejas de texto, icono, borde y anillo de foco. La única que no llega es el texto desactivado sobre el fondo desactivado (4,39:1 de 4,5:1), que la norma no exige.",
+      "Zona táctil (regla 5): mide al menos 32 × 32 px (size sm), por encima del mínimo de 24 × 24 px.",
+      "No depender solo del color (regla 6): danger tiene que decir con su texto (o su aria-label) qué hace, por ejemplo «Borrar nota».",
+      "Panel de accesibilidad de Storybook: sin fallos en sus 11 historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Colocarlo con clases de colocación (márgenes, ancho, posición), según ADR-001, principio 2, regla 5.",
+      "Elegir variante, tamaño, iconos y fullWidth entre los que ya ofrece."
+    ],
+    "mustEscalateToDS": [
+      "Una variante, un tamaño o un estado nuevos.",
+      "Cualquier cambio de color, alto, relleno, radio, letra o icono: se cambia en sus tokens de component.button.",
+      "Props nuevas o cambios de nombre de las existentes (ADR-001, principio 4).",
+      "Usarlo como enlace o con otro elemento que no sea <button>."
+    ]
+  },
+  "exceptions": [
+    {
+      "rule": "ADR-001, principio 4: los iconos se llaman icon e iconEnd.",
+      "reason": "Button sigue usando iconLeft e iconRight. El paso 3 de los siguientes pasos del ADR-001 tiene pendiente el cambio, que rompe el uso actual del componente.",
+      "adr": "docs/adr/001-alcance.md"
+    }
+  ]
+}

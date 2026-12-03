@@ -1,0 +1,151 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Badge",
+  "file": "src/components/Badge.tsx",
+  "import": "import { Badge } from '../components'",
+  "purpose": "Etiqueta corta que dice el estado o la categoría de algo («Al día», «Fuera de rango», «Programado»), con un color que repite lo que dice el texto.",
+  "neverUseFor": [
+    "Una acción o un filtro que se pulsa: Badge no es interactiva; usa Button.",
+    "Pintar con success, info, warning o danger algo que no tiene ese significado, como «Disponible» o «Nuevo»: usa neutral (ADR-001, principio 5).",
+    "Avisar solo con el color o solo con un icono: el texto es obligatorio.",
+    "Textos largos o frases: es una etiqueta de una o pocas palabras."
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+      "default": "neutral",
+      "required": false,
+      "description": "Color según lo que significa, con el significado fijo del principio 5 del ADR-001. danger usa los tokens del role error.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "default": "sm",
+      "required": false,
+      "description": "Alto, relleno, letra e icono de la etiqueta.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "TablerIcon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler delante del texto, pasado como componente: icon={IconCheck}. Es decorativo.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "Exclude<ReactNode, null | undefined | boolean>",
+      "default": null,
+      "required": true,
+      "description": "Texto de la etiqueta. Obligatorio: es lo que lee el lector de pantalla y lo que dice lo mismo que el color.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases extra para el <span>. En una pantalla, solo clases de colocación (ADR-001, principio 2, regla 5).",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "span",
+      "optional": false,
+      "description": "La píldora: fondo suave, borde y extremos redondos, del color de la variante."
+    },
+    {
+      "part": "icon",
+      "element": "svg (Tabler, icon)",
+      "optional": true,
+      "description": "Icono delante del texto. Oculto al lector de pantalla."
+    },
+    {
+      "part": "label",
+      "element": "texto (children)",
+      "optional": false,
+      "description": "Texto de la etiqueta."
+    }
+  ],
+  "tokens": [
+    "component.badge.background.neutral.subtle",
+    "component.badge.background.info.subtle",
+    "component.badge.background.success.subtle",
+    "component.badge.background.warning.subtle",
+    "component.badge.background.error.subtle",
+    "component.badge.text.neutral.default",
+    "component.badge.text.info.default",
+    "component.badge.text.success.default",
+    "component.badge.text.warning.default",
+    "component.badge.text.error.default",
+    "component.badge.icon.neutral.default",
+    "component.badge.icon.info.default",
+    "component.badge.icon.success.default",
+    "component.badge.icon.warning.default",
+    "component.badge.icon.error.default",
+    "component.badge.border.neutral.default",
+    "component.badge.border.info.default",
+    "component.badge.border.success.default",
+    "component.badge.border.warning.default",
+    "component.badge.border.error.default",
+    "component.badge.border-width.default",
+    "component.badge.padding-x.sm",
+    "component.badge.padding-x.md",
+    "component.badge.height.sm",
+    "component.badge.height.md",
+    "component.badge.gap.sm",
+    "component.badge.gap.md",
+    "component.badge.radius.default",
+    "component.badge.font-size.sm",
+    "component.badge.font-size.md",
+    "component.badge.line-height.sm",
+    "component.badge.line-height.md",
+    "component.badge.font-weight.default",
+    "component.badge.icon-size.sm",
+    "component.badge.icon-size.md",
+    "component.badge.icon-stroke.default"
+  ],
+  "a11y": {
+    "role": null,
+    "keyboard": [],
+    "notes": [
+      "Es un <span> sin role: el lector de pantalla lee su texto dentro del contenido que lo rodea.",
+      "No es interactiva: el tabulador no se para en ella. La historia «Teclado» de Storybook comprueba que pasa del botón de antes al de después, y pasa.",
+      "Nombre accesible (regla 3): el texto es obligatorio; TypeScript no deja crearla sin él.",
+      "Lectura con lector de pantalla (regla 4): el icono lleva aria-hidden, porque acompaña a un texto que dice lo mismo.",
+      "No depender solo del color (regla 6): el texto dice lo mismo que el color de la variante.",
+      "Contraste (regla 1, docs/contraste.md): pasan el texto y el icono de las cinco variantes sobre su fondo suave; el más justo es el icono de success (4,77:1 de 3:1). El borde es decorativo y la norma no le pide contraste.",
+      "Panel de accesibilidad de Storybook: sin fallos en sus 5 historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Colocarla con clases de colocación (márgenes, posición), según ADR-001, principio 2, regla 5.",
+      "Elegir variante, tamaño e icono entre los que ya ofrece, respetando el significado de cada variante."
+    ],
+    "mustEscalateToDS": [
+      "Una variante nueva: el vocabulario de variant es cerrado y ampliarlo necesita un ADR (ADR-001, principio 4).",
+      "Un tamaño nuevo, o hacerla pulsable o que se pueda cerrar.",
+      "Cualquier cambio de color, alto, relleno, radio, letra o icono: se cambia en sus tokens de component.badge."
+    ]
+  },
+  "exceptions": [
+    {
+      "rule": "ADR-001, principio 4: el valor por defecto de size es md.",
+      "reason": "Badge sigue con sm por defecto. El ADR-001 lo apunta como cambio pendiente, porque altera el tamaño de las etiquetas que ya se usan sin size.",
+      "adr": "docs/adr/001-alcance.md"
+    }
+  ]
+}

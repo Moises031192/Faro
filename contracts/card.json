@@ -1,0 +1,255 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Card",
+  "file": "src/components/Card.tsx",
+  "import": "import { Card } from '../components'",
+  "purpose": "Agrupa en una caja la información de una sola cosa (una medicación, un análisis, una cita), con cabecera, cuerpo y pie opcionales. Con interactive, la tarjeta entera lleva a su detalle o lanza una acción.",
+  "neverUseFor": [
+    "Una acción suelta con su texto: usa Button.",
+    "Comunicar un estado o un aviso con el color de la caja: la tarjeta no tiene variantes de estado; pon un Badge con su texto en action.",
+    "Meter una tarjeta dentro de otra.",
+    "Hacer pulsable una tarjeta sin título: la parte pulsable es el título, así que interactive lo exige."
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Título de la tarjeta, como encabezado. Obligatorio si es interactive.",
+      "inherited": false
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Frase corta bajo el título.",
+      "inherited": false
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "default": 3,
+      "required": false,
+      "description": "Nivel de encabezado del título según dónde va la tarjeta: 2 bajo el h1 de la pantalla, 3 dentro de una sección con h2. El tamaño de la letra no cambia.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "TablerIcon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler a la izquierda del título, dentro de un recuadro de color de marca.",
+      "inherited": false
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Contenido a la derecha del título, como un Badge o un Button. En una tarjeta pulsable se pulsa por separado.",
+      "inherited": false
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Zona inferior separada por una línea. En una tarjeta pulsable se pulsa por separado.",
+      "inherited": false
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Hace pulsable la tarjeta entera: el título pasa a ser un botón (con onClick) o un enlace (con href) que la cubre. Exige title y uno de los dos.",
+      "inherited": false
+    },
+    {
+      "name": "onClick",
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "default": null,
+      "required": false,
+      "description": "Qué pasa al pulsar una tarjeta interactive. Convierte el título en un <button>. No se puede usar con href ni sin interactive.",
+      "inherited": false
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Adónde lleva una tarjeta interactive. Convierte el título en un <a>. No se puede usar con onClick ni sin interactive.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Cuerpo de la tarjeta, bajo la cabecera.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases extra para la caja de la tarjeta. En una pantalla, solo clases de colocación (ADR-001, principio 2, regla 5).",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "hover",
+        "description": "Solo si es interactive: con el ratón encima, el borde toma el color de marca y la sombra crece."
+      },
+      {
+        "name": "focus-visible",
+        "description": "Solo si es interactive: al llegar con el teclado, el anillo de foco doble rodea la tarjeta entera. Al hacer clic con el ratón no aparece."
+      }
+    ],
+    "authored": [
+      {
+        "name": "interactive",
+        "prop": "interactive",
+        "description": "La tarjeta entera se puede pulsar, con el ratón o con el teclado, y gana los estados hover y focus-visible."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "div",
+      "optional": false,
+      "description": "La caja: fondo, borde, esquinas y sombra."
+    },
+    {
+      "part": "header",
+      "element": "div",
+      "optional": true,
+      "description": "Cabecera con icono, título, descripción y acción. Aparece si hay alguno de los cuatro."
+    },
+    {
+      "part": "icon",
+      "element": "span + svg (Tabler, icon)",
+      "optional": true,
+      "description": "Recuadro de color de marca con el icono dentro. El icono está oculto al lector de pantalla."
+    },
+    {
+      "part": "title",
+      "element": "h2–h6 (headingLevel)",
+      "optional": true,
+      "description": "Título como encabezado. En una tarjeta interactive contiene el <button> o el <a> que cubre toda la tarjeta."
+    },
+    {
+      "part": "description",
+      "element": "p",
+      "optional": true,
+      "description": "Frase corta bajo el título."
+    },
+    {
+      "part": "action",
+      "element": "div",
+      "optional": true,
+      "description": "Contenido a la derecha del título, por encima de la parte pulsable."
+    },
+    {
+      "part": "body",
+      "element": "div",
+      "optional": true,
+      "description": "Cuerpo con el contenido de children."
+    },
+    {
+      "part": "footer",
+      "element": "div",
+      "optional": true,
+      "description": "Pie separado por una línea, por encima de la parte pulsable."
+    }
+  ],
+  "tokens": [
+    "component.card.background.neutral.default",
+    "component.card.background.brand.subtle",
+    "component.card.text.neutral.default",
+    "component.card.text.neutral.subtle",
+    "component.card.icon.brand.default",
+    "component.card.border.neutral.default",
+    "component.card.border.brand.hover",
+    "component.card.border.focus",
+    "component.card.border-width.default",
+    "component.card.border-width.focus",
+    "component.card.padding.default",
+    "component.card.padding.footer",
+    "component.card.gap.default",
+    "component.card.gap.description",
+    "component.card.radius.default",
+    "component.card.radius.icon",
+    "component.card.icon-box.default",
+    "component.card.font-size.title",
+    "component.card.font-size.description",
+    "component.card.line-height.title",
+    "component.card.line-height.description",
+    "component.card.font-weight.title",
+    "component.card.font-weight.description",
+    "component.card.icon-size.default",
+    "component.card.icon-stroke.default",
+    "component.card.elevation.default",
+    "component.card.elevation.hover",
+    "component.card.elevation.focus"
+  ],
+  "a11y": {
+    "role": null,
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "En una tarjeta interactive, lleva el foco a su título pulsable y el anillo doble rodea la tarjeta entera; los siguientes Tab llegan por separado a lo pulsable de action y de footer. Una tarjeta fija no recibe el foco."
+      },
+      {
+        "key": "Shift+Tab",
+        "action": "Recorre lo mismo hacia atrás."
+      },
+      {
+        "key": "Enter",
+        "action": "Pulsa la tarjeta interactive: lanza onClick o abre href."
+      },
+      {
+        "key": "Space",
+        "action": "Pulsa la tarjeta interactive con onClick. Con href no hace nada, como en cualquier enlace."
+      }
+    ],
+    "notes": [
+      "La caja es un <div> sin role. Lo que anuncia el lector es el encabezado del título y, en una tarjeta interactive, el button (con onClick) o el link (con href) que hay dentro.",
+      "Nombre accesible (regla 3): una tarjeta interactive se nombra con su title, que TypeScript exige.",
+      "Lectura con lector de pantalla (regla 4): el título es un encabezado de nivel headingLevel (3 por defecto), que hay que ajustar para no saltar niveles. El icono lleva aria-hidden.",
+      "Teclado (regla 2): la parte pulsable es un <button> o un <a> nativo, no un <div> con onClick. La historia «Teclado» de Storybook pasa.",
+      "Contraste (regla 1, docs/contraste.md): pasan todas sus parejas: título (17,74:1), descripción (7,55:1), icono sobre su recuadro (5,25:1) y anillo de foco (5,47:1). El borde de la tarjeta es decorativo y la norma no le pide contraste.",
+      "Zona táctil (regla 5): en una tarjeta interactive toda la tarjeta es pulsable.",
+      "Panel de accesibilidad de Storybook: sin fallos en sus 7 historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Colocarla con clases de colocación (márgenes, ancho, posición en una rejilla), según ADR-001, principio 2, regla 5.",
+      "Elegir qué partes lleva y qué componentes de Faro DS van en action, footer y el cuerpo.",
+      "Elegir headingLevel según la estructura de la pantalla."
+    ],
+    "mustEscalateToDS": [
+      "Variantes de color o de estado de la tarjeta.",
+      "Cualquier cambio de fondo, borde, sombra, relleno, radio, letra o icono: se cambia en sus tokens de component.card.",
+      "Props nuevas, como una imagen o más de una acción en la cabecera.",
+      "Un contenido de tarjeta que se repite en varias pantallas: se convierte en componente de Faro DS (ADR-001, principio 2, regla 6)."
+    ]
+  },
+  "exceptions": [
+    {
+      "rule": "ADR-002: el código de un componente solo usa sus tokens de component.",
+      "reason": "La parte pulsable se estira sobre la tarjeta con la clase after:inset-space-none, que sale del token semantic.space.none. No hay un token component.card para esa medida.",
+      "adr": "docs/adr/002-tokens-tres-niveles.md"
+    }
+  ]
+}
