@@ -70,21 +70,21 @@ CSS en `src/styles/tokens.css`.
 | `color.text.neutral.default` | `text-text-neutral` | `primitive.color.gray.900` | Texto normal, sobre los fondos neutros. |
 | `color.text.neutral.subtle` | `text-text-neutral-subtle` | `primitive.color.gray.600` | Texto secundario, como una fecha o una ayuda. |
 | `color.text.neutral.inverted` | `text-text-neutral-inverted` | `primitive.color.gray.50` | Texto sobre el fondo neutro invertido (oscuro). |
-| `color.text.neutral.disabled` | `text-text-neutral-disabled` | `primitive.color.gray.400` | Texto de un control desactivado. |
-| `color.text.brand.default` | `text-text-brand` | `primitive.color.brand.700` | Texto de la marca, para la acción más importante, sobre un fondo neutro o suave. |
+| `color.text.neutral.disabled` | `text-text-neutral-disabled` | `primitive.color.gray.500` | Texto de un control desactivado. |
+| `color.text.brand.default` | `text-text-brand` | `primitive.color.brand.800` | Texto de la marca, para la acción más importante, sobre un fondo neutro o suave. |
 | `color.text.brand.inverted` | `text-text-brand-inverted` | `primitive.color.brand.50` | Texto sobre el fondo intenso de la marca. |
 | `color.text.info.default` | `text-text-info` | `primitive.color.blue.700` | Texto informativo: un dato neutro que no pide ninguna acción, sobre un fondo neutro o suave. |
 | `color.text.info.inverted` | `text-text-info-inverted` | `primitive.color.blue.50` | Texto sobre el fondo intenso informativo. |
-| `color.text.success.default` | `text-text-success` | `primitive.color.green.700` | Texto de éxito: algo ha ido bien o un valor está en rango, sobre un fondo neutro o suave. |
+| `color.text.success.default` | `text-text-success` | `primitive.color.green.800` | Texto de éxito: algo ha ido bien o un valor está en rango, sobre un fondo neutro o suave. |
 | `color.text.success.inverted` | `text-text-success-inverted` | `primitive.color.green.50` | Texto sobre el fondo intenso de éxito. |
-| `color.text.warning.default` | `text-text-warning` | `primitive.color.orange.700` | Texto de aviso: hay que atender algo pronto, pero no es urgente, sobre un fondo neutro o suave. |
+| `color.text.warning.default` | `text-text-warning` | `primitive.color.orange.800` | Texto de aviso: hay que atender algo pronto, pero no es urgente, sobre un fondo neutro o suave. |
 | `color.text.warning.inverted` | `text-text-warning-inverted` | `primitive.color.orange.50` | Texto sobre el fondo intenso de aviso. |
 | `color.text.error.default` | `text-text-error` | `primitive.color.red.700` | Texto de error: un problema que atender o una acción que no se puede deshacer, sobre un fondo neutro o suave. |
 | `color.text.error.inverted` | `text-text-error-inverted` | `primitive.color.red.50` | Texto sobre el fondo intenso de error. |
 | `color.icon.neutral.default` | `text-icon-neutral` | `primitive.color.gray.900` | Icono normal, sobre los fondos neutros. |
 | `color.icon.neutral.subtle` | `text-icon-neutral-subtle` | `primitive.color.gray.600` | Icono secundario, como una fecha o una ayuda. |
 | `color.icon.neutral.inverted` | `text-icon-neutral-inverted` | `primitive.color.gray.50` | Icono sobre el fondo neutro invertido (oscuro). |
-| `color.icon.neutral.disabled` | `text-icon-neutral-disabled` | `primitive.color.gray.400` | Icono de un control desactivado. |
+| `color.icon.neutral.disabled` | `text-icon-neutral-disabled` | `primitive.color.gray.500` | Icono de un control desactivado. |
 | `color.icon.brand.default` | `text-icon-brand` | `primitive.color.brand.700` | Icono de la marca, para la acción más importante, sobre un fondo neutro o suave. |
 | `color.icon.brand.inverted` | `text-icon-brand-inverted` | `primitive.color.brand.50` | Icono sobre el fondo intenso de la marca. |
 | `color.icon.info.default` | `text-icon-info` | `primitive.color.blue.700` | Icono informativo: un dato neutro que no pide ninguna acción, sobre un fondo neutro o suave. |
@@ -99,8 +99,8 @@ CSS en `src/styles/tokens.css`.
 | `color.border.neutral.strong` | `border-border-neutral-strong` | `primitive.color.gray.500` | Borde de los controles que hay que ver para usarlos, como un campo de texto. |
 | `color.border.brand.default` | `border-border-brand` | `primitive.color.brand.600` | Borde de la marca, para la acción más importante. |
 | `color.border.info.default` | `border-border-info` | `primitive.color.blue.600` | Borde informativo: un dato neutro que no pide ninguna acción. |
-| `color.border.success.default` | `border-border-success` | `primitive.color.green.600` | Borde de éxito: algo ha ido bien o un valor está en rango. |
-| `color.border.warning.default` | `border-border-warning` | `primitive.color.orange.600` | Borde de aviso: hay que atender algo pronto, pero no es urgente. |
+| `color.border.success.default` | `border-border-success` | `primitive.color.green.700` | Borde de éxito: algo ha ido bien o un valor está en rango. |
+| `color.border.warning.default` | `border-border-warning` | `primitive.color.orange.700` | Borde de aviso: hay que atender algo pronto, pero no es urgente. |
 | `color.border.error.default` | `border-border-error` | `primitive.color.red.600` | Borde de error: un problema que atender o una acción que no se puede deshacer. |
 | `color.border.focus` | `outline-border-focus` | `primitive.color.brand.700` | Anillo de foco que marca el elemento activo al navegar con el teclado. Es el mismo para todos los roles. |
 | `typography.font-size.display` | `text-display` | `primitive.font-size.4xl` | Tamaño de letra de «display»: cifra o titular grande, como el dato principal del panel de métricas. |
