@@ -225,6 +225,16 @@ Y necesita que cada imagen o icono que cuenta algo tenga un texto que lo diga.
   lleva `aria-hidden="true"` para que el lector no lo lea dos veces. Una imagen
   decorativa lleva `alt=""`.
 
+En los componentes de Faro DS:
+
+- **`Card`** pone su título como `h3`. Si la tarjeta va justo bajo el `h1` de la
+  pantalla, se cambia con `headingLevel={2}`; el tamaño de la letra no cambia.
+- **`Button`**: la rueda de carga se oculta al lector, pero el botón añade un texto que no
+  se ve: el lector dice «Guardar (cargando)». En un botón de solo icono, su `aria-label`
+  tiene que decirlo («Guardando»).
+- Los iconos de `Button`, `Input`, `Badge` y `Card` acompañan siempre a un texto, así que
+  van ocultos (`aria-hidden="true"`).
+
 ### Correcto
 
 ```tsx

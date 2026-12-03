@@ -46,6 +46,13 @@ function Fila({ etiqueta, children }: { etiqueta: string; children: React.ReactN
 export function ComponentsPreview() {
   return (
     <>
+      <header className="pb-4">
+        <h1 className="text-2xl font-bold text-gray-900">Componentes</h1>
+        <p className="mt-2 max-w-2xl text-base text-gray-600">
+          Los componentes de Faro DS con sus variantes, tamaños y estados.
+        </p>
+      </header>
+
       <Bloque
         titulo="Button"
         descripcion="Cuatro variantes, tres tamaños y un icono opcional a izquierda o derecha."

@@ -7,6 +7,12 @@ interface CardBase extends Omit<HTMLAttributes<HTMLDivElement>, 'onClick' | 'tit
   title?: string
   /** Frase corta bajo el título. */
   description?: string
+  /**
+   * Nivel de encabezado del título: 2 para h2, 3 para h3… Depende de dónde va la
+   * tarjeta, no del tamaño de la letra (que es siempre el mismo): bajo el h1 de la
+   * pantalla, 2; dentro de una sección con h2, 3. Por defecto: 3.
+   */
+  headingLevel?: 2 | 3 | 4 | 5 | 6
   /** Icono opcional de Tabler, a la izquierda del título. */
   icon?: TablerIcon
   /** Contenido alineado a la derecha del título: un botón, una etiqueta... */
@@ -55,6 +61,7 @@ export function Card({
   icon: Icon,
   action,
   footer,
+  headingLevel = 3,
   interactive = false,
   onClick,
   href,
@@ -63,6 +70,7 @@ export function Card({
   ...resto
 }: CardProps) {
   const hayCabecera = Boolean(title || description || Icon || action)
+  const Encabezado = `h${headingLevel}` as const
 
   const titulo = !interactive ? (
     title
@@ -95,7 +103,9 @@ export function Card({
           )}
           <div className="min-w-0 flex-1">
             {title && (
-              <h3 className="text-card-font-size-title text-card-text-neutral">{titulo}</h3>
+              <Encabezado className="text-card-font-size-title text-card-text-neutral">
+                {titulo}
+              </Encabezado>
             )}
             {description && (
               <p className="mt-card-gap-description text-card-font-size-description text-card-text-neutral-subtle">

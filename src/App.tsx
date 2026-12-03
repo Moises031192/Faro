@@ -105,6 +105,7 @@ function Indice() {
         {PAGINAS.map((pagina) => (
           <Card
             key={pagina.ruta}
+            headingLevel={2}
             interactive
             href={pagina.ruta}
             icon={IconDeviceDesktop}
