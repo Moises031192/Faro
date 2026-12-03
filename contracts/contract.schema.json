@@ -1,0 +1,451 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Moises031192/Faro/contracts/contract.schema.json",
+  "title": "Contrato de componente de Faro DS",
+  "description": "Ficha de un componente de Faro DS: qué es, cómo se usa, qué tokens pinta, cómo es accesible y quién puede cambiarlo. Hay un contrato por componente.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "file",
+    "import",
+    "purpose",
+    "neverUseFor",
+    "props",
+    "states",
+    "anatomy",
+    "tokens",
+    "a11y",
+    "usage",
+    "governance"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Ruta a este esquema, para que el editor valide el contrato mientras se escribe.",
+      "type": "string"
+    },
+    "name": {
+      "description": "Nombre del componente, igual que en el código y en PascalCase. Ejemplo: Button.",
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]*$"
+    },
+    "file": {
+      "description": "Archivo del componente, con la ruta desde la raíz del repositorio. Ejemplo: src/components/Button.tsx.",
+      "type": "string",
+      "pattern": "^src/components/[A-Za-z0-9/_-]+\\.tsx$"
+    },
+    "import": {
+      "description": "Línea exacta para importarlo desde el índice de Faro DS. Ejemplo: import { Button } from '../components'.",
+      "type": "string",
+      "pattern": "^import \\{ [A-Za-z0-9, ]+ \\} from '[./]*components'$"
+    },
+    "purpose": {
+      "description": "Para qué sirve el componente, en una o dos frases.",
+      "type": "string",
+      "minLength": 1
+    },
+    "neverUseFor": {
+      "description": "Casos en los que no se usa este componente. Si existe, se dice cuál usar en su lugar.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "props": {
+      "description": "Todas las props que acepta el componente, las propias y las que hereda de HTML.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/prop"
+      }
+    },
+    "states": {
+      "description": "Estados en los que puede estar el componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intrinsic", "authored"],
+      "properties": {
+        "intrinsic": {
+          "description": "Estados que aparecen solos al usarlo (pasar el ratón, pulsar, recibir el foco), sin que quien monta la pantalla haga nada.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/intrinsicState"
+          }
+        },
+        "authored": {
+          "description": "Estados que decide quien monta la pantalla a través de una prop (desactivado, cargando, con error).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authoredState"
+          }
+        }
+      }
+    },
+    "anatomy": {
+      "description": "Partes que forman el componente, de fuera hacia dentro.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/anatomyPart"
+      }
+    },
+    "tokens": {
+      "description": "Tokens de la capa component de tokens/tokens.json que usa el componente, con la ruta completa. Ejemplo: component.button.background.brand.default.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^component\\.[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+      }
+    },
+    "a11y": {
+      "description": "Cómo cumple el componente las reglas de docs/accesibilidad.md.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "keyboard", "notes"],
+      "properties": {
+        "role": {
+          "description": "Papel que anuncia el lector de pantalla (el role de ARIA o el implícito del elemento HTML). null si el componente no anuncia ninguno, como un contenedor que solo agrupa.",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "keyboard": {
+          "description": "Teclas que entiende el componente y qué hace cada una. Vacío si no se puede usar con el teclado porque no es interactivo.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/keyboardKey"
+          }
+        },
+        "notes": {
+          "description": "Otras reglas de accesibilidad: nombre accesible obligatorio, iconos ocultos al lector, contraste, tamaño mínimo pulsable…",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "usage": {
+      "description": "Si el componente sirve en cualquier pantalla o solo en algunas.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope"],
+      "properties": {
+        "scope": {
+          "description": "general: sirve en cualquier pantalla de Faro. specific: solo tiene sentido en algunas.",
+          "enum": ["general", "specific"]
+        },
+        "where": {
+          "description": "Pantallas o zonas de Faro donde tiene sentido. Solo se escribe, y es obligatorio, si scope es specific.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "scope": {
+            "const": "specific"
+          }
+        }
+      },
+      "then": {
+        "required": ["where"]
+      },
+      "else": {
+        "not": {
+          "required": ["where"]
+        }
+      }
+    },
+    "governance": {
+      "description": "Qué se puede cambiar en una pantalla sin pasar por Faro DS y qué hay que pedir a Faro DS.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mayExtendLocally", "mustEscalateToDS"],
+      "properties": {
+        "mayExtendLocally": {
+          "description": "Lo que una pantalla puede ajustar por su cuenta, siempre dentro de los principios del ADR-001 (por ejemplo, colocarlo con clases de disposición).",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "mustEscalateToDS": {
+          "description": "Lo que solo se cambia en Faro DS, con su PR: nuevas variantes, tamaños, colores, props…",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "composedOf": {
+      "description": "Opcional. Otros componentes de Faro DS que usa por dentro, por su nombre. Ejemplo: [\"Button\", \"Badge\"].",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Za-z0-9]*$"
+      }
+    },
+    "exceptions": {
+      "description": "Opcional. Reglas del design system que el componente no cumple a propósito, con el motivo.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/exception"
+      }
+    },
+    "guidelines": {
+      "description": "Opcional. Cómo se usa bien el componente y cómo se combina con otros.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "do": {
+          "description": "Buenas prácticas: cómo usarlo bien.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "dont": {
+          "description": "Malos usos que hay que evitar, aunque el componente los permita.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "combinations": {
+          "description": "Cómo se combina con otros componentes de Faro DS.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/combination"
+          }
+        }
+      }
+    },
+    "content": {
+      "description": "Opcional. Cómo se escribe el texto del componente (etiquetas, ayudas, mensajes).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rules"],
+      "properties": {
+        "rules": {
+          "description": "Reglas de redacción. Ejemplo: «El texto del botón empieza por un verbo».",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "examples": {
+          "description": "Ejemplos de texto bien y mal escrito.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contentExample"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "prop": {
+      "description": "Una prop del componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "default", "required", "description", "inherited"],
+      "properties": {
+        "name": {
+          "description": "Nombre de la prop, igual que en el código. Ejemplo: variant.",
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9-]*$"
+        },
+        "type": {
+          "description": "Tipo de TypeScript, tal como se escribe en el código. Ejemplo: 'primary' | 'secondary' | 'ghost' | 'danger'.",
+          "type": "string",
+          "minLength": 1
+        },
+        "default": {
+          "description": "Valor por defecto, tal como se escribe en el código (texto, número o booleano). null si no tiene.",
+          "type": ["string", "number", "boolean", "null"]
+        },
+        "required": {
+          "description": "true si el componente no se puede usar sin esta prop.",
+          "type": "boolean"
+        },
+        "description": {
+          "description": "Qué hace la prop, en una frase.",
+          "type": "string",
+          "minLength": 1
+        },
+        "inherited": {
+          "description": "true si la prop viene de HTML (como disabled u onClick) y el componente la pasa tal cual; false si es propia de Faro DS.",
+          "type": "boolean"
+        }
+      }
+    },
+    "intrinsicState": {
+      "description": "Un estado que aparece solo al usar el componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description"],
+      "properties": {
+        "name": {
+          "description": "Nombre del estado, en minúsculas. Ejemplo: hover, pressed, focus-visible.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "description": {
+          "description": "Cuándo aparece y cómo se ve.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "authoredState": {
+      "description": "Un estado que se activa con una prop.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "prop", "description"],
+      "properties": {
+        "name": {
+          "description": "Nombre del estado, en minúsculas. Ejemplo: disabled, loading, error.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "prop": {
+          "description": "Prop que lo activa, con el valor si hace falta. Ejemplo: loading o variant=\"danger\".",
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "description": "Qué cambia en el componente cuando está en este estado.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "anatomyPart": {
+      "description": "Una parte del componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["part", "element", "optional", "description"],
+      "properties": {
+        "part": {
+          "description": "Nombre de la parte, en minúsculas. Ejemplo: container, label, icon.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "element": {
+          "description": "Elemento HTML o componente que la dibuja. Ejemplo: button, span, svg (Tabler) o Badge.",
+          "type": "string",
+          "minLength": 1
+        },
+        "optional": {
+          "description": "true si la parte puede no aparecer, según las props.",
+          "type": "boolean"
+        },
+        "description": {
+          "description": "Qué es la parte y para qué sirve.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "keyboardKey": {
+      "description": "Una tecla y lo que hace.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "action"],
+      "properties": {
+        "key": {
+          "description": "Tecla o combinación, con su nombre en inglés. Ejemplo: Tab, Enter, Space, Shift+Tab.",
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "description": "Qué pasa al pulsarla.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "exception": {
+      "description": "Una regla que el componente se salta a propósito.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "reason"],
+      "properties": {
+        "rule": {
+          "description": "Regla que no cumple. Ejemplo: ADR-001, principio 4: «iconEnd».",
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "description": "Por qué no la cumple y hasta cuándo.",
+          "type": "string",
+          "minLength": 1
+        },
+        "adr": {
+          "description": "Opcional. ADR que permite la excepción, con su ruta. Ejemplo: docs/adr/003-roles-brand-error.md.",
+          "type": "string",
+          "pattern": "^docs/adr/[0-9]{3}-[a-z0-9-]+\\.md$"
+        }
+      }
+    },
+    "combination": {
+      "description": "Cómo se usa junto a otro componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["with", "guidance"],
+      "properties": {
+        "with": {
+          "description": "Nombre del otro componente de Faro DS. Ejemplo: Card.",
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*$"
+        },
+        "guidance": {
+          "description": "Cómo se combinan bien.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "contentExample": {
+      "description": "Un ejemplo de texto.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["do"],
+      "properties": {
+        "do": {
+          "description": "Texto bien escrito.",
+          "type": "string",
+          "minLength": 1
+        },
+        "dont": {
+          "description": "Opcional. El mismo texto mal escrito, para comparar.",
+          "type": "string",
+          "minLength": 1
+        },
+        "why": {
+          "description": "Opcional. Por qué uno es mejor que el otro.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
