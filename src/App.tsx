@@ -103,22 +103,22 @@ function Indice() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         {PAGINAS.map((pagina) => (
-          <a key={pagina.ruta} href={pagina.ruta} className="block">
-            <Card
-              interactive
-              icon={IconDeviceDesktop}
-              title={pagina.titulo}
-              action={
-                <IconArrowRight
-                  size={18}
-                  stroke={2}
-                  className="text-gray-400"
-                  aria-hidden="true"
-                />
-              }
-              description={pagina.ruta}
-            />
-          </a>
+          <Card
+            key={pagina.ruta}
+            interactive
+            href={pagina.ruta}
+            icon={IconDeviceDesktop}
+            title={pagina.titulo}
+            action={
+              <IconArrowRight
+                size={18}
+                stroke={2}
+                className="text-gray-400"
+                aria-hidden="true"
+              />
+            }
+            description={pagina.ruta}
+          />
         ))}
       </div>
     </div>

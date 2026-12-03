@@ -86,6 +86,7 @@ export function Button({
   fullWidth = false,
   type = 'button',
   disabled,
+  onClick,
   className,
   children,
   ...resto
@@ -96,7 +97,7 @@ export function Button({
     TAMANO_ICONO[size],
     'stroke-button-icon-stroke',
     ICONOS[variant],
-    'group-disabled:text-button-icon-neutral-disabled',
+    'group-disabled:text-button-icon-neutral-disabled group-aria-disabled:text-button-icon-neutral-disabled',
   )
 
   const rueda = (
@@ -106,14 +107,20 @@ export function Button({
   return (
     <button
       type={type}
-      disabled={disabled || loading}
+      // Mientras carga, el botón no se desactiva del todo: si lo hiciera, quien usa el
+      // teclado perdería el foco al pulsarlo. Se marca como no disponible y no responde.
+      disabled={disabled}
+      aria-disabled={loading || undefined}
       aria-busy={loading || undefined}
+      // preventDefault: si es el botón de un formulario, tampoco lo envía otra vez.
+      onClick={loading ? (evento) => evento.preventDefault() : onClick}
       className={cn(
         'group inline-flex shrink-0 items-center justify-center rounded-button-radius font-button-font-weight transition-colors',
         // Anillo de foco doble: el de color (outline) y, por fuera, un aro blanco (sombra)
         // para que se vea sobre cualquier fondo, también sobre el color de marca.
         'focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-border-width-focus focus-visible:outline-button-border-focus focus-visible:shadow-button-elevation-focus',
         'disabled:pointer-events-none disabled:bg-button-background-neutral-disabled disabled:text-button-text-neutral-disabled',
+        'aria-disabled:pointer-events-none aria-disabled:bg-button-background-neutral-disabled aria-disabled:text-button-text-neutral-disabled',
         VARIANTES[variant],
         TAMANOS[size],
         soloIcono ? CUADRADO[size] : RELLENO[size],

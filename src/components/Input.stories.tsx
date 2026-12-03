@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconMail, IconSearch, IconUser } from '@tabler/icons-react'
 import { Input } from './Input'
+import { within } from 'storybook/test'
+import { empezarDesdeFuera, tabHasta } from '../stories/teclado'
 
 const meta = {
   title: 'Componentes/Input',
@@ -95,4 +97,28 @@ export const Estados: Story = {
       <Input label="Desactivado" defaultValue="No editable" disabled />
     </div>
   ),
+}
+
+/**
+ * Prueba de teclado: Tab recorre los campos en orden y en cada uno se ve el anillo
+ * doble alrededor de la caja. El desactivado se salta.
+ */
+export const Teclado: Story = {
+  render: () => (
+    <div className="space-y-4">
+      <Input label="Nombre" placeholder="Escribe tu nombre" />
+      <Input label="Correo" icon={IconMail} placeholder="nombre@correo.com" />
+      <Input label="Historial" placeholder="No editable" disabled />
+      <Input label="Fecha" error="Escribe la fecha como dd/mm/aaaa" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const lienzo = within(canvasElement)
+    empezarDesdeFuera()
+    for (const nombre of ['Nombre', 'Correo', 'Fecha']) {
+      const campo = lienzo.getByLabelText(nombre)
+      // El anillo se dibuja en la caja que rodea al campo, no en el campo.
+      await tabHasta(campo, { dibujo: campo.parentElement! })
+    }
+  },
 }

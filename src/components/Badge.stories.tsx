@@ -5,6 +5,9 @@ import {
   IconClock,
 } from '@tabler/icons-react'
 import { Badge } from './Badge'
+import { within } from 'storybook/test'
+import { Button } from './Button'
+import { empezarDesdeFuera, tabHasta } from '../stories/teclado'
 
 const meta = {
   title: 'Componentes/Badge',
@@ -65,4 +68,25 @@ export const ConIcono: Story = {
       </Badge>
     </div>
   ),
+}
+
+/**
+ * Prueba de teclado: la etiqueta no es pulsable, así que Tab no se para en ella. Pasa
+ * directamente del botón de antes al de después.
+ */
+export const Teclado: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button variant="secondary">Antes</Button>
+      <Badge variant="success">Al día</Badge>
+      <Badge variant="warning">Caduca pronto</Badge>
+      <Button variant="secondary">Después</Button>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const lienzo = within(canvasElement)
+    empezarDesdeFuera()
+    await tabHasta(lienzo.getByRole('button', { name: 'Antes' }))
+    await tabHasta(lienzo.getByRole('button', { name: 'Después' }))
+  },
 }

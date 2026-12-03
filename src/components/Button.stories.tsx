@@ -11,6 +11,8 @@ import {
   IconTrash,
 } from '@tabler/icons-react'
 import { Button } from './Button'
+import { expect, fn, userEvent, within } from 'storybook/test'
+import { empezarDesdeFuera, tabHasta } from '../stories/teclado'
 
 const meta = {
   title: 'Componentes/Button',
@@ -169,4 +171,45 @@ export const AnchoCompleto: Story = {
       </Button>
     </div>
   ),
+}
+
+/**
+ * Prueba de teclado: Tab recorre los botones en orden y en cada uno se ve el anillo
+ * doble. Enter y Espacio lo pulsan. El desactivado se salta, y el que está cargando se
+ * puede enfocar (así no se pierde el foco al pulsarlo) pero no responde.
+ */
+export const Teclado: Story = {
+  args: { onClick: fn() },
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button onClick={args.onClick}>Guardar</Button>
+      <Button variant="secondary">Cancelar</Button>
+      <Button variant="ghost">Ver más</Button>
+      <Button variant="danger">Borrar</Button>
+      <Button iconLeft={IconPencil} aria-label="Editar" variant="secondary" />
+      <Button disabled>Desactivado</Button>
+      <Button loading onClick={args.onClick}>
+        Guardando
+      </Button>
+    </div>
+  ),
+  play: async ({ args, canvasElement }) => {
+    const lienzo = within(canvasElement)
+    empezarDesdeFuera()
+
+    const guardar = lienzo.getByRole('button', { name: 'Guardar' })
+    await tabHasta(guardar)
+    await userEvent.keyboard('{Enter}')
+    await userEvent.keyboard(' ')
+    await expect(args.onClick).toHaveBeenCalledTimes(2)
+
+    await tabHasta(lienzo.getByRole('button', { name: 'Cancelar' }))
+    await tabHasta(lienzo.getByRole('button', { name: 'Ver más' }))
+    await tabHasta(lienzo.getByRole('button', { name: 'Borrar' }))
+    await tabHasta(lienzo.getByRole('button', { name: 'Editar' }))
+    // El desactivado no recibe el foco: el siguiente Tab va al que está cargando.
+    await tabHasta(lienzo.getByRole('button', { name: 'Guardando' }))
+    await userEvent.keyboard('{Enter}')
+    await expect(args.onClick).toHaveBeenCalledTimes(2)
+  },
 }

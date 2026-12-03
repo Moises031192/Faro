@@ -90,11 +90,17 @@ Y además:
   sobre cualquier fondo: sobre un fondo claro destaca el de color y sobre uno oscuro o
   de color, el blanco.
 - **Solo con el teclado**: al hacer clic con el ratón el anillo no aparece (ADR-001,
-  principio 3).
+  principio 3). La excepción son los campos de texto: el navegador muestra el foco
+  también al hacer clic, porque en ellos se escribe con el teclado.
 
 El anillo doble sale de tokens: el de color es `color.border.focus` con el grosor
-`border-width.focus`, y el blanco es la sombra `elevation.focus`. `Button` e `Input`
-ya lo llevan.
+`border-width.focus`, y el blanco es la sombra `elevation.focus`. Cada componente los
+usa a través de sus propios tokens (`button.elevation.focus`, `input.elevation.focus`,
+`card.elevation.focus`…). Lo llevan `Button`, `Input` y `Card` cuando es pulsable.
+
+Cada componente tiene en Storybook una historia **«Teclado»** que recorre con Tab sus
+partes pulsables y comprueba que el foco llega en orden y que el anillo doble se ve.
+El resultado sale en el panel *Interactions*.
 
 ### Correcto
 
@@ -117,6 +123,8 @@ ya lo llevan.
 
 ### Checklist
 
+- [ ] Si el componente es nuevo o cambia lo pulsable, su historia «Teclado» está al día
+      y pasa en el panel *Interactions* de Storybook.
 - [ ] Recorriendo la historia con Tab se llega a todo lo pulsable, y con Mayúsculas +
       Tab se vuelve atrás.
 - [ ] El orden del recorrido es el de lectura.
