@@ -144,6 +144,12 @@ export function Button({
           )}
 
       {children}
+      {/*
+        La rueda es solo un dibujo y se oculta al lector de pantalla; este texto, que no
+        se ve, le dice que está cargando: «Guardar (cargando)». En un botón de solo icono
+        manda su aria-label, así que ahí el aria-label debe decirlo («Guardando»).
+      */}
+      {loading && children !== undefined && <span className="sr-only">(cargando)</span>}
 
       {!loading && IconRight && (
         <IconRight className={claseIcono} aria-hidden="true" />

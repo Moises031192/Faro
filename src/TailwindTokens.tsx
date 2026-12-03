@@ -121,7 +121,9 @@ export default function TailwindTokens() {
               <div className="flex flex-1 gap-1">
                 {SHADES.map((shade) => (
                   <div key={shade} className="flex-1">
+                    {/* La muestra es solo color: el nombre y el tono ya están en texto. */}
                     <div
+                      aria-hidden="true"
                       className="h-10 rounded border border-black/5"
                       style={{
                         backgroundColor: `var(--color-${color}-${shade})`,
@@ -212,7 +214,8 @@ export default function TailwindTokens() {
               key={name}
               className="flex w-36 flex-col items-center gap-2 rounded-lg border border-gray-200 p-4"
             >
-              <Icon size={28} stroke={1.5} className="text-teal-700" />
+              {/* Decorativo: el nombre del icono va justo debajo, en texto. */}
+              <Icon size={28} stroke={1.5} className="text-teal-700" aria-hidden="true" />
               <span className="text-center text-xs text-gray-600">{name}</span>
             </div>
           ))}

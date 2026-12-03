@@ -207,8 +207,9 @@ export const Teclado: Story = {
     await tabHasta(lienzo.getByRole('button', { name: 'Ver más' }))
     await tabHasta(lienzo.getByRole('button', { name: 'Borrar' }))
     await tabHasta(lienzo.getByRole('button', { name: 'Editar' }))
-    // El desactivado no recibe el foco: el siguiente Tab va al que está cargando.
-    await tabHasta(lienzo.getByRole('button', { name: 'Guardando' }))
+    // El desactivado no recibe el foco: el siguiente Tab va al que está cargando, que
+    // avisa al lector de pantalla de que está cargando.
+    await tabHasta(lienzo.getByRole('button', { name: 'Guardando (cargando)' }))
     await userEvent.keyboard('{Enter}')
     await expect(args.onClick).toHaveBeenCalledTimes(2)
   },

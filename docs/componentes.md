@@ -12,9 +12,17 @@ sin clases de la paleta ni de las escalas de Tailwind ni números sueltos. Las c
 solo colocan las piezas (flex, items-center, w-full, min-w-0…) no cuentan, porque no
 pintan nada.
 
-| Componente | Storybook | Solo tokens |
-| --- | --- | --- |
-| Badge | ✅ | ✅ |
-| Button | ✅ | ✅ |
-| Card | ✅ | ✅ |
-| Input | ✅ | ✅ |
+Accesibilidad: el componente cumple las cuatro reglas comprobadas de
+docs/accesibilidad.md: contraste (npm run contrast), navegación por teclado (su historia
+«Teclado»), nombre accesible (TypeScript no deja crearlo sin nombre) y lectura con lector
+de pantalla (encabezados en orden e iconos decorativos ocultos). Además, el panel de
+accesibilidad de Storybook no marca fallos en ninguna de sus historias. El texto
+desactivado no llega a 4,5:1 sobre los fondos grises, pero la norma no pide contraste a lo
+desactivado.
+
+| Componente | Storybook | Solo tokens | Accesibilidad |
+| --- | --- | --- | --- |
+| Badge | ✅ | ✅ | ✅ |
+| Button | ✅ | ✅ | ✅ |
+| Card | ✅ | ✅ | ✅ |
+| Input | ✅ | ✅ | ✅ |
