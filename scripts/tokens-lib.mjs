@@ -99,7 +99,7 @@ export function entradasDeTema(token) {
   const foco = ruta.endsWith('.focus')
 
   if (tipo === 'color') {
-    const utilidad = { background: 'bg', text: 'text', icon: 'text', border: foco ? 'outline' : 'border' }[p]
+    const utilidad = { background: 'bg', backdrop: 'bg', text: 'text', icon: 'text', border: foco ? 'outline' : 'border' }[p]
     return [{ variable: `--color-${n}`, valor, clase: `${utilidad}-${n}` }]
   }
   if (tipo === 'shadow') return [{ variable: `--shadow-${n}`, valor, clase: `shadow-${n}` }]

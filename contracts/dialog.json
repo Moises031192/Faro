@@ -1,0 +1,225 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Dialog",
+  "file": "src/components/Dialog.tsx",
+  "import": "import { Dialog } from '../components'",
+  "purpose": "Ventana que se abre encima de la pantalla y pide atención antes de seguir: confirmar una acción, rellenar un dato corto o leer algo importante. Usa el elemento <dialog> nativo, que atrapa el foco y se cierra con Esc.",
+  "neverUseFor": [
+    "Avisar de que algo ha ido bien o mal sin bloquear la pantalla: usa Toast.",
+    "Mostrar información que se puede leer en la propia pantalla: usa Card.",
+    "Formularios largos o con varios pasos: llévalos a una pantalla propia.",
+    "Abrir un diálogo encima de otro diálogo."
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": null,
+      "required": true,
+      "description": "Si el diálogo está abierto. Lo controla la pantalla: al cambiar a true se abre como modal y al cambiar a false se cierra.",
+      "inherited": false
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "default": null,
+      "required": true,
+      "description": "Se llama cuando la persona pide cerrarlo: con Esc, con el botón de cerrar o pulsando fuera del panel. La pantalla tiene que poner open a false.",
+      "inherited": false
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "Título visible del diálogo, en un <h2>. Es su nombre accesible. Sustituye al atributo title de HTML.",
+      "inherited": false
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Frase corta bajo el título. El lector de pantalla la lee al abrir el diálogo.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Ancho máximo del panel: sm para una confirmación, md para un formulario corto, lg para un texto más largo.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Cuerpo del diálogo, entre el título y el pie.",
+      "inherited": false
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Pie con las acciones, alineadas a la derecha: normalmente uno o dos Button.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases extra para el panel. En una pantalla, solo clases de colocación (ADR-001, principio 2, regla 5).",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "open",
+        "description": "Al abrirse aparece el velo que apaga la página y el foco pasa al primer elemento pulsable del diálogo (el botón de cerrar, o el que lleve autoFocus). El resto de la página no se puede pulsar ni alcanzar con Tab."
+      },
+      {
+        "name": "closed",
+        "description": "Al cerrarse, el foco vuelve al elemento que lo abrió."
+      }
+    ],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "dialog",
+      "element": "dialog",
+      "optional": false,
+      "description": "El <dialog> nativo, abierto con showModal(). Ocupa toda la pantalla, es transparente y centra el panel; su ::backdrop es el velo."
+    },
+    {
+      "part": "panel",
+      "element": "div",
+      "optional": false,
+      "description": "La caja blanca con sombra y esquinas redondas. Si el contenido no cabe, se desplaza por dentro."
+    },
+    {
+      "part": "title",
+      "element": "h2",
+      "optional": false,
+      "description": "Título del diálogo, que lo nombra con aria-labelledby."
+    },
+    {
+      "part": "description",
+      "element": "p",
+      "optional": true,
+      "description": "Frase bajo el título, unida con aria-describedby."
+    },
+    {
+      "part": "close-button",
+      "element": "Button",
+      "optional": false,
+      "description": "Botón ghost solo con IconX, con aria-label «Cerrar». Llama a onClose."
+    },
+    {
+      "part": "body",
+      "element": "div",
+      "optional": true,
+      "description": "El cuerpo (children)."
+    },
+    {
+      "part": "footer",
+      "element": "div",
+      "optional": true,
+      "description": "El pie con las acciones (footer), alineadas a la derecha."
+    }
+  ],
+  "tokens": [
+    "component.dialog.background.neutral.default",
+    "component.dialog.backdrop.neutral.default",
+    "component.dialog.text.neutral.default",
+    "component.dialog.text.neutral.subtle",
+    "component.dialog.padding.default",
+    "component.dialog.padding.viewport",
+    "component.dialog.gap.default",
+    "component.dialog.gap.header",
+    "component.dialog.gap.description",
+    "component.dialog.gap.footer",
+    "component.dialog.radius.default",
+    "component.dialog.content-width.sm",
+    "component.dialog.content-width.md",
+    "component.dialog.content-width.lg",
+    "component.dialog.font-size.title",
+    "component.dialog.font-size.description",
+    "component.dialog.font-size.body",
+    "component.dialog.line-height.title",
+    "component.dialog.line-height.description",
+    "component.dialog.line-height.body",
+    "component.dialog.font-weight.title",
+    "component.dialog.font-weight.description",
+    "component.dialog.font-weight.body",
+    "component.dialog.elevation.default"
+  ],
+  "a11y": {
+    "role": "dialog",
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Recorre los elementos pulsables del diálogo. El resto de la página está inerte: el foco nunca llega a ella mientras el diálogo está abierto (tras el último elemento pasa a la barra del navegador y vuelve al primero)."
+      },
+      {
+        "key": "Shift+Tab",
+        "action": "Recorre los elementos pulsables del diálogo hacia atrás."
+      },
+      {
+        "key": "Escape",
+        "action": "Cierra el diálogo (llama a onClose) y devuelve el foco al elemento que lo abrió."
+      }
+    ],
+    "notes": [
+      "Usa el elemento <dialog> nativo con showModal(): el navegador marca el resto de la página como inerte, atrapa el foco dentro y cierra con Esc sin código propio.",
+      "Nombre accesible (regla 3): title es obligatorio y nombra al diálogo con aria-labelledby; description lo describe con aria-describedby.",
+      "Lectura con lector de pantalla (regla 4): el título es un <h2> y el icono del botón de cerrar está oculto (aria-hidden); el botón se lee como «Cerrar, botón».",
+      "Teclado (regla 2): la historia «Teclado» de Storybook lo abre con Enter, comprueba que el foco entra, que Tab recorre sus botones con el anillo doble y que al cerrarlo el foco vuelve al botón que lo abrió. Esc lo cierra el propio navegador; el teclado simulado de la prueba no puede pulsarlo, así que se comprueba a mano.",
+      "Contraste (regla 1): título, cuerpo y descripción usan tokens de texto sobre el fondo neutral, que pasan. El velo es transparente y no lleva texto encima, así que no entra en docs/contraste.md.",
+      "Calma (principio 5 del ADR-001): solo se abre por una acción de la persona, nunca solo al entrar en una pantalla."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Colocar el contenido del cuerpo con clases de colocación.",
+      "Elegir el tamaño, el título, la descripción, el cuerpo y las acciones del pie.",
+      "Elegir qué elemento recibe el foco al abrir, con autoFocus."
+    ],
+    "mustEscalateToDS": [
+      "Un tamaño nuevo, un diálogo sin botón de cerrar o que no se cierre con Esc.",
+      "Cualquier cambio de color, velo, relleno, radio, letra o sombra: se cambia en sus tokens de component.dialog.",
+      "Props nuevas o cambios de nombre: siguen docs/prop-map.md (ADR-005)."
+    ]
+  },
+  "composedOf": [
+    "Button"
+  ],
+  "guidelines": {
+    "do": [
+      "Escribe el título como una pregunta o una acción: «¿Borrar esta nota?», «Cambiar la cita».",
+      "En una acción que no se puede deshacer, pon autoFocus en el botón de cancelar y usa variant=\"error\" en el de confirmar."
+    ],
+    "dont": [
+      "No pongas en el pie más de dos acciones.",
+      "No lo abras sin que la persona lo pida."
+    ],
+    "combinations": [
+      {
+        "with": "Button",
+        "guidance": "El pie lleva un Button secondary o ghost para cancelar y, a su derecha, el principal (primary, o error si borra algo)."
+      },
+      {
+        "with": "Textarea",
+        "guidance": "Para un dato corto, como una nota, el cuerpo puede llevar un Textarea; el botón de guardar va en el pie."
+      }
+    ]
+  }
+}

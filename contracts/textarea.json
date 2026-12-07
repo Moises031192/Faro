@@ -1,0 +1,282 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Textarea",
+  "file": "src/components/Textarea.tsx",
+  "import": "import { Textarea } from '../components'",
+  "purpose": "Campo para escribir un texto de varias líneas, con su etiqueta, su ayuda y su mensaje de error: una nota de la consulta, cómo te encuentras hoy, un mensaje al médico.",
+  "neverUseFor": [
+    "Un dato corto de una línea (un nombre, un teléfono, una fecha): usa Input.",
+    "Mostrar un texto que no se puede cambiar: escríbelo como texto normal, no en un campo desactivado.",
+    "Elegir entre opciones cerradas: Faro DS todavía no tiene Select ni RadioGroup."
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Etiqueta visible encima del campo y su nombre accesible. Obligatoria salvo que haya aria-label o aria-labelledby.",
+      "inherited": false
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto de ayuda bajo el campo. Se oculta si hay errorMessage.",
+      "inherited": false
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "El valor no es válido: pinta el borde de error y pone aria-invalid. Se activa solo si hay errorMessage.",
+      "inherited": false
+    },
+    {
+      "name": "errorMessage",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto que explica el error, bajo el campo. Sustituye a hint y activa invalid.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Rellenos, letra y esquinas del campo.",
+      "inherited": false
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "default": 4,
+      "required": false,
+      "description": "Cuántas líneas se ven sin desplazarse. La persona puede estirar el campo hacia abajo.",
+      "inherited": true
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Nombre del campo cuando no hay etiqueta visible. No se puede usar junto a label.",
+      "inherited": true
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Id de un texto en pantalla que nombra al campo. No se puede usar junto a label.",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Identificador del campo. Si falta, se crea uno automático para unir la etiqueta y el mensaje.",
+      "inherited": true
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Ejemplo dentro del campo. Nunca sustituye a label: desaparece al escribir.",
+      "inherited": true
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto del campo, controlado por la pantalla.",
+      "inherited": true
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto inicial del campo, si no lo controla la pantalla.",
+      "inherited": true
+    },
+    {
+      "name": "onChange",
+      "type": "ChangeEventHandler<HTMLTextAreaElement>",
+      "default": null,
+      "required": false,
+      "description": "Qué pasa cada vez que cambia el texto.",
+      "inherited": true
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "default": null,
+      "required": false,
+      "description": "Número máximo de letras que acepta el campo.",
+      "inherited": true
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "El campo es obligatorio para enviar el formulario.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Desactiva el campo: se pinta en gris y el tabulador se lo salta.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases extra para el <textarea>. En una pantalla, solo clases de colocación (ADR-001, principio 2, regla 5).",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "focus-visible",
+        "description": "Mientras se escribe aparece el anillo de foco doble alrededor del campo: el de color por dentro y un aro blanco por fuera. En un campo de texto aparece también al hacer clic, porque se escribe con el teclado."
+      }
+    ],
+    "authored": [
+      {
+        "name": "error",
+        "prop": "invalid o errorMessage",
+        "description": "Borde de error y, con errorMessage, el mensaje de error bajo el campo en lugar de la ayuda. El lector de pantalla oye «no válido» y el mensaje."
+      },
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "Fondo y texto en gris de desactivado, cursor de no permitido y fuera del orden del tabulador."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "div",
+      "optional": false,
+      "description": "Agrupa la etiqueta, el campo y el mensaje."
+    },
+    {
+      "part": "label",
+      "element": "label",
+      "optional": true,
+      "description": "Etiqueta visible, unida al campo con htmlFor. Falta si el nombre va en aria-label o aria-labelledby."
+    },
+    {
+      "part": "field",
+      "element": "textarea",
+      "optional": false,
+      "description": "El campo: borde, fondo, anillo de foco y el texto escrito. Se estira solo hacia abajo."
+    },
+    {
+      "part": "message",
+      "element": "p",
+      "optional": true,
+      "description": "Ayuda (hint) o error (errorMessage) bajo el campo, unido con aria-describedby."
+    }
+  ],
+  "tokens": [
+    "component.textarea.background.neutral.default",
+    "component.textarea.background.neutral.disabled",
+    "component.textarea.text.neutral.default",
+    "component.textarea.text.neutral.subtle",
+    "component.textarea.text.neutral.disabled",
+    "component.textarea.text.error.default",
+    "component.textarea.border.neutral.strong",
+    "component.textarea.border.error.default",
+    "component.textarea.border.focus",
+    "component.textarea.border-width.default",
+    "component.textarea.border-width.focus",
+    "component.textarea.padding-x.default",
+    "component.textarea.padding-y.sm",
+    "component.textarea.padding-y.md",
+    "component.textarea.padding-y.lg",
+    "component.textarea.gap.label",
+    "component.textarea.gap.message",
+    "component.textarea.radius.sm",
+    "component.textarea.radius.md",
+    "component.textarea.radius.lg",
+    "component.textarea.font-size.sm",
+    "component.textarea.font-size.md",
+    "component.textarea.font-size.lg",
+    "component.textarea.font-size.label",
+    "component.textarea.font-size.message",
+    "component.textarea.line-height.sm",
+    "component.textarea.line-height.md",
+    "component.textarea.line-height.lg",
+    "component.textarea.line-height.label",
+    "component.textarea.line-height.message",
+    "component.textarea.font-weight.default",
+    "component.textarea.font-weight.label",
+    "component.textarea.font-weight.message",
+    "component.textarea.elevation.focus"
+  ],
+  "a11y": {
+    "role": "textbox",
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Lleva el foco al campo y muestra el anillo doble. Se salta los desactivados."
+      },
+      {
+        "key": "Shift+Tab",
+        "action": "Lleva el foco al elemento pulsable anterior."
+      },
+      {
+        "key": "Enter",
+        "action": "Escribe un salto de línea; no envía el formulario."
+      }
+    ],
+    "notes": [
+      "Nombre accesible (regla 3): sale de label. Sin etiqueta visible hace falta aria-label o aria-labelledby; TypeScript no deja crearlo sin ninguno, ni poner aria-label si ya hay label.",
+      "Lectura con lector de pantalla (regla 4): la ayuda o el error se leen tras el nombre gracias a aria-describedby, y el error añade aria-invalid.",
+      "Teclado (regla 2): es un <textarea> nativo. La historia «Teclado» de Storybook pasa.",
+      "Contraste (regla 1, docs/contraste.md): usa los mismos tokens semantic que Input, que pasan. El texto desactivado no llega a 4,5:1, pero la norma no pide contraste a lo desactivado.",
+      "No depender solo del color (regla 6): el error siempre se explica con errorMessage, no solo con el borde rojo."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Colocarlo con clases de colocación (márgenes, ancho, posición), según ADR-001, principio 2, regla 5.",
+      "Elegir el tamaño, el número de líneas (rows) y los textos de etiqueta, ayuda y error."
+    ],
+    "mustEscalateToDS": [
+      "Un tamaño o un estado nuevos.",
+      "Cualquier cambio de color, relleno, radio o letra: se cambia en sus tokens de component.textarea.",
+      "Un contador de letras, un campo que crece solo u otras props nuevas: siguen docs/prop-map.md (ADR-005)."
+    ]
+  },
+  "guidelines": {
+    "combinations": [
+      {
+        "with": "Input",
+        "guidance": "En un mismo formulario, usa el mismo size en Textarea e Input para que las etiquetas y los bordes se alineen."
+      },
+      {
+        "with": "Button",
+        "guidance": "El botón que envía el texto va debajo del campo, con type=\"submit\" dentro del <form>."
+      }
+    ]
+  }
+}

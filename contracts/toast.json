@@ -1,0 +1,222 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Toast",
+  "file": "src/components/Toast.tsx",
+  "import": "import { Toast } from '../components'",
+  "purpose": "Aviso breve que confirma lo que acaba de pasar sin interrumpir: «Nota guardada», «Cita cancelada». El lector de pantalla lo anuncia, y puede cerrarse solo pasado un tiempo.",
+  "neverUseFor": [
+    "Pedir una decisión antes de seguir: usa Dialog.",
+    "Un error de un campo de formulario: usa errorMessage en Input o Textarea, junto al campo.",
+    "Información que la persona tiene que poder consultar después (un resultado, una cita): ponla en la pantalla, por ejemplo en una Card.",
+    "Mostrar un estado o una categoría fija: usa Badge."
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": null,
+      "required": true,
+      "description": "Si el aviso se ve. Toast se queda montado aunque esté cerrado, para que el lector de pantalla anuncie el aviso al abrirse.",
+      "inherited": false
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "default": null,
+      "required": false,
+      "description": "Se llama al pulsar el botón de cerrar, con Esc dentro del aviso o al acabar duration. Si falta, no hay botón de cerrar ni cierre automático.",
+      "inherited": false
+    },
+    {
+      "name": "variant",
+      "type": "'neutral' | 'info' | 'success' | 'warning' | 'error'",
+      "default": "neutral",
+      "required": false,
+      "description": "Qué comunica el aviso: cambia el icono y su color. error se anuncia de inmediato (role alert); las demás, al terminar lo que se esté leyendo (role status).",
+      "inherited": false
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "Título visible del aviso, en una frase corta. Sustituye al atributo title de HTML.",
+      "inherited": false
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Frase de detalle bajo el título.",
+      "inherited": false
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Una acción bajo el texto, normalmente un Button ghost o secondary sm: «Deshacer», «Ver cita». Con acción, el aviso no se cierra solo.",
+      "inherited": false
+    },
+    {
+      "name": "duration",
+      "type": "number | null",
+      "default": "5000",
+      "required": false,
+      "description": "Milisegundos hasta que se cierra solo (llama a onClose). null: no se cierra solo. Por defecto 5000, salvo con action o con variant=\"error\", que no se cierran solos. Se pausa con el ratón encima o con el foco dentro.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases extra para el aviso. En una pantalla, solo clases de colocación, como fijarlo abajo (ADR-001, principio 2, regla 5).",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "paused",
+        "description": "Con el ratón encima o el foco dentro del aviso, la cuenta atrás de duration se detiene y vuelve a empezar al salir."
+      }
+    ],
+    "authored": [
+      {
+        "name": "open",
+        "prop": "open",
+        "description": "El aviso se ve y el lector de pantalla lo anuncia. Cerrado, solo queda la zona vacía que lo anuncia."
+      },
+      {
+        "name": "error",
+        "prop": "variant=\"error\"",
+        "description": "Icono de error y anuncio inmediato (role alert). No se cierra solo."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "live-region",
+      "element": "div",
+      "optional": false,
+      "description": "Zona que anuncia el aviso al lector de pantalla (role status o alert). Está siempre en la página, aunque el aviso esté cerrado."
+    },
+    {
+      "part": "container",
+      "element": "div",
+      "optional": true,
+      "description": "La caja del aviso: fondo, borde, sombra y esquinas redondas. Solo con open."
+    },
+    {
+      "part": "icon",
+      "element": "svg (Tabler)",
+      "optional": false,
+      "description": "Icono de la variante: IconBell, IconInfoCircle, IconCircleCheck, IconAlertTriangle o IconAlertCircle. Oculto al lector de pantalla."
+    },
+    {
+      "part": "title",
+      "element": "p",
+      "optional": false,
+      "description": "Título del aviso."
+    },
+    {
+      "part": "description",
+      "element": "p",
+      "optional": true,
+      "description": "Detalle bajo el título."
+    },
+    {
+      "part": "action",
+      "element": "ReactNode (normalmente Button)",
+      "optional": true,
+      "description": "Acción bajo el texto."
+    },
+    {
+      "part": "close-button",
+      "element": "Button",
+      "optional": true,
+      "description": "Botón ghost solo con IconX y aria-label «Cerrar aviso». Solo si hay onClose."
+    }
+  ],
+  "tokens": [
+    "component.toast.background.neutral.default",
+    "component.toast.text.neutral.default",
+    "component.toast.text.neutral.subtle",
+    "component.toast.icon.neutral.subtle",
+    "component.toast.icon.info.default",
+    "component.toast.icon.success.default",
+    "component.toast.icon.warning.default",
+    "component.toast.icon.error.default",
+    "component.toast.border.neutral.default",
+    "component.toast.border-width.default",
+    "component.toast.padding.default",
+    "component.toast.gap.default",
+    "component.toast.gap.description",
+    "component.toast.gap.action",
+    "component.toast.radius.default",
+    "component.toast.content-width.default",
+    "component.toast.font-size.title",
+    "component.toast.font-size.description",
+    "component.toast.line-height.title",
+    "component.toast.line-height.description",
+    "component.toast.font-weight.title",
+    "component.toast.font-weight.description",
+    "component.toast.icon-size.default",
+    "component.toast.icon-stroke.default",
+    "component.toast.elevation.default"
+  ],
+  "a11y": {
+    "role": "status",
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Lleva el foco a la acción y al botón de cerrar del aviso, en ese orden. El aviso no roba el foco al aparecer."
+      },
+      {
+        "key": "Escape",
+        "action": "Con el foco dentro del aviso, lo cierra (llama a onClose)."
+      }
+    ],
+    "notes": [
+      "Lectura con lector de pantalla (regla 4): la zona que anuncia (role status, o alert en error) está siempre en la página, así que el aviso se anuncia al abrirse. El icono es decorativo y lleva aria-hidden.",
+      "Tiempo suficiente (WCAG 2.2.1): la cuenta atrás se pausa con el ratón encima o con el foco dentro, y un aviso con acción o de error no se cierra solo.",
+      "Teclado (regla 2): no se lleva el foco al aparecer, para no interrumpir. Su acción y su botón de cerrar se alcanzan con Tab; la historia «Teclado» de Storybook lo comprueba.",
+      "Contraste (regla 1): título y descripción usan tokens de texto sobre el fondo neutral, y los iconos de cada role pasan 3:1 sobre él (docs/contraste.md).",
+      "No depender solo del color (regla 6): el título dice qué ha pasado; el icono y su color solo lo refuerzan.",
+      "Calma (principio 5 del ADR-001): error solo para un problema que hay que atender; para confirmar una acción, success o neutral."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Colocarlo con clases de colocación, por ejemplo fijo en una esquina de la pantalla.",
+      "Elegir variante, textos, acción y duration."
+    ],
+    "mustEscalateToDS": [
+      "Una pila de varios avisos o un sistema para lanzarlos desde cualquier pantalla.",
+      "Una variante nueva o un icono distinto por variante.",
+      "Cualquier cambio de color, relleno, radio, letra o sombra: se cambia en sus tokens de component.toast.",
+      "Props nuevas o cambios de nombre: siguen docs/prop-map.md (ADR-005)."
+    ]
+  },
+  "composedOf": [
+    "Button"
+  ],
+  "content": {
+    "rules": [
+      "El título dice qué ha pasado, en pasado y en pocas palabras.",
+      "Sin signos de exclamación ni alarmas: el tono es tranquilo (principio 5 del ADR-001)."
+    ],
+    "examples": [
+      {
+        "do": "Nota guardada",
+        "dont": "¡Éxito! La operación se ha completado correctamente",
+        "why": "Dice qué ha pasado con menos palabras y sin alarma."
+      }
+    ]
+  }
+}
