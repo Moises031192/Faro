@@ -51,7 +51,7 @@ export const Completa: Story = {
       action={<Badge variant="success">Al día</Badge>}
       footer={
         <div className="flex items-center justify-between">
-          <span className="text-xs text-gray-500">
+          <span className="text-caption text-text-neutral-subtle">
             Próxima toma: mañana, 8:00
           </span>
           <Button size="sm" variant="ghost">
@@ -60,7 +60,7 @@ export const Completa: Story = {
         </div>
       }
     >
-      <p className="text-sm text-gray-600">
+      <p className="text-body text-text-neutral-subtle">
         Recetado por Dra. Lucía Marín el 4 de marzo. Quedan 12 comprimidos.
       </p>
     </Card>
@@ -71,7 +71,7 @@ export const SoloContenido: Story = {
   name: 'Solo contenido',
   render: () => (
     <Card>
-      <p className="text-sm text-gray-600">
+      <p className="text-body text-text-neutral-subtle">
         Una tarjeta sin cabecera ni pie: solo lo que le pases dentro.
       </p>
     </Card>
@@ -87,7 +87,7 @@ export const SinPie: Story = {
       description="Realizado el 2 de noviembre"
       action={<Badge variant="warning">2 valores a revisar</Badge>}
     >
-      <p className="text-sm text-gray-600">
+      <p className="text-body text-text-neutral-subtle">
         Colesterol y vitamina D fuera del rango de referencia.
       </p>
     </Card>
@@ -107,7 +107,7 @@ export const ConPie: Story = {
         </Button>
       }
     >
-      <p className="text-sm text-gray-600">
+      <p className="text-body text-text-neutral-subtle">
         Todos los valores dentro del rango de referencia.
       </p>
     </Card>
@@ -127,7 +127,7 @@ export const Pulsable: Story = {
       interactive
       onClick={fn()}
     >
-      <p className="text-sm text-gray-600">
+      <p className="text-body text-text-neutral-subtle">
         Clínica Sanz · Calle Mayor 14. Pasa el ratón por encima o llega con Tab.
       </p>
     </Card>
@@ -142,7 +142,7 @@ export const Pulsable: Story = {
 export const Teclado: Story = {
   args: { onClick: fn() },
   render: (args) => (
-    <div className="space-y-4">
+    <div className="space-y-space-lg">
       <Card
         iconStart={IconCalendarEvent}
         title="Revisión dental"
@@ -160,7 +160,7 @@ export const Teclado: Story = {
           </Button>
         }
       >
-        <p className="text-sm text-gray-600">Clínica Sanz · Calle Mayor 14.</p>
+        <p className="text-body text-text-neutral-subtle">Clínica Sanz · Calle Mayor 14.</p>
       </Card>
       <Card
         iconStart={IconFlask}

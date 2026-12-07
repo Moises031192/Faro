@@ -29,7 +29,7 @@ export const Playground: Story = {}
 
 export const Variantes: Story = {
   render: () => (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-space-md">
       <Badge variant="neutral">Sin empezar</Badge>
       <Badge variant="info">Programado</Badge>
       <Badge variant="success">Al día</Badge>
@@ -42,7 +42,7 @@ export const Variantes: Story = {
 export const Tamanos: Story = {
   name: 'Tamaños',
   render: () => (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-space-md">
       <Badge size="sm" variant="success">
         Pequeña
       </Badge>
@@ -56,7 +56,7 @@ export const Tamanos: Story = {
 export const ConIcono: Story = {
   name: 'Con icono',
   render: () => (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-space-md">
       <Badge variant="success" iconStart={IconCheck}>
         Al día
       </Badge>
@@ -76,7 +76,7 @@ export const ConIcono: Story = {
  */
 export const Teclado: Story = {
   render: () => (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-space-md">
       <Button variant="secondary">Antes</Button>
       <Badge variant="success">Al día</Badge>
       <Badge variant="warning">Caduca pronto</Badge>

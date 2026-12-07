@@ -35,7 +35,7 @@ export const Playground: Story = {}
 export const Tamanos: Story = {
   name: 'Tamaños',
   render: () => (
-    <div className="space-y-4">
+    <div className="space-y-space-lg">
       <Input size="sm" label="Pequeño" placeholder="1 comprimido" />
       <Input size="md" label="Mediano" placeholder="1 comprimido" />
       <Input size="lg" label="Grande" placeholder="1 comprimido" />
@@ -57,7 +57,7 @@ export const SinEtiquetaVisible: Story = {
 export const ConIcono: Story = {
   name: 'Con icono',
   render: () => (
-    <div className="space-y-4">
+    <div className="space-y-space-lg">
       <Input label="Nombre" iconStart={IconUser} placeholder="Tu nombre" />
       <Input
         label="Correo"
@@ -103,7 +103,7 @@ export const Desactivado: Story = {
 
 export const Estados: Story = {
   render: () => (
-    <div className="space-y-4">
+    <div className="space-y-space-lg">
       <Input label="Normal" placeholder="Escribe aquí" />
       <Input label="Con ayuda" hint="Un texto que orienta." placeholder="Escribe aquí" />
       <Input label="Con error" defaultValue="123" errorMessage="Revisa este dato." />
@@ -118,7 +118,7 @@ export const Estados: Story = {
  */
 export const Teclado: Story = {
   render: () => (
-    <div className="space-y-4">
+    <div className="space-y-space-lg">
       <Input label="Nombre" placeholder="Escribe tu nombre" />
       <Input label="Correo" iconStart={IconMail} placeholder="nombre@correo.com" />
       <Input label="Historial" placeholder="No editable" disabled />
