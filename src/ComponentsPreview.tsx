@@ -55,61 +55,61 @@ export function ComponentsPreview() {
 
       <Bloque
         titulo="Button"
-        descripcion="Cuatro variantes, tres tamaños y un icono opcional a izquierda o derecha."
+        descripcion="Cuatro variantes, tres tamaños y un icono opcional delante o detrás del texto."
       >
         <div className="space-y-5">
           <Fila etiqueta="variantes">
             <Button>Guardar</Button>
             <Button variant="secondary">Cancelar</Button>
             <Button variant="ghost">Ver más</Button>
-            <Button variant="danger" iconLeft={IconTrash}>
+            <Button variant="error" iconStart={IconTrash}>
               Eliminar
             </Button>
           </Fila>
           <Fila etiqueta="tamaños">
-            <Button size="sm" iconLeft={IconPlus}>
+            <Button size="sm" iconStart={IconPlus}>
               Pequeño
             </Button>
-            <Button size="md" iconLeft={IconPlus}>
+            <Button size="md" iconStart={IconPlus}>
               Mediano
             </Button>
-            <Button size="lg" iconLeft={IconPlus}>
+            <Button size="lg" iconStart={IconPlus}>
               Grande
             </Button>
           </Fila>
           <Fila etiqueta="iconos">
-            <Button iconLeft={IconDownload}>A la izquierda</Button>
-            <Button variant="secondary" iconRight={IconChevronRight}>
-              A la derecha
+            <Button iconStart={IconDownload}>Delante</Button>
+            <Button variant="secondary" iconEnd={IconChevronRight}>
+              Detrás
             </Button>
             <Button
               variant="secondary"
-              iconLeft={IconCalendarEvent}
-              iconRight={IconChevronDown}
+              iconStart={IconCalendarEvent}
+              iconEnd={IconChevronDown}
             >
               Los dos lados
             </Button>
           </Fila>
           <Fila etiqueta="solo icono">
-            <Button iconLeft={IconPlus} aria-label="Añadir medicación" />
+            <Button iconStart={IconPlus} aria-label="Añadir medicación" />
             <Button
               variant="secondary"
-              iconLeft={IconPencil}
+              iconStart={IconPencil}
               aria-label="Editar"
             />
             <Button
               variant="ghost"
-              iconLeft={IconDotsVertical}
+              iconStart={IconDotsVertical}
               aria-label="Más opciones"
             />
             <Button
-              variant="danger"
-              iconLeft={IconTrash}
+              variant="error"
+              iconStart={IconTrash}
               aria-label="Eliminar"
             />
           </Fila>
           <Fila etiqueta="estados">
-            <Button loading>Guardando</Button>
+            <Button isLoading>Guardando</Button>
             <Button disabled>Desactivado</Button>
             <Button variant="secondary" disabled>
               Desactivado
@@ -127,20 +127,20 @@ export function ComponentsPreview() {
           <Input
             label="Correo"
             type="email"
-            icon={IconMail}
+            iconStart={IconMail}
             placeholder="tu@correo.com"
             hint="Lo usamos para avisarte de tus citas."
           />
           <Input
             label="Buscar medicación"
-            icon={IconSearch}
+            iconStart={IconSearch}
             placeholder="Ibuprofeno..."
             size="lg"
           />
           <Input
             label="Teléfono"
             defaultValue="123"
-            error="El teléfono debe tener 9 cifras."
+            errorMessage="El teléfono debe tener 9 cifras."
           />
           <Input label="Historial" defaultValue="No editable" disabled />
           <Input label="Dosis" size="sm" placeholder="1 comprimido" />
@@ -155,13 +155,13 @@ export function ComponentsPreview() {
           <Fila etiqueta="variantes">
             <Badge>Sin empezar</Badge>
             <Badge variant="info">Programado</Badge>
-            <Badge variant="success" icon={IconCheck}>
+            <Badge variant="success" iconStart={IconCheck}>
               Al día
             </Badge>
-            <Badge variant="warning" icon={IconAlertTriangle}>
+            <Badge variant="warning" iconStart={IconAlertTriangle}>
               Caduca pronto
             </Badge>
-            <Badge variant="danger">Fuera de rango</Badge>
+            <Badge variant="error">Fuera de rango</Badge>
           </Fila>
           <Fila etiqueta="tamaños">
             <Badge size="sm" variant="success">
@@ -180,7 +180,7 @@ export function ComponentsPreview() {
       >
         <div className="grid gap-5 md:grid-cols-2">
           <Card
-            icon={IconPill}
+            iconStart={IconPill}
             title="Omeprazol 20 mg"
             description="1 comprimido en ayunas"
             action={<Badge variant="success">Al día</Badge>}
@@ -201,12 +201,12 @@ export function ComponentsPreview() {
           </Card>
 
           <Card
-            icon={IconFlask}
+            iconStart={IconFlask}
             title="Análisis de sangre"
             description="Realizado el 2 de noviembre"
             action={<Badge variant="warning">2 valores a revisar</Badge>}
             footer={
-              <Button size="sm" variant="secondary" iconLeft={IconDownload}>
+              <Button size="sm" variant="secondary" iconStart={IconDownload}>
                 Descargar PDF
               </Button>
             }
@@ -218,7 +218,7 @@ export function ComponentsPreview() {
           </Card>
 
           <Card
-            icon={IconCalendarEvent}
+            iconStart={IconCalendarEvent}
             title="Revisión dental"
             description="Jueves 12, a las 17:30"
             interactive

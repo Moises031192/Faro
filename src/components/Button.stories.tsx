@@ -20,8 +20,8 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     // Los iconos son componentes, no valores que se puedan elegir en un menú.
-    iconLeft: { control: false },
-    iconRight: { control: false },
+    iconStart: { control: false },
+    iconEnd: { control: false },
   },
   args: {
     children: 'Guardar',
@@ -40,7 +40,7 @@ export const Variantes: Story = {
       <Button variant="primary">Guardar</Button>
       <Button variant="secondary">Cancelar</Button>
       <Button variant="ghost">Ver más</Button>
-      <Button variant="danger" iconLeft={IconTrash}>
+      <Button variant="error" iconStart={IconTrash}>
         Eliminar
       </Button>
     </div>
@@ -51,37 +51,37 @@ export const Tamanos: Story = {
   name: 'Tamaños',
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button size="sm" iconLeft={IconPlus}>
+      <Button size="sm" iconStart={IconPlus}>
         Pequeño
       </Button>
-      <Button size="md" iconLeft={IconPlus}>
+      <Button size="md" iconStart={IconPlus}>
         Mediano
       </Button>
-      <Button size="lg" iconLeft={IconPlus}>
+      <Button size="lg" iconStart={IconPlus}>
         Grande
       </Button>
     </div>
   ),
 }
 
-export const IconoIzquierda: Story = {
-  name: 'Icono a la izquierda',
+export const IconoDelante: Story = {
+  name: 'Icono delante (iconStart)',
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button iconLeft={IconDownload}>Descargar PDF</Button>
-      <Button variant="secondary" iconLeft={IconPlus}>
+      <Button iconStart={IconDownload}>Descargar PDF</Button>
+      <Button variant="secondary" iconStart={IconPlus}>
         Añadir cita
       </Button>
     </div>
   ),
 }
 
-export const IconoDerecha: Story = {
-  name: 'Icono a la derecha',
+export const IconoDetras: Story = {
+  name: 'Icono detrás (iconEnd)',
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button iconRight={IconChevronRight}>Siguiente</Button>
-      <Button variant="secondary" iconRight={IconChevronDown}>
+      <Button iconEnd={IconChevronRight}>Siguiente</Button>
+      <Button variant="secondary" iconEnd={IconChevronDown}>
         Ver opciones
       </Button>
     </div>
@@ -89,28 +89,28 @@ export const IconoDerecha: Story = {
 }
 
 /**
- * Un icono a cada lado del texto. Útil cuando el de la izquierda dice de qué
- * trata el botón y el de la derecha, qué va a pasar al pulsarlo.
+ * Un icono a cada lado del texto. Útil cuando el de delante dice de qué
+ * trata el botón y el de detrás, qué va a pasar al pulsarlo.
  */
 export const DosIconos: Story = {
   name: 'Dos iconos',
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button iconLeft={IconCalendarEvent} iconRight={IconChevronRight}>
+      <Button iconStart={IconCalendarEvent} iconEnd={IconChevronRight}>
         Próxima cita
       </Button>
       <Button
         variant="secondary"
-        iconLeft={IconFilter}
-        iconRight={IconChevronDown}
+        iconStart={IconFilter}
+        iconEnd={IconChevronDown}
       >
         Filtrar análisis
       </Button>
       <Button
         variant="ghost"
         size="sm"
-        iconLeft={IconDownload}
-        iconRight={IconChevronDown}
+        iconStart={IconDownload}
+        iconEnd={IconChevronDown}
       >
         Exportar
       </Button>
@@ -126,14 +126,14 @@ export const SoloIcono: Story = {
   name: 'Solo icono',
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button iconLeft={IconPlus} aria-label="Añadir medicación" />
-      <Button variant="secondary" iconLeft={IconPencil} aria-label="Editar" />
+      <Button iconStart={IconPlus} aria-label="Añadir medicación" />
+      <Button variant="secondary" iconStart={IconPencil} aria-label="Editar" />
       <Button
         variant="ghost"
-        iconLeft={IconDotsVertical}
+        iconStart={IconDotsVertical}
         aria-label="Más opciones"
       />
-      <Button variant="danger" iconLeft={IconTrash} aria-label="Eliminar" />
+      <Button variant="error" iconStart={IconTrash} aria-label="Eliminar" />
     </div>
   ),
 }
@@ -142,9 +142,9 @@ export const SoloIconoTamanos: Story = {
   name: 'Solo icono · tamaños',
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button size="sm" iconLeft={IconPlus} aria-label="Añadir (pequeño)" />
-      <Button size="md" iconLeft={IconPlus} aria-label="Añadir (mediano)" />
-      <Button size="lg" iconLeft={IconPlus} aria-label="Añadir (grande)" />
+      <Button size="sm" iconStart={IconPlus} aria-label="Añadir (pequeño)" />
+      <Button size="md" iconStart={IconPlus} aria-label="Añadir (mediano)" />
+      <Button size="lg" iconStart={IconPlus} aria-label="Añadir (grande)" />
     </div>
   ),
 }
@@ -152,12 +152,12 @@ export const SoloIconoTamanos: Story = {
 export const Estados: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button loading>Guardando</Button>
+      <Button isLoading>Guardando</Button>
       <Button disabled>Desactivado</Button>
       <Button variant="secondary" disabled>
         Desactivado
       </Button>
-      <Button loading iconLeft={IconPlus} aria-label="Guardando" />
+      <Button isLoading iconStart={IconPlus} aria-label="Guardando" />
     </div>
   ),
 }
@@ -166,7 +166,7 @@ export const AnchoCompleto: Story = {
   name: 'Ancho completo',
   render: () => (
     <div className="max-w-sm">
-      <Button fullWidth iconLeft={IconPlus}>
+      <Button fullWidth iconStart={IconPlus}>
         Añadir medicación
       </Button>
     </div>
@@ -185,10 +185,10 @@ export const Teclado: Story = {
       <Button onClick={args.onClick}>Guardar</Button>
       <Button variant="secondary">Cancelar</Button>
       <Button variant="ghost">Ver más</Button>
-      <Button variant="danger">Borrar</Button>
-      <Button iconLeft={IconPencil} aria-label="Editar" variant="secondary" />
+      <Button variant="error">Borrar</Button>
+      <Button iconStart={IconPencil} aria-label="Editar" variant="secondary" />
       <Button disabled>Desactivado</Button>
-      <Button loading onClick={args.onClick}>
+      <Button isLoading onClick={args.onClick}>
         Guardando
       </Button>
     </div>

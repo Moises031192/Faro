@@ -169,17 +169,17 @@ CSS en `src/styles/tokens.css`.
 | `button.background.neutral.hover` | `bg-button-background-neutral-hover` | `semantic.color.background.neutral.hover` | Fondo de los botones secondary y ghost con el ratón encima. |
 | `button.background.neutral.pressed` | `bg-button-background-neutral-pressed` | `semantic.color.background.neutral.pressed` | Fondo de los botones secondary y ghost mientras se pulsan. |
 | `button.background.neutral.disabled` | `bg-button-background-neutral-disabled` | `semantic.color.background.neutral.disabled` | Fondo de cualquier botón desactivado o cargando. |
-| `button.background.error.default` | `bg-button-background-error` | `semantic.color.background.error.default` | Fondo del botón danger en reposo. |
-| `button.background.error.hover` | `bg-button-background-error-hover` | `semantic.color.background.error.hover` | Fondo del botón danger con el ratón encima. |
-| `button.background.error.pressed` | `bg-button-background-error-pressed` | `semantic.color.background.error.pressed` | Fondo del botón danger mientras se pulsa. |
+| `button.background.error.default` | `bg-button-background-error` | `semantic.color.background.error.default` | Fondo del botón error en reposo. |
+| `button.background.error.hover` | `bg-button-background-error-hover` | `semantic.color.background.error.hover` | Fondo del botón error con el ratón encima. |
+| `button.background.error.pressed` | `bg-button-background-error-pressed` | `semantic.color.background.error.pressed` | Fondo del botón error mientras se pulsa. |
 | `button.text.brand.inverted` | `text-button-text-brand-inverted` | `semantic.color.text.brand.inverted` | Etiqueta del botón primary, sobre su fondo de marca. |
 | `button.text.neutral.default` | `text-button-text-neutral` | `semantic.color.text.neutral.default` | Etiqueta de los botones secondary y ghost. |
 | `button.text.neutral.disabled` | `text-button-text-neutral-disabled` | `semantic.color.text.neutral.disabled` | Etiqueta de cualquier botón desactivado. |
-| `button.text.error.inverted` | `text-button-text-error-inverted` | `semantic.color.text.error.inverted` | Etiqueta del botón danger, sobre su fondo de error. |
+| `button.text.error.inverted` | `text-button-text-error-inverted` | `semantic.color.text.error.inverted` | Etiqueta del botón error, sobre su fondo de error. |
 | `button.icon.brand.inverted` | `text-button-icon-brand-inverted` | `semantic.color.icon.brand.inverted` | Iconos del botón primary, sobre su fondo de marca. |
 | `button.icon.neutral.default` | `text-button-icon-neutral` | `semantic.color.icon.neutral.default` | Iconos de los botones secondary y ghost. |
 | `button.icon.neutral.disabled` | `text-button-icon-neutral-disabled` | `semantic.color.icon.neutral.disabled` | Iconos de cualquier botón desactivado. |
-| `button.icon.error.inverted` | `text-button-icon-error-inverted` | `semantic.color.icon.error.inverted` | Iconos del botón danger, sobre su fondo de error. |
+| `button.icon.error.inverted` | `text-button-icon-error-inverted` | `semantic.color.icon.error.inverted` | Iconos del botón error, sobre su fondo de error. |
 | `button.border.neutral.strong` | `border-button-border-neutral-strong` | `semantic.color.border.neutral.strong` | Borde del botón secondary, que lo separa del fondo de la página. |
 | `button.border.focus` | `outline-button-border-focus` | `semantic.color.border.focus` | Anillo de foco de cualquier botón al llegar con el teclado. |
 | `button.border-width.default` | `border-button-border-width` | `semantic.border-width.default` | Grosor del borde del botón secondary. |
@@ -279,22 +279,22 @@ CSS en `src/styles/tokens.css`.
 | `badge.background.info.subtle` | `bg-badge-background-info-subtle` | `semantic.color.background.info.subtle` | Fondo de la etiqueta info. |
 | `badge.background.success.subtle` | `bg-badge-background-success-subtle` | `semantic.color.background.success.subtle` | Fondo de la etiqueta success. |
 | `badge.background.warning.subtle` | `bg-badge-background-warning-subtle` | `semantic.color.background.warning.subtle` | Fondo de la etiqueta warning. |
-| `badge.background.error.subtle` | `bg-badge-background-error-subtle` | `semantic.color.background.error.subtle` | Fondo de la etiqueta danger. |
+| `badge.background.error.subtle` | `bg-badge-background-error-subtle` | `semantic.color.background.error.subtle` | Fondo de la etiqueta error. |
 | `badge.text.neutral.default` | `text-badge-text-neutral` | `semantic.color.text.neutral.default` | Texto de la etiqueta neutral. |
 | `badge.text.info.default` | `text-badge-text-info` | `semantic.color.text.info.default` | Texto de la etiqueta info. |
 | `badge.text.success.default` | `text-badge-text-success` | `semantic.color.text.success.default` | Texto de la etiqueta success. |
 | `badge.text.warning.default` | `text-badge-text-warning` | `semantic.color.text.warning.default` | Texto de la etiqueta warning. |
-| `badge.text.error.default` | `text-badge-text-error` | `semantic.color.text.error.default` | Texto de la etiqueta danger. |
+| `badge.text.error.default` | `text-badge-text-error` | `semantic.color.text.error.default` | Texto de la etiqueta error. |
 | `badge.icon.neutral.default` | `text-badge-icon-neutral` | `semantic.color.icon.neutral.default` | Icono de la etiqueta neutral. |
 | `badge.icon.info.default` | `text-badge-icon-info` | `semantic.color.icon.info.default` | Icono de la etiqueta info. |
 | `badge.icon.success.default` | `text-badge-icon-success` | `semantic.color.icon.success.default` | Icono de la etiqueta success. |
 | `badge.icon.warning.default` | `text-badge-icon-warning` | `semantic.color.icon.warning.default` | Icono de la etiqueta warning. |
-| `badge.icon.error.default` | `text-badge-icon-error` | `semantic.color.icon.error.default` | Icono de la etiqueta danger. |
+| `badge.icon.error.default` | `text-badge-icon-error` | `semantic.color.icon.error.default` | Icono de la etiqueta error. |
 | `badge.border.neutral.default` | `border-badge-border-neutral` | `semantic.color.border.neutral.default` | Borde de la etiqueta neutral. |
 | `badge.border.info.default` | `border-badge-border-info` | `semantic.color.border.info.default` | Borde de la etiqueta info. |
 | `badge.border.success.default` | `border-badge-border-success` | `semantic.color.border.success.default` | Borde de la etiqueta success. |
 | `badge.border.warning.default` | `border-badge-border-warning` | `semantic.color.border.warning.default` | Borde de la etiqueta warning. |
-| `badge.border.error.default` | `border-badge-border-error` | `semantic.color.border.error.default` | Borde de la etiqueta danger. |
+| `badge.border.error.default` | `border-badge-border-error` | `semantic.color.border.error.default` | Borde de la etiqueta error. |
 | `badge.border-width.default` | `border-badge-border-width` | `semantic.border-width.default` | Grosor del borde de la etiqueta. |
 | `badge.padding-x.sm` | `px-badge-padding-x-sm` | `semantic.space.sm` | Relleno lateral de la etiqueta sm. |
 | `badge.padding-x.md` | `px-badge-padding-x-md` | `semantic.space.md` | Relleno lateral de la etiqueta md. |

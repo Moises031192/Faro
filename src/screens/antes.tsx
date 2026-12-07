@@ -98,7 +98,7 @@ function EstadoVacio({ onElegir }: { onElegir: (texto: string) => void }) {
     <div className="flex min-h-96 items-center justify-center">
       <div className="max-w-md">
         <Card
-          icon={IconRobot}
+          iconStart={IconRobot}
           title="¿Cómo te sientes hoy?"
           description="Cuéntame cómo estás y lo guardo en tus notas."
         >
@@ -114,7 +114,7 @@ function EstadoVacio({ onElegir }: { onElegir: (texto: string) => void }) {
                   key={sugerencia}
                   size="sm"
                   variant="secondary"
-                  iconLeft={IconSparkles}
+                  iconStart={IconSparkles}
                   onClick={() => onElegir(sugerencia)}
                 >
                   {sugerencia}
@@ -152,7 +152,7 @@ export default function Asistente() {
       <header className="flex flex-wrap items-center justify-between gap-3 pb-6">
         <div className="flex items-center gap-3">
           <h1 className="text-2xl font-bold text-gray-900">Asistente</h1>
-          <Badge variant="success" icon={IconMoodSmile}>
+          <Badge variant="success" iconStart={IconMoodSmile}>
             Disponible
           </Badge>
         </div>
@@ -160,7 +160,7 @@ export default function Asistente() {
           <Button
             variant="ghost"
             size="sm"
-            iconLeft={IconTrash}
+            iconStart={IconTrash}
             onClick={() => setMensajes([])}
           >
             Vaciar conversación
@@ -193,7 +193,7 @@ export default function Asistente() {
         />
         <Button
           type="submit"
-          iconLeft={IconSend}
+          iconStart={IconSend}
           aria-label="Enviar mensaje"
           disabled={texto.trim() === ''}
         />

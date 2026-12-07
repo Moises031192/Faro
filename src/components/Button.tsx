@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { IconLoader2, type TablerIcon } from '@tabler/icons-react'
 import { cn } from '../lib/cn'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'error'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 // Todos los colores, medidas y letras salen de los tokens de component.button
@@ -15,7 +15,7 @@ const VARIANTES: Record<ButtonVariant, string> = {
     'border-button-border-width border-button-border-neutral-strong bg-button-background-neutral text-button-text-neutral hover:bg-button-background-neutral-hover active:bg-button-background-neutral-pressed',
   ghost:
     'text-button-text-neutral hover:bg-button-background-neutral-hover active:bg-button-background-neutral-pressed',
-  danger:
+  error:
     'bg-button-background-error text-button-text-error-inverted hover:bg-button-background-error-hover active:bg-button-background-error-pressed',
 }
 
@@ -24,7 +24,7 @@ const ICONOS: Record<ButtonVariant, string> = {
   primary: 'text-button-icon-brand-inverted',
   secondary: 'text-button-icon-neutral',
   ghost: 'text-button-icon-neutral',
-  danger: 'text-button-icon-error-inverted',
+  error: 'text-button-icon-error-inverted',
 }
 
 /** Alto, hueco entre icono y texto, y letra. */
@@ -60,12 +60,12 @@ type ButtonBase = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
   variant?: ButtonVariant
   /** Alto y tipografía del botón. Por defecto: md. */
   size?: ButtonSize
-  /** Icono de Tabler a la izquierda del texto: iconLeft={IconPlus} */
-  iconLeft?: TablerIcon
-  /** Icono de Tabler a la derecha del texto: iconRight={IconChevronRight} */
-  iconRight?: TablerIcon
+  /** Icono de Tabler delante del texto: iconStart={IconPlus} */
+  iconStart?: TablerIcon
+  /** Icono de Tabler detrás del texto: iconEnd={IconChevronRight} */
+  iconEnd?: TablerIcon
   /** Muestra una rueda girando y bloquea el botón. */
-  loading?: boolean
+  isLoading?: boolean
   /** Ocupa todo el ancho disponible. */
   fullWidth?: boolean
 }
@@ -88,9 +88,9 @@ export type ButtonProps = ButtonBase &
 export function Button({
   variant = 'primary',
   size = 'md',
-  iconLeft: IconLeft,
-  iconRight: IconRight,
-  loading = false,
+  iconStart: IconStart,
+  iconEnd: IconEnd,
+  isLoading = false,
   fullWidth = false,
   type = 'button',
   disabled,
@@ -118,10 +118,10 @@ export function Button({
       // Mientras carga, el botón no se desactiva del todo: si lo hiciera, quien usa el
       // teclado perdería el foco al pulsarlo. Se marca como no disponible y no responde.
       disabled={disabled}
-      aria-disabled={loading || undefined}
-      aria-busy={loading || undefined}
+      aria-disabled={isLoading || undefined}
+      aria-busy={isLoading || undefined}
       // preventDefault: si es el botón de un formulario, tampoco lo envía otra vez.
-      onClick={loading ? (evento) => evento.preventDefault() : onClick}
+      onClick={isLoading ? (evento) => evento.preventDefault() : onClick}
       className={cn(
         'group inline-flex shrink-0 items-center justify-center rounded-button-radius font-button-font-weight transition-colors',
         // Anillo de foco doble: el de color (outline) y, por fuera, un aro blanco (sombra)
@@ -137,10 +137,10 @@ export function Button({
       )}
       {...resto}
     >
-      {loading
+      {isLoading
         ? rueda
-        : IconLeft && (
-            <IconLeft className={claseIcono} aria-hidden="true" />
+        : IconStart && (
+            <IconStart className={claseIcono} aria-hidden="true" />
           )}
 
       {children}
@@ -149,10 +149,10 @@ export function Button({
         se ve, le dice que está cargando: «Guardar (cargando)». En un botón de solo icono
         manda su aria-label, así que ahí el aria-label debe decirlo («Guardando»).
       */}
-      {loading && children !== undefined && <span className="sr-only">(cargando)</span>}
+      {isLoading && children !== undefined && <span className="sr-only">(cargando)</span>}
 
-      {!loading && IconRight && (
-        <IconRight className={claseIcono} aria-hidden="true" />
+      {!isLoading && IconEnd && (
+        <IconEnd className={claseIcono} aria-hidden="true" />
       )}
     </button>
   )

@@ -14,7 +14,7 @@ const meta = {
   component: Badge,
   tags: ['autodocs'],
   argTypes: {
-    icon: { control: false },
+    iconStart: { control: false },
   },
   args: {
     children: 'Al día',
@@ -34,7 +34,7 @@ export const Variantes: Story = {
       <Badge variant="info">Programado</Badge>
       <Badge variant="success">Al día</Badge>
       <Badge variant="warning">Caduca pronto</Badge>
-      <Badge variant="danger">Fuera de rango</Badge>
+      <Badge variant="error">Fuera de rango</Badge>
     </div>
   ),
 }
@@ -57,13 +57,13 @@ export const ConIcono: Story = {
   name: 'Con icono',
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Badge variant="success" icon={IconCheck}>
+      <Badge variant="success" iconStart={IconCheck}>
         Al día
       </Badge>
-      <Badge variant="warning" icon={IconAlertTriangle}>
+      <Badge variant="warning" iconStart={IconAlertTriangle}>
         Caduca pronto
       </Badge>
-      <Badge variant="info" icon={IconClock}>
+      <Badge variant="info" iconStart={IconClock}>
         En 3 días
       </Badge>
     </div>

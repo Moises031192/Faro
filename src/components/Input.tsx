@@ -29,12 +29,17 @@ const TAMANO_ICONO: Record<InputSize, string> = {
 
 interface InputBase
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'aria-label' | 'aria-labelledby'> {
-  /** Texto de ayuda bajo el campo. Se oculta si hay error. */
+  /** Texto de ayuda bajo el campo. Se oculta si hay errorMessage. */
   hint?: string
-  /** Mensaje de error. Pinta el campo en rojo y sustituye al hint. */
-  error?: string
-  /** Icono opcional de Tabler dentro del campo, a la izquierda. */
-  icon?: TablerIcon
+  /**
+   * El valor no es válido: pinta el campo en rojo y avisa al lector de pantalla
+   * (aria-invalid). Si hay errorMessage, se activa solo.
+   */
+  invalid?: boolean
+  /** Texto que explica el error, bajo el campo. Sustituye al hint y activa invalid. */
+  errorMessage?: string
+  /** Icono opcional de Tabler dentro del campo, delante del texto. */
+  iconStart?: TablerIcon
   /** Alto y tipografía del campo. Por defecto: md. */
   size?: InputSize
 }
@@ -64,8 +69,9 @@ export type InputProps = InputBase & (ConEtiqueta | SinEtiquetaVisible)
 export function Input({
   label,
   hint,
-  error,
-  icon: Icon,
+  invalid = false,
+  errorMessage,
+  iconStart: IconStart,
   size = 'md',
   id,
   className,
@@ -75,8 +81,8 @@ export function Input({
   const idAuto = useId()
   const idCampo = id ?? idAuto
   const idMensaje = `${idCampo}-mensaje`
-  const hayError = Boolean(error)
-  const mensaje = error ?? hint
+  const hayError = invalid || Boolean(errorMessage)
+  const mensaje = errorMessage || hint
 
   return (
     <div className="w-full">
@@ -107,8 +113,8 @@ export function Input({
           CAJA[size],
         )}
       >
-        {Icon && (
-          <Icon
+        {IconStart && (
+          <IconStart
             aria-hidden="true"
             className={cn(
               'pointer-events-none shrink-0 stroke-input-icon-stroke',
@@ -138,7 +144,7 @@ export function Input({
           id={idMensaje}
           className={cn(
             'mt-input-gap-message text-input-font-size-message',
-            hayError ? 'text-input-text-error' : 'text-input-text-neutral-subtle',
+            errorMessage ? 'text-input-text-error' : 'text-input-text-neutral-subtle',
           )}
         >
           {mensaje}

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint .",
+    "lint": "eslint . && npm run props",
+    "props": "node scripts/check-props.mjs",
     "tokens": "node scripts/build-tokens.mjs",
     "contrast": "node scripts/contrast.mjs",
     "preview": "vite preview",

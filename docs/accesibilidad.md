@@ -174,7 +174,7 @@ fallida la que tenga un elemento sin nombre. Ojo: ese panel da por bueno el
 <Button>Pedir cita</Button>
 
 // Botón solo con icono: el aria-label le da nombre.
-<Button icon={IconTrash} aria-label="Borrar nota" variant="danger" />
+<Button iconStart={IconTrash} aria-label="Borrar nota" variant="error" />
 
 // La prop label crea una etiqueta unida al campo.
 <Input label="Correo electrónico" />
@@ -329,7 +329,7 @@ que da un color también la da un **texto**, o un **icono con nombre accesible**
 
 ```tsx
 // El color y el texto dicen lo mismo.
-<Badge variant="danger">Fuera de rango</Badge>
+<Badge variant="error">Fuera de rango</Badge>
 
 // El error del campo se dice con palabras, no solo con el borde rojo.
 <Input label="Fecha de nacimiento" error="Escribe la fecha como dd/mm/aaaa" />
@@ -347,9 +347,9 @@ que da un color también la da un **texto**, o un **icono con nombre accesible**
 
 ### Checklist
 
-- [ ] Cada variante de estado (`success`, `info`, `warning`, `danger`) va con un texto,
+- [ ] Cada variante de estado (`success`, `info`, `warning`, `error`) va con un texto,
       o con un icono que lleva `aria-label`, que dice lo mismo que el color.
-- [ ] Los campos con error muestran el mensaje en `error`, no solo el borde rojo.
+- [ ] Los campos con error muestran el mensaje en `errorMessage`, no solo el borde rojo.
 - [ ] Con el simulador de visión de Storybook en escala de grises, la historia se
       entiende igual.
 - [ ] En las gráficas, cada serie se distingue también por su forma, su etiqueta o su

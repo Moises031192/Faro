@@ -108,7 +108,7 @@ function Indice() {
             headingLevel={2}
             interactive
             href={pagina.ruta}
-            icon={IconDeviceDesktop}
+            iconStart={IconDeviceDesktop}
             title={pagina.titulo}
             action={
               <IconArrowRight

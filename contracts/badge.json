@@ -6,17 +6,17 @@
   "purpose": "Etiqueta corta que dice el estado o la categoría de algo («Al día», «Fuera de rango», «Programado»), con un color que repite lo que dice el texto.",
   "neverUseFor": [
     "Una acción o un filtro que se pulsa: Badge no es interactiva; usa Button.",
-    "Pintar con success, info, warning o danger algo que no tiene ese significado, como «Disponible» o «Nuevo»: usa neutral (ADR-001, principio 5).",
+    "Pintar con success, info, warning o error algo que no tiene ese significado, como «Disponible» o «Nuevo»: usa neutral (ADR-001, principio 5).",
     "Avisar solo con el color o solo con un icono: el texto es obligatorio.",
     "Textos largos o frases: es una etiqueta de una o pocas palabras."
   ],
   "props": [
     {
       "name": "variant",
-      "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+      "type": "'neutral' | 'info' | 'success' | 'warning' | 'error'",
       "default": "neutral",
       "required": false,
-      "description": "Color según lo que significa, con el significado fijo del principio 5 del ADR-001. danger usa los tokens del role error.",
+      "description": "Color según lo que significa, con el significado fijo del principio 5 del ADR-001. Cada variante usa los tokens del role del mismo nombre.",
       "inherited": false
     },
     {
@@ -28,11 +28,11 @@
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "TablerIcon",
       "default": null,
       "required": false,
-      "description": "Icono de Tabler delante del texto, pasado como componente: icon={IconCheck}. Es decorativo.",
+      "description": "Icono de Tabler delante del texto, pasado como componente: iconStart={IconCheck}. Es decorativo.",
       "inherited": false
     },
     {
@@ -64,8 +64,8 @@
       "description": "La píldora: fondo suave, borde y extremos redondos, del color de la variante."
     },
     {
-      "part": "icon",
-      "element": "svg (Tabler, icon)",
+      "part": "icon-start",
+      "element": "svg (Tabler, iconStart)",
       "optional": true,
       "description": "Icono delante del texto. Oculto al lector de pantalla."
     },
@@ -136,14 +136,14 @@
       "Elegir variante, tamaño e icono entre los que ya ofrece, respetando el significado de cada variante."
     ],
     "mustEscalateToDS": [
-      "Una variante nueva: el vocabulario de variant es cerrado y ampliarlo necesita un ADR (ADR-001, principio 4).",
+      "Una variante nueva: el vocabulario de variant es cerrado y ampliarlo necesita un ADR (ADR-005 y docs/prop-map.md).",
       "Un tamaño nuevo, o hacerla pulsable o que se pueda cerrar.",
       "Cualquier cambio de color, alto, relleno, radio, letra o icono: se cambia en sus tokens de component.badge."
     ]
   },
   "exceptions": [
     {
-      "rule": "ADR-001, principio 4: el valor por defecto de size es md.",
+      "rule": "ADR-005: el valor por defecto de size es md.",
       "reason": "Badge sigue con sm por defecto. El ADR-001 lo apunta como cambio pendiente, porque altera el tamaño de las etiquetas que ya se usan sin size.",
       "adr": "docs/adr/001-alcance.md"
     }
