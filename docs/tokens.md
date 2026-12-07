@@ -29,6 +29,7 @@ final: `semantic.color.background.brand.default` se llama `background-brand`.
 | Grosor de borde | `border-` (`outline-` y `outline-offset-` para el foco) | `border-border-width`, `outline-border-width-focus` |
 | Sombra | `shadow-` | `shadow-elevation-md` |
 | Alto de una pieza | `h-` (y `w-` o `size-` para ancho y alto) | `h-size-lg`, `h-button-height-md` |
+| Ancho máximo de contenido | `max-w-` (y `w-` para un ancho fijo) | `max-w-content-width-sm` |
 | Tamaño de icono | `size-` (ancho y alto a la vez) | `size-icon-size-md`, `size-button-icon-size-md` |
 | Grosor de línea de icono | `stroke-` | `stroke-icon-stroke`, `stroke-button-icon-stroke` |
 
@@ -145,6 +146,9 @@ CSS en `src/styles/tokens.css`.
 | `size.md` | `h-size-md` | `primitive.spacing.800` | 32px. Alto de un control pequeño. |
 | `size.lg` | `h-size-lg` | `primitive.spacing.1000` | 40px. Alto de un control mediano, el habitual. |
 | `size.xl` | `h-size-xl` | `primitive.spacing.1200` | 48px. Alto de un control grande. |
+| `content-width.sm` | `max-w-content-width-sm` | `primitive.container.100` | 384px. Columna estrecha: un formulario corto o una lista de botones. |
+| `content-width.md` | `max-w-content-width-md` | `primitive.container.200` | 448px. Columna de una tarjeta suelta. |
+| `content-width.lg` | `max-w-content-width-lg` | `primitive.container.300` | 512px. Columna de lectura cómoda para un texto corto. |
 | `icon-size.xs` | `size-icon-size-xs` | `primitive.icon-size.300` | Icono muy pequeño, dentro de una etiqueta pequeña. |
 | `icon-size.sm` | `size-icon-size-sm` | `primitive.icon-size.350` | Icono pequeño, dentro de una etiqueta mediana. |
 | `icon-size.md` | `size-icon-size-md` | `primitive.icon-size.400` | Icono de los controles pequeños. |

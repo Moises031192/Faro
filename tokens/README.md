@@ -256,6 +256,7 @@ necesita un ADR nuevo.
 | **Grosor de borde** | `border-width.[uso]` | `default`, `strong`, `focus` | `primitive.border-width` |
 | **Sombra** | `elevation.[talla]`, o `elevation.focus` para el aro blanco del anillo de foco | `sm`, `md`, `lg`, `focus` | Las piezas de `primitive.shadow` (regla 6 del formato) |
 | **Alto de pieza** | `size.[talla]` | `xs` (20px), `sm` (24px), `md` (32px), `lg` (40px), `xl` (48px) | `primitive.spacing` |
+| **Ancho máximo de contenido** | `content-width.[talla]` | `sm` (384px), `md` (448px), `lg` (512px) | `primitive.container` |
 | **Tamaño de icono** | `icon-size.[talla]` | `xs` (12px), `sm` (14px), `md` (16px), `lg` (18px), `xl` (20px) | `primitive.icon-size` |
 | **Grosor de icono** | `icon-stroke.[uso]` | `light`, `default`, `strong` | `primitive.stroke-width` |
 
@@ -267,7 +268,9 @@ Detalles:
   cada grupo tenga un solo `$type` (regla 2 del formato).
 - **La altura de renglón siempre es una medida** de la escala `primitive.line-height`,
   nunca una proporción como `1.5`.
-- **No hay tokens de layout** (anchos de columna, rejillas, breakpoints) en semantic.
+- **El único token de layout es `content-width`**, el ancho máximo de un bloque de
+  contenido (un formulario, una tarjeta suelta, un texto). No hay tokens de anchos de
+  columna, rejillas ni breakpoints en semantic.
 - Las tallas van siempre en este orden, de menor a mayor: `none`, `2xs`, `xs`, `sm`,
   `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl`, `full`.
 

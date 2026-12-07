@@ -122,6 +122,9 @@
   --spacing-size-md: var(--semantic-size-md);
   --spacing-size-lg: var(--semantic-size-lg);
   --spacing-size-xl: var(--semantic-size-xl);
+  --container-content-width-sm: var(--semantic-content-width-sm);
+  --container-content-width-md: var(--semantic-content-width-md);
+  --container-content-width-lg: var(--semantic-content-width-lg);
   --spacing-icon-size-xs: var(--semantic-icon-size-xs);
   --spacing-icon-size-sm: var(--semantic-icon-size-sm);
   --spacing-icon-size-md: var(--semantic-icon-size-md);

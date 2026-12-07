@@ -482,6 +482,26 @@ export function Altos() {
   )
 }
 
+/* ---------- Anchos de contenido ---------- */
+
+export function AnchosDeContenido() {
+  return (
+    <div style={{ display: 'grid', gap: 16 }}>
+      {hojas(semantic['content-width'], 'semantic.content-width').map((h) => {
+        const d = resolver<Dimension>(h.alias)
+        return (
+          <div key={h.ruta}>
+            <div style={{ height: 16, width: css.dim(d), maxWidth: '100%', background: acento, borderRadius: 2 }} />
+            <div style={{ marginTop: 6 }}>
+              <Ficha hoja={h} valorFinal={detalleDim(d)} />
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 /* ---------- Iconos ---------- */
 
 export function IconosSemanticos() {

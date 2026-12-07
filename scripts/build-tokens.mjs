@@ -132,6 +132,7 @@ final: \`semantic.color.background.brand.default\` se llama ${ejemplo('semantic.
 | Grosor de borde | \`border-\` (\`outline-\` y \`outline-offset-\` para el foco) | \`border-border-width\`, \`outline-border-width-focus\` |
 | Sombra | \`shadow-\` | \`shadow-elevation-md\` |
 | Alto de una pieza | \`h-\` (y \`w-\` o \`size-\` para ancho y alto) | \`h-size-lg\`, \`h-button-height-md\` |
+| Ancho máximo de contenido | \`max-w-\` (y \`w-\` para un ancho fijo) | \`max-w-content-width-sm\` |
 | Tamaño de icono | \`size-\` (ancho y alto a la vez) | \`size-icon-size-md\`, \`size-button-icon-size-md\` |
 | Grosor de línea de icono | \`stroke-\` | \`stroke-icon-stroke\`, \`stroke-button-icon-stroke\` |
 

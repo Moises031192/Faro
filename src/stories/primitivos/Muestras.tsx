@@ -307,6 +307,29 @@ export function Breakpoints() {
   )
 }
 
+/* ---------- Anchos de contenido ---------- */
+
+export function Contenedores() {
+  const lista = entradas<Dimension>(primitive.container)
+  const maximo = Math.max(...lista.map(([, t]) => css.px(t.$value)))
+  return (
+    <div>
+      {lista.map(([nombre, t]) => (
+        <Fila key={nombre} nombre={`container.${nombre}`} detalle={detalleDim(t.$value)}>
+          <div
+            style={{
+              height: 16,
+              width: `${(css.px(t.$value) / maximo) * 100}%`,
+              background: acento,
+              borderRadius: 2,
+            }}
+          />
+        </Fila>
+      ))}
+    </div>
+  )
+}
+
 /* ---------- Iconos ---------- */
 
 export function Iconos() {
