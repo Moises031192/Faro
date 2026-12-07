@@ -8,7 +8,8 @@ idea, sin tener que mirar cada componente.
 **Criterio:** en cada caso se elige el nombre que un agente usaría por defecto, sin
 conocer Faro DS. Así, lo que sale «a la primera» ya es correcto.
 
-> **Estado: obligatorio** desde el [ADR-005](adr/005-api.md), que sustituye al
+> **Estado: obligatorio** desde el [ADR-005](adr/005-api.md), ampliado por el
+> [ADR-006](adr/006-props-de-superficies.md). El ADR-005 sustituye al
 > principio 4 del ADR-001 y explica el criterio, las excepciones y quién decide un nombre
 > nuevo. `npm run props` comprueba que los componentes y los contratos lo cumplen (ver
 > «Cómo se comprueba», al final).
@@ -32,7 +33,12 @@ los que se suelen escribir por costumbre y no se aceptan.
 | `onSubmit` | `onSend`, `onSave`, `onConfirm`, `handleSubmit` | Qué pasa al enviar un formulario. Va en el `<form>`, no en el botón. |
 | `onChange` | `onValueChange`, `onChangeText`, `onUpdate`, `handleChange` | Qué pasa cada vez que cambia el valor. Recibe el evento de React, como en HTML. |
 | `label` | `title`, `text`, `caption`, `name` | Etiqueta visible de un campo de formulario, que también es su nombre accesible. En un botón el texto va en `children`. |
-| `children` | `text`, `content`, `label` (en un botón o una etiqueta) | Lo que va dentro del componente, entre sus etiquetas: el texto de `Button` y de `Badge`, o el cuerpo de `Card`. |
+| `children` | `text`, `content`, `label` (en un botón o una etiqueta) | Lo que va dentro del componente, entre sus etiquetas: el texto de `Button` y de `Badge`, el cuerpo de `Card` o de `Dialog`. |
+| `description` | `subtitle`, `subheading`, `body`, `summary` | Frase corta bajo el título, en `Card`, `Dialog` y `Toast` ([ADR-006](adr/006-props-de-superficies.md)). |
+| `action` | `cta`, `actionSlot`, `button` | Un elemento pulsable junto al texto, normalmente un `Button`: a la derecha del título en `Card`, bajo el texto en `Toast` (ADR-006). |
+| `footer` | `actions`, `bottom`, `footerContent` | Zona inferior propia, con las acciones o un dato final: en `Card` y `Dialog` (ADR-006). |
+| `open` | `isOpen`, `visible`, `isVisible`, `show`, `opened` | `true` si el componente se ve: `Dialog` y `Toast`. Es también el atributo de HTML de `<dialog>` (ADR-006). |
+| `onClose` | `onDismiss`, `onHide`, `onOpenChange`, `handleClose` | Se llama cuando la persona pide cerrarlo (Esc, botón de cerrar, fuera del panel, fin del tiempo). El componente no se cierra solo: la pantalla pone `open` a `false` (ADR-006). |
 | `iconStart` | `icon`, `iconLeft`, `leftIcon`, `startIcon`, `iconPosition`, `iconBefore`, `prefixIcon` | Icono delante del texto. Se pasa como componente de Tabler: `iconStart={IconPlus}`, nunca `iconStart="plus"` ni `iconStart={<IconPlus />}`. Se dice «delante» y no «a la izquierda» porque en un idioma que se lee de derecha a izquierda cambia de lado. |
 | `iconEnd` | `iconRight`, `rightIcon`, `endIcon`, `iconAfter`, `suffixIcon` | Icono detrás del texto. Se pasa igual que `iconStart`. |
 
@@ -77,7 +83,7 @@ tocar al elemento de dentro.
 | --- | --- |
 | `type` | En `Button`, `button` por defecto (no `submit`, como en HTML). En `Input`, el tipo de dato: `text`, `email`, `tel`… |
 | `name` | Nombre del dato al enviar el formulario. |
-| `title` | El texto que aparece al dejar el ratón encima. **Excepción:** en `Card`, `title` es el título visible de la tarjeta y sustituye al atributo de HTML. |
+| `title` | El texto que aparece al dejar el ratón encima. **Excepción:** en `Card`, `Dialog` y `Toast`, `title` es su título visible y sustituye al atributo de HTML; en `Dialog` es además su nombre accesible (ADR-006). |
 | `id` | Identificador del elemento. `Input` crea uno automático si falta. |
 | `value`, `defaultValue` | Valor del campo, controlado por la pantalla o inicial. |
 | `placeholder` | Ejemplo dentro del campo. Nunca sustituye a `label`. |

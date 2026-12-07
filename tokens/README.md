@@ -160,7 +160,7 @@ como los nombres que usa el código (ADR-001, «Idioma»).
 | Parte | Responde a… | ¿Obligatoria? | Valores |
 | --- | --- | --- | --- |
 | **category** | ¿Qué tipo de token es? | Sí | `color` |
-| **element** | ¿Qué se pinta? | Sí | `background` (fondos), `text` (textos), `icon` (iconos), `border` (bordes y anillo de foco) |
+| **element** | ¿Qué se pinta? | Sí | `background` (fondos), `text` (textos), `icon` (iconos), `border` (bordes y anillo de foco), `backdrop` (velo transparente que apaga la página detrás de un diálogo) |
 | **role** | ¿Qué significa? | Sí | `neutral`, `brand`, `info`, `success`, `warning`, `error` |
 | **modifier** | ¿Con qué intensidad? | No | `subtle` (más suave), `strong` (más intenso), `inverted` (para usar sobre un fondo intenso o del color contrario) |
 | **state** | ¿En qué momento de la interacción? | No | `hover` (ratón encima), `pressed` (pulsado), `focus` (con el foco del teclado), `disabled` (desactivado), `selected` (elegido) |
@@ -170,6 +170,11 @@ principio 5 del ADR-001: `success` (algo ha ido bien o está en rango), `info` (
 neutro), `warning` (hay que atenderlo pronto) y `error` (un problema o una acción que no
 se puede deshacer). `brand` es el color de marca para la acción más importante, y
 `neutral` es todo lo demás: fondos de página, textos normales, bordes.
+
+**El velo, `backdrop`, es el único color transparente.** Apaga la página detrás de un
+diálogo abierto y no lleva texto ni iconos encima (encima va el panel, con su propio
+fondo), así que no entra en las reglas de contraste: `npm run contrast` lo deja fuera.
+Se añadió como element y no como fondo porque no es una superficie donde se pinte nada.
 
 **La única excepción: `color.border.focus`.** El anillo de foco (el borde que marca el
 elemento activo al navegar con el teclado) no tiene role, porque es el mismo en todos
@@ -213,17 +218,19 @@ component.[component].[propiedad].[talla | parte | default]
 ```
 
 - `component` es el nombre del componente en minúsculas: `button`, `input`, `card`,
-  `badge`.
+  `badge`, `textarea`, `dialog`, `toast`.
 - **Colores**: `element`, `role`, `modifier` y `state` usan las listas de semantic.
   Ejemplo: `component.button.background.brand.hover` →
   `{semantic.color.background.brand.hover}`.
 - **Medidas, tipografía y sombras**: la propiedad (`padding-x`, `padding`, `gap`,
-  `radius`, `border-width`, `font-size`, `line-height`, `font-weight`, `elevation`,
-  `height`, `icon-size`, `icon-stroke`, `icon-box`) y después:
+  `padding-y`, `radius`, `border-width`, `font-size`, `line-height`, `font-weight`,
+  `elevation`, `height`, `content-width`, `icon-size`, `icon-stroke`, `icon-box`) y
+  después:
   - la **talla** del componente si cambia con ella (`sm`, `md`, `lg`):
     `component.button.padding-x.md` → `{semantic.space.lg}`;
   - el nombre de la **parte** si es de una parte concreta (`label`, `message`, `title`,
-    `description`, `footer`, `icon`): `component.input.font-size.label`;
+    `description`, `footer`, `icon`, `header`, `body`, `action`, `viewport`):
+    `component.input.font-size.label`;
   - `default` si solo hay un valor: `component.button.radius.default`.
 
   Así cada propiedad es un grupo con un solo `$type` (regla 2 del formato).

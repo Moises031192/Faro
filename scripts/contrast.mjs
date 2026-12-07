@@ -43,6 +43,9 @@ for (const t of porRuta.values()) {
   if (!t.ruta.startsWith('semantic.color.')) continue
   const valor = valorFinal(t.ruta)
   if (valor.alpha !== undefined && valor.alpha < 1) {
+    // El velo (backdrop) es transparente a propósito y no lleva texto ni iconos encima:
+    // encima va un panel con su propio fondo. Se deja fuera de las parejas.
+    if (t.ruta.startsWith('semantic.color.backdrop.')) continue
     throw new Error(`${t.ruta} es transparente: su contraste depende de lo que tenga detrás.`)
   }
   colores.set(t.ruta.replace(/^semantic\./, ''), { hex: valor.hex.toUpperCase() })

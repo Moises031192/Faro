@@ -104,6 +104,7 @@ CSS en `src/styles/tokens.css`.
 | `color.border.warning.default` | `border-border-warning` | `primitive.color.orange.700` | Borde de aviso: hay que atender algo pronto, pero no es urgente. |
 | `color.border.error.default` | `border-border-error` | `primitive.color.red.600` | Borde de error: un problema que atender o una acción que no se puede deshacer. |
 | `color.border.focus` | `outline-border-focus` | `primitive.color.brand.700` | Anillo de foco que marca el elemento activo al navegar con el teclado. Es el mismo para todos los roles. |
+| `color.backdrop.neutral.default` | `bg-backdrop-neutral` | `primitive.color.black.40` | Velo detrás de un diálogo modal: apaga la página para que la atención vaya al diálogo. |
 | `typography.font-size.display` | `text-display` | `primitive.font-size.4xl` | Tamaño de letra de «display»: cifra o titular grande, como el dato principal del panel de métricas. |
 | `typography.font-size.heading` | `text-heading` | `primitive.font-size.2xl` | Tamaño de letra de «heading»: titular de una pantalla. |
 | `typography.font-size.title` | `text-title` | `primitive.font-size.lg` | Tamaño de letra de «title»: título de una sección o de una tarjeta. |
@@ -315,3 +316,86 @@ CSS en `src/styles/tokens.css`.
 | `badge.icon-size.sm` | `size-badge-icon-size-sm` | `semantic.icon-size.xs` | Icono de la etiqueta sm. |
 | `badge.icon-size.md` | `size-badge-icon-size-md` | `semantic.icon-size.sm` | Icono de la etiqueta md. |
 | `badge.icon-stroke.default` | `stroke-badge-icon-stroke` | `semantic.icon-stroke.strong` | Línea gruesa, para que el icono pequeño se lea bien. |
+| `textarea.background.neutral.default` | `bg-textarea-background-neutral` | `semantic.color.background.neutral.default` | Fondo del campo. |
+| `textarea.background.neutral.disabled` | `bg-textarea-background-neutral-disabled` | `semantic.color.background.neutral.disabled` | Fondo del campo desactivado. |
+| `textarea.text.neutral.default` | `text-textarea-text-neutral` | `semantic.color.text.neutral.default` | Texto escrito en el campo y etiqueta de encima. |
+| `textarea.text.neutral.subtle` | `text-textarea-text-neutral-subtle` | `semantic.color.text.neutral.subtle` | Texto de ejemplo (placeholder) y mensaje de ayuda. |
+| `textarea.text.neutral.disabled` | `text-textarea-text-neutral-disabled` | `semantic.color.text.neutral.disabled` | Texto del campo desactivado. |
+| `textarea.text.error.default` | `text-textarea-text-error` | `semantic.color.text.error.default` | Mensaje de error bajo el campo. |
+| `textarea.border.neutral.strong` | `border-textarea-border-neutral-strong` | `semantic.color.border.neutral.strong` | Borde del campo en reposo. Tiene que verse para saber dónde escribir. |
+| `textarea.border.error.default` | `border-textarea-border-error` | `semantic.color.border.error.default` | Borde del campo cuando hay un error. |
+| `textarea.border.focus` | `outline-textarea-border-focus` | `semantic.color.border.focus` | Anillo de foco del campo mientras se escribe en él. |
+| `textarea.border-width.default` | `border-textarea-border-width` | `semantic.border-width.default` | Grosor del borde del campo. |
+| `textarea.border-width.focus` | `outline-textarea-border-width-focus` | `semantic.border-width.focus` | Grosor del anillo de foco. |
+| `textarea.padding-x.default` | `px-textarea-padding-x` | `semantic.space.md` | Relleno lateral del campo en todos los tamaños. |
+| `textarea.padding-y.sm` | `py-textarea-padding-y-sm` | `semantic.space.xs` | Relleno de arriba y abajo del campo sm. |
+| `textarea.padding-y.md` | `py-textarea-padding-y-md` | `semantic.space.sm` | Relleno de arriba y abajo del campo md. |
+| `textarea.padding-y.lg` | `py-textarea-padding-y-lg` | `semantic.space.md` | Relleno de arriba y abajo del campo lg. |
+| `textarea.gap.label` | `gap-textarea-gap-label` | `semantic.space.xs` | Hueco entre la etiqueta y el campo. |
+| `textarea.gap.message` | `gap-textarea-gap-message` | `semantic.space.xs` | Hueco entre el campo y el mensaje de ayuda o de error. |
+| `textarea.radius.sm` | `rounded-textarea-radius-sm` | `semantic.radius.sm` | Redondeo del campo sm. |
+| `textarea.radius.md` | `rounded-textarea-radius-md` | `semantic.radius.md` | Redondeo del campo md. |
+| `textarea.radius.lg` | `rounded-textarea-radius-lg` | `semantic.radius.md` | Redondeo del campo lg. |
+| `textarea.font-size.sm` | `text-textarea-font-size-sm` | `semantic.typography.font-size.label` | Tamaño de letra del texto escrito en el campo sm. |
+| `textarea.font-size.md` | `text-textarea-font-size-md` | `semantic.typography.font-size.label` | Tamaño de letra del texto escrito en el campo md. |
+| `textarea.font-size.lg` | `text-textarea-font-size-lg` | `semantic.typography.font-size.body` | Tamaño de letra del texto escrito en el campo lg. |
+| `textarea.font-size.label` | `text-textarea-font-size-label` | `semantic.typography.font-size.label` | Tamaño de letra de la etiqueta. |
+| `textarea.font-size.message` | `text-textarea-font-size-message` | `semantic.typography.font-size.caption` | Tamaño de letra del mensaje de ayuda o de error. |
+| `textarea.line-height.sm` | `leading-textarea-line-height-sm` | `semantic.typography.line-height.label` | Altura de renglón del campo sm. |
+| `textarea.line-height.md` | `leading-textarea-line-height-md` | `semantic.typography.line-height.label` | Altura de renglón del campo md. |
+| `textarea.line-height.lg` | `leading-textarea-line-height-lg` | `semantic.typography.line-height.body` | Altura de renglón del campo lg. |
+| `textarea.line-height.label` | `leading-textarea-line-height-label` | `semantic.typography.line-height.label` | Altura de renglón de la etiqueta. |
+| `textarea.line-height.message` | `leading-textarea-line-height-message` | `semantic.typography.line-height.caption` | Altura de renglón del mensaje. |
+| `textarea.font-weight.default` | `font-textarea-font-weight` | `semantic.typography.font-weight.body` | Grosor de letra del texto escrito en el campo. |
+| `textarea.font-weight.label` | `font-textarea-font-weight-label` | `semantic.typography.font-weight.label` | Grosor de letra de la etiqueta. |
+| `textarea.font-weight.message` | `font-textarea-font-weight-message` | `semantic.typography.font-weight.caption` | Grosor de letra del mensaje. |
+| `textarea.elevation.focus` | `shadow-textarea-elevation-focus` | `semantic.elevation.focus` | Aro blanco por fuera del anillo de foco del campo mientras se escribe en él. |
+| `dialog.background.neutral.default` | `bg-dialog-background-neutral` | `semantic.color.background.neutral.default` | Fondo del panel del diálogo. |
+| `dialog.backdrop.neutral.default` | `bg-dialog-backdrop-neutral` | `semantic.color.backdrop.neutral.default` | Velo detrás del diálogo abierto. |
+| `dialog.text.neutral.default` | `text-dialog-text-neutral` | `semantic.color.text.neutral.default` | Título y texto del cuerpo. |
+| `dialog.text.neutral.subtle` | `text-dialog-text-neutral-subtle` | `semantic.color.text.neutral.subtle` | Descripción bajo el título. |
+| `dialog.padding.default` | `p-dialog-padding` | `semantic.space.xl` | Relleno del panel por los cuatro lados. |
+| `dialog.padding.viewport` | `p-dialog-padding-viewport` | `semantic.space.lg` | Margen mínimo entre el panel y el borde de la pantalla, para que en el móvil no toque los bordes. |
+| `dialog.gap.default` | `gap-dialog-gap` | `semantic.space.lg` | Hueco entre la cabecera, el cuerpo y el pie. |
+| `dialog.gap.header` | `gap-dialog-gap-header` | `semantic.space.md` | Hueco entre el título y el botón de cerrar. |
+| `dialog.gap.description` | `gap-dialog-gap-description` | `semantic.space.xs` | Hueco entre el título y la descripción. |
+| `dialog.gap.footer` | `gap-dialog-gap-footer` | `semantic.space.sm` | Hueco entre los botones del pie. |
+| `dialog.radius.default` | `rounded-dialog-radius` | `semantic.radius.xl` | Redondeo de las esquinas del panel. |
+| `dialog.content-width.sm` | `max-w-dialog-content-width-sm` | `semantic.content-width.sm` | Ancho máximo del diálogo sm: una confirmación corta. |
+| `dialog.content-width.md` | `max-w-dialog-content-width-md` | `semantic.content-width.md` | Ancho máximo del diálogo md: un formulario corto. |
+| `dialog.content-width.lg` | `max-w-dialog-content-width-lg` | `semantic.content-width.lg` | Ancho máximo del diálogo lg: un texto o un formulario más largo. |
+| `dialog.font-size.title` | `text-dialog-font-size-title` | `semantic.typography.font-size.title` | Tamaño de letra del título. |
+| `dialog.font-size.description` | `text-dialog-font-size-description` | `semantic.typography.font-size.body` | Tamaño de letra de la descripción. |
+| `dialog.font-size.body` | `text-dialog-font-size-body` | `semantic.typography.font-size.body` | Tamaño de letra del cuerpo. |
+| `dialog.line-height.title` | `leading-dialog-line-height-title` | `semantic.typography.line-height.title` | Altura de renglón del título. |
+| `dialog.line-height.description` | `leading-dialog-line-height-description` | `semantic.typography.line-height.body` | Altura de renglón de la descripción. |
+| `dialog.line-height.body` | `leading-dialog-line-height-body` | `semantic.typography.line-height.body` | Altura de renglón del cuerpo. |
+| `dialog.font-weight.title` | `font-dialog-font-weight-title` | `semantic.typography.font-weight.title` | Grosor de letra del título. |
+| `dialog.font-weight.description` | `font-dialog-font-weight-description` | `semantic.typography.font-weight.body` | Grosor de letra de la descripción. |
+| `dialog.font-weight.body` | `font-dialog-font-weight-body` | `semantic.typography.font-weight.body` | Grosor de letra del cuerpo. |
+| `dialog.elevation.default` | `shadow-dialog-elevation` | `semantic.elevation.lg` | Sombra del panel: lo separa de la página que tapa. |
+| `toast.background.neutral.default` | `bg-toast-background-neutral` | `semantic.color.background.neutral.default` | Fondo del aviso en todas las variantes. El significado lo da el icono, no el fondo. |
+| `toast.text.neutral.default` | `text-toast-text-neutral` | `semantic.color.text.neutral.default` | Título del aviso. |
+| `toast.text.neutral.subtle` | `text-toast-text-neutral-subtle` | `semantic.color.text.neutral.subtle` | Descripción bajo el título. |
+| `toast.icon.neutral.subtle` | `text-toast-icon-neutral-subtle` | `semantic.color.icon.neutral.subtle` | Icono de la variante neutral. |
+| `toast.icon.info.default` | `text-toast-icon-info` | `semantic.color.icon.info.default` | Icono de la variante info. |
+| `toast.icon.success.default` | `text-toast-icon-success` | `semantic.color.icon.success.default` | Icono de la variante success. |
+| `toast.icon.warning.default` | `text-toast-icon-warning` | `semantic.color.icon.warning.default` | Icono de la variante warning. |
+| `toast.icon.error.default` | `text-toast-icon-error` | `semantic.color.icon.error.default` | Icono de la variante error. |
+| `toast.border.neutral.default` | `border-toast-border-neutral` | `semantic.color.border.neutral.default` | Borde del aviso: lo separa de lo que tiene debajo. |
+| `toast.border-width.default` | `border-toast-border-width` | `semantic.border-width.default` | Grosor del borde del aviso. |
+| `toast.padding.default` | `p-toast-padding` | `semantic.space.md` | Relleno del aviso por los cuatro lados. |
+| `toast.gap.default` | `gap-toast-gap` | `semantic.space.md` | Hueco entre el icono, el texto y el botón de cerrar. |
+| `toast.gap.description` | `gap-toast-gap-description` | `semantic.space.2xs` | Hueco entre el título y la descripción. |
+| `toast.gap.action` | `gap-toast-gap-action` | `semantic.space.sm` | Hueco entre el texto y la acción. |
+| `toast.radius.default` | `rounded-toast-radius` | `semantic.radius.lg` | Redondeo de las esquinas del aviso. |
+| `toast.content-width.default` | `max-w-toast-content-width` | `semantic.content-width.sm` | Ancho máximo del aviso: se lee de un vistazo. |
+| `toast.font-size.title` | `text-toast-font-size-title` | `semantic.typography.font-size.label` | Tamaño de letra del título. |
+| `toast.font-size.description` | `text-toast-font-size-description` | `semantic.typography.font-size.label` | Tamaño de letra de la descripción. |
+| `toast.line-height.title` | `leading-toast-line-height-title` | `semantic.typography.line-height.label` | Altura de renglón del título. |
+| `toast.line-height.description` | `leading-toast-line-height-description` | `semantic.typography.line-height.label` | Altura de renglón de la descripción. |
+| `toast.font-weight.title` | `font-toast-font-weight-title` | `semantic.typography.font-weight.label` | Grosor de letra del título. |
+| `toast.font-weight.description` | `font-toast-font-weight-description` | `semantic.typography.font-weight.body` | Grosor de letra de la descripción. |
+| `toast.icon-size.default` | `size-toast-icon-size` | `semantic.icon-size.xl` | Icono de la variante, a la altura del renglón del título. |
+| `toast.icon-stroke.default` | `stroke-toast-icon-stroke` | `semantic.icon-stroke.default` | Grosor de línea del icono de la variante. |
+| `toast.elevation.default` | `shadow-toast-elevation` | `semantic.elevation.md` | Sombra del aviso: flota sobre la pantalla. |
