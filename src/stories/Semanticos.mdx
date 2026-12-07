@@ -1,6 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import {
   Fondos,
+  Velos,
   Textos,
   Iconos,
   BordesDeColor,
@@ -43,13 +44,20 @@ Los colores se nombran con esta fórmula:
 [category].[element].[role].[modifier].[state]
 ```
 
-Es decir: qué se pinta (`background`, `text`, `icon`, `border`), qué significa (`neutral`, `brand`,
+Es decir: qué se pinta (`background`, `text`, `icon`, `border`, `backdrop`), qué significa (`neutral`, `brand`,
 `info`, `success`, `warning`, `error`) y, si hace falta, con qué intensidad o en qué
 momento (`subtle`, `inverted`, `hover`…). El valor normal se llama `default`.
 
 ### Fondos
 
 <Fondos />
+
+### Velo
+
+El velo (`backdrop`) apaga la página detrás de un diálogo abierto. Es el único color
+transparente, y no entra en las reglas de contraste porque no lleva nada encima.
+
+<Velos />
 
 ### Texto
 
@@ -149,3 +157,15 @@ semántico al que apunta, con su valor final.
 ### Badge
 
 <TokensDeComponente nombre="badge" />
+
+### Textarea
+
+<TokensDeComponente nombre="textarea" />
+
+### Dialog
+
+<TokensDeComponente nombre="dialog" />
+
+### Toast
+
+<TokensDeComponente nombre="toast" />

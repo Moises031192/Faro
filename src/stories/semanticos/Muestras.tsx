@@ -114,6 +114,30 @@ export function Fondos() {
   ))
 }
 
+/* ---------- Color: velo ---------- */
+
+/** El velo es transparente: se enseña sobre un trozo de página para ver cómo la apaga. */
+export function Velos() {
+  return (
+    <Rejilla ancho="16rem">
+      {hojas(semantic.color.backdrop, 'semantic.color.backdrop').map((h) => {
+        const c = resolver<Color>(h.alias)
+        return (
+          <div key={h.ruta}>
+            <div style={{ position: 'relative', height: 56, borderRadius: 8, overflow: 'hidden', border: `1px solid ${linea}` }}>
+              <div style={{ padding: 8, fontSize: 12, color: tinta }}>Texto de la página que queda detrás</div>
+              <div style={{ position: 'absolute', inset: 0, background: css.color(c) }} />
+            </div>
+            <div style={{ marginTop: 6 }}>
+              <Ficha hoja={h} valorFinal={`${c.hex} · ${(c.alpha ?? 1) * 100} %`} />
+            </div>
+          </div>
+        )
+      })}
+    </Rejilla>
+  )
+}
+
 /* ---------- Color: textos e iconos sobre sus fondos ---------- */
 
 /**

@@ -32,4 +32,7 @@ docs/prop-map.md (ADR-005). Lo comprueba npm run props.
 | Badge | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Button | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Card | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Dialog | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Input | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Textarea | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Toast | ✅ | ✅ | ✅ | ✅ | ✅ |
