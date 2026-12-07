@@ -1,6 +1,6 @@
 import { useEffect, useState, type ComponentType } from 'react'
 import { IconArrowRight, IconDeviceDesktop } from '@tabler/icons-react'
-import { Card } from './components'
+import { Card } from '@/components'
 import { ComponentsPreview } from './ComponentsPreview'
 import TailwindTokens from './TailwindTokens'
 import { cn } from './lib/cn'

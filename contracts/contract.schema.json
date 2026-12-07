@@ -35,9 +35,9 @@
       "pattern": "^src/components/[A-Za-z0-9/_-]+\\.tsx$"
     },
     "import": {
-      "description": "Línea exacta para importarlo desde el índice de Faro DS. Ejemplo: import { Button } from '../components'.",
+      "description": "Línea exacta para importarlo desde el índice de Faro DS. Ejemplo: import { Button } from '@/components'.",
       "type": "string",
-      "pattern": "^import \\{ [A-Za-z0-9, ]+ \\} from '[./]*components'$"
+      "pattern": "^import \\{ [A-Za-z0-9, ]+ \\} from '@/components'$"
     },
     "purpose": {
       "description": "Para qué sirve el componente, en una o dos frases.",

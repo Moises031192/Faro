@@ -15,6 +15,12 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
+    /* «@/…» es la carpeta src: import { Button } from '@/components'. El mismo alias
+       está en vite.config.ts y en .storybook/main.ts. */
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,

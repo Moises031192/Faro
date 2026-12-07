@@ -1,11 +1,9 @@
 import { useState, type ComponentProps, type ReactNode } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconTrash } from '@tabler/icons-react'
-import { Dialog } from './Dialog'
-import { Button } from './Button'
-import { Textarea } from './Textarea'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { comprobarAnillo, empezarDesdeFuera, tabHasta } from '../stories/teclado'
+import { Button, Dialog, Textarea } from '@/components'
 
 type Props = ComponentProps<typeof Dialog>
 

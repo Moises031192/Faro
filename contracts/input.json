@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Input",
   "file": "src/components/Input.tsx",
-  "import": "import { Input } from '../components'",
+  "import": "import { Input } from '@/components'",
   "purpose": "Campo de una línea para escribir un dato (un nombre, un correo, una dosis, una búsqueda), con su etiqueta, una ayuda opcional y su mensaje de error.",
   "neverUseFor": [
     "Textos largos de varias líneas, como una nota de la consulta: hace falta un campo de varias líneas, que Faro DS todavía no tiene.",

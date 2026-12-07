@@ -9,7 +9,7 @@ import {
 } from 'react'
 import { IconX } from '@tabler/icons-react'
 import { cn } from '../lib/cn'
-import { Button } from './Button'
+import { Button } from '@/components'
 
 export type DialogSize = 'sm' | 'md' | 'lg'
 

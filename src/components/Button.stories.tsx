@@ -10,9 +10,9 @@ import {
   IconPlus,
   IconTrash,
 } from '@tabler/icons-react'
-import { Button } from './Button'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import { empezarDesdeFuera, tabHasta } from '../stories/teclado'
+import { Button } from '@/components'
 
 const meta = {
   title: 'Componentes/Button',

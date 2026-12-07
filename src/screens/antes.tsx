@@ -6,7 +6,7 @@ import {
   IconSparkles,
   IconTrash,
 } from '@tabler/icons-react'
-import { Badge, Button, Card, Input } from '../components'
+import { Badge, Button, Card, Input } from '@/components'
 
 export const titulo = 'Asistente (antes)'
 

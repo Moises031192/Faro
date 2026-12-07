@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Badge",
   "file": "src/components/Badge.tsx",
-  "import": "import { Badge } from '../components'",
+  "import": "import { Badge } from '@/components'",
   "purpose": "Etiqueta corta que dice el estado o la categoría de algo («Al día», «Fuera de rango», «Programado»), con un color que repite lo que dice el texto.",
   "neverUseFor": [
     "Una acción o un filtro que se pulsa: Badge no es interactiva; usa Button.",

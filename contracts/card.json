@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Card",
   "file": "src/components/Card.tsx",
-  "import": "import { Card } from '../components'",
+  "import": "import { Card } from '@/components'",
   "purpose": "Agrupa en una caja la información de una sola cosa (una medicación, un análisis, una cita), con cabecera, cuerpo y pie opcionales. Con interactive, la tarjeta entera lleva a su detalle o lanza una acción.",
   "neverUseFor": [
     "Una acción suelta con su texto: usa Button.",

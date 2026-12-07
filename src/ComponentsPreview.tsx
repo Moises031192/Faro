@@ -14,7 +14,7 @@ import {
   IconSearch,
   IconTrash,
 } from '@tabler/icons-react'
-import { Badge, Button, Card, Input } from './components'
+import { Badge, Button, Card, Input } from '@/components'
 
 function Bloque({
   titulo,
