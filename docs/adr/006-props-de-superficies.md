@@ -1,6 +1,6 @@
 # ADR-006 · Props compartidas de Card, Dialog y Toast
 
-- **Estado:** Propuesto (pasa a Aceptado al aprobar la PR que lo crea)
+- **Estado:** Aceptado
 - **Fecha:** 2026-12-07
 - **Autor:** Claude, a petición de Moisés ([@Moises031192](https://github.com/Moises031192))
 - **Amplía:** [ADR-005](005-api.md): añade cinco ideas compartidas a
