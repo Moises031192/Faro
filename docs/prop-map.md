@@ -8,10 +8,9 @@ idea, sin tener que mirar cada componente.
 **Criterio:** en cada caso se elige el nombre que un agente usaría por defecto, sin
 conocer Faro DS. Así, lo que sale «a la primera» ya es correcto.
 
-> **Estado: propuesta.** Este mapa cambia nombres que hoy fijan el principio 4 del
-> [ADR-001](adr/001-alcance.md) (`icon`, `error`, `variant="danger"`) y el punto 2 del
-> [ADR-003](adr/003-roles-brand-error.md) (`variant="danger"`). Entra en vigor cuando se
-> acepte el ADR que lo respalde. Hasta entonces, los componentes siguen como están.
+> **Estado: obligatorio** desde el [ADR-005](adr/005-api.md), que sustituye al
+> principio 4 del ADR-001 y explica el criterio, las excepciones y quién decide un nombre
+> nuevo.
 
 ---
 
