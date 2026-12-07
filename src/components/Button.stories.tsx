@@ -165,7 +165,7 @@ export const Estados: Story = {
 export const AnchoCompleto: Story = {
   name: 'Ancho completo',
   render: () => (
-    <div className="max-w-sm">
+    <div className="max-w-content-width-sm">
       <Button fullWidth iconStart={IconPlus}>
         Añadir medicación
       </Button>

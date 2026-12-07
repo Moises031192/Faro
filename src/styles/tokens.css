@@ -153,6 +153,9 @@
   --primitive-breakpoint-300: 1024px;
   --primitive-breakpoint-400: 1280px;
   --primitive-breakpoint-500: 1536px;
+  --primitive-container-100: 24rem;
+  --primitive-container-200: 28rem;
+  --primitive-container-300: 32rem;
 
   /* semantic */
   --semantic-color-background-neutral-default: var(--primitive-color-white);
@@ -254,6 +257,9 @@
   --semantic-size-md: var(--primitive-spacing-800);
   --semantic-size-lg: var(--primitive-spacing-1000);
   --semantic-size-xl: var(--primitive-spacing-1200);
+  --semantic-content-width-sm: var(--primitive-container-100);
+  --semantic-content-width-md: var(--primitive-container-200);
+  --semantic-content-width-lg: var(--primitive-container-300);
   --semantic-icon-size-xs: var(--primitive-icon-size-300);
   --semantic-icon-size-sm: var(--primitive-icon-size-350);
   --semantic-icon-size-md: var(--primitive-icon-size-400);

@@ -107,6 +107,9 @@ export function entradasDeTema(token) {
   if (p === 'font-size') return [{ variable: `--text-${n}`, valor, clase: `text-${n}` }]
   if (p === 'line-height') return [{ variable: `--leading-${n}`, valor, clase: `leading-${n}` }]
   if (p === 'icon-stroke') return [{ variable: `--stroke-width-${n}`, valor, clase: `stroke-${n}` }]
+  // Un ancho máximo de contenido va a la escala de anchos de Tailwind (--container),
+  // la que usan max-w- y w-, y no a la de espacios: no tiene sentido como relleno.
+  if (p === 'content-width') return [{ variable: `--container-${n}`, valor, clase: `max-w-${n}` }]
   if (p === 'radius') return [{ variable: `--radius-${n}`, valor, clase: `rounded-${n}` }]
   if (p === 'border-width') {
     // Un grosor sirve para bordes y para el anillo de foco (outline) y su separación.
