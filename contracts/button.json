@@ -8,15 +8,15 @@
     "Navegar a otra página o a otra dirección: eso es un enlace (<a>). Faro DS todavía no tiene Link.",
     "Mostrar un estado o una categoría que no se pulsa: usa Badge.",
     "Hacer pulsable una tarjeta entera: usa Card con interactive.",
-    "Una acción que no se puede deshacer pintada con primary: usa la variante danger (ADR-001, principio 5)."
+    "Una acción que no se puede deshacer pintada con primary: usa la variante error (ADR-001, principio 5)."
   ],
   "props": [
     {
       "name": "variant",
-      "type": "'primary' | 'secondary' | 'ghost' | 'danger'",
+      "type": "'primary' | 'secondary' | 'ghost' | 'error'",
       "default": "primary",
       "required": false,
-      "description": "Peso visual del botón: primary para la acción principal, secondary y ghost para las demás, danger para lo que no se puede deshacer.",
+      "description": "Peso visual del botón: primary para la acción principal, secondary y ghost para las demás, error para lo que no se puede deshacer. primary usa los tokens del role brand y error los del role error.",
       "inherited": false
     },
     {
@@ -28,27 +28,27 @@
       "inherited": false
     },
     {
-      "name": "iconLeft",
+      "name": "iconStart",
       "type": "TablerIcon",
       "default": null,
       "required": false,
-      "description": "Icono de Tabler a la izquierda del texto, pasado como componente: iconLeft={IconPlus}. Sin texto, es el único icono del botón.",
+      "description": "Icono de Tabler delante del texto, pasado como componente: iconStart={IconPlus}. Sin texto, es el único icono del botón.",
       "inherited": false
     },
     {
-      "name": "iconRight",
+      "name": "iconEnd",
       "type": "TablerIcon",
       "default": null,
       "required": false,
-      "description": "Icono de Tabler a la derecha del texto. Se oculta mientras carga.",
+      "description": "Icono de Tabler detrás del texto, pasado como componente: iconEnd={IconChevronRight}. Se oculta mientras carga.",
       "inherited": false
     },
     {
-      "name": "loading",
+      "name": "isLoading",
       "type": "boolean",
       "default": false,
       "required": false,
-      "description": "Muestra una rueda girando en lugar del icono izquierdo y deja de responder, sin perder el foco.",
+      "description": "Muestra una rueda girando en lugar de iconStart y deja de responder, sin perder el foco.",
       "inherited": false
     },
     {
@@ -139,8 +139,8 @@
       },
       {
         "name": "loading",
-        "prop": "loading",
-        "description": "La rueda sustituye al icono izquierdo y se oculta el derecho; se pinta como desactivado pero sigue recibiendo el foco, y el lector oye «(cargando)» tras el texto."
+        "prop": "isLoading",
+        "description": "La rueda sustituye a iconStart y se oculta iconEnd; se pinta como desactivado pero sigue recibiendo el foco, y el lector oye «(cargando)» tras el texto."
       }
     ]
   },
@@ -153,15 +153,15 @@
     },
     {
       "part": "icon-start",
-      "element": "svg (Tabler, iconLeft)",
+      "element": "svg (Tabler, iconStart)",
       "optional": true,
-      "description": "Icono a la izquierda del texto, o el único icono si no hay texto. Oculto al lector de pantalla."
+      "description": "Icono delante del texto, o el único icono si no hay texto. Oculto al lector de pantalla."
     },
     {
       "part": "spinner",
       "element": "svg (Tabler, IconLoader2)",
       "optional": true,
-      "description": "Rueda que gira mientras carga, en el sitio del icono izquierdo. Oculta al lector de pantalla."
+      "description": "Rueda que gira mientras carga, en el sitio de iconStart. Oculta al lector de pantalla."
     },
     {
       "part": "label",
@@ -173,13 +173,13 @@
       "part": "loading-text",
       "element": "span (sr-only)",
       "optional": true,
-      "description": "Texto que no se ve, «(cargando)», para el lector de pantalla. Solo con texto y loading."
+      "description": "Texto que no se ve, «(cargando)», para el lector de pantalla. Solo con texto e isLoading."
     },
     {
       "part": "icon-end",
-      "element": "svg (Tabler, iconRight)",
+      "element": "svg (Tabler, iconEnd)",
       "optional": true,
-      "description": "Icono a la derecha del texto. Oculto al lector de pantalla y mientras carga."
+      "description": "Icono detrás del texto. Oculto al lector de pantalla y mientras carga."
     }
   ],
   "tokens": [
@@ -254,7 +254,7 @@
       "Teclado (regla 2): es un <button> nativo. Mientras carga no se desactiva del todo, para que quien usa el teclado no pierda el foco al pulsarlo. La historia «Teclado» de Storybook pasa.",
       "Contraste (regla 1, docs/contraste.md): pasan todas sus parejas de texto, icono, borde y anillo de foco. La única que no llega es el texto desactivado sobre el fondo desactivado (4,39:1 de 4,5:1), que la norma no exige.",
       "Zona táctil (regla 5): mide al menos 32 × 32 px (size sm), por encima del mínimo de 24 × 24 px.",
-      "No depender solo del color (regla 6): danger tiene que decir con su texto (o su aria-label) qué hace, por ejemplo «Borrar nota».",
+      "No depender solo del color (regla 6): error tiene que decir con su texto (o su aria-label) qué hace, por ejemplo «Borrar nota».",
       "Panel de accesibilidad de Storybook: sin fallos en sus 11 historias."
     ]
   },
@@ -269,15 +269,8 @@
     "mustEscalateToDS": [
       "Una variante, un tamaño o un estado nuevos.",
       "Cualquier cambio de color, alto, relleno, radio, letra o icono: se cambia en sus tokens de component.button.",
-      "Props nuevas o cambios de nombre de las existentes (ADR-001, principio 4).",
+      "Props nuevas o cambios de nombre de las existentes: siguen docs/prop-map.md (ADR-005).",
       "Usarlo como enlace o con otro elemento que no sea <button>."
     ]
-  },
-  "exceptions": [
-    {
-      "rule": "ADR-001, principio 4: los iconos se llaman icon e iconEnd.",
-      "reason": "Button sigue usando iconLeft e iconRight. El paso 3 de los siguientes pasos del ADR-001 tiene pendiente el cambio, que rompe el uso actual del componente.",
-      "adr": "docs/adr/001-alcance.md"
-    }
-  ]
+  }
 }

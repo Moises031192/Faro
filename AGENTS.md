@@ -22,6 +22,12 @@ Todo lo que se haga aquí debe servir a esa app: interfaces claras, accesibles y
 - **Explicaciones sin jerga**: explica los cambios en lenguaje sencillo, pensando en alguien que no es técnico. Si usas un término técnico, aclara qué significa.
 - **Dependencias**: si cambias `package.json`, actualiza `package-lock.json` en la misma PR.
 
+## Nombres de props
+
+- **Antes de crear o cambiar un componente, lee [`docs/prop-map.md`](docs/prop-map.md).** Es obligatorio (ADR-005): cada prop y cada valor de `variant` se llaman como dice el mapa, y nunca con un nombre de su columna «Prohibido».
+- **Ejecuta `npm run props` antes de cada PR** que toque `src/components/` o `contracts/` (también lo ejecuta `npm run lint`). Si falla, se corrige el componente, no se apunta como excepción.
+- Si necesitas una idea que no está en el mapa y se repite en varios componentes, no inventes el nombre: avisa al usuario y propón un ADR que la añada.
+
 ## Decisiones
 
 - Las decisiones del design system viven en `docs/adr/`, cada una en un ADR (registro de decisión: un documento corto que explica qué se decidió, por qué y qué implica).

@@ -16,7 +16,7 @@ const meta = {
   component: Card,
   tags: ['autodocs'],
   argTypes: {
-    icon: { control: false },
+    iconStart: { control: false },
     action: { control: false },
     footer: { control: false },
   },
@@ -45,7 +45,7 @@ export const Playground: Story = {}
 export const Completa: Story = {
   render: () => (
     <Card
-      icon={IconPill}
+      iconStart={IconPill}
       title="Omeprazol 20 mg"
       description="1 comprimido en ayunas"
       action={<Badge variant="success">Al día</Badge>}
@@ -82,7 +82,7 @@ export const SinPie: Story = {
   name: 'Sin pie',
   render: () => (
     <Card
-      icon={IconFlask}
+      iconStart={IconFlask}
       title="Análisis de sangre"
       description="Realizado el 2 de noviembre"
       action={<Badge variant="warning">2 valores a revisar</Badge>}
@@ -98,11 +98,11 @@ export const ConPie: Story = {
   name: 'Con pie',
   render: () => (
     <Card
-      icon={IconFlask}
+      iconStart={IconFlask}
       title="Análisis de sangre"
       description="Realizado el 2 de noviembre"
       footer={
-        <Button size="sm" variant="secondary" iconLeft={IconDownload}>
+        <Button size="sm" variant="secondary" iconStart={IconDownload}>
           Descargar PDF
         </Button>
       }
@@ -121,7 +121,7 @@ export const ConPie: Story = {
 export const Pulsable: Story = {
   render: () => (
     <Card
-      icon={IconCalendarEvent}
+      iconStart={IconCalendarEvent}
       title="Revisión dental"
       description="Jueves 12, a las 17:30"
       interactive
@@ -144,7 +144,7 @@ export const Teclado: Story = {
   render: (args) => (
     <div className="space-y-4">
       <Card
-        icon={IconCalendarEvent}
+        iconStart={IconCalendarEvent}
         title="Revisión dental"
         description="Jueves 12, a las 17:30"
         interactive
@@ -163,7 +163,7 @@ export const Teclado: Story = {
         <p className="text-sm text-gray-600">Clínica Sanz · Calle Mayor 14.</p>
       </Card>
       <Card
-        icon={IconFlask}
+        iconStart={IconFlask}
         title="Análisis de sangre"
         description="2 de noviembre"
         interactive

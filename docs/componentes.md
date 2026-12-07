@@ -24,9 +24,12 @@ Contrato: el componente tiene su ficha en contracts/ (por ejemplo, contracts/but
 que cumple el esquema contracts/contract.schema.json y solo nombra tokens que existen en
 tokens/tokens.json.
 
-| Componente | Storybook | Solo tokens | Accesibilidad | Contrato |
-| --- | --- | --- | --- | --- |
-| Badge | ✅ | ✅ | ✅ | ✅ |
-| Button | ✅ | ✅ | ✅ | ✅ |
-| Card | ✅ | ✅ | ✅ | ✅ |
-| Input | ✅ | ✅ | ✅ | ✅ |
+Mapa de props: las props y los valores de variant del componente y de su contrato siguen
+docs/prop-map.md (ADR-005). Lo comprueba npm run props.
+
+| Componente | Storybook | Solo tokens | Accesibilidad | Contrato | Mapa de props |
+| --- | --- | --- | --- | --- | --- |
+| Badge | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Button | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Card | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Input | ✅ | ✅ | ✅ | ✅ | ✅ |

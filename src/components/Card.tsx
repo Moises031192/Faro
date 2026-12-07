@@ -13,8 +13,8 @@ interface CardBase extends Omit<HTMLAttributes<HTMLDivElement>, 'onClick' | 'tit
    * pantalla, 2; dentro de una sección con h2, 3. Por defecto: 3.
    */
   headingLevel?: 2 | 3 | 4 | 5 | 6
-  /** Icono opcional de Tabler, a la izquierda del título. */
-  icon?: TablerIcon
+  /** Icono opcional de Tabler, delante del título. */
+  iconStart?: TablerIcon
   /** Contenido alineado a la derecha del título: un botón, una etiqueta... */
   action?: ReactNode
   /** Zona inferior separada por una línea. */
@@ -58,7 +58,7 @@ const PULSABLE = cn(
 export function Card({
   title,
   description,
-  icon: Icon,
+  iconStart: IconStart,
   action,
   footer,
   headingLevel = 3,
@@ -69,7 +69,7 @@ export function Card({
   children,
   ...resto
 }: CardProps) {
-  const hayCabecera = Boolean(title || description || Icon || action)
+  const hayCabecera = Boolean(title || description || IconStart || action)
   const Encabezado = `h${headingLevel}` as const
 
   const titulo = !interactive ? (
@@ -96,9 +96,9 @@ export function Card({
     >
       {hayCabecera && (
         <div className="flex items-start gap-card-gap p-card-padding">
-          {Icon && (
+          {IconStart && (
             <span className="flex size-card-icon-box shrink-0 items-center justify-center rounded-card-radius-icon bg-card-background-brand-subtle text-card-icon-brand">
-              <Icon className="size-card-icon-size stroke-card-icon-stroke" aria-hidden="true" />
+              <IconStart className="size-card-icon-size stroke-card-icon-stroke" aria-hidden="true" />
             </span>
           )}
           <div className="min-w-0 flex-1">

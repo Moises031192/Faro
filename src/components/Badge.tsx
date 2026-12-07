@@ -7,18 +7,18 @@ export type BadgeVariant =
   | 'info'
   | 'success'
   | 'warning'
-  | 'danger'
+  | 'error'
 export type BadgeSize = 'sm' | 'md'
 
 // Todos los colores, medidas y letras salen de los tokens de component.badge
-// (tokens/tokens.json). La variante danger usa los tokens del role error (ADR-003).
+// (tokens/tokens.json). Cada variante usa los tokens del role del mismo nombre.
 
 const VARIANTES: Record<BadgeVariant, string> = {
   neutral: 'bg-badge-background-neutral-subtle text-badge-text-neutral border-badge-border-neutral',
   info: 'bg-badge-background-info-subtle text-badge-text-info border-badge-border-info',
   success: 'bg-badge-background-success-subtle text-badge-text-success border-badge-border-success',
   warning: 'bg-badge-background-warning-subtle text-badge-text-warning border-badge-border-warning',
-  danger: 'bg-badge-background-error-subtle text-badge-text-error border-badge-border-error',
+  error: 'bg-badge-background-error-subtle text-badge-text-error border-badge-border-error',
 }
 
 /** Color del icono en cada variante. */
@@ -27,7 +27,7 @@ const ICONOS: Record<BadgeVariant, string> = {
   info: 'text-badge-icon-info',
   success: 'text-badge-icon-success',
   warning: 'text-badge-icon-warning',
-  danger: 'text-badge-icon-error',
+  error: 'text-badge-icon-error',
 }
 
 const TAMANOS: Record<BadgeSize, string> = {
@@ -46,7 +46,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   /** Alto y tipografía de la etiqueta. Por defecto: sm. */
   size?: BadgeSize
   /** Icono opcional de Tabler, delante del texto. */
-  icon?: TablerIcon
+  iconStart?: TablerIcon
   /**
    * El texto de la etiqueta. Es obligatorio: el icono es decorativo y se oculta al
    * lector de pantalla, y el color nunca es la única señal (docs/accesibilidad.md).
@@ -57,7 +57,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 export function Badge({
   variant = 'neutral',
   size = 'sm',
-  icon: Icon,
+  iconStart: IconStart,
   className,
   children,
   ...resto
@@ -72,8 +72,8 @@ export function Badge({
       )}
       {...resto}
     >
-      {Icon && (
-        <Icon
+      {IconStart && (
+        <IconStart
           className={cn(TAMANO_ICONO[size], 'stroke-badge-icon-stroke', ICONOS[variant])}
           aria-hidden="true"
         />

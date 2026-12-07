@@ -36,11 +36,11 @@
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "TablerIcon",
       "default": null,
       "required": false,
-      "description": "Icono de Tabler a la izquierda del título, dentro de un recuadro de color de marca.",
+      "description": "Icono de Tabler delante del título, pasado como componente: iconStart={IconPill}. Va dentro de un recuadro de color de marca.",
       "inherited": false
     },
     {
@@ -133,8 +133,8 @@
       "description": "Cabecera con icono, título, descripción y acción. Aparece si hay alguno de los cuatro."
     },
     {
-      "part": "icon",
-      "element": "span + svg (Tabler, icon)",
+      "part": "icon-start",
+      "element": "span + svg (Tabler, iconStart)",
       "optional": true,
       "description": "Recuadro de color de marca con el icono dentro. El icono está oculto al lector de pantalla."
     },

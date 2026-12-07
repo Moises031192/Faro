@@ -10,7 +10,8 @@ conocer Faro DS. Así, lo que sale «a la primera» ya es correcto.
 
 > **Estado: obligatorio** desde el [ADR-005](adr/005-api.md), que sustituye al
 > principio 4 del ADR-001 y explica el criterio, las excepciones y quién decide un nombre
-> nuevo.
+> nuevo. `npm run props` comprueba que los componentes y los contratos lo cumplen (ver
+> «Cómo se comprueba», al final).
 
 ---
 
@@ -47,14 +48,20 @@ los que se suelen escribir por costumbre y no se aceptan.
 | `secondary` | `outline`, `outlined`, `bordered`, `neutral` (en un botón) | Una acción normal, con borde. Usa los tokens del role `neutral` (`button.background.neutral`, `button.border.neutral.strong`…). |
 | `ghost` | `tertiary`, `text`, `link`, `plain`, `subtle`, `minimal` | Una acción discreta, sin fondo en reposo. Usa los tokens del role `neutral`: solo toma fondo al pasar el ratón o al pulsar. |
 | `error` | `danger`, `destructive`, `critical`, `negative` | Un problema que hay que atender o una acción que no se puede deshacer (principio 5 del ADR-001). Usa los tokens del role `error`. Así el valor de la prop y el role de los tokens se llaman igual, y desaparece la traducción `danger` → `error` del ADR-003. |
+| `neutral` | `default`, `gray`, `muted` | Un estado sin significado especial («Disponible», «Nuevo»). Usa los tokens del role `neutral`. Hoy solo en `Badge`. |
+| `info` | `informative`, `notice` | Un dato neutro que no pide ninguna acción. Usa los tokens del role `info`. |
+| `success` | `positive`, `ok`, `valid` | Algo ha terminado bien o está dentro de su rango. Usa los tokens del role `success`. |
+| `warning` | `caution`, `attention`, `alert` | Hay que atenderlo pronto, pero no es urgente. Usa los tokens del role `warning`. |
 
-**Sinónimos que han salido en los componentes de Faro DS:** `danger`, en `Button` y en
-`Badge` (y en sus contratos). `destructive` aparece en el ADR-001 y en
-[`docs/audit.md`](audit.md) como nombre que no se debe usar.
+Esta lista es **cerrada**: `variant` no acepta ningún otro valor. Cada componente usa
+solo los que tienen sentido para él: `Button` usa `primary`, `secondary`, `ghost` y
+`error`, y `Badge` usa `neutral`, `info`, `success`, `warning` y `error`. Los cuatro de
+estado (`info`, `success`, `warning` y `error`) tienen el significado fijo del principio 5
+del ADR-001.
 
-Los valores de estado de `Badge` (`neutral`, `info`, `success` y `warning`) no cambian y
-siguen el significado del principio 5 del ADR-001. Cada uno usa los tokens de su role del
-mismo nombre.
+**Sinónimos que habían salido en los componentes de Faro DS:** `danger`, en `Button` y en
+`Badge` (y en sus contratos), ya sustituido por `error`. `destructive` aparece en el
+ADR-001 y en [`docs/audit.md`](audit.md) como nombre que no se debe usar.
 
 ---
 
@@ -93,3 +100,34 @@ Lo mismo con `iconEnd` e `iconEnd.`. El punto es necesario porque Figma no deja 
 propiedades con el mismo nombre, y así la booleana se encuentra junto al icono que
 controla. En el código solo existe `iconStart`: sin icono, la prop simplemente no se
 pasa.
+
+---
+
+## Cómo se comprueba
+
+`npm run props` (el script `scripts/check-props.mjs`) lee las tablas de este documento y
+revisa los componentes y los contratos. También se ejecuta dentro de `npm run lint`.
+Falla si:
+
+- una prop propia de un componente (la que declara su archivo de `src/components/`, no la
+  que hereda de HTML) o una prop de un contrato tiene un nombre de la columna
+  **Prohibido**;
+- una prop que recibe un icono de Tabler no se llama `iconStart` ni `iconEnd`;
+- un valor de `variant`, en el código o en un contrato, no está en la columna
+  **Correcto** de la sección 2.
+
+Que se use bien al montar una pantalla lo comprueba TypeScript: un nombre que el
+componente no tiene no compila.
+
+Dos casos no se comprueban solos y se miran al revisar la PR:
+
+- los nombres prohibidos que llevan una aclaración entre paréntesis, como `label` (en un
+  botón o una etiqueta), porque son correctos en otro sitio;
+- los atributos de HTML de la sección 3, que pueden aparecer como prohibidos en otra fila
+  (`type` en `variant`, `title` en `label`) y son correctos con su significado de HTML.
+
+### Cómo se cambia este mapa
+
+- **Añadir un nombre prohibido** a una fila que ya existe: en una PR normal.
+- **Cambiar un nombre correcto, añadir una fila o un valor de `variant`**: con un ADR
+  nuevo, en la misma PR (ADR-005, «Quién decide un nombre nuevo»).

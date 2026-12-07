@@ -23,23 +23,31 @@
       "type": "string",
       "default": null,
       "required": false,
-      "description": "Texto de ayuda bajo el campo. Se oculta si hay error.",
+      "description": "Texto de ayuda bajo el campo. Se oculta si hay errorMessage.",
       "inherited": false
     },
     {
-      "name": "error",
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "El valor no es válido: borde e icono de error y aria-invalid en el <input>. Se activa solo si hay errorMessage. Úsalo sin errorMessage solo si el error se explica en otro sitio de la pantalla, porque el color nunca es la única señal.",
+      "inherited": false
+    },
+    {
+      "name": "errorMessage",
       "type": "string",
       "default": null,
       "required": false,
-      "description": "Mensaje de error bajo el campo. Pinta el borde y el icono de error y sustituye al hint.",
+      "description": "Texto que explica el error, bajo el campo. Activa invalid y sustituye al hint.",
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "TablerIcon",
       "default": null,
       "required": false,
-      "description": "Icono de Tabler dentro del campo, a la izquierda, pasado como componente: icon={IconSearch}.",
+      "description": "Icono de Tabler dentro del campo, delante del texto, pasado como componente: iconStart={IconSearch}.",
       "inherited": false
     },
     {
@@ -140,9 +148,9 @@
     ],
     "authored": [
       {
-        "name": "error",
-        "prop": "error",
-        "description": "Borde e icono de error, mensaje de error bajo el campo en lugar del hint y aria-invalid en el <input>."
+        "name": "invalid",
+        "prop": "invalid",
+        "description": "Con invalid o errorMessage: borde e icono de error, el errorMessage bajo el campo en lugar del hint y aria-invalid en el <input>."
       },
       {
         "name": "disabled",
@@ -171,10 +179,10 @@
       "description": "Caja del campo: fondo, borde, esquinas y anillo de foco. Pone el icono y el <input> uno al lado del otro."
     },
     {
-      "part": "icon",
-      "element": "svg (Tabler, icon)",
+      "part": "icon-start",
+      "element": "svg (Tabler, iconStart)",
       "optional": true,
-      "description": "Icono a la izquierda del texto. Oculto al lector de pantalla."
+      "description": "Icono delante del texto. Oculto al lector de pantalla."
     },
     {
       "part": "input",
@@ -267,7 +275,7 @@
     "mustEscalateToDS": [
       "Un tamaño, un estado o un icono al final del campo (iconEnd) nuevos.",
       "Cualquier cambio de color, alto, borde, radio, letra o icono: se cambia en sus tokens de component.input.",
-      "Props nuevas o cambios de nombre de label, hint y error (ADR-001, principio 4).",
+      "Props nuevas o cambios de nombre de label, hint, invalid y errorMessage: siguen docs/prop-map.md (ADR-005).",
       "Campos de otro tipo (varias líneas, selector, casilla), que serían componentes nuevos."
     ]
   }

@@ -228,7 +228,7 @@ component.[component].[propiedad].[talla | parte | default]
 
   Así cada propiedad es un grupo con un solo `$type` (regla 2 del formato).
 - **El role es el del semántico, no la variante del componente.** La variante `primary`
-  usa los tokens `brand`, la variante `danger` usa los `error` (ADR-003), y variantes como
+  usa los tokens `brand`, la variante `error` usa los `error` (ADR-005), y variantes como
   `secondary` o `ghost` usan los `neutral`. La descripción de cada token dice qué
   variante lo usa.
 - **El estado puede ser del componente.** Si el componente cambia en un estado que el

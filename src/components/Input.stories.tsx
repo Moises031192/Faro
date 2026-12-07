@@ -9,7 +9,7 @@ const meta = {
   component: Input,
   tags: ['autodocs'],
   argTypes: {
-    icon: { control: false },
+    iconStart: { control: false },
   },
   args: {
     label: 'Nombre',
@@ -50,7 +50,7 @@ export const Tamanos: Story = {
 export const SinEtiquetaVisible: Story = {
   name: 'Sin etiqueta visible',
   render: () => (
-    <Input aria-label="Buscar medicación" icon={IconSearch} placeholder="Ibuprofeno..." />
+    <Input aria-label="Buscar medicación" iconStart={IconSearch} placeholder="Ibuprofeno..." />
   ),
 }
 
@@ -58,16 +58,16 @@ export const ConIcono: Story = {
   name: 'Con icono',
   render: () => (
     <div className="space-y-4">
-      <Input label="Nombre" icon={IconUser} placeholder="Tu nombre" />
+      <Input label="Nombre" iconStart={IconUser} placeholder="Tu nombre" />
       <Input
         label="Correo"
         type="email"
-        icon={IconMail}
+        iconStart={IconMail}
         placeholder="tu@correo.com"
       />
       <Input
         label="Buscar medicación"
-        icon={IconSearch}
+        iconStart={IconSearch}
         placeholder="Ibuprofeno..."
       />
     </div>
@@ -89,7 +89,7 @@ export const ConError: Story = {
   args: {
     label: 'Teléfono',
     defaultValue: '123',
-    error: 'El teléfono debe tener 9 cifras.',
+    errorMessage: 'El teléfono debe tener 9 cifras.',
   },
 }
 
@@ -106,7 +106,7 @@ export const Estados: Story = {
     <div className="space-y-4">
       <Input label="Normal" placeholder="Escribe aquí" />
       <Input label="Con ayuda" hint="Un texto que orienta." placeholder="Escribe aquí" />
-      <Input label="Con error" defaultValue="123" error="Revisa este dato." />
+      <Input label="Con error" defaultValue="123" errorMessage="Revisa este dato." />
       <Input label="Desactivado" defaultValue="No editable" disabled />
     </div>
   ),
@@ -120,9 +120,9 @@ export const Teclado: Story = {
   render: () => (
     <div className="space-y-4">
       <Input label="Nombre" placeholder="Escribe tu nombre" />
-      <Input label="Correo" icon={IconMail} placeholder="nombre@correo.com" />
+      <Input label="Correo" iconStart={IconMail} placeholder="nombre@correo.com" />
       <Input label="Historial" placeholder="No editable" disabled />
-      <Input label="Fecha" error="Escribe la fecha como dd/mm/aaaa" />
+      <Input label="Fecha" errorMessage="Escribe la fecha como dd/mm/aaaa" />
     </div>
   ),
   play: async ({ canvasElement }) => {
