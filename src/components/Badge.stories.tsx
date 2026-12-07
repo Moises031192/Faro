@@ -4,10 +4,9 @@ import {
   IconCheck,
   IconClock,
 } from '@tabler/icons-react'
-import { Badge } from './Badge'
 import { within } from 'storybook/test'
-import { Button } from './Button'
 import { empezarDesdeFuera, tabHasta } from '../stories/teclado'
+import { Badge, Button } from '@/components'
 
 const meta = {
   title: 'Componentes/Badge',

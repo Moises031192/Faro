@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Textarea",
   "file": "src/components/Textarea.tsx",
-  "import": "import { Textarea } from '../components'",
+  "import": "import { Textarea } from '@/components'",
   "purpose": "Campo para escribir un texto de varias líneas, con su etiqueta, su ayuda y su mensaje de error: una nota de la consulta, cómo te encuentras hoy, un mensaje al médico.",
   "neverUseFor": [
     "Un dato corto de una línea (un nombre, un teléfono, una fecha): usa Input.",

@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Dialog",
   "file": "src/components/Dialog.tsx",
-  "import": "import { Dialog } from '../components'",
+  "import": "import { Dialog } from '@/components'",
   "purpose": "Ventana que se abre encima de la pantalla y pide atención antes de seguir: confirmar una acción, rellenar un dato corto o leer algo importante. Usa el elemento <dialog> nativo, que atrapa el foco y se cierra con Esc.",
   "neverUseFor": [
     "Avisar de que algo ha ido bien o mal sin bloquear la pantalla: usa Toast.",

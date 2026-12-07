@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Button",
   "file": "src/components/Button.tsx",
-  "import": "import { Button } from '../components'",
+  "import": "import { Button } from '@/components'",
   "purpose": "Lanza una acción en la pantalla actual: guardar, enviar, añadir, borrar. Es un <button> de verdad, con texto, con iconos o solo con un icono.",
   "neverUseFor": [
     "Navegar a otra página o a otra dirección: eso es un enlace (<a>). Faro DS todavía no tiene Link.",

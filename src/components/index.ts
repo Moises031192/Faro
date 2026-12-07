@@ -1,3 +1,8 @@
+// Índice de Faro DS: exporta todos los componentes y sus tipos.
+// Las pantallas, las historias y los propios componentes los importan siempre desde
+// aquí, con el alias @/components (configurado en Vite, TypeScript y Storybook):
+//   import { Button, type ButtonProps } from '@/components'
+
 export { Badge } from './Badge'
 export type { BadgeProps, BadgeSize, BadgeVariant } from './Badge'
 
@@ -7,11 +12,11 @@ export type { ButtonProps, ButtonSize, ButtonVariant } from './Button'
 export { Card } from './Card'
 export type { CardProps } from './Card'
 
-export { Input } from './Input'
-export type { InputProps, InputSize } from './Input'
-
 export { Dialog } from './Dialog'
 export type { DialogProps, DialogSize } from './Dialog'
+
+export { Input } from './Input'
+export type { InputProps, InputSize } from './Input'
 
 export { Textarea } from './Textarea'
 export type { TextareaProps, TextareaSize } from './Textarea'

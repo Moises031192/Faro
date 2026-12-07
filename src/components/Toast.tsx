@@ -9,7 +9,7 @@ import {
   type TablerIcon,
 } from '@tabler/icons-react'
 import { cn } from '../lib/cn'
-import { Button } from './Button'
+import { Button } from '@/components'
 
 export type ToastVariant = 'neutral' | 'info' | 'success' | 'warning' | 'error'
 
