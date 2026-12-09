@@ -8,19 +8,31 @@ Este repositorio es **Faro DS**, el design system de Faro: la librería de compo
 
 Todo lo que se haga aquí debe servir a esa app: interfaces claras, accesibles y calmadas para información sensible.
 
+Dónde está cada cosa (léela allí; este archivo no la repite):
+
+- **Componentes**: `src/components/`, cada uno con su historia de Storybook y sus tests. Se importan siempre desde `@/components`. Su estado está en [`docs/componentes.md`](docs/componentes.md).
+- **Contratos**: `contracts/`, una ficha por componente que cumple [`contracts/contract.schema.json`](contracts/contract.schema.json).
+- **Tokens**: [`tokens/tokens.json`](tokens/tokens.json). Cómo se construyen y se nombran: [`tokens/README.md`](tokens/README.md). Las parejas de contraste: `tokens/contrast-pairs.json`.
+- **Archivos generados, que no se editan a mano**: `src/styles/tokens.css`, `src/styles/theme.css` y [`docs/tokens.md`](docs/tokens.md) (salen de `npm run tokens`), y [`docs/contraste.md`](docs/contraste.md) (sale de `npm run contrast`).
+- **Nombres de props**: [`docs/prop-map.md`](docs/prop-map.md).
+- **Accesibilidad**: [`docs/accesibilidad.md`](docs/accesibilidad.md).
+- **Comandos**: los `scripts` de [`package.json`](package.json).
+
 ## Tecnología
 
 - **React con TypeScript** y **Vite** como base del proyecto.
 - **Tailwind** para los estilos.
 - **Tabler Icons** para los iconos.
+- **Storybook** para ver y documentar los componentes, y **Vitest** con Testing Library para los tests.
 - **Ninguna librería de componentes**: los componentes se crean desde cero. No añadas dependencias como MUI, Chakra, Radix, shadcn, etc.
 
 ## Cómo trabajamos
 
 - **Idioma**: todo en español (conversación, commits, PRs, documentación).
-- **Ramas y PR**: a partir de ahora, siempre en una rama propia y con una PR. No se sube directamente a `main`, salvo que el usuario lo pida de forma expresa para una tarea concreta.
+- **Ramas y PR**: siempre en una rama propia y con una PR. No se sube directamente a `main`, salvo que el usuario lo pida de forma expresa para una tarea concreta.
 - **Explicaciones sin jerga**: explica los cambios en lenguaje sencillo, pensando en alguien que no es técnico. Si usas un término técnico, aclara qué significa.
 - **Dependencias**: si cambias `package.json`, actualiza `package-lock.json` en la misma PR.
+- **Antes de cada PR**: `npm run lint`, `npm test` y `npm run build`. Si cambias los tokens, también `npm run tokens` y `npm run contrast`.
 
 ## Nombres de props
 
@@ -37,9 +49,9 @@ Todo lo que se haga aquí debe servir a esa app: interfaces claras, accesibles y
 
 | ADR | Qué decide | Estado |
 | --- | --- | --- |
-| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué es Faro DS, qué queda fuera y sus cinco principios comprobables | Aceptado (el ADR-002 cambia el principio 1 y quita el modo oscuro; el ADR-004 cambia el nombre del CSS generado; el ADR-005 sustituye el principio 4) |
-| [ADR-002 · Tokens en tres niveles, nombre de los colores y solo modo claro](docs/adr/002-tokens-tres-niveles.md) | Los tokens pasan a tener tres niveles (primitive, semantic y component), los colores se nombran con una fórmula fija y el modo oscuro queda fuera del alcance | Aceptado (el ADR-003 cambia dos roles y añade una excepción a la fórmula) |
-| [ADR-003 · Roles `brand` y `error`, y el anillo de foco sin role](docs/adr/003-roles-brand-error.md) | Los roles `primary` y `danger` de los tokens pasan a llamarse `brand` y `error`, y `color.border.focus` no lleva role | Aceptado (el ADR-005 cambia el punto 2: la variante pasa a ser `error`) |
-| [ADR-004 · El CSS generado y las clases de Tailwind de los tokens](docs/adr/004-css-generado.md) | `npm run tokens` genera `src/styles/tokens.css`, `src/styles/theme.css` y `docs/tokens.md`, y cada clase es la utilidad de Tailwind más el nombre del token | Aceptado |
-| [ADR-005 · Nombres de props y variantes](docs/adr/005-api.md) | Las props y los valores de `variant` se nombran según `docs/prop-map.md`, con el nombre que un agente usaría por defecto; los atributos de HTML no se renombran y un nombre compartido nuevo necesita un ADR | Aceptado (el ADR-006 añade cinco ideas al mapa) |
-| [ADR-006 · Props compartidas de Card, Dialog y Toast](docs/adr/006-props-de-superficies.md) | `description`, `action`, `footer`, `open` y `onClose` entran en el mapa de props, y `title` es el título visible también en `Dialog` y `Toast` | Aceptado |
+| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué es Faro DS, qué queda fuera y sus principios | Aceptado (lo cambian el ADR-002, el ADR-004 y el ADR-005) |
+| [ADR-002 · Tokens en tres niveles, nombre de los colores y solo modo claro](docs/adr/002-tokens-tres-niveles.md) | Cómo se organizan y se nombran los tokens, y que no hay modo oscuro | Aceptado (lo cambia el ADR-003) |
+| [ADR-003 · Roles `brand` y `error`, y el anillo de foco sin role](docs/adr/003-roles-brand-error.md) | Los nombres de dos roles de color y del token del anillo de foco | Aceptado (lo cambia el ADR-005) |
+| [ADR-004 · El CSS generado y las clases de Tailwind de los tokens](docs/adr/004-css-generado.md) | Qué archivos genera `npm run tokens` y cómo se forman las clases | Aceptado |
+| [ADR-005 · Nombres de props y variantes](docs/adr/005-api.md) | Que las props se nombran según `docs/prop-map.md` y quién decide un nombre nuevo | Aceptado (lo amplía el ADR-006) |
+| [ADR-006 · Props compartidas de Card, Dialog y Toast](docs/adr/006-props-de-superficies.md) | Qué props compartidas de las superficies entran en el mapa de props | Aceptado |
