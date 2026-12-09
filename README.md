@@ -1,10 +1,6 @@
 # Faro DS
 
-**Faro DS** es el design system de **Faro**, la app de salud personal. Reúne los componentes, tokens y patrones de interfaz con los que se construye todo el producto, para que cada pantalla sea coherente, accesible y rápida de montar.
-
-> **Estado:** 🚧 en arranque. El repositorio está recién creado y todavía no contiene código. Este README describe el alcance y la hoja de ruta.
-
----
+**Faro DS** es el design system de **Faro**, la app de salud personal. Reúne los componentes, los tokens (valores visuales con nombre propio, como «color principal») y los patrones con los que se construye la app, para que cada pantalla sea clara, accesible y calmada.
 
 ## ¿Qué es Faro?
 
@@ -12,61 +8,54 @@ Faro es una app de salud donde cada persona entra en **su propio portal** y tien
 
 - 💊 **Recetas y medicación**: qué le han recetado y qué tiene que tomar.
 - 🧪 **Análisis y chequeos**: las pruebas que se ha hecho a lo largo del año.
-- 📅 **Citas**: las próximas y pasadas, por ejemplo con el dentista.
+- 📅 **Citas**: las próximas y las pasadas, por ejemplo con el dentista.
 - 🎙️ **Consultas grabadas y notas**: puede grabar sus consultas y tomar notas sobre ellas.
 - 🤖 **Agente de IA**: una conversación para contar cómo se siente.
 - 🎯 **Objetivos anuales de revisiones**: vista, dientes, medicina general, etc.
 - 📊 **Panel de datos y métricas**: para seguir todo lo anterior de un vistazo.
 
-## ¿Qué es Faro DS?
+## Alcance y principios
 
-Faro DS es la **fuente única de verdad del diseño** de Faro: una librería de piezas reutilizables y las reglas para usarlas. Incluye (o incluirá):
+Qué entra en Faro DS, qué queda fuera y los principios con los que se construye están en el [ADR-001](docs/adr/001-alcance.md). Un ADR (registro de decisión) es un documento corto que explica qué se decidió y por qué. Todas las decisiones están en [`docs/adr/`](docs/adr/), y la lista con su estado, en [`AGENTS.md`](AGENTS.md#decisiones).
 
-- **Design tokens**: color, tipografía, espaciado, radios, sombras y modo claro/oscuro.
-- **Componentes de UI**: botones, formularios, tarjetas, listas, navegación, avisos, etc.
-- **Componentes de dominio de salud**: tarjeta de medicación, resultado de análisis, cita, nota de consulta, objetivo de revisión.
-- **Componentes de datos**: gráficas, indicadores y paneles de métricas.
-- **Patrones de conversación**: burbujas, estados de carga y avisos del agente de IA.
-- **Guías**: accesibilidad, tono de comunicación y buenas prácticas para contenido sanitario.
+## Cómo está hecho
 
-## ¿Para quién es?
+React con TypeScript y Vite, Tailwind para los estilos y Tabler Icons para los iconos. Los componentes se escriben desde cero, sin librerías de componentes. Storybook sirve para verlos y documentarlos, y Vitest para los tests.
 
-- **Diseño y producto**: para decidir y documentar cómo se ve y se comporta Faro.
-- **Ingeniería**: para construir pantallas con piezas ya probadas en lugar de rehacerlas.
-- **Usuarios finales (indirectamente)**: personas que gestionan su salud y necesitan una interfaz clara, calmada y accesible, sobre todo cuando manejan información delicada.
+## Dónde está cada cosa
 
-## Principios
-
-1. **Claridad ante todo**: la información de salud debe entenderse a la primera.
-2. **Accesibilidad por defecto**: contraste, tamaños táctiles, teclado y lectores de pantalla (objetivo WCAG 2.2 AA).
-3. **Confianza y calma**: tono sereno, sin alarmismo.
-4. **Consistencia**: lo mismo se ve y se comporta igual en toda la app.
-5. **Privacidad en el diseño**: patrones que cuidan los datos sensibles (por ejemplo, ocultar valores en pantalla).
-
-## Qué vamos a construir
-
-| Fase | Contenido |
+| Qué | Dónde |
 | --- | --- |
-| 1. Fundamentos | Tokens, tipografía, iconografía, rejilla y modo oscuro |
-| 2. Componentes base | Controles de formulario, botones, tarjetas, listas, navegación, feedback |
-| 3. Componentes de salud | Medicación y recetas, análisis y chequeos, citas |
-| 4. Notas y consultas | Grabación de audio, transcripción y editor de notas |
-| 5. Agente de IA | Patrones de chat y estados de respuesta |
-| 6. Objetivos y métricas | Objetivos anuales de revisiones y paneles con gráficas |
-| 7. Documentación | Sitio de documentación, ejemplos y guías de uso |
+| Componentes, con sus historias y sus tests | [`src/components/`](src/components/) (se importan desde `@/components`) |
+| Estado de cada componente | [`docs/componentes.md`](docs/componentes.md) |
+| Contratos de los componentes (una ficha por componente) | [`contracts/`](contracts/) |
+| Tokens y cómo se construyen | [`tokens/tokens.json`](tokens/tokens.json) y [`tokens/README.md`](tokens/README.md) |
+| Tabla de tokens y clases de Tailwind | [`docs/tokens.md`](docs/tokens.md) (generada) |
+| Contraste de los colores | [`docs/contraste.md`](docs/contraste.md) (generada) |
+| Nombres de las props | [`docs/prop-map.md`](docs/prop-map.md) |
+| Accesibilidad | [`docs/accesibilidad.md`](docs/accesibilidad.md) |
+| Decisiones | [`docs/adr/`](docs/adr/) |
+| Manual para agentes de IA | [`AGENTS.md`](AGENTS.md) |
 
-## Estado actual
+## Cómo empezar
 
-- [x] Repositorio creado
-- [x] README con la visión del proyecto
-- [ ] Elección de stack y herramientas (framework de componentes, documentación, publicación)
-- [ ] Tokens base
-- [ ] Primeros componentes
-- [ ] Sitio de documentación
+Hace falta Node.js. Instala las dependencias:
+
+```bash
+npm install
+```
+
+Abre Storybook para ver los componentes:
+
+```bash
+npm run storybook
+```
+
+Los demás comandos (tests, comprobaciones, generar los tokens…) están en los `scripts` de [`package.json`](package.json), y en [`AGENTS.md`](AGENTS.md) se explica cuáles ejecutar antes de cada PR.
 
 ## Cómo contribuir
 
-El proyecto está en fase inicial. Mientras se define la estructura, las ideas y propuestas se discuten mediante *issues* en este repositorio.
+Todo en español. Cada cambio va en una rama propia y con una PR. Las reglas completas están en [`AGENTS.md`](AGENTS.md), que sirve igual para personas que para agentes.
 
 ## Licencia
 
