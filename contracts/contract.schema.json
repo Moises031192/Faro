@@ -17,7 +17,9 @@
     "tokens",
     "a11y",
     "usage",
-    "governance"
+    "governance",
+    "guidelines",
+    "content"
   ],
   "properties": {
     "$schema": {
@@ -206,7 +208,7 @@
       }
     },
     "guidelines": {
-      "description": "Opcional. Cómo se usa bien el componente y cómo se combina con otros.",
+      "description": "Cómo se usa bien el componente y cómo se combina con otros: las reglas de uso que un script no puede comprobar del todo.",
       "type": "object",
       "additionalProperties": false,
       "minProperties": 1,
@@ -237,7 +239,7 @@
       }
     },
     "content": {
-      "description": "Opcional. Cómo se escribe el texto del componente (etiquetas, ayudas, mensajes).",
+      "description": "Cómo se escribe el texto del componente (etiquetas, ayudas, mensajes).",
       "type": "object",
       "additionalProperties": false,
       "required": ["rules"],

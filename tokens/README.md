@@ -311,7 +311,41 @@ escribirlos: `npm run tokens -- --check`.
 
 ---
 
-## 7. Lista de comprobación para un token nuevo
+## 7. Reglas de uso
+
+Qué token se elige para cada cosa. Un script comprueba que un componente solo usa tokens,
+pero no que use **el que toca**: estas reglas se miran al revisar la PR.
+
+- **Texto secundario, nunca para el texto principal.** `text.neutral.subtle` es para lo
+  que acompaña (una fecha, una ayuda, una hora). Lo que la persona viene a leer va en
+  `text.neutral.default`.
+- **Un role de estado solo con su significado.** `success`, `info`, `warning` y `error`
+  solo dicen lo del principio 5 del ADR-001. Lo que no es un estado, como «Disponible» o
+  «Nuevo», va en `neutral`, aunque otro color «se parezca más».
+- **`brand` solo para la acción más importante.** No es un color de adorno: si todo es
+  `brand`, nada destaca.
+- **`error` solo para problemas y acciones que no se pueden deshacer.** Cancelar o
+  cerrar no es un error.
+- **`inverted` solo sobre su fondo intenso.** `text.brand.inverted` va sobre
+  `background.brand.default`, y así con cada role. Sobre otro fondo no está comprobado
+  el contraste.
+- **`border.neutral.default` para separar zonas; `border.neutral.strong` para el borde
+  de un control.** El primero es decorativo y no se comprueba su contraste; el borde de un
+  campo tiene que verse para poder usarlo, y llega a 3:1.
+- **`disabled` solo en controles desactivados.** No sirve como gris de texto o de icono
+  secundario: para eso está `subtle`.
+- **Un solo estilo de texto por papel.** El titular de una pantalla es `heading`, el de
+  una tarjeta o sección `title`, el párrafo `body`. No se inventa un tamaño intermedio.
+- **Anchos de lectura con `content-width`.** Un bloque de contenido usa `sm`, `md` o
+  `lg`, siempre el mismo para el mismo tipo de bloque, en vez de un `max-w-*` elegido a
+  ojo.
+- **El grosor de los iconos sale de `icon-stroke`** según su tamaño: `strong` para los
+  pequeños, `default` para los normales, `light` para los grandes o decorativos. Nunca un
+  número suelto.
+
+---
+
+## 8. Lista de comprobación para un token nuevo
 
 Antes de abrir la PR, revisa que el token:
 

@@ -205,7 +205,8 @@
   "guidelines": {
     "do": [
       "Escribe el título como una pregunta o una acción: «¿Borrar esta nota?», «Cambiar la cita».",
-      "En una acción que no se puede deshacer, pon autoFocus en el botón de cancelar y usa variant=\"error\" en el de confirmar."
+      "En una acción que no se puede deshacer, pon autoFocus en el botón de cancelar y usa variant=\"error\" en el de confirmar.",
+      "Pon un solo Button primary (o error si borra algo) en el pie."
     ],
     "dont": [
       "No pongas en el pie más de dos acciones.",
@@ -219,6 +220,20 @@
       {
         "with": "Textarea",
         "guidance": "Para un dato corto, como una nota, el cuerpo puede llevar un Textarea; el botón de guardar va en el pie."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "El título es una pregunta o una acción: «¿Borrar esta nota?», «Cambiar la cita».",
+      "La descripción dice qué pasará y si se puede deshacer, en una frase.",
+      "El botón principal repite la acción del título («Borrar nota»), nunca «Aceptar» ni «Sí»."
+    ],
+    "examples": [
+      {
+        "do": "¿Borrar esta nota? No se puede deshacer.",
+        "dont": "¿Estás seguro?",
+        "why": "Dice qué se borra y qué consecuencia tiene."
       }
     ]
   }
