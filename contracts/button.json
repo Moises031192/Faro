@@ -272,5 +272,42 @@
       "Props nuevas o cambios de nombre de las existentes: siguen docs/prop-map.md (ADR-005).",
       "Usarlo como enlace o con otro elemento que no sea <button>."
     ]
+  },
+  "guidelines": {
+    "do": [
+      "Pon un solo Button primary por grupo de acciones: es la acción más importante; las demás van en secondary o ghost.",
+      "Usa variant=\"error\" solo para acciones destructivas, que borran o no se pueden deshacer, como «Borrar nota».",
+      "Mientras espera una respuesta, usa isLoading y no disabled: el botón conserva el foco y el lector de pantalla oye que está cargando.",
+      "En un botón solo con icono, escribe en aria-label la acción completa («Enviar mensaje»)."
+    ],
+    "dont": [
+      "No uses error para acciones que solo cancelan o cierran: usa secondary o ghost.",
+      "No cambies su aspecto con className (radio, color, alto): cn no resuelve conflictos entre clases de Tailwind y el resultado depende del orden del CSS. Pide el cambio en sus tokens.",
+      "No copies su aspecto con clases en otro elemento (una burbuja, una pestaña): si falta una pieza, se crea en Faro DS."
+    ],
+    "combinations": [
+      {
+        "with": "Dialog",
+        "guidance": "En el pie del diálogo, el botón de cancelar (secondary o ghost) va a la izquierda del principal (primary, o error si borra algo)."
+      },
+      {
+        "with": "Card",
+        "guidance": "Dentro de una tarjeta va en action o en footer, normalmente en tamaño sm."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "El texto empieza por un verbo y dice qué pasa al pulsar: «Guardar nota», «Pedir cita».",
+      "Pocas palabras, sin punto final y con mayúscula solo al principio.",
+      "Nunca «Aceptar», «OK» o «Sí» a secas: el texto se entiende sin leer lo que hay alrededor."
+    ],
+    "examples": [
+      {
+        "do": "Borrar nota",
+        "dont": "Aceptar",
+        "why": "Dice qué va a pasar, también para quien llega al botón con el lector de pantalla."
+      }
+    ]
   }
 }

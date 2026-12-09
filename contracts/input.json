@@ -5,7 +5,7 @@
   "import": "import { Input } from '@/components'",
   "purpose": "Campo de una línea para escribir un dato (un nombre, un correo, una dosis, una búsqueda), con su etiqueta, una ayuda opcional y su mensaje de error.",
   "neverUseFor": [
-    "Textos largos de varias líneas, como una nota de la consulta: hace falta un campo de varias líneas, que Faro DS todavía no tiene.",
+    "Textos largos de varias líneas, como una nota de la consulta: usa Textarea.",
     "Elegir entre opciones fijas: hace falta un selector, una casilla o un grupo de opciones, que Faro DS todavía no tiene.",
     "Mostrar un dato que no se puede cambiar: muéstralo como texto, no como un campo desactivado."
   ],
@@ -277,6 +277,41 @@
       "Cualquier cambio de color, alto, borde, radio, letra o icono: se cambia en sus tokens de component.input.",
       "Props nuevas o cambios de nombre de label, hint, invalid y errorMessage: siguen docs/prop-map.md (ADR-005).",
       "Campos de otro tipo (varias líneas, selector, casilla), que serían componentes nuevos."
+    ]
+  },
+  "guidelines": {
+    "do": [
+      "Pon siempre una etiqueta visible con label.",
+      "Usa errorMessage para decir qué falla y cómo arreglarlo, junto al campo.",
+      "Usa el mismo size en todos los campos y botones de un formulario."
+    ],
+    "dont": [
+      "No uses el placeholder como etiqueta: desaparece al escribir y no es un nombre accesible.",
+      "No marques el error solo con el color: errorMessage es obligatorio para avisar."
+    ],
+    "combinations": [
+      {
+        "with": "Button",
+        "guidance": "El botón que envía el formulario va después del último campo, con type=\"submit\" dentro del <form>."
+      },
+      {
+        "with": "Textarea",
+        "guidance": "En un mismo formulario, usa el mismo size en los dos."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "La etiqueta es un nombre corto, sin dos puntos: «Correo», «Dosis».",
+      "La ayuda (hint) da un dato que la etiqueta no dice, como el formato: «Por ejemplo, 600 mg».",
+      "El mensaje de error dice cómo arreglarlo, sin culpar: «Escribe un correo con @»."
+    ],
+    "examples": [
+      {
+        "do": "Escribe un correo con @",
+        "dont": "Correo inválido",
+        "why": "Dice qué hacer para arreglarlo."
+      }
     ]
   }
 }

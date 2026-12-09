@@ -147,5 +147,35 @@
       "reason": "Badge sigue con sm por defecto. El ADR-001 lo apunta como cambio pendiente, porque altera el tamaño de las etiquetas que ya se usan sin size.",
       "adr": "docs/adr/001-alcance.md"
     }
-  ]
+  ],
+  "guidelines": {
+    "do": [
+      "Usa info, success, warning y error solo con su significado fijo (ADR-001, principio 5); todo lo demás es neutral.",
+      "Para el estado de una tarjeta, ponla en la zona action de Card."
+    ],
+    "dont": [
+      "No elijas la variante por el color que te gusta: «Disponible» o «Nuevo» van en neutral, no en success o info.",
+      "No pongas varias etiquetas de estado distintas sobre la misma cosa."
+    ],
+    "combinations": [
+      {
+        "with": "Card",
+        "guidance": "Va en action, a la derecha del título, para decir el estado de lo que cuenta la tarjeta: «Al día», «Fuera de rango»."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "Una o dos palabras, con mayúscula solo al principio y sin punto final.",
+      "Dice el estado, no da una orden: «Pendiente», no «Revísalo».",
+      "Tono tranquilo: sin signos de exclamación ni palabras alarmantes (ADR-001, principio 5)."
+    ],
+    "examples": [
+      {
+        "do": "Fuera de rango",
+        "dont": "¡Peligro!",
+        "why": "Dice qué pasa con el dato sin asustar."
+      }
+    ]
+  }
 }

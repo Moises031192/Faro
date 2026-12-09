@@ -251,5 +251,39 @@
       "reason": "La parte pulsable se estira sobre la tarjeta con la clase after:inset-space-none, que sale del token semantic.space.none. No hay un token component.card para esa medida.",
       "adr": "docs/adr/002-tokens-tres-niveles.md"
     }
-  ]
+  ],
+  "guidelines": {
+    "do": [
+      "Una tarjeta por cosa: una medicación, un análisis, una cita.",
+      "Ajusta headingLevel al sitio donde va, para no saltar niveles de encabezado.",
+      "Usa footer para la franja inferior separada por una línea, en vez de dibujarla con clases."
+    ],
+    "dont": [
+      "No rehagas su aspecto (borde, fondo, sombra, radio) con clases en otro elemento: si Card no cubre el caso, se pide a Faro DS."
+    ],
+    "combinations": [
+      {
+        "with": "Badge",
+        "guidance": "En action, para el estado de lo que cuenta la tarjeta."
+      },
+      {
+        "with": "Button",
+        "guidance": "En footer o en action, en tamaño sm; en una tarjeta interactive se pulsa por separado del título."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "El título nombra la cosa en pocas palabras: «Ibuprofeno 600 mg», «Análisis de sangre».",
+      "La descripción es una sola frase corta con el dato más útil: la próxima toma, la fecha, el resultado.",
+      "Datos de salud en tono tranquilo y sin juicios: «Fuera de rango», no «Mal»."
+    ],
+    "examples": [
+      {
+        "do": "Próxima toma a las 14:00",
+        "dont": "¡No olvides tomarte la pastilla!",
+        "why": "Da el dato con calma y sin regañar."
+      }
+    ]
+  }
 }

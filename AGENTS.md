@@ -8,16 +8,6 @@ Este repositorio es **Faro DS**, el design system de Faro: la librería de compo
 
 Todo lo que se haga aquí debe servir a esa app: interfaces claras, accesibles y calmadas para información sensible.
 
-Dónde está cada cosa (léela allí; este archivo no la repite):
-
-- **Componentes**: `src/components/`, cada uno con su historia de Storybook y sus tests. Se importan siempre desde `@/components`. Su estado está en [`docs/componentes.md`](docs/componentes.md).
-- **Contratos**: `contracts/`, una ficha por componente que cumple [`contracts/contract.schema.json`](contracts/contract.schema.json).
-- **Tokens**: [`tokens/tokens.json`](tokens/tokens.json). Cómo se construyen y se nombran: [`tokens/README.md`](tokens/README.md). Las parejas de contraste: `tokens/contrast-pairs.json`.
-- **Archivos generados, que no se editan a mano**: `src/styles/tokens.css`, `src/styles/theme.css` y [`docs/tokens.md`](docs/tokens.md) (salen de `npm run tokens`), y [`docs/contraste.md`](docs/contraste.md) (sale de `npm run contrast`).
-- **Nombres de props**: [`docs/prop-map.md`](docs/prop-map.md).
-- **Accesibilidad**: [`docs/accesibilidad.md`](docs/accesibilidad.md).
-- **Comandos**: los `scripts` de [`package.json`](package.json).
-
 ## Tecnología
 
 - **React con TypeScript** y **Vite** como base del proyecto.
@@ -32,13 +22,84 @@ Dónde está cada cosa (léela allí; este archivo no la repite):
 - **Ramas y PR**: siempre en una rama propia y con una PR. No se sube directamente a `main`, salvo que el usuario lo pida de forma expresa para una tarea concreta.
 - **Explicaciones sin jerga**: explica los cambios en lenguaje sencillo, pensando en alguien que no es técnico. Si usas un término técnico, aclara qué significa.
 - **Dependencias**: si cambias `package.json`, actualiza `package-lock.json` en la misma PR.
-- **Antes de cada PR**: `npm run lint`, `npm test` y `npm run build`. Si cambias los tokens, también `npm run tokens` y `npm run contrast`.
 
-## Nombres de props
+## Antes de escribir código
 
-- **Antes de crear o cambiar un componente, lee [`docs/prop-map.md`](docs/prop-map.md).** Es obligatorio (ADR-005): cada prop y cada valor de `variant` se llaman como dice el mapa, y nunca con un nombre de su columna «Prohibido».
-- **Ejecuta `npm run props` antes de cada PR** que toque `src/components/` o `contracts/` (también lo ejecuta `npm run lint`). Si falla, se corrige el componente, no se apunta como excepción.
-- Si necesitas una idea que no está en el mapa y se repite en varios componentes, no inventes el nombre: avisa al usuario y propón un ADR que la añada.
+1. **Lee el contrato** del componente que vas a usar o cambiar, en `contracts/`.
+2. **Usa los nombres de [`docs/prop-map.md`](docs/prop-map.md)** para cada prop y cada valor de `variant` (ADR-005).
+3. **Pasa el checklist de [`docs/accesibilidad.md`](docs/accesibilidad.md)** de cada regla que toque lo que vas a hacer.
+4. **Antes de crear un componente nuevo, busca uno parecido** en `src/components/`. Si hace la misma función, añade una variante o una prop al que existe. Si hace otra función, aunque se parezca (un acordeón no es un desplegable), crea uno nuevo.
+
+## Reglas críticas
+
+Se pueden comprobar. Si una falla, se corrige el código; no se apunta como excepción.
+
+1. **Sin valores escritos a mano**: todo color, medida, radio, letra, sombra o icono sale de un token (ADR-001, principio 1). Lo resume la columna «Solo tokens» de [`docs/componentes.md`](docs/componentes.md).
+2. **Solo nombres de [`docs/prop-map.md`](docs/prop-map.md)**, nunca uno de su columna «Prohibido». Lo comprueba `npm run props`.
+3. **Cada componente tiene su contrato** en `contracts/`, que cumple [`contracts/contract.schema.json`](contracts/contract.schema.json).
+4. **Accesibilidad según [`docs/accesibilidad.md`](docs/accesibilidad.md)**: cumple sus reglas comprobadas y el panel de accesibilidad de Storybook no marca fallos.
+
+## Reglas de uso
+
+Las que un script no puede comprobar del todo están en `guidelines` y `content` del contrato de cada componente, y en «Reglas de uso» de [`tokens/README.md`](tokens/README.md).
+
+## Antes de terminar
+
+Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes de darlo por terminado:
+
+- [ ] Solo usa componentes de Faro DS, importados desde `@/components`.
+- [ ] Solo usa tokens y nombres de `docs/prop-map.md` (`npm run lint` pasa).
+- [ ] Cumple las cuatro reglas comprobadas de `docs/accesibilidad.md`: contraste, teclado, nombre accesible y lector de pantalla.
+- [ ] Pasan `npm run tokens -- --check`, `npm run build` y `npm test`.
+
+## Permisos
+
+- **Claude decide**, y lo hace solo: arreglar un fallo sin cambiar cómo se usa un componente, añadir tests e historias, montar pantallas y prototipos con lo que ya existe, actualizar la documentación y abrir ramas y PR.
+- **Una persona decide**: Claude lo propone y espera a que se apruebe. Un token nuevo, un cambio de contrato (también un componente, una prop o una variante nuevos), un nombre que no está en el mapa de props, un ADR nuevo y fusionar a `main`.
+
+## Dónde está cada cosa
+
+- `src/components/`: los componentes, con sus historias y sus tests.
+- `src/screens/`: las pantallas de Faro.
+- `contracts/`: un contrato por componente.
+- `contracts/contract.schema.json`: qué campos lleva un contrato.
+- `tokens/tokens.json`: todos los tokens.
+- `tokens/README.md`: cómo se construyen, se nombran y se usan los tokens.
+- `tokens/contrast-pairs.json`: qué parejas de colores se comprueban.
+- `src/styles/tokens.css`, `src/styles/theme.css` y `docs/tokens.md`: generados por `npm run tokens`; no se editan a mano.
+- `docs/contraste.md`: generado por `npm run contrast`; no se edita a mano.
+- `docs/componentes.md`: el estado de cada componente.
+- `docs/prop-map.md`: los nombres de props y variantes.
+- `docs/accesibilidad.md`: las reglas de accesibilidad y sus checklists.
+- `docs/audit.md`: la auditoría inicial del design system, de donde salen los errores típicos.
+- `docs/adr/`: las decisiones.
+
+## Comandos
+
+- `npm run dev`: abre la app de prueba.
+- `npm run storybook`: abre Storybook.
+- `npm test`: pasa los tests.
+- `npm run build`: comprueba los tipos y construye la app.
+- `npm run lint`: revisa el código y ejecuta `npm run props`.
+- `npm run props`: compara las props con el mapa de props.
+- `npm run tokens`: genera el CSS y `docs/tokens.md` (con `-- --check`, solo comprueba).
+- `npm run contrast`: genera `docs/contraste.md` (con `-- --check`, solo comprueba).
+
+## Errores típicos
+
+1. Copiar el aspecto de un componente con clases (una burbuja que imita a `Button`, una barra que imita el pie de `Card`) en vez de usarlo o pedir uno nuevo.
+2. Escribir colores o tamaños de Tailwind en una pantalla (`bg-teal-600`, `text-2xl`) porque «es solo aquí».
+3. Inventar un titular o un ancho de lectura (`max-w-lg` aquí, `max-w-md` allí) en vez de usar los tokens de tipografía y de `content-width`.
+4. Elegir un color de estado por parecido: «Disponible» no es `success`, es `neutral`.
+5. Cambiar el aspecto de un componente con `className`: `cn` no resuelve conflictos y gana el orden del CSS, así que funciona en uno y falla en otro.
+6. Pasar números sueltos a los iconos (`size={18}`, `stroke={1.8}`) en vez de dejar que el componente los tome de sus tokens.
+7. Usar `focus:` en vez de `focus-visible:` para el anillo de foco: aparece también al hacer clic.
+8. Nombrar en español los componentes, las props o sus valores de una pantalla (`Burbuja`, `onElegir`, `'asistente'`): van en inglés (ADR-001, «Idioma»).
+
+## Mantenimiento
+
+- Cuando crees o cambies algo, actualiza en la misma PR su propio archivo: el contrato, los tokens, `docs/componentes.md`, la skill o el ADR.
+- En AGENTS.md solo se añade una línea en «Dónde está cada cosa» si hay un archivo nuevo y una fila en «Decisiones» si hay un ADR nuevo. Nunca se copia lo que ya está en otro archivo.
 
 ## Decisiones
 

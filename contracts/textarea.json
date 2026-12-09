@@ -268,6 +268,13 @@
     ]
   },
   "guidelines": {
+    "do": [
+      "Pon siempre una etiqueta visible con label.",
+      "Usa errorMessage para decir qué falla y cómo arreglarlo, junto al campo."
+    ],
+    "dont": [
+      "No uses el placeholder como etiqueta."
+    ],
     "combinations": [
       {
         "with": "Input",
@@ -276,6 +283,20 @@
       {
         "with": "Button",
         "guidance": "El botón que envía el texto va debajo del campo, con type=\"submit\" dentro del <form>."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "La etiqueta dice qué escribir: «Cómo te encuentras hoy», «Nota de la consulta».",
+      "La ayuda orienta sin exigir: «Puedes contar lo que quieras».",
+      "El mensaje de error dice cómo arreglarlo, sin culpar."
+    ],
+    "examples": [
+      {
+        "do": "Escribe al menos una palabra para guardar la nota",
+        "dont": "Campo obligatorio",
+        "why": "Explica qué hace falta y para qué."
       }
     ]
   }

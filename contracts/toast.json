@@ -206,6 +206,22 @@
   "composedOf": [
     "Button"
   ],
+  "guidelines": {
+    "do": [
+      "Úsalo para confirmar lo que acaba de pasar por una acción de la persona.",
+      "Usa success, warning y error solo con su significado fijo (ADR-001, principio 5).",
+      "Ofrece «Deshacer» en action cuando la acción se puede deshacer."
+    ],
+    "dont": [
+      "No uses error para algo que no es un problema."
+    ],
+    "combinations": [
+      {
+        "with": "Button",
+        "guidance": "En action, un solo Button ghost o secondary en tamaño sm: «Deshacer», «Ver cita»."
+      }
+    ]
+  },
   "content": {
     "rules": [
       "El título dice qué ha pasado, en pasado y en pocas palabras.",
