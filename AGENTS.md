@@ -38,6 +38,7 @@ Se pueden comprobar. Si una falla, se corrige el código; no se apunta como exce
 2. **Solo nombres de [`docs/prop-map.md`](docs/prop-map.md)**, nunca uno de su columna «Prohibido». Lo comprueba `npm run props`.
 3. **Cada componente tiene su contrato** en `contracts/`, que cumple [`contracts/contract.schema.json`](contracts/contract.schema.json).
 4. **Accesibilidad según [`docs/accesibilidad.md`](docs/accesibilidad.md)**: cumple sus reglas comprobadas y el panel de accesibilidad de Storybook no marca fallos.
+5. **Tokens y Figma sin diferencias, y las skills antes que el código**: cada token de `tokens/tokens.json` tiene en Figma su variable con el mismo nombre y valor. Si no coinciden, se actualiza Figma con la skill `tokens-to-figma`, nunca los tokens (ADR-007). Antes de escribir código, usa las skills de `.claude/skills/` que cubran la tarea.
 
 ## Reglas de uso
 
@@ -73,6 +74,8 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `docs/accesibilidad.md`: las reglas de accesibilidad y sus checklists.
 - `docs/audit.md`: la auditoría inicial del design system, de donde salen los errores típicos.
 - `docs/adr/`: las decisiones.
+- `.claude/skills/`: las skills del proyecto, como `tokens-to-figma`.
+- `figma/variables.json`: el registro de la última vez que se pasaron los tokens a Figma; lo escribe `tokens-to-figma`.
 
 ## Comandos
 
@@ -116,3 +119,4 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 | [ADR-004 · El CSS generado y las clases de Tailwind de los tokens](docs/adr/004-css-generado.md) | Qué archivos genera `npm run tokens` y cómo se forman las clases | Aceptado |
 | [ADR-005 · Nombres de props y variantes](docs/adr/005-api.md) | Que las props se nombran según `docs/prop-map.md` y quién decide un nombre nuevo | Aceptado (lo amplía el ADR-006) |
 | [ADR-006 · Props compartidas de Card, Dialog y Toast](docs/adr/006-props-de-superficies.md) | Qué props compartidas de las superficies entran en el mapa de props | Aceptado |
+| [ADR-007 · La fuente de verdad](docs/adr/007-fuente-de-verdad.md) | Los tokens y los contratos mandan; Figma y Storybook son reflejos y, si no coinciden, se actualiza Figma | Aceptado |
