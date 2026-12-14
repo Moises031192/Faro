@@ -1,5 +1,116 @@
 {
   "$description": "Registro de los componentes de Faro DS que ya están en Figma: su clave, su archivo de código y sus propiedades tal como han quedado en Figma. Lo escribe la skill components-to-figma; no se edita a mano.",
   "fileKey": "qTaqhE09WARDyRDbdUSxtg",
-  "components": {}
+  "components": {
+    "Button": {
+      "file": "src/components/Button.tsx",
+      "key": "22a32f8f7c942dc2c3579ec6b64b4ec40354401c",
+      "nodeId": "18:1179",
+      "pageId": "18:2",
+      "syncedAt": "2026-12-14T16:44:48Z",
+      "properties": [
+        {
+          "name": "iconStart",
+          "type": "INSTANCE_SWAP",
+          "values": null,
+          "default": "Trash",
+          "id": "iconStart#18:0"
+        },
+        {
+          "name": "iconStart.",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": false,
+          "id": "iconStart.#18:145"
+        },
+        {
+          "name": "iconEnd",
+          "type": "INSTANCE_SWAP",
+          "values": null,
+          "default": "ChevronRight",
+          "id": "iconEnd#18:290"
+        },
+        {
+          "name": "iconEnd.",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": false,
+          "id": "iconEnd.#18:435"
+        },
+        {
+          "name": "children.",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": true,
+          "id": "children.#18:580"
+        },
+        {
+          "name": "children",
+          "type": "TEXT",
+          "values": null,
+          "default": "Guardar",
+          "id": "children#18:725"
+        },
+        {
+          "name": "variant",
+          "type": "VARIANT",
+          "values": [
+            "primary",
+            "secondary",
+            "ghost",
+            "error"
+          ],
+          "default": "primary"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "sm"
+        },
+        {
+          "name": "isLoading",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "fullWidth",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "values": [
+            "default",
+            "hover",
+            "focus",
+            "pressed"
+          ],
+          "default": "default"
+        }
+      ]
+    }
+  }
 }
