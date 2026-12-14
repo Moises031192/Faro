@@ -109,7 +109,9 @@ de que hay que ejecutar antes `tokens-to-figma`, y para. Usa siempre el `fileKey
   copiado. Para las `INSTANCE_SWAP`, pon como instancias preferidas los iconos de la
   página Icons.
 - Si un icono que hace falta todavía no está en la página Icons, **di cuál falta** y
-  añádelo usando `icons-to-figma`, con su nombre, su dibujo y su checklist.
+  añádelo usando `icons-to-figma`, con su nombre, su dibujo y su checklist. Dile qué
+  icono es y de qué historia sale (`Plus` ← `Button`, historia `IconoDelante`): así lo
+  añade aunque ningún componente lo importe.
 
 ### Textos
 
