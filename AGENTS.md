@@ -76,6 +76,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `docs/adr/`: las decisiones.
 - `.claude/skills/`: las skills del proyecto, como `tokens-to-figma`.
 - `figma/variables.json`: el registro de la última vez que se pasaron los tokens a Figma; lo escribe `tokens-to-figma`.
+- `figma/components.json`: los componentes que ya están en Figma, con su clave y sus propiedades; lo escribe `components-to-figma`.
 - `figma/reglas.json`: las reglas para convertir cada prop del código en una propiedad de Figma.
 - `docs/figma-map.md`: generado por `npm run figma-map`; no se edita a mano.
 

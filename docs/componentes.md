@@ -27,12 +27,16 @@ tokens/tokens.json.
 Mapa de props: las props y los valores de variant del componente y de su contrato siguen
 docs/prop-map.md (ADR-005). Lo comprueba npm run props.
 
-| Componente | Storybook | Solo tokens | Accesibilidad | Contrato | Mapa de props |
-| --- | --- | --- | --- | --- | --- |
-| Badge | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Button | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Card | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Dialog | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Input | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Textarea | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Toast | ✅ | ✅ | ✅ | ✅ | ✅ |
+Figma: el componente está en el archivo de Figma de Faro DS, en su propia página, con las
+propiedades de docs/figma-map.md y el aspecto de su historia principal de Storybook. Lo
+pone la skill components-to-figma, que lo apunta en figma/components.json.
+
+| Componente | Storybook | Solo tokens | Accesibilidad | Contrato | Mapa de props | Figma |
+| --- | --- | --- | --- | --- | --- | --- |
+| Badge | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| Button | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| Card | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| Input | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| Textarea | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| Toast | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
