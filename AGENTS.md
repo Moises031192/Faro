@@ -76,6 +76,8 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `docs/adr/`: las decisiones.
 - `.claude/skills/`: las skills del proyecto, como `tokens-to-figma`.
 - `figma/variables.json`: el registro de la última vez que se pasaron los tokens a Figma; lo escribe `tokens-to-figma`.
+- `figma/reglas.json`: las reglas para convertir cada prop del código en una propiedad de Figma.
+- `docs/figma-map.md`: generado por `npm run figma-map`; no se edita a mano.
 
 ## Comandos
 
@@ -87,6 +89,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `npm run props`: compara las props con el mapa de props.
 - `npm run tokens`: genera el CSS y `docs/tokens.md` (con `-- --check`, solo comprueba).
 - `npm run contrast`: genera `docs/contraste.md` (con `-- --check`, solo comprueba).
+- `npm run figma-map`: genera `docs/figma-map.md` (con `-- --check`, solo comprueba).
 
 ## Errores típicos
 

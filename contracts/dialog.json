@@ -202,6 +202,12 @@
   "composedOf": [
     "Button"
   ],
+  "exceptions": [
+    {
+      "rule": "figma/reglas.json · open",
+      "reason": "open no enseña ni oculta una parte del diálogo, sino el diálogo entero, y no cambia cómo se ve: no encaja en ninguna regla. No pasa a Figma: allí el diálogo se dibuja siempre abierto, que es lo único que hay que diseñar."
+    }
+  ],
   "guidelines": {
     "do": [
       "Escribe el título como una pregunta o una acción: «¿Borrar esta nota?», «Cambiar la cita».",

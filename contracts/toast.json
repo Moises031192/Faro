@@ -206,6 +206,16 @@
   "composedOf": [
     "Button"
   ],
+  "exceptions": [
+    {
+      "rule": "figma/reglas.json · open",
+      "reason": "open no enseña ni oculta una parte del aviso, sino el aviso entero, y no cambia cómo se ve: no encaja en ninguna regla. No pasa a Figma: allí el aviso se dibuja siempre abierto, que es lo único que hay que diseñar."
+    },
+    {
+      "rule": "figma/reglas.json · duration",
+      "reason": "duration es un tiempo (milisegundos hasta que el aviso se cierra solo), no un texto, un icono ni una lista de valores fijos: no encaja en ninguna regla. No pasa a Figma porque no cambia nada de lo que se ve."
+    }
+  ],
   "guidelines": {
     "do": [
       "Úsalo para confirmar lo que acaba de pasar por una acción de la persona.",
