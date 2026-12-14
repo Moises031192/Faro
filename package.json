@@ -11,6 +11,7 @@
     "props": "node scripts/check-props.mjs",
     "tokens": "node scripts/build-tokens.mjs",
     "contrast": "node scripts/contrast.mjs",
+    "figma-map": "node scripts/figma-map.mjs",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006 --exact-port",
     "build-storybook": "storybook build"
