@@ -34,7 +34,7 @@ pone la skill components-to-figma, que lo apunta en figma/components.json.
 | Componente | Storybook | Solo tokens | Accesibilidad | Contrato | Mapa de props | Figma |
 | --- | --- | --- | --- | --- | --- | --- |
 | Badge | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Button | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| Button | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Card | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
 | Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
 | Input | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
