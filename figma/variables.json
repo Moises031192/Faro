@@ -1,0 +1,2979 @@
+{
+  "syncedAt": "2026-12-14T08:42:43Z",
+  "fileKey": "qTaqhE09WARDyRDbdUSxtg",
+  "connector": "figma-mcp",
+  "collections": {
+    "Primitives": {
+      "id": "VariableCollectionId:3:2",
+      "variables": 147
+    },
+    "Semantic": {
+      "id": "VariableCollectionId:4:2",
+      "variables": 111
+    },
+    "Component": {
+      "id": "VariableCollectionId:5:2",
+      "variables": 224
+    }
+  },
+  "variables": {
+    "primitive.color.white": {
+      "collection": "Primitives",
+      "name": "color/white",
+      "id": "VariableID:3:3",
+      "codeSyntax": "var(--primitive-color-white)"
+    },
+    "primitive.color.black.40": {
+      "collection": "Primitives",
+      "name": "color/black/40",
+      "id": "VariableID:3:4",
+      "codeSyntax": "var(--primitive-color-black-40)"
+    },
+    "primitive.color.brand.50": {
+      "collection": "Primitives",
+      "name": "color/brand/50",
+      "id": "VariableID:3:5",
+      "codeSyntax": "var(--primitive-color-brand-50)"
+    },
+    "primitive.color.brand.100": {
+      "collection": "Primitives",
+      "name": "color/brand/100",
+      "id": "VariableID:3:6",
+      "codeSyntax": "var(--primitive-color-brand-100)"
+    },
+    "primitive.color.brand.200": {
+      "collection": "Primitives",
+      "name": "color/brand/200",
+      "id": "VariableID:3:7",
+      "codeSyntax": "var(--primitive-color-brand-200)"
+    },
+    "primitive.color.brand.300": {
+      "collection": "Primitives",
+      "name": "color/brand/300",
+      "id": "VariableID:3:8",
+      "codeSyntax": "var(--primitive-color-brand-300)"
+    },
+    "primitive.color.brand.400": {
+      "collection": "Primitives",
+      "name": "color/brand/400",
+      "id": "VariableID:3:9",
+      "codeSyntax": "var(--primitive-color-brand-400)"
+    },
+    "primitive.color.brand.500": {
+      "collection": "Primitives",
+      "name": "color/brand/500",
+      "id": "VariableID:3:10",
+      "codeSyntax": "var(--primitive-color-brand-500)"
+    },
+    "primitive.color.brand.600": {
+      "collection": "Primitives",
+      "name": "color/brand/600",
+      "id": "VariableID:3:11",
+      "codeSyntax": "var(--primitive-color-brand-600)"
+    },
+    "primitive.color.brand.700": {
+      "collection": "Primitives",
+      "name": "color/brand/700",
+      "id": "VariableID:3:12",
+      "codeSyntax": "var(--primitive-color-brand-700)"
+    },
+    "primitive.color.brand.800": {
+      "collection": "Primitives",
+      "name": "color/brand/800",
+      "id": "VariableID:3:13",
+      "codeSyntax": "var(--primitive-color-brand-800)"
+    },
+    "primitive.color.brand.900": {
+      "collection": "Primitives",
+      "name": "color/brand/900",
+      "id": "VariableID:3:14",
+      "codeSyntax": "var(--primitive-color-brand-900)"
+    },
+    "primitive.color.brand.950": {
+      "collection": "Primitives",
+      "name": "color/brand/950",
+      "id": "VariableID:3:15",
+      "codeSyntax": "var(--primitive-color-brand-950)"
+    },
+    "primitive.color.gray.50": {
+      "collection": "Primitives",
+      "name": "color/gray/50",
+      "id": "VariableID:3:16",
+      "codeSyntax": "var(--primitive-color-gray-50)"
+    },
+    "primitive.color.gray.100": {
+      "collection": "Primitives",
+      "name": "color/gray/100",
+      "id": "VariableID:3:17",
+      "codeSyntax": "var(--primitive-color-gray-100)"
+    },
+    "primitive.color.gray.200": {
+      "collection": "Primitives",
+      "name": "color/gray/200",
+      "id": "VariableID:3:18",
+      "codeSyntax": "var(--primitive-color-gray-200)"
+    },
+    "primitive.color.gray.300": {
+      "collection": "Primitives",
+      "name": "color/gray/300",
+      "id": "VariableID:3:19",
+      "codeSyntax": "var(--primitive-color-gray-300)"
+    },
+    "primitive.color.gray.400": {
+      "collection": "Primitives",
+      "name": "color/gray/400",
+      "id": "VariableID:3:20",
+      "codeSyntax": "var(--primitive-color-gray-400)"
+    },
+    "primitive.color.gray.500": {
+      "collection": "Primitives",
+      "name": "color/gray/500",
+      "id": "VariableID:3:21",
+      "codeSyntax": "var(--primitive-color-gray-500)"
+    },
+    "primitive.color.gray.600": {
+      "collection": "Primitives",
+      "name": "color/gray/600",
+      "id": "VariableID:3:22",
+      "codeSyntax": "var(--primitive-color-gray-600)"
+    },
+    "primitive.color.gray.700": {
+      "collection": "Primitives",
+      "name": "color/gray/700",
+      "id": "VariableID:3:23",
+      "codeSyntax": "var(--primitive-color-gray-700)"
+    },
+    "primitive.color.gray.800": {
+      "collection": "Primitives",
+      "name": "color/gray/800",
+      "id": "VariableID:3:24",
+      "codeSyntax": "var(--primitive-color-gray-800)"
+    },
+    "primitive.color.gray.900": {
+      "collection": "Primitives",
+      "name": "color/gray/900",
+      "id": "VariableID:3:25",
+      "codeSyntax": "var(--primitive-color-gray-900)"
+    },
+    "primitive.color.gray.950": {
+      "collection": "Primitives",
+      "name": "color/gray/950",
+      "id": "VariableID:3:26",
+      "codeSyntax": "var(--primitive-color-gray-950)"
+    },
+    "primitive.color.blue.50": {
+      "collection": "Primitives",
+      "name": "color/blue/50",
+      "id": "VariableID:3:27",
+      "codeSyntax": "var(--primitive-color-blue-50)"
+    },
+    "primitive.color.blue.100": {
+      "collection": "Primitives",
+      "name": "color/blue/100",
+      "id": "VariableID:3:28",
+      "codeSyntax": "var(--primitive-color-blue-100)"
+    },
+    "primitive.color.blue.200": {
+      "collection": "Primitives",
+      "name": "color/blue/200",
+      "id": "VariableID:3:29",
+      "codeSyntax": "var(--primitive-color-blue-200)"
+    },
+    "primitive.color.blue.300": {
+      "collection": "Primitives",
+      "name": "color/blue/300",
+      "id": "VariableID:3:30",
+      "codeSyntax": "var(--primitive-color-blue-300)"
+    },
+    "primitive.color.blue.400": {
+      "collection": "Primitives",
+      "name": "color/blue/400",
+      "id": "VariableID:3:31",
+      "codeSyntax": "var(--primitive-color-blue-400)"
+    },
+    "primitive.color.blue.500": {
+      "collection": "Primitives",
+      "name": "color/blue/500",
+      "id": "VariableID:3:32",
+      "codeSyntax": "var(--primitive-color-blue-500)"
+    },
+    "primitive.color.blue.600": {
+      "collection": "Primitives",
+      "name": "color/blue/600",
+      "id": "VariableID:3:33",
+      "codeSyntax": "var(--primitive-color-blue-600)"
+    },
+    "primitive.color.blue.700": {
+      "collection": "Primitives",
+      "name": "color/blue/700",
+      "id": "VariableID:3:34",
+      "codeSyntax": "var(--primitive-color-blue-700)"
+    },
+    "primitive.color.blue.800": {
+      "collection": "Primitives",
+      "name": "color/blue/800",
+      "id": "VariableID:3:35",
+      "codeSyntax": "var(--primitive-color-blue-800)"
+    },
+    "primitive.color.blue.900": {
+      "collection": "Primitives",
+      "name": "color/blue/900",
+      "id": "VariableID:3:36",
+      "codeSyntax": "var(--primitive-color-blue-900)"
+    },
+    "primitive.color.blue.950": {
+      "collection": "Primitives",
+      "name": "color/blue/950",
+      "id": "VariableID:3:37",
+      "codeSyntax": "var(--primitive-color-blue-950)"
+    },
+    "primitive.color.red.50": {
+      "collection": "Primitives",
+      "name": "color/red/50",
+      "id": "VariableID:3:38",
+      "codeSyntax": "var(--primitive-color-red-50)"
+    },
+    "primitive.color.red.100": {
+      "collection": "Primitives",
+      "name": "color/red/100",
+      "id": "VariableID:3:39",
+      "codeSyntax": "var(--primitive-color-red-100)"
+    },
+    "primitive.color.red.200": {
+      "collection": "Primitives",
+      "name": "color/red/200",
+      "id": "VariableID:3:40",
+      "codeSyntax": "var(--primitive-color-red-200)"
+    },
+    "primitive.color.red.300": {
+      "collection": "Primitives",
+      "name": "color/red/300",
+      "id": "VariableID:3:41",
+      "codeSyntax": "var(--primitive-color-red-300)"
+    },
+    "primitive.color.red.400": {
+      "collection": "Primitives",
+      "name": "color/red/400",
+      "id": "VariableID:3:42",
+      "codeSyntax": "var(--primitive-color-red-400)"
+    },
+    "primitive.color.red.500": {
+      "collection": "Primitives",
+      "name": "color/red/500",
+      "id": "VariableID:3:43",
+      "codeSyntax": "var(--primitive-color-red-500)"
+    },
+    "primitive.color.red.600": {
+      "collection": "Primitives",
+      "name": "color/red/600",
+      "id": "VariableID:3:44",
+      "codeSyntax": "var(--primitive-color-red-600)"
+    },
+    "primitive.color.red.700": {
+      "collection": "Primitives",
+      "name": "color/red/700",
+      "id": "VariableID:3:45",
+      "codeSyntax": "var(--primitive-color-red-700)"
+    },
+    "primitive.color.red.800": {
+      "collection": "Primitives",
+      "name": "color/red/800",
+      "id": "VariableID:3:46",
+      "codeSyntax": "var(--primitive-color-red-800)"
+    },
+    "primitive.color.red.900": {
+      "collection": "Primitives",
+      "name": "color/red/900",
+      "id": "VariableID:3:47",
+      "codeSyntax": "var(--primitive-color-red-900)"
+    },
+    "primitive.color.red.950": {
+      "collection": "Primitives",
+      "name": "color/red/950",
+      "id": "VariableID:3:48",
+      "codeSyntax": "var(--primitive-color-red-950)"
+    },
+    "primitive.color.orange.50": {
+      "collection": "Primitives",
+      "name": "color/orange/50",
+      "id": "VariableID:3:49",
+      "codeSyntax": "var(--primitive-color-orange-50)"
+    },
+    "primitive.color.orange.100": {
+      "collection": "Primitives",
+      "name": "color/orange/100",
+      "id": "VariableID:3:50",
+      "codeSyntax": "var(--primitive-color-orange-100)"
+    },
+    "primitive.color.orange.200": {
+      "collection": "Primitives",
+      "name": "color/orange/200",
+      "id": "VariableID:3:51",
+      "codeSyntax": "var(--primitive-color-orange-200)"
+    },
+    "primitive.color.orange.300": {
+      "collection": "Primitives",
+      "name": "color/orange/300",
+      "id": "VariableID:3:52",
+      "codeSyntax": "var(--primitive-color-orange-300)"
+    },
+    "primitive.color.orange.400": {
+      "collection": "Primitives",
+      "name": "color/orange/400",
+      "id": "VariableID:3:53",
+      "codeSyntax": "var(--primitive-color-orange-400)"
+    },
+    "primitive.color.orange.500": {
+      "collection": "Primitives",
+      "name": "color/orange/500",
+      "id": "VariableID:3:54",
+      "codeSyntax": "var(--primitive-color-orange-500)"
+    },
+    "primitive.color.orange.600": {
+      "collection": "Primitives",
+      "name": "color/orange/600",
+      "id": "VariableID:3:55",
+      "codeSyntax": "var(--primitive-color-orange-600)"
+    },
+    "primitive.color.orange.700": {
+      "collection": "Primitives",
+      "name": "color/orange/700",
+      "id": "VariableID:3:56",
+      "codeSyntax": "var(--primitive-color-orange-700)"
+    },
+    "primitive.color.orange.800": {
+      "collection": "Primitives",
+      "name": "color/orange/800",
+      "id": "VariableID:3:57",
+      "codeSyntax": "var(--primitive-color-orange-800)"
+    },
+    "primitive.color.orange.900": {
+      "collection": "Primitives",
+      "name": "color/orange/900",
+      "id": "VariableID:3:58",
+      "codeSyntax": "var(--primitive-color-orange-900)"
+    },
+    "primitive.color.orange.950": {
+      "collection": "Primitives",
+      "name": "color/orange/950",
+      "id": "VariableID:3:59",
+      "codeSyntax": "var(--primitive-color-orange-950)"
+    },
+    "primitive.color.green.50": {
+      "collection": "Primitives",
+      "name": "color/green/50",
+      "id": "VariableID:3:60",
+      "codeSyntax": "var(--primitive-color-green-50)"
+    },
+    "primitive.color.green.100": {
+      "collection": "Primitives",
+      "name": "color/green/100",
+      "id": "VariableID:3:61",
+      "codeSyntax": "var(--primitive-color-green-100)"
+    },
+    "primitive.color.green.200": {
+      "collection": "Primitives",
+      "name": "color/green/200",
+      "id": "VariableID:3:62",
+      "codeSyntax": "var(--primitive-color-green-200)"
+    },
+    "primitive.color.green.300": {
+      "collection": "Primitives",
+      "name": "color/green/300",
+      "id": "VariableID:3:63",
+      "codeSyntax": "var(--primitive-color-green-300)"
+    },
+    "primitive.color.green.400": {
+      "collection": "Primitives",
+      "name": "color/green/400",
+      "id": "VariableID:3:64",
+      "codeSyntax": "var(--primitive-color-green-400)"
+    },
+    "primitive.color.green.500": {
+      "collection": "Primitives",
+      "name": "color/green/500",
+      "id": "VariableID:3:65",
+      "codeSyntax": "var(--primitive-color-green-500)"
+    },
+    "primitive.color.green.600": {
+      "collection": "Primitives",
+      "name": "color/green/600",
+      "id": "VariableID:3:66",
+      "codeSyntax": "var(--primitive-color-green-600)"
+    },
+    "primitive.color.green.700": {
+      "collection": "Primitives",
+      "name": "color/green/700",
+      "id": "VariableID:3:67",
+      "codeSyntax": "var(--primitive-color-green-700)"
+    },
+    "primitive.color.green.800": {
+      "collection": "Primitives",
+      "name": "color/green/800",
+      "id": "VariableID:3:68",
+      "codeSyntax": "var(--primitive-color-green-800)"
+    },
+    "primitive.color.green.900": {
+      "collection": "Primitives",
+      "name": "color/green/900",
+      "id": "VariableID:3:69",
+      "codeSyntax": "var(--primitive-color-green-900)"
+    },
+    "primitive.color.green.950": {
+      "collection": "Primitives",
+      "name": "color/green/950",
+      "id": "VariableID:3:70",
+      "codeSyntax": "var(--primitive-color-green-950)"
+    },
+    "primitive.spacing.0": {
+      "collection": "Primitives",
+      "name": "spacing/0",
+      "id": "VariableID:3:71",
+      "codeSyntax": "var(--primitive-spacing-0)"
+    },
+    "primitive.spacing.100": {
+      "collection": "Primitives",
+      "name": "spacing/100",
+      "id": "VariableID:3:72",
+      "codeSyntax": "var(--primitive-spacing-100)"
+    },
+    "primitive.spacing.150": {
+      "collection": "Primitives",
+      "name": "spacing/150",
+      "id": "VariableID:3:73",
+      "codeSyntax": "var(--primitive-spacing-150)"
+    },
+    "primitive.spacing.200": {
+      "collection": "Primitives",
+      "name": "spacing/200",
+      "id": "VariableID:3:74",
+      "codeSyntax": "var(--primitive-spacing-200)"
+    },
+    "primitive.spacing.300": {
+      "collection": "Primitives",
+      "name": "spacing/300",
+      "id": "VariableID:3:75",
+      "codeSyntax": "var(--primitive-spacing-300)"
+    },
+    "primitive.spacing.400": {
+      "collection": "Primitives",
+      "name": "spacing/400",
+      "id": "VariableID:3:76",
+      "codeSyntax": "var(--primitive-spacing-400)"
+    },
+    "primitive.spacing.500": {
+      "collection": "Primitives",
+      "name": "spacing/500",
+      "id": "VariableID:3:77",
+      "codeSyntax": "var(--primitive-spacing-500)"
+    },
+    "primitive.spacing.600": {
+      "collection": "Primitives",
+      "name": "spacing/600",
+      "id": "VariableID:3:78",
+      "codeSyntax": "var(--primitive-spacing-600)"
+    },
+    "primitive.spacing.800": {
+      "collection": "Primitives",
+      "name": "spacing/800",
+      "id": "VariableID:3:79",
+      "codeSyntax": "var(--primitive-spacing-800)"
+    },
+    "primitive.spacing.1000": {
+      "collection": "Primitives",
+      "name": "spacing/1000",
+      "id": "VariableID:3:80",
+      "codeSyntax": "var(--primitive-spacing-1000)"
+    },
+    "primitive.spacing.1200": {
+      "collection": "Primitives",
+      "name": "spacing/1200",
+      "id": "VariableID:3:81",
+      "codeSyntax": "var(--primitive-spacing-1200)"
+    },
+    "primitive.spacing.1600": {
+      "collection": "Primitives",
+      "name": "spacing/1600",
+      "id": "VariableID:3:82",
+      "codeSyntax": "var(--primitive-spacing-1600)"
+    },
+    "primitive.spacing.2000": {
+      "collection": "Primitives",
+      "name": "spacing/2000",
+      "id": "VariableID:3:83",
+      "codeSyntax": "var(--primitive-spacing-2000)"
+    },
+    "primitive.spacing.2400": {
+      "collection": "Primitives",
+      "name": "spacing/2400",
+      "id": "VariableID:3:84",
+      "codeSyntax": "var(--primitive-spacing-2400)"
+    },
+    "primitive.spacing.050": {
+      "collection": "Primitives",
+      "name": "spacing/050",
+      "id": "VariableID:3:85",
+      "codeSyntax": "var(--primitive-spacing-050)"
+    },
+    "primitive.radius.0": {
+      "collection": "Primitives",
+      "name": "radius/0",
+      "id": "VariableID:3:86",
+      "codeSyntax": "var(--primitive-radius-0)"
+    },
+    "primitive.radius.100": {
+      "collection": "Primitives",
+      "name": "radius/100",
+      "id": "VariableID:3:87",
+      "codeSyntax": "var(--primitive-radius-100)"
+    },
+    "primitive.radius.150": {
+      "collection": "Primitives",
+      "name": "radius/150",
+      "id": "VariableID:3:88",
+      "codeSyntax": "var(--primitive-radius-150)"
+    },
+    "primitive.radius.200": {
+      "collection": "Primitives",
+      "name": "radius/200",
+      "id": "VariableID:3:89",
+      "codeSyntax": "var(--primitive-radius-200)"
+    },
+    "primitive.radius.300": {
+      "collection": "Primitives",
+      "name": "radius/300",
+      "id": "VariableID:3:90",
+      "codeSyntax": "var(--primitive-radius-300)"
+    },
+    "primitive.radius.400": {
+      "collection": "Primitives",
+      "name": "radius/400",
+      "id": "VariableID:3:91",
+      "codeSyntax": "var(--primitive-radius-400)"
+    },
+    "primitive.radius.600": {
+      "collection": "Primitives",
+      "name": "radius/600",
+      "id": "VariableID:3:92",
+      "codeSyntax": "var(--primitive-radius-600)"
+    },
+    "primitive.radius.050": {
+      "collection": "Primitives",
+      "name": "radius/050",
+      "id": "VariableID:3:93",
+      "codeSyntax": "var(--primitive-radius-050)"
+    },
+    "primitive.radius.full": {
+      "collection": "Primitives",
+      "name": "radius/full",
+      "id": "VariableID:3:94",
+      "codeSyntax": "var(--primitive-radius-full)"
+    },
+    "primitive.border-width.0": {
+      "collection": "Primitives",
+      "name": "border-width/0",
+      "id": "VariableID:3:95",
+      "codeSyntax": "var(--primitive-border-width-0)"
+    },
+    "primitive.border-width.1": {
+      "collection": "Primitives",
+      "name": "border-width/1",
+      "id": "VariableID:3:96",
+      "codeSyntax": "var(--primitive-border-width-1)"
+    },
+    "primitive.border-width.2": {
+      "collection": "Primitives",
+      "name": "border-width/2",
+      "id": "VariableID:3:97",
+      "codeSyntax": "var(--primitive-border-width-2)"
+    },
+    "primitive.border-width.4": {
+      "collection": "Primitives",
+      "name": "border-width/4",
+      "id": "VariableID:3:98",
+      "codeSyntax": "var(--primitive-border-width-4)"
+    },
+    "primitive.border-width.8": {
+      "collection": "Primitives",
+      "name": "border-width/8",
+      "id": "VariableID:3:99",
+      "codeSyntax": "var(--primitive-border-width-8)"
+    },
+    "primitive.font-family.sans": {
+      "collection": "Primitives",
+      "name": "font-family/sans",
+      "id": "VariableID:3:100",
+      "codeSyntax": "var(--primitive-font-family-sans)"
+    },
+    "primitive.font-family.mono": {
+      "collection": "Primitives",
+      "name": "font-family/mono",
+      "id": "VariableID:3:101",
+      "codeSyntax": "var(--primitive-font-family-mono)"
+    },
+    "primitive.font-size.xs": {
+      "collection": "Primitives",
+      "name": "font-size/xs",
+      "id": "VariableID:3:102",
+      "codeSyntax": "var(--primitive-font-size-xs)"
+    },
+    "primitive.font-size.sm": {
+      "collection": "Primitives",
+      "name": "font-size/sm",
+      "id": "VariableID:3:103",
+      "codeSyntax": "var(--primitive-font-size-sm)"
+    },
+    "primitive.font-size.base": {
+      "collection": "Primitives",
+      "name": "font-size/base",
+      "id": "VariableID:3:104",
+      "codeSyntax": "var(--primitive-font-size-base)"
+    },
+    "primitive.font-size.lg": {
+      "collection": "Primitives",
+      "name": "font-size/lg",
+      "id": "VariableID:3:105",
+      "codeSyntax": "var(--primitive-font-size-lg)"
+    },
+    "primitive.font-size.xl": {
+      "collection": "Primitives",
+      "name": "font-size/xl",
+      "id": "VariableID:3:106",
+      "codeSyntax": "var(--primitive-font-size-xl)"
+    },
+    "primitive.font-size.2xl": {
+      "collection": "Primitives",
+      "name": "font-size/2xl",
+      "id": "VariableID:3:107",
+      "codeSyntax": "var(--primitive-font-size-2xl)"
+    },
+    "primitive.font-size.3xl": {
+      "collection": "Primitives",
+      "name": "font-size/3xl",
+      "id": "VariableID:3:108",
+      "codeSyntax": "var(--primitive-font-size-3xl)"
+    },
+    "primitive.font-size.4xl": {
+      "collection": "Primitives",
+      "name": "font-size/4xl",
+      "id": "VariableID:3:109",
+      "codeSyntax": "var(--primitive-font-size-4xl)"
+    },
+    "primitive.font-size.5xl": {
+      "collection": "Primitives",
+      "name": "font-size/5xl",
+      "id": "VariableID:3:110",
+      "codeSyntax": "var(--primitive-font-size-5xl)"
+    },
+    "primitive.font-weight.400": {
+      "collection": "Primitives",
+      "name": "font-weight/400",
+      "id": "VariableID:3:111",
+      "codeSyntax": "var(--primitive-font-weight-400)"
+    },
+    "primitive.font-weight.500": {
+      "collection": "Primitives",
+      "name": "font-weight/500",
+      "id": "VariableID:3:112",
+      "codeSyntax": "var(--primitive-font-weight-500)"
+    },
+    "primitive.font-weight.600": {
+      "collection": "Primitives",
+      "name": "font-weight/600",
+      "id": "VariableID:3:113",
+      "codeSyntax": "var(--primitive-font-weight-600)"
+    },
+    "primitive.font-weight.700": {
+      "collection": "Primitives",
+      "name": "font-weight/700",
+      "id": "VariableID:3:114",
+      "codeSyntax": "var(--primitive-font-weight-700)"
+    },
+    "primitive.line-height.400": {
+      "collection": "Primitives",
+      "name": "line-height/400",
+      "id": "VariableID:3:115",
+      "codeSyntax": "var(--primitive-line-height-400)"
+    },
+    "primitive.line-height.500": {
+      "collection": "Primitives",
+      "name": "line-height/500",
+      "id": "VariableID:3:116",
+      "codeSyntax": "var(--primitive-line-height-500)"
+    },
+    "primitive.line-height.600": {
+      "collection": "Primitives",
+      "name": "line-height/600",
+      "id": "VariableID:3:117",
+      "codeSyntax": "var(--primitive-line-height-600)"
+    },
+    "primitive.line-height.700": {
+      "collection": "Primitives",
+      "name": "line-height/700",
+      "id": "VariableID:3:118",
+      "codeSyntax": "var(--primitive-line-height-700)"
+    },
+    "primitive.line-height.800": {
+      "collection": "Primitives",
+      "name": "line-height/800",
+      "id": "VariableID:3:119",
+      "codeSyntax": "var(--primitive-line-height-800)"
+    },
+    "primitive.line-height.900": {
+      "collection": "Primitives",
+      "name": "line-height/900",
+      "id": "VariableID:3:120",
+      "codeSyntax": "var(--primitive-line-height-900)"
+    },
+    "primitive.line-height.1000": {
+      "collection": "Primitives",
+      "name": "line-height/1000",
+      "id": "VariableID:3:121",
+      "codeSyntax": "var(--primitive-line-height-1000)"
+    },
+    "primitive.line-height.1200": {
+      "collection": "Primitives",
+      "name": "line-height/1200",
+      "id": "VariableID:3:122",
+      "codeSyntax": "var(--primitive-line-height-1200)"
+    },
+    "primitive.icon-size.300": {
+      "collection": "Primitives",
+      "name": "icon-size/300",
+      "id": "VariableID:3:123",
+      "codeSyntax": "var(--primitive-icon-size-300)"
+    },
+    "primitive.icon-size.350": {
+      "collection": "Primitives",
+      "name": "icon-size/350",
+      "id": "VariableID:3:124",
+      "codeSyntax": "var(--primitive-icon-size-350)"
+    },
+    "primitive.icon-size.400": {
+      "collection": "Primitives",
+      "name": "icon-size/400",
+      "id": "VariableID:3:125",
+      "codeSyntax": "var(--primitive-icon-size-400)"
+    },
+    "primitive.icon-size.450": {
+      "collection": "Primitives",
+      "name": "icon-size/450",
+      "id": "VariableID:3:126",
+      "codeSyntax": "var(--primitive-icon-size-450)"
+    },
+    "primitive.icon-size.500": {
+      "collection": "Primitives",
+      "name": "icon-size/500",
+      "id": "VariableID:3:127",
+      "codeSyntax": "var(--primitive-icon-size-500)"
+    },
+    "primitive.icon-size.600": {
+      "collection": "Primitives",
+      "name": "icon-size/600",
+      "id": "VariableID:3:128",
+      "codeSyntax": "var(--primitive-icon-size-600)"
+    },
+    "primitive.stroke-width.175": {
+      "collection": "Primitives",
+      "name": "stroke-width/175",
+      "id": "VariableID:3:129",
+      "codeSyntax": "var(--primitive-stroke-width-175)"
+    },
+    "primitive.stroke-width.200": {
+      "collection": "Primitives",
+      "name": "stroke-width/200",
+      "id": "VariableID:3:130",
+      "codeSyntax": "var(--primitive-stroke-width-200)"
+    },
+    "primitive.stroke-width.225": {
+      "collection": "Primitives",
+      "name": "stroke-width/225",
+      "id": "VariableID:3:131",
+      "codeSyntax": "var(--primitive-stroke-width-225)"
+    },
+    "primitive.shadow.offset.0": {
+      "collection": "Primitives",
+      "name": "shadow/offset/0",
+      "id": "VariableID:3:132",
+      "codeSyntax": "var(--primitive-shadow-offset-0)"
+    },
+    "primitive.shadow.offset.100": {
+      "collection": "Primitives",
+      "name": "shadow/offset/100",
+      "id": "VariableID:3:133",
+      "codeSyntax": "var(--primitive-shadow-offset-100)"
+    },
+    "primitive.shadow.offset.200": {
+      "collection": "Primitives",
+      "name": "shadow/offset/200",
+      "id": "VariableID:3:134",
+      "codeSyntax": "var(--primitive-shadow-offset-200)"
+    },
+    "primitive.shadow.offset.400": {
+      "collection": "Primitives",
+      "name": "shadow/offset/400",
+      "id": "VariableID:3:135",
+      "codeSyntax": "var(--primitive-shadow-offset-400)"
+    },
+    "primitive.shadow.offset.600": {
+      "collection": "Primitives",
+      "name": "shadow/offset/600",
+      "id": "VariableID:3:136",
+      "codeSyntax": "var(--primitive-shadow-offset-600)"
+    },
+    "primitive.shadow.offset.800": {
+      "collection": "Primitives",
+      "name": "shadow/offset/800",
+      "id": "VariableID:3:137",
+      "codeSyntax": "var(--primitive-shadow-offset-800)"
+    },
+    "primitive.shadow.blur.0": {
+      "collection": "Primitives",
+      "name": "shadow/blur/0",
+      "id": "VariableID:3:138",
+      "codeSyntax": "var(--primitive-shadow-blur-0)"
+    },
+    "primitive.shadow.blur.100": {
+      "collection": "Primitives",
+      "name": "shadow/blur/100",
+      "id": "VariableID:3:139",
+      "codeSyntax": "var(--primitive-shadow-blur-100)"
+    },
+    "primitive.shadow.blur.200": {
+      "collection": "Primitives",
+      "name": "shadow/blur/200",
+      "id": "VariableID:3:140",
+      "codeSyntax": "var(--primitive-shadow-blur-200)"
+    },
+    "primitive.shadow.blur.400": {
+      "collection": "Primitives",
+      "name": "shadow/blur/400",
+      "id": "VariableID:3:141",
+      "codeSyntax": "var(--primitive-shadow-blur-400)"
+    },
+    "primitive.shadow.blur.800": {
+      "collection": "Primitives",
+      "name": "shadow/blur/800",
+      "id": "VariableID:3:142",
+      "codeSyntax": "var(--primitive-shadow-blur-800)"
+    },
+    "primitive.shadow.blur.1600": {
+      "collection": "Primitives",
+      "name": "shadow/blur/1600",
+      "id": "VariableID:3:143",
+      "codeSyntax": "var(--primitive-shadow-blur-1600)"
+    },
+    "primitive.shadow.color.5": {
+      "collection": "Primitives",
+      "name": "shadow/color/5",
+      "id": "VariableID:3:144",
+      "codeSyntax": "var(--primitive-shadow-color-5)"
+    },
+    "primitive.shadow.color.10": {
+      "collection": "Primitives",
+      "name": "shadow/color/10",
+      "id": "VariableID:3:145",
+      "codeSyntax": "var(--primitive-shadow-color-10)"
+    },
+    "primitive.shadow.color.25": {
+      "collection": "Primitives",
+      "name": "shadow/color/25",
+      "id": "VariableID:3:146",
+      "codeSyntax": "var(--primitive-shadow-color-25)"
+    },
+    "primitive.container.100": {
+      "collection": "Primitives",
+      "name": "container/100",
+      "id": "VariableID:3:147",
+      "codeSyntax": "var(--primitive-container-100)"
+    },
+    "primitive.container.200": {
+      "collection": "Primitives",
+      "name": "container/200",
+      "id": "VariableID:3:148",
+      "codeSyntax": "var(--primitive-container-200)"
+    },
+    "primitive.container.300": {
+      "collection": "Primitives",
+      "name": "container/300",
+      "id": "VariableID:3:149",
+      "codeSyntax": "var(--primitive-container-300)"
+    },
+    "semantic.color.background.neutral.default": {
+      "collection": "Semantic",
+      "name": "color/background/neutral",
+      "id": "VariableID:4:3",
+      "codeSyntax": "var(--color-background-neutral)"
+    },
+    "semantic.color.background.neutral.subtle": {
+      "collection": "Semantic",
+      "name": "color/background/neutral/subtle",
+      "id": "VariableID:4:4",
+      "codeSyntax": "var(--color-background-neutral-subtle)"
+    },
+    "semantic.color.background.neutral.strong": {
+      "collection": "Semantic",
+      "name": "color/background/neutral/strong",
+      "id": "VariableID:4:5",
+      "codeSyntax": "var(--color-background-neutral-strong)"
+    },
+    "semantic.color.background.neutral.inverted": {
+      "collection": "Semantic",
+      "name": "color/background/neutral/inverted",
+      "id": "VariableID:4:6",
+      "codeSyntax": "var(--color-background-neutral-inverted)"
+    },
+    "semantic.color.background.neutral.hover": {
+      "collection": "Semantic",
+      "name": "color/background/neutral/hover",
+      "id": "VariableID:4:7",
+      "codeSyntax": "var(--color-background-neutral-hover)"
+    },
+    "semantic.color.background.neutral.pressed": {
+      "collection": "Semantic",
+      "name": "color/background/neutral/pressed",
+      "id": "VariableID:4:8",
+      "codeSyntax": "var(--color-background-neutral-pressed)"
+    },
+    "semantic.color.background.neutral.disabled": {
+      "collection": "Semantic",
+      "name": "color/background/neutral/disabled",
+      "id": "VariableID:4:9",
+      "codeSyntax": "var(--color-background-neutral-disabled)"
+    },
+    "semantic.color.background.brand.default": {
+      "collection": "Semantic",
+      "name": "color/background/brand",
+      "id": "VariableID:4:10",
+      "codeSyntax": "var(--color-background-brand)"
+    },
+    "semantic.color.background.brand.subtle": {
+      "collection": "Semantic",
+      "name": "color/background/brand/subtle",
+      "id": "VariableID:4:11",
+      "codeSyntax": "var(--color-background-brand-subtle)"
+    },
+    "semantic.color.background.brand.hover": {
+      "collection": "Semantic",
+      "name": "color/background/brand/hover",
+      "id": "VariableID:4:12",
+      "codeSyntax": "var(--color-background-brand-hover)"
+    },
+    "semantic.color.background.brand.pressed": {
+      "collection": "Semantic",
+      "name": "color/background/brand/pressed",
+      "id": "VariableID:4:13",
+      "codeSyntax": "var(--color-background-brand-pressed)"
+    },
+    "semantic.color.background.info.default": {
+      "collection": "Semantic",
+      "name": "color/background/info",
+      "id": "VariableID:4:14",
+      "codeSyntax": "var(--color-background-info)"
+    },
+    "semantic.color.background.info.subtle": {
+      "collection": "Semantic",
+      "name": "color/background/info/subtle",
+      "id": "VariableID:4:15",
+      "codeSyntax": "var(--color-background-info-subtle)"
+    },
+    "semantic.color.background.success.default": {
+      "collection": "Semantic",
+      "name": "color/background/success",
+      "id": "VariableID:4:16",
+      "codeSyntax": "var(--color-background-success)"
+    },
+    "semantic.color.background.success.subtle": {
+      "collection": "Semantic",
+      "name": "color/background/success/subtle",
+      "id": "VariableID:4:17",
+      "codeSyntax": "var(--color-background-success-subtle)"
+    },
+    "semantic.color.background.warning.default": {
+      "collection": "Semantic",
+      "name": "color/background/warning",
+      "id": "VariableID:4:18",
+      "codeSyntax": "var(--color-background-warning)"
+    },
+    "semantic.color.background.warning.subtle": {
+      "collection": "Semantic",
+      "name": "color/background/warning/subtle",
+      "id": "VariableID:4:19",
+      "codeSyntax": "var(--color-background-warning-subtle)"
+    },
+    "semantic.color.background.error.default": {
+      "collection": "Semantic",
+      "name": "color/background/error",
+      "id": "VariableID:4:20",
+      "codeSyntax": "var(--color-background-error)"
+    },
+    "semantic.color.background.error.subtle": {
+      "collection": "Semantic",
+      "name": "color/background/error/subtle",
+      "id": "VariableID:4:21",
+      "codeSyntax": "var(--color-background-error-subtle)"
+    },
+    "semantic.color.background.error.hover": {
+      "collection": "Semantic",
+      "name": "color/background/error/hover",
+      "id": "VariableID:4:22",
+      "codeSyntax": "var(--color-background-error-hover)"
+    },
+    "semantic.color.background.error.pressed": {
+      "collection": "Semantic",
+      "name": "color/background/error/pressed",
+      "id": "VariableID:4:23",
+      "codeSyntax": "var(--color-background-error-pressed)"
+    },
+    "semantic.color.text.neutral.default": {
+      "collection": "Semantic",
+      "name": "color/text/neutral",
+      "id": "VariableID:4:24",
+      "codeSyntax": "var(--color-text-neutral)"
+    },
+    "semantic.color.text.neutral.subtle": {
+      "collection": "Semantic",
+      "name": "color/text/neutral/subtle",
+      "id": "VariableID:4:25",
+      "codeSyntax": "var(--color-text-neutral-subtle)"
+    },
+    "semantic.color.text.neutral.inverted": {
+      "collection": "Semantic",
+      "name": "color/text/neutral/inverted",
+      "id": "VariableID:4:26",
+      "codeSyntax": "var(--color-text-neutral-inverted)"
+    },
+    "semantic.color.text.neutral.disabled": {
+      "collection": "Semantic",
+      "name": "color/text/neutral/disabled",
+      "id": "VariableID:4:27",
+      "codeSyntax": "var(--color-text-neutral-disabled)"
+    },
+    "semantic.color.text.brand.default": {
+      "collection": "Semantic",
+      "name": "color/text/brand",
+      "id": "VariableID:4:28",
+      "codeSyntax": "var(--color-text-brand)"
+    },
+    "semantic.color.text.brand.inverted": {
+      "collection": "Semantic",
+      "name": "color/text/brand/inverted",
+      "id": "VariableID:4:29",
+      "codeSyntax": "var(--color-text-brand-inverted)"
+    },
+    "semantic.color.text.info.default": {
+      "collection": "Semantic",
+      "name": "color/text/info",
+      "id": "VariableID:4:30",
+      "codeSyntax": "var(--color-text-info)"
+    },
+    "semantic.color.text.info.inverted": {
+      "collection": "Semantic",
+      "name": "color/text/info/inverted",
+      "id": "VariableID:4:31",
+      "codeSyntax": "var(--color-text-info-inverted)"
+    },
+    "semantic.color.text.success.default": {
+      "collection": "Semantic",
+      "name": "color/text/success",
+      "id": "VariableID:4:32",
+      "codeSyntax": "var(--color-text-success)"
+    },
+    "semantic.color.text.success.inverted": {
+      "collection": "Semantic",
+      "name": "color/text/success/inverted",
+      "id": "VariableID:4:33",
+      "codeSyntax": "var(--color-text-success-inverted)"
+    },
+    "semantic.color.text.warning.default": {
+      "collection": "Semantic",
+      "name": "color/text/warning",
+      "id": "VariableID:4:34",
+      "codeSyntax": "var(--color-text-warning)"
+    },
+    "semantic.color.text.warning.inverted": {
+      "collection": "Semantic",
+      "name": "color/text/warning/inverted",
+      "id": "VariableID:4:35",
+      "codeSyntax": "var(--color-text-warning-inverted)"
+    },
+    "semantic.color.text.error.default": {
+      "collection": "Semantic",
+      "name": "color/text/error",
+      "id": "VariableID:4:36",
+      "codeSyntax": "var(--color-text-error)"
+    },
+    "semantic.color.text.error.inverted": {
+      "collection": "Semantic",
+      "name": "color/text/error/inverted",
+      "id": "VariableID:4:37",
+      "codeSyntax": "var(--color-text-error-inverted)"
+    },
+    "semantic.color.icon.neutral.default": {
+      "collection": "Semantic",
+      "name": "color/icon/neutral",
+      "id": "VariableID:4:38",
+      "codeSyntax": "var(--color-icon-neutral)"
+    },
+    "semantic.color.icon.neutral.subtle": {
+      "collection": "Semantic",
+      "name": "color/icon/neutral/subtle",
+      "id": "VariableID:4:39",
+      "codeSyntax": "var(--color-icon-neutral-subtle)"
+    },
+    "semantic.color.icon.neutral.inverted": {
+      "collection": "Semantic",
+      "name": "color/icon/neutral/inverted",
+      "id": "VariableID:4:40",
+      "codeSyntax": "var(--color-icon-neutral-inverted)"
+    },
+    "semantic.color.icon.neutral.disabled": {
+      "collection": "Semantic",
+      "name": "color/icon/neutral/disabled",
+      "id": "VariableID:4:41",
+      "codeSyntax": "var(--color-icon-neutral-disabled)"
+    },
+    "semantic.color.icon.brand.default": {
+      "collection": "Semantic",
+      "name": "color/icon/brand",
+      "id": "VariableID:4:42",
+      "codeSyntax": "var(--color-icon-brand)"
+    },
+    "semantic.color.icon.brand.inverted": {
+      "collection": "Semantic",
+      "name": "color/icon/brand/inverted",
+      "id": "VariableID:4:43",
+      "codeSyntax": "var(--color-icon-brand-inverted)"
+    },
+    "semantic.color.icon.info.default": {
+      "collection": "Semantic",
+      "name": "color/icon/info",
+      "id": "VariableID:4:44",
+      "codeSyntax": "var(--color-icon-info)"
+    },
+    "semantic.color.icon.info.inverted": {
+      "collection": "Semantic",
+      "name": "color/icon/info/inverted",
+      "id": "VariableID:4:45",
+      "codeSyntax": "var(--color-icon-info-inverted)"
+    },
+    "semantic.color.icon.success.default": {
+      "collection": "Semantic",
+      "name": "color/icon/success",
+      "id": "VariableID:4:46",
+      "codeSyntax": "var(--color-icon-success)"
+    },
+    "semantic.color.icon.success.inverted": {
+      "collection": "Semantic",
+      "name": "color/icon/success/inverted",
+      "id": "VariableID:4:47",
+      "codeSyntax": "var(--color-icon-success-inverted)"
+    },
+    "semantic.color.icon.warning.default": {
+      "collection": "Semantic",
+      "name": "color/icon/warning",
+      "id": "VariableID:4:48",
+      "codeSyntax": "var(--color-icon-warning)"
+    },
+    "semantic.color.icon.warning.inverted": {
+      "collection": "Semantic",
+      "name": "color/icon/warning/inverted",
+      "id": "VariableID:4:49",
+      "codeSyntax": "var(--color-icon-warning-inverted)"
+    },
+    "semantic.color.icon.error.default": {
+      "collection": "Semantic",
+      "name": "color/icon/error",
+      "id": "VariableID:4:50",
+      "codeSyntax": "var(--color-icon-error)"
+    },
+    "semantic.color.icon.error.inverted": {
+      "collection": "Semantic",
+      "name": "color/icon/error/inverted",
+      "id": "VariableID:4:51",
+      "codeSyntax": "var(--color-icon-error-inverted)"
+    },
+    "semantic.color.border.neutral.default": {
+      "collection": "Semantic",
+      "name": "color/border/neutral",
+      "id": "VariableID:4:52",
+      "codeSyntax": "var(--color-border-neutral)"
+    },
+    "semantic.color.border.neutral.strong": {
+      "collection": "Semantic",
+      "name": "color/border/neutral/strong",
+      "id": "VariableID:4:53",
+      "codeSyntax": "var(--color-border-neutral-strong)"
+    },
+    "semantic.color.border.brand.default": {
+      "collection": "Semantic",
+      "name": "color/border/brand",
+      "id": "VariableID:4:54",
+      "codeSyntax": "var(--color-border-brand)"
+    },
+    "semantic.color.border.info.default": {
+      "collection": "Semantic",
+      "name": "color/border/info",
+      "id": "VariableID:4:55",
+      "codeSyntax": "var(--color-border-info)"
+    },
+    "semantic.color.border.success.default": {
+      "collection": "Semantic",
+      "name": "color/border/success",
+      "id": "VariableID:4:56",
+      "codeSyntax": "var(--color-border-success)"
+    },
+    "semantic.color.border.warning.default": {
+      "collection": "Semantic",
+      "name": "color/border/warning",
+      "id": "VariableID:4:57",
+      "codeSyntax": "var(--color-border-warning)"
+    },
+    "semantic.color.border.error.default": {
+      "collection": "Semantic",
+      "name": "color/border/error",
+      "id": "VariableID:4:58",
+      "codeSyntax": "var(--color-border-error)"
+    },
+    "semantic.color.border.focus": {
+      "collection": "Semantic",
+      "name": "color/border/focus",
+      "id": "VariableID:4:59",
+      "codeSyntax": "var(--color-border-focus)"
+    },
+    "semantic.color.backdrop.neutral.default": {
+      "collection": "Semantic",
+      "name": "color/backdrop/neutral",
+      "id": "VariableID:4:60",
+      "codeSyntax": "var(--color-backdrop-neutral)"
+    },
+    "semantic.typography.font-size.display": {
+      "collection": "Semantic",
+      "name": "typography/font-size/display",
+      "id": "VariableID:4:61",
+      "codeSyntax": "var(--text-display)"
+    },
+    "semantic.typography.font-size.heading": {
+      "collection": "Semantic",
+      "name": "typography/font-size/heading",
+      "id": "VariableID:4:62",
+      "codeSyntax": "var(--text-heading)"
+    },
+    "semantic.typography.font-size.title": {
+      "collection": "Semantic",
+      "name": "typography/font-size/title",
+      "id": "VariableID:4:63",
+      "codeSyntax": "var(--text-title)"
+    },
+    "semantic.typography.font-size.body": {
+      "collection": "Semantic",
+      "name": "typography/font-size/body",
+      "id": "VariableID:4:64",
+      "codeSyntax": "var(--text-body)"
+    },
+    "semantic.typography.font-size.label": {
+      "collection": "Semantic",
+      "name": "typography/font-size/label",
+      "id": "VariableID:4:65",
+      "codeSyntax": "var(--text-label)"
+    },
+    "semantic.typography.font-size.caption": {
+      "collection": "Semantic",
+      "name": "typography/font-size/caption",
+      "id": "VariableID:4:66",
+      "codeSyntax": "var(--text-caption)"
+    },
+    "semantic.typography.line-height.display": {
+      "collection": "Semantic",
+      "name": "typography/line-height/display",
+      "id": "VariableID:4:67",
+      "codeSyntax": "var(--leading-display)"
+    },
+    "semantic.typography.line-height.heading": {
+      "collection": "Semantic",
+      "name": "typography/line-height/heading",
+      "id": "VariableID:4:68",
+      "codeSyntax": "var(--leading-heading)"
+    },
+    "semantic.typography.line-height.title": {
+      "collection": "Semantic",
+      "name": "typography/line-height/title",
+      "id": "VariableID:4:69",
+      "codeSyntax": "var(--leading-title)"
+    },
+    "semantic.typography.line-height.body": {
+      "collection": "Semantic",
+      "name": "typography/line-height/body",
+      "id": "VariableID:4:70",
+      "codeSyntax": "var(--leading-body)"
+    },
+    "semantic.typography.line-height.label": {
+      "collection": "Semantic",
+      "name": "typography/line-height/label",
+      "id": "VariableID:4:71",
+      "codeSyntax": "var(--leading-label)"
+    },
+    "semantic.typography.line-height.caption": {
+      "collection": "Semantic",
+      "name": "typography/line-height/caption",
+      "id": "VariableID:4:72",
+      "codeSyntax": "var(--leading-caption)"
+    },
+    "semantic.typography.font-weight.display": {
+      "collection": "Semantic",
+      "name": "typography/font-weight/display",
+      "id": "VariableID:4:73",
+      "codeSyntax": "var(--font-weight-display)"
+    },
+    "semantic.typography.font-weight.heading": {
+      "collection": "Semantic",
+      "name": "typography/font-weight/heading",
+      "id": "VariableID:4:74",
+      "codeSyntax": "var(--font-weight-heading)"
+    },
+    "semantic.typography.font-weight.title": {
+      "collection": "Semantic",
+      "name": "typography/font-weight/title",
+      "id": "VariableID:4:75",
+      "codeSyntax": "var(--font-weight-title)"
+    },
+    "semantic.typography.font-weight.body": {
+      "collection": "Semantic",
+      "name": "typography/font-weight/body",
+      "id": "VariableID:4:76",
+      "codeSyntax": "var(--font-weight-body)"
+    },
+    "semantic.typography.font-weight.label": {
+      "collection": "Semantic",
+      "name": "typography/font-weight/label",
+      "id": "VariableID:4:77",
+      "codeSyntax": "var(--font-weight-label)"
+    },
+    "semantic.typography.font-weight.caption": {
+      "collection": "Semantic",
+      "name": "typography/font-weight/caption",
+      "id": "VariableID:4:78",
+      "codeSyntax": "var(--font-weight-caption)"
+    },
+    "semantic.space.none": {
+      "collection": "Semantic",
+      "name": "space/none",
+      "id": "VariableID:4:79",
+      "codeSyntax": "var(--spacing-space-none)"
+    },
+    "semantic.space.2xs": {
+      "collection": "Semantic",
+      "name": "space/2xs",
+      "id": "VariableID:4:80",
+      "codeSyntax": "var(--spacing-space-2xs)"
+    },
+    "semantic.space.xs": {
+      "collection": "Semantic",
+      "name": "space/xs",
+      "id": "VariableID:4:81",
+      "codeSyntax": "var(--spacing-space-xs)"
+    },
+    "semantic.space.sm": {
+      "collection": "Semantic",
+      "name": "space/sm",
+      "id": "VariableID:4:82",
+      "codeSyntax": "var(--spacing-space-sm)"
+    },
+    "semantic.space.md": {
+      "collection": "Semantic",
+      "name": "space/md",
+      "id": "VariableID:4:83",
+      "codeSyntax": "var(--spacing-space-md)"
+    },
+    "semantic.space.lg": {
+      "collection": "Semantic",
+      "name": "space/lg",
+      "id": "VariableID:4:84",
+      "codeSyntax": "var(--spacing-space-lg)"
+    },
+    "semantic.space.xl": {
+      "collection": "Semantic",
+      "name": "space/xl",
+      "id": "VariableID:4:85",
+      "codeSyntax": "var(--spacing-space-xl)"
+    },
+    "semantic.space.2xl": {
+      "collection": "Semantic",
+      "name": "space/2xl",
+      "id": "VariableID:4:86",
+      "codeSyntax": "var(--spacing-space-2xl)"
+    },
+    "semantic.space.3xl": {
+      "collection": "Semantic",
+      "name": "space/3xl",
+      "id": "VariableID:4:87",
+      "codeSyntax": "var(--spacing-space-3xl)"
+    },
+    "semantic.space.4xl": {
+      "collection": "Semantic",
+      "name": "space/4xl",
+      "id": "VariableID:4:88",
+      "codeSyntax": "var(--spacing-space-4xl)"
+    },
+    "semantic.radius.none": {
+      "collection": "Semantic",
+      "name": "radius/none",
+      "id": "VariableID:4:89",
+      "codeSyntax": "var(--radius-radius-none)"
+    },
+    "semantic.radius.sm": {
+      "collection": "Semantic",
+      "name": "radius/sm",
+      "id": "VariableID:4:90",
+      "codeSyntax": "var(--radius-radius-sm)"
+    },
+    "semantic.radius.md": {
+      "collection": "Semantic",
+      "name": "radius/md",
+      "id": "VariableID:4:91",
+      "codeSyntax": "var(--radius-radius-md)"
+    },
+    "semantic.radius.lg": {
+      "collection": "Semantic",
+      "name": "radius/lg",
+      "id": "VariableID:4:92",
+      "codeSyntax": "var(--radius-radius-lg)"
+    },
+    "semantic.radius.xl": {
+      "collection": "Semantic",
+      "name": "radius/xl",
+      "id": "VariableID:4:93",
+      "codeSyntax": "var(--radius-radius-xl)"
+    },
+    "semantic.radius.full": {
+      "collection": "Semantic",
+      "name": "radius/full",
+      "id": "VariableID:4:94",
+      "codeSyntax": "var(--radius-radius-full)"
+    },
+    "semantic.border-width.default": {
+      "collection": "Semantic",
+      "name": "border-width",
+      "id": "VariableID:4:95",
+      "codeSyntax": "var(--border-width-border-width)"
+    },
+    "semantic.border-width.strong": {
+      "collection": "Semantic",
+      "name": "border-width/strong",
+      "id": "VariableID:4:96",
+      "codeSyntax": "var(--border-width-border-width-strong)"
+    },
+    "semantic.border-width.focus": {
+      "collection": "Semantic",
+      "name": "border-width/focus",
+      "id": "VariableID:4:97",
+      "codeSyntax": "var(--border-width-border-width-focus)"
+    },
+    "semantic.size.xs": {
+      "collection": "Semantic",
+      "name": "size/xs",
+      "id": "VariableID:4:98",
+      "codeSyntax": "var(--spacing-size-xs)"
+    },
+    "semantic.size.sm": {
+      "collection": "Semantic",
+      "name": "size/sm",
+      "id": "VariableID:4:99",
+      "codeSyntax": "var(--spacing-size-sm)"
+    },
+    "semantic.size.md": {
+      "collection": "Semantic",
+      "name": "size/md",
+      "id": "VariableID:4:100",
+      "codeSyntax": "var(--spacing-size-md)"
+    },
+    "semantic.size.lg": {
+      "collection": "Semantic",
+      "name": "size/lg",
+      "id": "VariableID:4:101",
+      "codeSyntax": "var(--spacing-size-lg)"
+    },
+    "semantic.size.xl": {
+      "collection": "Semantic",
+      "name": "size/xl",
+      "id": "VariableID:4:102",
+      "codeSyntax": "var(--spacing-size-xl)"
+    },
+    "semantic.content-width.sm": {
+      "collection": "Semantic",
+      "name": "content-width/sm",
+      "id": "VariableID:4:103",
+      "codeSyntax": "var(--container-content-width-sm)"
+    },
+    "semantic.content-width.md": {
+      "collection": "Semantic",
+      "name": "content-width/md",
+      "id": "VariableID:4:104",
+      "codeSyntax": "var(--container-content-width-md)"
+    },
+    "semantic.content-width.lg": {
+      "collection": "Semantic",
+      "name": "content-width/lg",
+      "id": "VariableID:4:105",
+      "codeSyntax": "var(--container-content-width-lg)"
+    },
+    "semantic.icon-size.xs": {
+      "collection": "Semantic",
+      "name": "icon-size/xs",
+      "id": "VariableID:4:106",
+      "codeSyntax": "var(--spacing-icon-size-xs)"
+    },
+    "semantic.icon-size.sm": {
+      "collection": "Semantic",
+      "name": "icon-size/sm",
+      "id": "VariableID:4:107",
+      "codeSyntax": "var(--spacing-icon-size-sm)"
+    },
+    "semantic.icon-size.md": {
+      "collection": "Semantic",
+      "name": "icon-size/md",
+      "id": "VariableID:4:108",
+      "codeSyntax": "var(--spacing-icon-size-md)"
+    },
+    "semantic.icon-size.lg": {
+      "collection": "Semantic",
+      "name": "icon-size/lg",
+      "id": "VariableID:4:109",
+      "codeSyntax": "var(--spacing-icon-size-lg)"
+    },
+    "semantic.icon-size.xl": {
+      "collection": "Semantic",
+      "name": "icon-size/xl",
+      "id": "VariableID:4:110",
+      "codeSyntax": "var(--spacing-icon-size-xl)"
+    },
+    "semantic.icon-stroke.light": {
+      "collection": "Semantic",
+      "name": "icon-stroke/light",
+      "id": "VariableID:4:111",
+      "codeSyntax": "var(--stroke-width-icon-stroke-light)"
+    },
+    "semantic.icon-stroke.default": {
+      "collection": "Semantic",
+      "name": "icon-stroke",
+      "id": "VariableID:4:112",
+      "codeSyntax": "var(--stroke-width-icon-stroke)"
+    },
+    "semantic.icon-stroke.strong": {
+      "collection": "Semantic",
+      "name": "icon-stroke/strong",
+      "id": "VariableID:4:113",
+      "codeSyntax": "var(--stroke-width-icon-stroke-strong)"
+    },
+    "component.button.background.brand.default": {
+      "collection": "Component",
+      "name": "button/background/brand",
+      "id": "VariableID:5:3",
+      "codeSyntax": "var(--color-button-background-brand)"
+    },
+    "component.button.background.brand.hover": {
+      "collection": "Component",
+      "name": "button/background/brand/hover",
+      "id": "VariableID:5:4",
+      "codeSyntax": "var(--color-button-background-brand-hover)"
+    },
+    "component.button.background.brand.pressed": {
+      "collection": "Component",
+      "name": "button/background/brand/pressed",
+      "id": "VariableID:5:5",
+      "codeSyntax": "var(--color-button-background-brand-pressed)"
+    },
+    "component.button.background.neutral.default": {
+      "collection": "Component",
+      "name": "button/background/neutral",
+      "id": "VariableID:5:6",
+      "codeSyntax": "var(--color-button-background-neutral)"
+    },
+    "component.button.background.neutral.hover": {
+      "collection": "Component",
+      "name": "button/background/neutral/hover",
+      "id": "VariableID:5:7",
+      "codeSyntax": "var(--color-button-background-neutral-hover)"
+    },
+    "component.button.background.neutral.pressed": {
+      "collection": "Component",
+      "name": "button/background/neutral/pressed",
+      "id": "VariableID:5:8",
+      "codeSyntax": "var(--color-button-background-neutral-pressed)"
+    },
+    "component.button.background.neutral.disabled": {
+      "collection": "Component",
+      "name": "button/background/neutral/disabled",
+      "id": "VariableID:5:9",
+      "codeSyntax": "var(--color-button-background-neutral-disabled)"
+    },
+    "component.button.background.error.default": {
+      "collection": "Component",
+      "name": "button/background/error",
+      "id": "VariableID:5:10",
+      "codeSyntax": "var(--color-button-background-error)"
+    },
+    "component.button.background.error.hover": {
+      "collection": "Component",
+      "name": "button/background/error/hover",
+      "id": "VariableID:5:11",
+      "codeSyntax": "var(--color-button-background-error-hover)"
+    },
+    "component.button.background.error.pressed": {
+      "collection": "Component",
+      "name": "button/background/error/pressed",
+      "id": "VariableID:5:12",
+      "codeSyntax": "var(--color-button-background-error-pressed)"
+    },
+    "component.button.text.brand.inverted": {
+      "collection": "Component",
+      "name": "button/text/brand/inverted",
+      "id": "VariableID:5:13",
+      "codeSyntax": "var(--color-button-text-brand-inverted)"
+    },
+    "component.button.text.neutral.default": {
+      "collection": "Component",
+      "name": "button/text/neutral",
+      "id": "VariableID:5:14",
+      "codeSyntax": "var(--color-button-text-neutral)"
+    },
+    "component.button.text.neutral.disabled": {
+      "collection": "Component",
+      "name": "button/text/neutral/disabled",
+      "id": "VariableID:5:15",
+      "codeSyntax": "var(--color-button-text-neutral-disabled)"
+    },
+    "component.button.text.error.inverted": {
+      "collection": "Component",
+      "name": "button/text/error/inverted",
+      "id": "VariableID:5:16",
+      "codeSyntax": "var(--color-button-text-error-inverted)"
+    },
+    "component.button.icon.brand.inverted": {
+      "collection": "Component",
+      "name": "button/icon/brand/inverted",
+      "id": "VariableID:5:17",
+      "codeSyntax": "var(--color-button-icon-brand-inverted)"
+    },
+    "component.button.icon.neutral.default": {
+      "collection": "Component",
+      "name": "button/icon/neutral",
+      "id": "VariableID:5:18",
+      "codeSyntax": "var(--color-button-icon-neutral)"
+    },
+    "component.button.icon.neutral.disabled": {
+      "collection": "Component",
+      "name": "button/icon/neutral/disabled",
+      "id": "VariableID:5:19",
+      "codeSyntax": "var(--color-button-icon-neutral-disabled)"
+    },
+    "component.button.icon.error.inverted": {
+      "collection": "Component",
+      "name": "button/icon/error/inverted",
+      "id": "VariableID:5:20",
+      "codeSyntax": "var(--color-button-icon-error-inverted)"
+    },
+    "component.button.border.neutral.strong": {
+      "collection": "Component",
+      "name": "button/border/neutral/strong",
+      "id": "VariableID:5:21",
+      "codeSyntax": "var(--color-button-border-neutral-strong)"
+    },
+    "component.button.border.focus": {
+      "collection": "Component",
+      "name": "button/border/focus",
+      "id": "VariableID:5:22",
+      "codeSyntax": "var(--color-button-border-focus)"
+    },
+    "component.button.border-width.default": {
+      "collection": "Component",
+      "name": "button/border-width",
+      "id": "VariableID:5:23",
+      "codeSyntax": "var(--border-width-button-border-width)"
+    },
+    "component.button.border-width.focus": {
+      "collection": "Component",
+      "name": "button/border-width/focus",
+      "id": "VariableID:5:24",
+      "codeSyntax": "var(--border-width-button-border-width-focus)"
+    },
+    "component.button.padding-x.sm": {
+      "collection": "Component",
+      "name": "button/padding-x/sm",
+      "id": "VariableID:5:25",
+      "codeSyntax": "var(--spacing-button-padding-x-sm)"
+    },
+    "component.button.padding-x.md": {
+      "collection": "Component",
+      "name": "button/padding-x/md",
+      "id": "VariableID:5:26",
+      "codeSyntax": "var(--spacing-button-padding-x-md)"
+    },
+    "component.button.padding-x.lg": {
+      "collection": "Component",
+      "name": "button/padding-x/lg",
+      "id": "VariableID:5:27",
+      "codeSyntax": "var(--spacing-button-padding-x-lg)"
+    },
+    "component.button.height.sm": {
+      "collection": "Component",
+      "name": "button/height/sm",
+      "id": "VariableID:5:28",
+      "codeSyntax": "var(--spacing-button-height-sm)"
+    },
+    "component.button.height.md": {
+      "collection": "Component",
+      "name": "button/height/md",
+      "id": "VariableID:5:29",
+      "codeSyntax": "var(--spacing-button-height-md)"
+    },
+    "component.button.height.lg": {
+      "collection": "Component",
+      "name": "button/height/lg",
+      "id": "VariableID:5:30",
+      "codeSyntax": "var(--spacing-button-height-lg)"
+    },
+    "component.button.gap.sm": {
+      "collection": "Component",
+      "name": "button/gap/sm",
+      "id": "VariableID:5:31",
+      "codeSyntax": "var(--spacing-button-gap-sm)"
+    },
+    "component.button.gap.md": {
+      "collection": "Component",
+      "name": "button/gap/md",
+      "id": "VariableID:5:32",
+      "codeSyntax": "var(--spacing-button-gap-md)"
+    },
+    "component.button.gap.lg": {
+      "collection": "Component",
+      "name": "button/gap/lg",
+      "id": "VariableID:5:33",
+      "codeSyntax": "var(--spacing-button-gap-lg)"
+    },
+    "component.button.radius.default": {
+      "collection": "Component",
+      "name": "button/radius",
+      "id": "VariableID:5:34",
+      "codeSyntax": "var(--radius-button-radius)"
+    },
+    "component.button.font-size.sm": {
+      "collection": "Component",
+      "name": "button/font-size/sm",
+      "id": "VariableID:5:35",
+      "codeSyntax": "var(--text-button-font-size-sm)"
+    },
+    "component.button.font-size.md": {
+      "collection": "Component",
+      "name": "button/font-size/md",
+      "id": "VariableID:5:36",
+      "codeSyntax": "var(--text-button-font-size-md)"
+    },
+    "component.button.font-size.lg": {
+      "collection": "Component",
+      "name": "button/font-size/lg",
+      "id": "VariableID:5:37",
+      "codeSyntax": "var(--text-button-font-size-lg)"
+    },
+    "component.button.line-height.sm": {
+      "collection": "Component",
+      "name": "button/line-height/sm",
+      "id": "VariableID:5:38",
+      "codeSyntax": "var(--leading-button-line-height-sm)"
+    },
+    "component.button.line-height.md": {
+      "collection": "Component",
+      "name": "button/line-height/md",
+      "id": "VariableID:5:39",
+      "codeSyntax": "var(--leading-button-line-height-md)"
+    },
+    "component.button.line-height.lg": {
+      "collection": "Component",
+      "name": "button/line-height/lg",
+      "id": "VariableID:5:40",
+      "codeSyntax": "var(--leading-button-line-height-lg)"
+    },
+    "component.button.font-weight.default": {
+      "collection": "Component",
+      "name": "button/font-weight",
+      "id": "VariableID:5:41",
+      "codeSyntax": "var(--font-weight-button-font-weight)"
+    },
+    "component.button.icon-size.sm": {
+      "collection": "Component",
+      "name": "button/icon-size/sm",
+      "id": "VariableID:5:42",
+      "codeSyntax": "var(--spacing-button-icon-size-sm)"
+    },
+    "component.button.icon-size.md": {
+      "collection": "Component",
+      "name": "button/icon-size/md",
+      "id": "VariableID:5:43",
+      "codeSyntax": "var(--spacing-button-icon-size-md)"
+    },
+    "component.button.icon-size.lg": {
+      "collection": "Component",
+      "name": "button/icon-size/lg",
+      "id": "VariableID:5:44",
+      "codeSyntax": "var(--spacing-button-icon-size-lg)"
+    },
+    "component.button.icon-stroke.default": {
+      "collection": "Component",
+      "name": "button/icon-stroke",
+      "id": "VariableID:5:45",
+      "codeSyntax": "var(--stroke-width-button-icon-stroke)"
+    },
+    "component.input.background.neutral.default": {
+      "collection": "Component",
+      "name": "input/background/neutral",
+      "id": "VariableID:5:46",
+      "codeSyntax": "var(--color-input-background-neutral)"
+    },
+    "component.input.background.neutral.disabled": {
+      "collection": "Component",
+      "name": "input/background/neutral/disabled",
+      "id": "VariableID:5:47",
+      "codeSyntax": "var(--color-input-background-neutral-disabled)"
+    },
+    "component.input.text.neutral.default": {
+      "collection": "Component",
+      "name": "input/text/neutral",
+      "id": "VariableID:5:48",
+      "codeSyntax": "var(--color-input-text-neutral)"
+    },
+    "component.input.text.neutral.subtle": {
+      "collection": "Component",
+      "name": "input/text/neutral/subtle",
+      "id": "VariableID:5:49",
+      "codeSyntax": "var(--color-input-text-neutral-subtle)"
+    },
+    "component.input.text.neutral.disabled": {
+      "collection": "Component",
+      "name": "input/text/neutral/disabled",
+      "id": "VariableID:5:50",
+      "codeSyntax": "var(--color-input-text-neutral-disabled)"
+    },
+    "component.input.text.error.default": {
+      "collection": "Component",
+      "name": "input/text/error",
+      "id": "VariableID:5:51",
+      "codeSyntax": "var(--color-input-text-error)"
+    },
+    "component.input.icon.neutral.subtle": {
+      "collection": "Component",
+      "name": "input/icon/neutral/subtle",
+      "id": "VariableID:5:52",
+      "codeSyntax": "var(--color-input-icon-neutral-subtle)"
+    },
+    "component.input.icon.error.default": {
+      "collection": "Component",
+      "name": "input/icon/error",
+      "id": "VariableID:5:53",
+      "codeSyntax": "var(--color-input-icon-error)"
+    },
+    "component.input.border.neutral.strong": {
+      "collection": "Component",
+      "name": "input/border/neutral/strong",
+      "id": "VariableID:5:54",
+      "codeSyntax": "var(--color-input-border-neutral-strong)"
+    },
+    "component.input.border.error.default": {
+      "collection": "Component",
+      "name": "input/border/error",
+      "id": "VariableID:5:55",
+      "codeSyntax": "var(--color-input-border-error)"
+    },
+    "component.input.border.focus": {
+      "collection": "Component",
+      "name": "input/border/focus",
+      "id": "VariableID:5:56",
+      "codeSyntax": "var(--color-input-border-focus)"
+    },
+    "component.input.border-width.default": {
+      "collection": "Component",
+      "name": "input/border-width",
+      "id": "VariableID:5:57",
+      "codeSyntax": "var(--border-width-input-border-width)"
+    },
+    "component.input.border-width.focus": {
+      "collection": "Component",
+      "name": "input/border-width/focus",
+      "id": "VariableID:5:58",
+      "codeSyntax": "var(--border-width-input-border-width-focus)"
+    },
+    "component.input.padding-x.default": {
+      "collection": "Component",
+      "name": "input/padding-x",
+      "id": "VariableID:5:59",
+      "codeSyntax": "var(--spacing-input-padding-x)"
+    },
+    "component.input.height.sm": {
+      "collection": "Component",
+      "name": "input/height/sm",
+      "id": "VariableID:5:60",
+      "codeSyntax": "var(--spacing-input-height-sm)"
+    },
+    "component.input.height.md": {
+      "collection": "Component",
+      "name": "input/height/md",
+      "id": "VariableID:5:61",
+      "codeSyntax": "var(--spacing-input-height-md)"
+    },
+    "component.input.height.lg": {
+      "collection": "Component",
+      "name": "input/height/lg",
+      "id": "VariableID:5:62",
+      "codeSyntax": "var(--spacing-input-height-lg)"
+    },
+    "component.input.gap.default": {
+      "collection": "Component",
+      "name": "input/gap",
+      "id": "VariableID:5:63",
+      "codeSyntax": "var(--spacing-input-gap)"
+    },
+    "component.input.gap.label": {
+      "collection": "Component",
+      "name": "input/gap/label",
+      "id": "VariableID:5:64",
+      "codeSyntax": "var(--spacing-input-gap-label)"
+    },
+    "component.input.gap.message": {
+      "collection": "Component",
+      "name": "input/gap/message",
+      "id": "VariableID:5:65",
+      "codeSyntax": "var(--spacing-input-gap-message)"
+    },
+    "component.input.radius.sm": {
+      "collection": "Component",
+      "name": "input/radius/sm",
+      "id": "VariableID:5:66",
+      "codeSyntax": "var(--radius-input-radius-sm)"
+    },
+    "component.input.radius.md": {
+      "collection": "Component",
+      "name": "input/radius/md",
+      "id": "VariableID:5:67",
+      "codeSyntax": "var(--radius-input-radius-md)"
+    },
+    "component.input.radius.lg": {
+      "collection": "Component",
+      "name": "input/radius/lg",
+      "id": "VariableID:5:68",
+      "codeSyntax": "var(--radius-input-radius-lg)"
+    },
+    "component.input.font-size.sm": {
+      "collection": "Component",
+      "name": "input/font-size/sm",
+      "id": "VariableID:5:69",
+      "codeSyntax": "var(--text-input-font-size-sm)"
+    },
+    "component.input.font-size.md": {
+      "collection": "Component",
+      "name": "input/font-size/md",
+      "id": "VariableID:5:70",
+      "codeSyntax": "var(--text-input-font-size-md)"
+    },
+    "component.input.font-size.lg": {
+      "collection": "Component",
+      "name": "input/font-size/lg",
+      "id": "VariableID:5:71",
+      "codeSyntax": "var(--text-input-font-size-lg)"
+    },
+    "component.input.font-size.label": {
+      "collection": "Component",
+      "name": "input/font-size/label",
+      "id": "VariableID:5:72",
+      "codeSyntax": "var(--text-input-font-size-label)"
+    },
+    "component.input.font-size.message": {
+      "collection": "Component",
+      "name": "input/font-size/message",
+      "id": "VariableID:5:73",
+      "codeSyntax": "var(--text-input-font-size-message)"
+    },
+    "component.input.line-height.sm": {
+      "collection": "Component",
+      "name": "input/line-height/sm",
+      "id": "VariableID:5:74",
+      "codeSyntax": "var(--leading-input-line-height-sm)"
+    },
+    "component.input.line-height.md": {
+      "collection": "Component",
+      "name": "input/line-height/md",
+      "id": "VariableID:5:75",
+      "codeSyntax": "var(--leading-input-line-height-md)"
+    },
+    "component.input.line-height.lg": {
+      "collection": "Component",
+      "name": "input/line-height/lg",
+      "id": "VariableID:5:76",
+      "codeSyntax": "var(--leading-input-line-height-lg)"
+    },
+    "component.input.line-height.label": {
+      "collection": "Component",
+      "name": "input/line-height/label",
+      "id": "VariableID:5:77",
+      "codeSyntax": "var(--leading-input-line-height-label)"
+    },
+    "component.input.line-height.message": {
+      "collection": "Component",
+      "name": "input/line-height/message",
+      "id": "VariableID:5:78",
+      "codeSyntax": "var(--leading-input-line-height-message)"
+    },
+    "component.input.font-weight.default": {
+      "collection": "Component",
+      "name": "input/font-weight",
+      "id": "VariableID:5:79",
+      "codeSyntax": "var(--font-weight-input-font-weight)"
+    },
+    "component.input.font-weight.label": {
+      "collection": "Component",
+      "name": "input/font-weight/label",
+      "id": "VariableID:5:80",
+      "codeSyntax": "var(--font-weight-input-font-weight-label)"
+    },
+    "component.input.font-weight.message": {
+      "collection": "Component",
+      "name": "input/font-weight/message",
+      "id": "VariableID:5:81",
+      "codeSyntax": "var(--font-weight-input-font-weight-message)"
+    },
+    "component.input.icon-size.sm": {
+      "collection": "Component",
+      "name": "input/icon-size/sm",
+      "id": "VariableID:5:82",
+      "codeSyntax": "var(--spacing-input-icon-size-sm)"
+    },
+    "component.input.icon-size.md": {
+      "collection": "Component",
+      "name": "input/icon-size/md",
+      "id": "VariableID:5:83",
+      "codeSyntax": "var(--spacing-input-icon-size-md)"
+    },
+    "component.input.icon-size.lg": {
+      "collection": "Component",
+      "name": "input/icon-size/lg",
+      "id": "VariableID:5:84",
+      "codeSyntax": "var(--spacing-input-icon-size-lg)"
+    },
+    "component.input.icon-stroke.default": {
+      "collection": "Component",
+      "name": "input/icon-stroke",
+      "id": "VariableID:5:85",
+      "codeSyntax": "var(--stroke-width-input-icon-stroke)"
+    },
+    "component.card.background.neutral.default": {
+      "collection": "Component",
+      "name": "card/background/neutral",
+      "id": "VariableID:5:86",
+      "codeSyntax": "var(--color-card-background-neutral)"
+    },
+    "component.card.background.brand.subtle": {
+      "collection": "Component",
+      "name": "card/background/brand/subtle",
+      "id": "VariableID:5:87",
+      "codeSyntax": "var(--color-card-background-brand-subtle)"
+    },
+    "component.card.text.neutral.default": {
+      "collection": "Component",
+      "name": "card/text/neutral",
+      "id": "VariableID:5:88",
+      "codeSyntax": "var(--color-card-text-neutral)"
+    },
+    "component.card.text.neutral.subtle": {
+      "collection": "Component",
+      "name": "card/text/neutral/subtle",
+      "id": "VariableID:5:89",
+      "codeSyntax": "var(--color-card-text-neutral-subtle)"
+    },
+    "component.card.icon.brand.default": {
+      "collection": "Component",
+      "name": "card/icon/brand",
+      "id": "VariableID:5:90",
+      "codeSyntax": "var(--color-card-icon-brand)"
+    },
+    "component.card.border.neutral.default": {
+      "collection": "Component",
+      "name": "card/border/neutral",
+      "id": "VariableID:5:91",
+      "codeSyntax": "var(--color-card-border-neutral)"
+    },
+    "component.card.border.brand.hover": {
+      "collection": "Component",
+      "name": "card/border/brand/hover",
+      "id": "VariableID:5:92",
+      "codeSyntax": "var(--color-card-border-brand-hover)"
+    },
+    "component.card.border.focus": {
+      "collection": "Component",
+      "name": "card/border/focus",
+      "id": "VariableID:5:93",
+      "codeSyntax": "var(--color-card-border-focus)"
+    },
+    "component.card.border-width.default": {
+      "collection": "Component",
+      "name": "card/border-width",
+      "id": "VariableID:5:94",
+      "codeSyntax": "var(--border-width-card-border-width)"
+    },
+    "component.card.border-width.focus": {
+      "collection": "Component",
+      "name": "card/border-width/focus",
+      "id": "VariableID:5:95",
+      "codeSyntax": "var(--border-width-card-border-width-focus)"
+    },
+    "component.card.padding.default": {
+      "collection": "Component",
+      "name": "card/padding",
+      "id": "VariableID:5:96",
+      "codeSyntax": "var(--spacing-card-padding)"
+    },
+    "component.card.padding.footer": {
+      "collection": "Component",
+      "name": "card/padding/footer",
+      "id": "VariableID:5:97",
+      "codeSyntax": "var(--spacing-card-padding-footer)"
+    },
+    "component.card.gap.default": {
+      "collection": "Component",
+      "name": "card/gap",
+      "id": "VariableID:5:98",
+      "codeSyntax": "var(--spacing-card-gap)"
+    },
+    "component.card.gap.description": {
+      "collection": "Component",
+      "name": "card/gap/description",
+      "id": "VariableID:5:99",
+      "codeSyntax": "var(--spacing-card-gap-description)"
+    },
+    "component.card.radius.default": {
+      "collection": "Component",
+      "name": "card/radius",
+      "id": "VariableID:5:100",
+      "codeSyntax": "var(--radius-card-radius)"
+    },
+    "component.card.radius.icon": {
+      "collection": "Component",
+      "name": "card/radius/icon",
+      "id": "VariableID:5:101",
+      "codeSyntax": "var(--radius-card-radius-icon)"
+    },
+    "component.card.icon-box.default": {
+      "collection": "Component",
+      "name": "card/icon-box",
+      "id": "VariableID:5:102",
+      "codeSyntax": "var(--spacing-card-icon-box)"
+    },
+    "component.card.font-size.title": {
+      "collection": "Component",
+      "name": "card/font-size/title",
+      "id": "VariableID:5:103",
+      "codeSyntax": "var(--text-card-font-size-title)"
+    },
+    "component.card.font-size.description": {
+      "collection": "Component",
+      "name": "card/font-size/description",
+      "id": "VariableID:5:104",
+      "codeSyntax": "var(--text-card-font-size-description)"
+    },
+    "component.card.line-height.title": {
+      "collection": "Component",
+      "name": "card/line-height/title",
+      "id": "VariableID:5:105",
+      "codeSyntax": "var(--leading-card-line-height-title)"
+    },
+    "component.card.line-height.description": {
+      "collection": "Component",
+      "name": "card/line-height/description",
+      "id": "VariableID:5:106",
+      "codeSyntax": "var(--leading-card-line-height-description)"
+    },
+    "component.card.font-weight.title": {
+      "collection": "Component",
+      "name": "card/font-weight/title",
+      "id": "VariableID:5:107",
+      "codeSyntax": "var(--font-weight-card-font-weight-title)"
+    },
+    "component.card.font-weight.description": {
+      "collection": "Component",
+      "name": "card/font-weight/description",
+      "id": "VariableID:5:108",
+      "codeSyntax": "var(--font-weight-card-font-weight-description)"
+    },
+    "component.card.icon-size.default": {
+      "collection": "Component",
+      "name": "card/icon-size",
+      "id": "VariableID:5:109",
+      "codeSyntax": "var(--spacing-card-icon-size)"
+    },
+    "component.card.icon-stroke.default": {
+      "collection": "Component",
+      "name": "card/icon-stroke",
+      "id": "VariableID:5:110",
+      "codeSyntax": "var(--stroke-width-card-icon-stroke)"
+    },
+    "component.badge.background.neutral.subtle": {
+      "collection": "Component",
+      "name": "badge/background/neutral/subtle",
+      "id": "VariableID:5:111",
+      "codeSyntax": "var(--color-badge-background-neutral-subtle)"
+    },
+    "component.badge.background.info.subtle": {
+      "collection": "Component",
+      "name": "badge/background/info/subtle",
+      "id": "VariableID:5:112",
+      "codeSyntax": "var(--color-badge-background-info-subtle)"
+    },
+    "component.badge.background.success.subtle": {
+      "collection": "Component",
+      "name": "badge/background/success/subtle",
+      "id": "VariableID:5:113",
+      "codeSyntax": "var(--color-badge-background-success-subtle)"
+    },
+    "component.badge.background.warning.subtle": {
+      "collection": "Component",
+      "name": "badge/background/warning/subtle",
+      "id": "VariableID:5:114",
+      "codeSyntax": "var(--color-badge-background-warning-subtle)"
+    },
+    "component.badge.background.error.subtle": {
+      "collection": "Component",
+      "name": "badge/background/error/subtle",
+      "id": "VariableID:5:115",
+      "codeSyntax": "var(--color-badge-background-error-subtle)"
+    },
+    "component.badge.text.neutral.default": {
+      "collection": "Component",
+      "name": "badge/text/neutral",
+      "id": "VariableID:5:116",
+      "codeSyntax": "var(--color-badge-text-neutral)"
+    },
+    "component.badge.text.info.default": {
+      "collection": "Component",
+      "name": "badge/text/info",
+      "id": "VariableID:5:117",
+      "codeSyntax": "var(--color-badge-text-info)"
+    },
+    "component.badge.text.success.default": {
+      "collection": "Component",
+      "name": "badge/text/success",
+      "id": "VariableID:5:118",
+      "codeSyntax": "var(--color-badge-text-success)"
+    },
+    "component.badge.text.warning.default": {
+      "collection": "Component",
+      "name": "badge/text/warning",
+      "id": "VariableID:5:119",
+      "codeSyntax": "var(--color-badge-text-warning)"
+    },
+    "component.badge.text.error.default": {
+      "collection": "Component",
+      "name": "badge/text/error",
+      "id": "VariableID:5:120",
+      "codeSyntax": "var(--color-badge-text-error)"
+    },
+    "component.badge.icon.neutral.default": {
+      "collection": "Component",
+      "name": "badge/icon/neutral",
+      "id": "VariableID:5:121",
+      "codeSyntax": "var(--color-badge-icon-neutral)"
+    },
+    "component.badge.icon.info.default": {
+      "collection": "Component",
+      "name": "badge/icon/info",
+      "id": "VariableID:5:122",
+      "codeSyntax": "var(--color-badge-icon-info)"
+    },
+    "component.badge.icon.success.default": {
+      "collection": "Component",
+      "name": "badge/icon/success",
+      "id": "VariableID:5:123",
+      "codeSyntax": "var(--color-badge-icon-success)"
+    },
+    "component.badge.icon.warning.default": {
+      "collection": "Component",
+      "name": "badge/icon/warning",
+      "id": "VariableID:5:124",
+      "codeSyntax": "var(--color-badge-icon-warning)"
+    },
+    "component.badge.icon.error.default": {
+      "collection": "Component",
+      "name": "badge/icon/error",
+      "id": "VariableID:5:125",
+      "codeSyntax": "var(--color-badge-icon-error)"
+    },
+    "component.badge.border.neutral.default": {
+      "collection": "Component",
+      "name": "badge/border/neutral",
+      "id": "VariableID:5:126",
+      "codeSyntax": "var(--color-badge-border-neutral)"
+    },
+    "component.badge.border.info.default": {
+      "collection": "Component",
+      "name": "badge/border/info",
+      "id": "VariableID:5:127",
+      "codeSyntax": "var(--color-badge-border-info)"
+    },
+    "component.badge.border.success.default": {
+      "collection": "Component",
+      "name": "badge/border/success",
+      "id": "VariableID:5:128",
+      "codeSyntax": "var(--color-badge-border-success)"
+    },
+    "component.badge.border.warning.default": {
+      "collection": "Component",
+      "name": "badge/border/warning",
+      "id": "VariableID:5:129",
+      "codeSyntax": "var(--color-badge-border-warning)"
+    },
+    "component.badge.border.error.default": {
+      "collection": "Component",
+      "name": "badge/border/error",
+      "id": "VariableID:5:130",
+      "codeSyntax": "var(--color-badge-border-error)"
+    },
+    "component.badge.border-width.default": {
+      "collection": "Component",
+      "name": "badge/border-width",
+      "id": "VariableID:5:131",
+      "codeSyntax": "var(--border-width-badge-border-width)"
+    },
+    "component.badge.padding-x.sm": {
+      "collection": "Component",
+      "name": "badge/padding-x/sm",
+      "id": "VariableID:5:132",
+      "codeSyntax": "var(--spacing-badge-padding-x-sm)"
+    },
+    "component.badge.padding-x.md": {
+      "collection": "Component",
+      "name": "badge/padding-x/md",
+      "id": "VariableID:5:133",
+      "codeSyntax": "var(--spacing-badge-padding-x-md)"
+    },
+    "component.badge.height.sm": {
+      "collection": "Component",
+      "name": "badge/height/sm",
+      "id": "VariableID:5:134",
+      "codeSyntax": "var(--spacing-badge-height-sm)"
+    },
+    "component.badge.height.md": {
+      "collection": "Component",
+      "name": "badge/height/md",
+      "id": "VariableID:5:135",
+      "codeSyntax": "var(--spacing-badge-height-md)"
+    },
+    "component.badge.gap.sm": {
+      "collection": "Component",
+      "name": "badge/gap/sm",
+      "id": "VariableID:5:136",
+      "codeSyntax": "var(--spacing-badge-gap-sm)"
+    },
+    "component.badge.gap.md": {
+      "collection": "Component",
+      "name": "badge/gap/md",
+      "id": "VariableID:5:137",
+      "codeSyntax": "var(--spacing-badge-gap-md)"
+    },
+    "component.badge.radius.default": {
+      "collection": "Component",
+      "name": "badge/radius",
+      "id": "VariableID:5:138",
+      "codeSyntax": "var(--radius-badge-radius)"
+    },
+    "component.badge.font-size.sm": {
+      "collection": "Component",
+      "name": "badge/font-size/sm",
+      "id": "VariableID:5:139",
+      "codeSyntax": "var(--text-badge-font-size-sm)"
+    },
+    "component.badge.font-size.md": {
+      "collection": "Component",
+      "name": "badge/font-size/md",
+      "id": "VariableID:5:140",
+      "codeSyntax": "var(--text-badge-font-size-md)"
+    },
+    "component.badge.line-height.sm": {
+      "collection": "Component",
+      "name": "badge/line-height/sm",
+      "id": "VariableID:5:141",
+      "codeSyntax": "var(--leading-badge-line-height-sm)"
+    },
+    "component.badge.line-height.md": {
+      "collection": "Component",
+      "name": "badge/line-height/md",
+      "id": "VariableID:5:142",
+      "codeSyntax": "var(--leading-badge-line-height-md)"
+    },
+    "component.badge.font-weight.default": {
+      "collection": "Component",
+      "name": "badge/font-weight",
+      "id": "VariableID:5:143",
+      "codeSyntax": "var(--font-weight-badge-font-weight)"
+    },
+    "component.badge.icon-size.sm": {
+      "collection": "Component",
+      "name": "badge/icon-size/sm",
+      "id": "VariableID:5:144",
+      "codeSyntax": "var(--spacing-badge-icon-size-sm)"
+    },
+    "component.badge.icon-size.md": {
+      "collection": "Component",
+      "name": "badge/icon-size/md",
+      "id": "VariableID:5:145",
+      "codeSyntax": "var(--spacing-badge-icon-size-md)"
+    },
+    "component.badge.icon-stroke.default": {
+      "collection": "Component",
+      "name": "badge/icon-stroke",
+      "id": "VariableID:5:146",
+      "codeSyntax": "var(--stroke-width-badge-icon-stroke)"
+    },
+    "component.textarea.background.neutral.default": {
+      "collection": "Component",
+      "name": "textarea/background/neutral",
+      "id": "VariableID:5:147",
+      "codeSyntax": "var(--color-textarea-background-neutral)"
+    },
+    "component.textarea.background.neutral.disabled": {
+      "collection": "Component",
+      "name": "textarea/background/neutral/disabled",
+      "id": "VariableID:5:148",
+      "codeSyntax": "var(--color-textarea-background-neutral-disabled)"
+    },
+    "component.textarea.text.neutral.default": {
+      "collection": "Component",
+      "name": "textarea/text/neutral",
+      "id": "VariableID:5:149",
+      "codeSyntax": "var(--color-textarea-text-neutral)"
+    },
+    "component.textarea.text.neutral.subtle": {
+      "collection": "Component",
+      "name": "textarea/text/neutral/subtle",
+      "id": "VariableID:5:150",
+      "codeSyntax": "var(--color-textarea-text-neutral-subtle)"
+    },
+    "component.textarea.text.neutral.disabled": {
+      "collection": "Component",
+      "name": "textarea/text/neutral/disabled",
+      "id": "VariableID:5:151",
+      "codeSyntax": "var(--color-textarea-text-neutral-disabled)"
+    },
+    "component.textarea.text.error.default": {
+      "collection": "Component",
+      "name": "textarea/text/error",
+      "id": "VariableID:5:152",
+      "codeSyntax": "var(--color-textarea-text-error)"
+    },
+    "component.textarea.border.neutral.strong": {
+      "collection": "Component",
+      "name": "textarea/border/neutral/strong",
+      "id": "VariableID:5:153",
+      "codeSyntax": "var(--color-textarea-border-neutral-strong)"
+    },
+    "component.textarea.border.error.default": {
+      "collection": "Component",
+      "name": "textarea/border/error",
+      "id": "VariableID:5:154",
+      "codeSyntax": "var(--color-textarea-border-error)"
+    },
+    "component.textarea.border.focus": {
+      "collection": "Component",
+      "name": "textarea/border/focus",
+      "id": "VariableID:5:155",
+      "codeSyntax": "var(--color-textarea-border-focus)"
+    },
+    "component.textarea.border-width.default": {
+      "collection": "Component",
+      "name": "textarea/border-width",
+      "id": "VariableID:5:156",
+      "codeSyntax": "var(--border-width-textarea-border-width)"
+    },
+    "component.textarea.border-width.focus": {
+      "collection": "Component",
+      "name": "textarea/border-width/focus",
+      "id": "VariableID:5:157",
+      "codeSyntax": "var(--border-width-textarea-border-width-focus)"
+    },
+    "component.textarea.padding-x.default": {
+      "collection": "Component",
+      "name": "textarea/padding-x",
+      "id": "VariableID:5:158",
+      "codeSyntax": "var(--spacing-textarea-padding-x)"
+    },
+    "component.textarea.padding-y.sm": {
+      "collection": "Component",
+      "name": "textarea/padding-y/sm",
+      "id": "VariableID:5:159",
+      "codeSyntax": "var(--spacing-textarea-padding-y-sm)"
+    },
+    "component.textarea.padding-y.md": {
+      "collection": "Component",
+      "name": "textarea/padding-y/md",
+      "id": "VariableID:5:160",
+      "codeSyntax": "var(--spacing-textarea-padding-y-md)"
+    },
+    "component.textarea.padding-y.lg": {
+      "collection": "Component",
+      "name": "textarea/padding-y/lg",
+      "id": "VariableID:5:161",
+      "codeSyntax": "var(--spacing-textarea-padding-y-lg)"
+    },
+    "component.textarea.gap.label": {
+      "collection": "Component",
+      "name": "textarea/gap/label",
+      "id": "VariableID:5:162",
+      "codeSyntax": "var(--spacing-textarea-gap-label)"
+    },
+    "component.textarea.gap.message": {
+      "collection": "Component",
+      "name": "textarea/gap/message",
+      "id": "VariableID:5:163",
+      "codeSyntax": "var(--spacing-textarea-gap-message)"
+    },
+    "component.textarea.radius.sm": {
+      "collection": "Component",
+      "name": "textarea/radius/sm",
+      "id": "VariableID:5:164",
+      "codeSyntax": "var(--radius-textarea-radius-sm)"
+    },
+    "component.textarea.radius.md": {
+      "collection": "Component",
+      "name": "textarea/radius/md",
+      "id": "VariableID:5:165",
+      "codeSyntax": "var(--radius-textarea-radius-md)"
+    },
+    "component.textarea.radius.lg": {
+      "collection": "Component",
+      "name": "textarea/radius/lg",
+      "id": "VariableID:5:166",
+      "codeSyntax": "var(--radius-textarea-radius-lg)"
+    },
+    "component.textarea.font-size.sm": {
+      "collection": "Component",
+      "name": "textarea/font-size/sm",
+      "id": "VariableID:5:167",
+      "codeSyntax": "var(--text-textarea-font-size-sm)"
+    },
+    "component.textarea.font-size.md": {
+      "collection": "Component",
+      "name": "textarea/font-size/md",
+      "id": "VariableID:5:168",
+      "codeSyntax": "var(--text-textarea-font-size-md)"
+    },
+    "component.textarea.font-size.lg": {
+      "collection": "Component",
+      "name": "textarea/font-size/lg",
+      "id": "VariableID:5:169",
+      "codeSyntax": "var(--text-textarea-font-size-lg)"
+    },
+    "component.textarea.font-size.label": {
+      "collection": "Component",
+      "name": "textarea/font-size/label",
+      "id": "VariableID:5:170",
+      "codeSyntax": "var(--text-textarea-font-size-label)"
+    },
+    "component.textarea.font-size.message": {
+      "collection": "Component",
+      "name": "textarea/font-size/message",
+      "id": "VariableID:5:171",
+      "codeSyntax": "var(--text-textarea-font-size-message)"
+    },
+    "component.textarea.line-height.sm": {
+      "collection": "Component",
+      "name": "textarea/line-height/sm",
+      "id": "VariableID:5:172",
+      "codeSyntax": "var(--leading-textarea-line-height-sm)"
+    },
+    "component.textarea.line-height.md": {
+      "collection": "Component",
+      "name": "textarea/line-height/md",
+      "id": "VariableID:5:173",
+      "codeSyntax": "var(--leading-textarea-line-height-md)"
+    },
+    "component.textarea.line-height.lg": {
+      "collection": "Component",
+      "name": "textarea/line-height/lg",
+      "id": "VariableID:5:174",
+      "codeSyntax": "var(--leading-textarea-line-height-lg)"
+    },
+    "component.textarea.line-height.label": {
+      "collection": "Component",
+      "name": "textarea/line-height/label",
+      "id": "VariableID:5:175",
+      "codeSyntax": "var(--leading-textarea-line-height-label)"
+    },
+    "component.textarea.line-height.message": {
+      "collection": "Component",
+      "name": "textarea/line-height/message",
+      "id": "VariableID:5:176",
+      "codeSyntax": "var(--leading-textarea-line-height-message)"
+    },
+    "component.textarea.font-weight.default": {
+      "collection": "Component",
+      "name": "textarea/font-weight",
+      "id": "VariableID:5:177",
+      "codeSyntax": "var(--font-weight-textarea-font-weight)"
+    },
+    "component.textarea.font-weight.label": {
+      "collection": "Component",
+      "name": "textarea/font-weight/label",
+      "id": "VariableID:5:178",
+      "codeSyntax": "var(--font-weight-textarea-font-weight-label)"
+    },
+    "component.textarea.font-weight.message": {
+      "collection": "Component",
+      "name": "textarea/font-weight/message",
+      "id": "VariableID:5:179",
+      "codeSyntax": "var(--font-weight-textarea-font-weight-message)"
+    },
+    "component.dialog.background.neutral.default": {
+      "collection": "Component",
+      "name": "dialog/background/neutral",
+      "id": "VariableID:5:180",
+      "codeSyntax": "var(--color-dialog-background-neutral)"
+    },
+    "component.dialog.backdrop.neutral.default": {
+      "collection": "Component",
+      "name": "dialog/backdrop/neutral",
+      "id": "VariableID:5:181",
+      "codeSyntax": "var(--color-dialog-backdrop-neutral)"
+    },
+    "component.dialog.text.neutral.default": {
+      "collection": "Component",
+      "name": "dialog/text/neutral",
+      "id": "VariableID:5:182",
+      "codeSyntax": "var(--color-dialog-text-neutral)"
+    },
+    "component.dialog.text.neutral.subtle": {
+      "collection": "Component",
+      "name": "dialog/text/neutral/subtle",
+      "id": "VariableID:5:183",
+      "codeSyntax": "var(--color-dialog-text-neutral-subtle)"
+    },
+    "component.dialog.padding.default": {
+      "collection": "Component",
+      "name": "dialog/padding",
+      "id": "VariableID:5:184",
+      "codeSyntax": "var(--spacing-dialog-padding)"
+    },
+    "component.dialog.padding.viewport": {
+      "collection": "Component",
+      "name": "dialog/padding/viewport",
+      "id": "VariableID:5:185",
+      "codeSyntax": "var(--spacing-dialog-padding-viewport)"
+    },
+    "component.dialog.gap.default": {
+      "collection": "Component",
+      "name": "dialog/gap",
+      "id": "VariableID:5:186",
+      "codeSyntax": "var(--spacing-dialog-gap)"
+    },
+    "component.dialog.gap.header": {
+      "collection": "Component",
+      "name": "dialog/gap/header",
+      "id": "VariableID:5:187",
+      "codeSyntax": "var(--spacing-dialog-gap-header)"
+    },
+    "component.dialog.gap.description": {
+      "collection": "Component",
+      "name": "dialog/gap/description",
+      "id": "VariableID:5:188",
+      "codeSyntax": "var(--spacing-dialog-gap-description)"
+    },
+    "component.dialog.gap.footer": {
+      "collection": "Component",
+      "name": "dialog/gap/footer",
+      "id": "VariableID:5:189",
+      "codeSyntax": "var(--spacing-dialog-gap-footer)"
+    },
+    "component.dialog.radius.default": {
+      "collection": "Component",
+      "name": "dialog/radius",
+      "id": "VariableID:5:190",
+      "codeSyntax": "var(--radius-dialog-radius)"
+    },
+    "component.dialog.content-width.sm": {
+      "collection": "Component",
+      "name": "dialog/content-width/sm",
+      "id": "VariableID:5:191",
+      "codeSyntax": "var(--container-dialog-content-width-sm)"
+    },
+    "component.dialog.content-width.md": {
+      "collection": "Component",
+      "name": "dialog/content-width/md",
+      "id": "VariableID:5:192",
+      "codeSyntax": "var(--container-dialog-content-width-md)"
+    },
+    "component.dialog.content-width.lg": {
+      "collection": "Component",
+      "name": "dialog/content-width/lg",
+      "id": "VariableID:5:193",
+      "codeSyntax": "var(--container-dialog-content-width-lg)"
+    },
+    "component.dialog.font-size.title": {
+      "collection": "Component",
+      "name": "dialog/font-size/title",
+      "id": "VariableID:5:194",
+      "codeSyntax": "var(--text-dialog-font-size-title)"
+    },
+    "component.dialog.font-size.description": {
+      "collection": "Component",
+      "name": "dialog/font-size/description",
+      "id": "VariableID:5:195",
+      "codeSyntax": "var(--text-dialog-font-size-description)"
+    },
+    "component.dialog.font-size.body": {
+      "collection": "Component",
+      "name": "dialog/font-size/body",
+      "id": "VariableID:5:196",
+      "codeSyntax": "var(--text-dialog-font-size-body)"
+    },
+    "component.dialog.line-height.title": {
+      "collection": "Component",
+      "name": "dialog/line-height/title",
+      "id": "VariableID:5:197",
+      "codeSyntax": "var(--leading-dialog-line-height-title)"
+    },
+    "component.dialog.line-height.description": {
+      "collection": "Component",
+      "name": "dialog/line-height/description",
+      "id": "VariableID:5:198",
+      "codeSyntax": "var(--leading-dialog-line-height-description)"
+    },
+    "component.dialog.line-height.body": {
+      "collection": "Component",
+      "name": "dialog/line-height/body",
+      "id": "VariableID:5:199",
+      "codeSyntax": "var(--leading-dialog-line-height-body)"
+    },
+    "component.dialog.font-weight.title": {
+      "collection": "Component",
+      "name": "dialog/font-weight/title",
+      "id": "VariableID:5:200",
+      "codeSyntax": "var(--font-weight-dialog-font-weight-title)"
+    },
+    "component.dialog.font-weight.description": {
+      "collection": "Component",
+      "name": "dialog/font-weight/description",
+      "id": "VariableID:5:201",
+      "codeSyntax": "var(--font-weight-dialog-font-weight-description)"
+    },
+    "component.dialog.font-weight.body": {
+      "collection": "Component",
+      "name": "dialog/font-weight/body",
+      "id": "VariableID:5:202",
+      "codeSyntax": "var(--font-weight-dialog-font-weight-body)"
+    },
+    "component.toast.background.neutral.default": {
+      "collection": "Component",
+      "name": "toast/background/neutral",
+      "id": "VariableID:5:203",
+      "codeSyntax": "var(--color-toast-background-neutral)"
+    },
+    "component.toast.text.neutral.default": {
+      "collection": "Component",
+      "name": "toast/text/neutral",
+      "id": "VariableID:5:204",
+      "codeSyntax": "var(--color-toast-text-neutral)"
+    },
+    "component.toast.text.neutral.subtle": {
+      "collection": "Component",
+      "name": "toast/text/neutral/subtle",
+      "id": "VariableID:5:205",
+      "codeSyntax": "var(--color-toast-text-neutral-subtle)"
+    },
+    "component.toast.icon.neutral.subtle": {
+      "collection": "Component",
+      "name": "toast/icon/neutral/subtle",
+      "id": "VariableID:5:206",
+      "codeSyntax": "var(--color-toast-icon-neutral-subtle)"
+    },
+    "component.toast.icon.info.default": {
+      "collection": "Component",
+      "name": "toast/icon/info",
+      "id": "VariableID:5:207",
+      "codeSyntax": "var(--color-toast-icon-info)"
+    },
+    "component.toast.icon.success.default": {
+      "collection": "Component",
+      "name": "toast/icon/success",
+      "id": "VariableID:5:208",
+      "codeSyntax": "var(--color-toast-icon-success)"
+    },
+    "component.toast.icon.warning.default": {
+      "collection": "Component",
+      "name": "toast/icon/warning",
+      "id": "VariableID:5:209",
+      "codeSyntax": "var(--color-toast-icon-warning)"
+    },
+    "component.toast.icon.error.default": {
+      "collection": "Component",
+      "name": "toast/icon/error",
+      "id": "VariableID:5:210",
+      "codeSyntax": "var(--color-toast-icon-error)"
+    },
+    "component.toast.border.neutral.default": {
+      "collection": "Component",
+      "name": "toast/border/neutral",
+      "id": "VariableID:5:211",
+      "codeSyntax": "var(--color-toast-border-neutral)"
+    },
+    "component.toast.border-width.default": {
+      "collection": "Component",
+      "name": "toast/border-width",
+      "id": "VariableID:5:212",
+      "codeSyntax": "var(--border-width-toast-border-width)"
+    },
+    "component.toast.padding.default": {
+      "collection": "Component",
+      "name": "toast/padding",
+      "id": "VariableID:5:213",
+      "codeSyntax": "var(--spacing-toast-padding)"
+    },
+    "component.toast.gap.default": {
+      "collection": "Component",
+      "name": "toast/gap",
+      "id": "VariableID:5:214",
+      "codeSyntax": "var(--spacing-toast-gap)"
+    },
+    "component.toast.gap.description": {
+      "collection": "Component",
+      "name": "toast/gap/description",
+      "id": "VariableID:5:215",
+      "codeSyntax": "var(--spacing-toast-gap-description)"
+    },
+    "component.toast.gap.action": {
+      "collection": "Component",
+      "name": "toast/gap/action",
+      "id": "VariableID:5:216",
+      "codeSyntax": "var(--spacing-toast-gap-action)"
+    },
+    "component.toast.radius.default": {
+      "collection": "Component",
+      "name": "toast/radius",
+      "id": "VariableID:5:217",
+      "codeSyntax": "var(--radius-toast-radius)"
+    },
+    "component.toast.content-width.default": {
+      "collection": "Component",
+      "name": "toast/content-width",
+      "id": "VariableID:5:218",
+      "codeSyntax": "var(--container-toast-content-width)"
+    },
+    "component.toast.font-size.title": {
+      "collection": "Component",
+      "name": "toast/font-size/title",
+      "id": "VariableID:5:219",
+      "codeSyntax": "var(--text-toast-font-size-title)"
+    },
+    "component.toast.font-size.description": {
+      "collection": "Component",
+      "name": "toast/font-size/description",
+      "id": "VariableID:5:220",
+      "codeSyntax": "var(--text-toast-font-size-description)"
+    },
+    "component.toast.line-height.title": {
+      "collection": "Component",
+      "name": "toast/line-height/title",
+      "id": "VariableID:5:221",
+      "codeSyntax": "var(--leading-toast-line-height-title)"
+    },
+    "component.toast.line-height.description": {
+      "collection": "Component",
+      "name": "toast/line-height/description",
+      "id": "VariableID:5:222",
+      "codeSyntax": "var(--leading-toast-line-height-description)"
+    },
+    "component.toast.font-weight.title": {
+      "collection": "Component",
+      "name": "toast/font-weight/title",
+      "id": "VariableID:5:223",
+      "codeSyntax": "var(--font-weight-toast-font-weight-title)"
+    },
+    "component.toast.font-weight.description": {
+      "collection": "Component",
+      "name": "toast/font-weight/description",
+      "id": "VariableID:5:224",
+      "codeSyntax": "var(--font-weight-toast-font-weight-description)"
+    },
+    "component.toast.icon-size.default": {
+      "collection": "Component",
+      "name": "toast/icon-size",
+      "id": "VariableID:5:225",
+      "codeSyntax": "var(--spacing-toast-icon-size)"
+    },
+    "component.toast.icon-stroke.default": {
+      "collection": "Component",
+      "name": "toast/icon-stroke",
+      "id": "VariableID:5:226",
+      "codeSyntax": "var(--stroke-width-toast-icon-stroke)"
+    }
+  },
+  "textStyles": {
+    "display": "S:5fd8aa167af39f524aba63e0f61edb4b664a02c3,",
+    "heading": "S:96a322b2870c7569cbe100a5f3fb41feaf55e91b,",
+    "title": "S:ef9e30b9f5a94fa11c34bd26ea15a84eff95b7f8,",
+    "body": "S:4cf2ecac672cbcef7625ac4f264ffa0941a472dd,",
+    "label": "S:3c81628829abad804d429ffe35d0eea40738cd50,",
+    "caption": "S:b62115453ae688580b58e603507c444d5e3541ff,"
+  },
+  "effectStyles": {
+    "elevation/sm": {
+      "id": "S:f2521ebf2fa1c0f65c0f7b1766ee723d0e908868,",
+      "token": "semantic.elevation.sm"
+    },
+    "elevation/md": {
+      "id": "S:25130fa95661686d52d0a2110519c3055ac68aba,",
+      "token": "semantic.elevation.md"
+    },
+    "elevation/lg": {
+      "id": "S:e0fb20792cf473dac2399559fbbd394eef7a92c8,",
+      "token": "semantic.elevation.lg"
+    },
+    "elevation/focus": {
+      "id": "S:9f3aa3313bca66bd15a5ede0a047e2b5ea73aa86,",
+      "token": "semantic.elevation.focus"
+    },
+    "button/elevation/focus": {
+      "id": "S:5368a2066723592e68ad8c3e1e46007913963b22,",
+      "token": "component.button.elevation.focus"
+    },
+    "input/elevation/focus": {
+      "id": "S:f7b24b93e99bac4be01478f7216beecb7efa689d,",
+      "token": "component.input.elevation.focus"
+    },
+    "card/elevation": {
+      "id": "S:41cf31006976afdaec98a45ea120af34342893a9,",
+      "token": "component.card.elevation.default"
+    },
+    "card/elevation/hover": {
+      "id": "S:f4ce5265b692db0f334b47d5528ab56eb33b9886,",
+      "token": "component.card.elevation.hover"
+    },
+    "card/elevation/focus": {
+      "id": "S:15205d95cfdcba6e523ca7a3df3aaa96ddb8d97b,",
+      "token": "component.card.elevation.focus"
+    },
+    "textarea/elevation/focus": {
+      "id": "S:02262228b1b8c06a750e1d3f90d9f9c80b81c8a3,",
+      "token": "component.textarea.elevation.focus"
+    },
+    "dialog/elevation": {
+      "id": "S:0d81e654b2664031890789d24968c723e64f6cb7,",
+      "token": "component.dialog.elevation.default"
+    },
+    "toast/elevation": {
+      "id": "S:afd68854c218aa27cd187769f4e5ebdb17f692d8,",
+      "token": "component.toast.elevation.default"
+    }
+  },
+  "notPassed": [
+    "primitive.breakpoint.100",
+    "primitive.breakpoint.200",
+    "primitive.breakpoint.300",
+    "primitive.breakpoint.400",
+    "primitive.breakpoint.500"
+  ],
+  "fundamentosPageId": "0:1"
+}
