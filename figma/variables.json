@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-14T08:42:43Z",
+  "syncedAt": "2026-12-15T09:37:59Z",
   "fileKey": "qTaqhE09WARDyRDbdUSxtg",
   "connector": "figma-mcp",
   "collections": {
@@ -13,7 +13,7 @@
     },
     "Component": {
       "id": "VariableCollectionId:5:2",
-      "variables": 224
+      "variables": 247
     }
   },
   "variables": {
@@ -2908,6 +2908,144 @@
       "name": "toast/icon-stroke",
       "id": "VariableID:5:226",
       "codeSyntax": "var(--stroke-width-toast-icon-stroke)"
+    },
+    "component.switch.background.neutral.default": {
+      "collection": "Component",
+      "name": "switch/background/neutral",
+      "id": "VariableID:26:26",
+      "codeSyntax": "var(--color-switch-background-neutral)"
+    },
+    "component.switch.background.neutral.hover": {
+      "collection": "Component",
+      "name": "switch/background/neutral/hover",
+      "id": "VariableID:26:27",
+      "codeSyntax": "var(--color-switch-background-neutral-hover)"
+    },
+    "component.switch.background.neutral.disabled": {
+      "collection": "Component",
+      "name": "switch/background/neutral/disabled",
+      "id": "VariableID:26:28",
+      "codeSyntax": "var(--color-switch-background-neutral-disabled)"
+    },
+    "component.switch.background.brand.default": {
+      "collection": "Component",
+      "name": "switch/background/brand",
+      "id": "VariableID:26:29",
+      "codeSyntax": "var(--color-switch-background-brand)"
+    },
+    "component.switch.background.brand.hover": {
+      "collection": "Component",
+      "name": "switch/background/brand/hover",
+      "id": "VariableID:26:30",
+      "codeSyntax": "var(--color-switch-background-brand-hover)"
+    },
+    "component.switch.text.neutral.default": {
+      "collection": "Component",
+      "name": "switch/text/neutral",
+      "id": "VariableID:26:31",
+      "codeSyntax": "var(--color-switch-text-neutral)"
+    },
+    "component.switch.text.neutral.disabled": {
+      "collection": "Component",
+      "name": "switch/text/neutral/disabled",
+      "id": "VariableID:26:32",
+      "codeSyntax": "var(--color-switch-text-neutral-disabled)"
+    },
+    "component.switch.icon.neutral.subtle": {
+      "collection": "Component",
+      "name": "switch/icon/neutral/subtle",
+      "id": "VariableID:26:33",
+      "codeSyntax": "var(--color-switch-icon-neutral-subtle)"
+    },
+    "component.switch.icon.neutral.disabled": {
+      "collection": "Component",
+      "name": "switch/icon/neutral/disabled",
+      "id": "VariableID:26:34",
+      "codeSyntax": "var(--color-switch-icon-neutral-disabled)"
+    },
+    "component.switch.icon.brand.inverted": {
+      "collection": "Component",
+      "name": "switch/icon/brand/inverted",
+      "id": "VariableID:26:35",
+      "codeSyntax": "var(--color-switch-icon-brand-inverted)"
+    },
+    "component.switch.border.neutral.strong": {
+      "collection": "Component",
+      "name": "switch/border/neutral/strong",
+      "id": "VariableID:26:36",
+      "codeSyntax": "var(--color-switch-border-neutral-strong)"
+    },
+    "component.switch.border.focus": {
+      "collection": "Component",
+      "name": "switch/border/focus",
+      "id": "VariableID:26:37",
+      "codeSyntax": "var(--color-switch-border-focus)"
+    },
+    "component.switch.border-width.default": {
+      "collection": "Component",
+      "name": "switch/border-width",
+      "id": "VariableID:26:38",
+      "codeSyntax": "var(--border-width-switch-border-width)"
+    },
+    "component.switch.border-width.focus": {
+      "collection": "Component",
+      "name": "switch/border-width/focus",
+      "id": "VariableID:26:39",
+      "codeSyntax": "var(--border-width-switch-border-width-focus)"
+    },
+    "component.switch.padding.default": {
+      "collection": "Component",
+      "name": "switch/padding",
+      "id": "VariableID:26:40",
+      "codeSyntax": "var(--spacing-switch-padding)"
+    },
+    "component.switch.gap.default": {
+      "collection": "Component",
+      "name": "switch/gap",
+      "id": "VariableID:26:41",
+      "codeSyntax": "var(--spacing-switch-gap)"
+    },
+    "component.switch.width.default": {
+      "collection": "Component",
+      "name": "switch/width",
+      "id": "VariableID:26:42",
+      "codeSyntax": "var(--spacing-switch-width)"
+    },
+    "component.switch.height.default": {
+      "collection": "Component",
+      "name": "switch/height",
+      "id": "VariableID:26:43",
+      "codeSyntax": "var(--spacing-switch-height)"
+    },
+    "component.switch.radius.default": {
+      "collection": "Component",
+      "name": "switch/radius",
+      "id": "VariableID:26:44",
+      "codeSyntax": "var(--radius-switch-radius)"
+    },
+    "component.switch.icon-size.default": {
+      "collection": "Component",
+      "name": "switch/icon-size",
+      "id": "VariableID:26:45",
+      "codeSyntax": "var(--spacing-switch-icon-size)"
+    },
+    "component.switch.font-size.label": {
+      "collection": "Component",
+      "name": "switch/font-size/label",
+      "id": "VariableID:26:46",
+      "codeSyntax": "var(--text-switch-font-size-label)"
+    },
+    "component.switch.line-height.label": {
+      "collection": "Component",
+      "name": "switch/line-height/label",
+      "id": "VariableID:26:47",
+      "codeSyntax": "var(--leading-switch-line-height-label)"
+    },
+    "component.switch.font-weight.label": {
+      "collection": "Component",
+      "name": "switch/font-weight/label",
+      "id": "VariableID:26:48",
+      "codeSyntax": "var(--font-weight-switch-font-weight-label)"
     }
   },
   "textStyles": {
@@ -2966,6 +3104,10 @@
     "toast/elevation": {
       "id": "S:afd68854c218aa27cd187769f4e5ebdb17f692d8,",
       "token": "component.toast.elevation.default"
+    },
+    "switch/elevation/focus": {
+      "id": "S:f8d3d9338530caee70eb67ebc95ee353bcd369dd,",
+      "token": "component.switch.elevation.focus"
     }
   },
   "notPassed": [

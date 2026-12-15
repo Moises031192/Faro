@@ -399,3 +399,27 @@ CSS en `src/styles/tokens.css`.
 | `toast.icon-size.default` | `size-toast-icon-size` | `semantic.icon-size.xl` | Icono de la variante, a la altura del renglón del título. |
 | `toast.icon-stroke.default` | `stroke-toast-icon-stroke` | `semantic.icon-stroke.default` | Grosor de línea del icono de la variante. |
 | `toast.elevation.default` | `shadow-toast-elevation` | `semantic.elevation.md` | Sombra del aviso: flota sobre la pantalla. |
+| `switch.background.neutral.default` | `bg-switch-background-neutral` | `semantic.color.background.neutral.default` | Fondo de la pista sin activar. |
+| `switch.background.neutral.hover` | `bg-switch-background-neutral-hover` | `semantic.color.background.neutral.hover` | Fondo de la pista sin activar con el ratón encima. |
+| `switch.background.neutral.disabled` | `bg-switch-background-neutral-disabled` | `semantic.color.background.neutral.disabled` | Fondo de la pista desactivada (disabled), con la opción activada o no. |
+| `switch.background.brand.default` | `bg-switch-background-brand` | `semantic.color.background.brand.default` | Fondo de la pista activada. |
+| `switch.background.brand.hover` | `bg-switch-background-brand-hover` | `semantic.color.background.brand.hover` | Fondo de la pista activada con el ratón encima. |
+| `switch.text.neutral.default` | `text-switch-text-neutral` | `semantic.color.text.neutral.default` | Texto de la opción. |
+| `switch.text.neutral.disabled` | `text-switch-text-neutral-disabled` | `semantic.color.text.neutral.disabled` | Texto de la opción desactivada (disabled). |
+| `switch.icon.neutral.subtle` | `text-switch-icon-neutral-subtle` | `semantic.color.icon.neutral.subtle` | Bolita sin activar. |
+| `switch.icon.neutral.disabled` | `text-switch-icon-neutral-disabled` | `semantic.color.icon.neutral.disabled` | Bolita desactivada (disabled), con la opción activada o no. |
+| `switch.icon.brand.inverted` | `text-switch-icon-brand-inverted` | `semantic.color.icon.brand.inverted` | Bolita activada, sobre la pista de la marca. |
+| `switch.border.neutral.strong` | `border-switch-border-neutral-strong` | `semantic.color.border.neutral.strong` | Borde de la pista sin activar o desactivada (disabled). Tiene que verse para saber dónde pulsar. |
+| `switch.border.focus` | `outline-switch-border-focus` | `semantic.color.border.focus` | Anillo de foco alrededor de la pista al llegar con el teclado. |
+| `switch.border-width.default` | `border-switch-border-width` | `semantic.border-width.default` | Grosor del borde de la pista. |
+| `switch.border-width.focus` | `outline-switch-border-width-focus` | `semantic.border-width.focus` | Grosor del anillo de foco. |
+| `switch.padding.default` | `p-switch-padding` | `semantic.space.2xs` | Hueco entre la bolita y el borde de la pista. |
+| `switch.gap.default` | `gap-switch-gap` | `semantic.space.sm` | Hueco entre la pista y el texto. |
+| `switch.width.default` | `w-switch-width` | `semantic.size.lg` | Ancho de la pista. |
+| `switch.height.default` | `h-switch-height` | `semantic.size.sm` | Alto de la pista. Es el mínimo de una zona pulsable. |
+| `switch.radius.default` | `rounded-switch-radius` | `semantic.radius.full` | Extremos redondos de la pista y de la bolita. |
+| `switch.icon-size.default` | `size-switch-icon-size` | `semantic.icon-size.lg` | Ancho y alto de la bolita. |
+| `switch.font-size.label` | `text-switch-font-size-label` | `semantic.typography.font-size.label` | Tamaño de letra del texto. |
+| `switch.line-height.label` | `leading-switch-line-height-label` | `semantic.typography.line-height.label` | Altura de renglón del texto. |
+| `switch.font-weight.label` | `font-switch-font-weight-label` | `semantic.typography.font-weight.label` | Grosor de letra del texto. |
+| `switch.elevation.focus` | `shadow-switch-elevation-focus` | `semantic.elevation.focus` | Aro blanco por fuera del anillo de foco de la pista. |

@@ -81,6 +81,7 @@ const UTILIDAD_ESPACIO = {
   gap: 'gap',
   size: 'h',
   height: 'h',
+  width: 'w',
   'icon-size': 'size',
   'icon-box': 'size',
 }

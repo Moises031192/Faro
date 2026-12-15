@@ -111,6 +111,50 @@
           "default": "default"
         }
       ]
+    },
+    "Switch": {
+      "file": "src/components/Switch.tsx",
+      "key": "b7d04e00912c74142dfc2d704d5d67c677d664fb",
+      "nodeId": "27:37",
+      "pageId": "27:2",
+      "syncedAt": "2026-12-15T09:37:59Z",
+      "properties": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "values": null,
+          "default": "Recordatorios de medicación",
+          "id": "label#27:0"
+        },
+        {
+          "name": "checked",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "true"
+        },
+        {
+          "name": "disabled",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "values": [
+            "default",
+            "hover",
+            "focus"
+          ],
+          "default": "default"
+        }
+      ]
     }
   }
 }

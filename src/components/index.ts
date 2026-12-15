@@ -18,6 +18,9 @@ export type { DialogProps, DialogSize } from './Dialog'
 export { Input } from './Input'
 export type { InputProps, InputSize } from './Input'
 
+export { Switch } from './Switch'
+export type { SwitchProps } from './Switch'
+
 export { Textarea } from './Textarea'
 export type { TextareaProps, TextareaSize } from './Textarea'
 
