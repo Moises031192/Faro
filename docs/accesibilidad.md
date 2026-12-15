@@ -96,7 +96,7 @@ Y además:
 El anillo doble sale de tokens: el de color es `color.border.focus` con el grosor
 `border-width.focus`, y el blanco es la sombra `elevation.focus`. Cada componente los
 usa a través de sus propios tokens (`button.elevation.focus`, `input.elevation.focus`,
-`card.elevation.focus`…). Lo llevan `Button`, `Input`, `Textarea` y `Card` cuando es pulsable (y los botones de `Dialog` y `Toast`, que son `Button`).
+`card.elevation.focus`…). Lo llevan `Button`, `Input`, `Textarea`, `Switch` y `Card` cuando es pulsable (y los botones de `Dialog` y `Toast`, que son `Button`).
 
 Cada componente tiene en Storybook una historia **«Teclado»** que recorre con Tab sus
 partes pulsables y comprueba que el foco llega en orden y que el anillo doble se ve.
@@ -160,6 +160,7 @@ deja crear un componente sin nombre:
 | --- | --- | --- |
 | `Button` | Su texto. Si es solo un icono, `aria-label` o `aria-labelledby` | Botón vacío, o solo icono sin `aria-label` |
 | `Input` | `label`. Si no hay sitio para una etiqueta visible, `aria-label` o `aria-labelledby` | Campo sin ninguno de los tres, o con `label` y `aria-label` a la vez |
+| `Switch` | `label`, siempre | Interruptor sin `label`, o con `aria-label` |
 | `Card` pulsable | Su `title` | Tarjeta pulsable sin título |
 | `Badge` | Su texto (no es interactiva, pero el icono se oculta al lector) | Etiqueta sin texto |
 

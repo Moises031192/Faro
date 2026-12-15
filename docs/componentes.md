@@ -38,5 +38,6 @@ pone la skill components-to-figma, que lo apunta en figma/components.json.
 | Card | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
 | Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
 | Input | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| Switch | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
 | Textarea | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
 | Toast | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
