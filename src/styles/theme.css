@@ -4,6 +4,9 @@
 */
 
 @theme inline {
+  /* La letra de toda la página */
+  --default-font-family: var(--primitive-font-family-sans);
+
   /* semantic */
   --color-background-neutral: var(--semantic-color-background-neutral-default);
   --color-background-neutral-subtle: var(--semantic-color-background-neutral-subtle);

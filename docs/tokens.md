@@ -41,7 +41,8 @@ Ninguna de estas clases existe en Tailwind, y las escalas de Tailwind (`p-4`,
 `text-sm`, `bg-red-500`…) no cambian: el script lo comprueba cada vez.
 
 Los primitivos no tienen clase, porque no se usan directamente; solo tienen su variable
-CSS en `src/styles/tokens.css`.
+CSS en `src/styles/tokens.css`. La excepción es `font-family.sans` (Inter), que es la
+letra de toda la página: la heredan todos los componentes, sin ninguna clase.
 
 ## Semánticos
 
