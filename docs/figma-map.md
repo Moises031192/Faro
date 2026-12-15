@@ -129,6 +129,23 @@ Contrato: [`contracts/input.json`](../contracts/input.json).
 
 **Capas:** `container`, `label`, `field`, `icon-start`, `input`, `message`.
 
+## Switch
+
+Contrato: [`contracts/switch.json`](../contracts/switch.json).
+
+| Prop del código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
+| --- | --- | --- | --- | --- | --- |
+| `label` | `label` | `TEXT` | — | `text` | Es un texto que siempre aparece: en Figma es una propiedad de texto. |
+| `checked` | `checked` | `VARIANT` | `false`, `true` | `visual-boolean` | Es un true/false que cambia el color, el tamaño o el ancho del componente: en Figma tiene que haber una variante para cada aspecto. |
+| `onChange` | — | — | — | `not-in-figma` | Es un evento, un atributo de HTML o un dato del código: no cambia lo que se ve en el diseño. |
+| `disabled` | `disabled` | `VARIANT` | `false`, `true` | `visual-boolean` | Es un true/false que cambia el color, el tamaño o el ancho del componente: en Figma tiene que haber una variante para cada aspecto. |
+| `id` | — | — | — | `not-in-figma` | Es un evento, un atributo de HTML o un dato del código: no cambia lo que se ve en el diseño. |
+| `name` | — | — | — | `not-in-figma` | Es un evento, un atributo de HTML o un dato del código: no cambia lo que se ve en el diseño. |
+| `className` | — | — | — | `not-in-figma` | Es un evento, un atributo de HTML o un dato del código: no cambia lo que se ve en el diseño. |
+| — (solo en Figma) | `state` | `VARIANT` | `default`, `hover`, `focus` | `state` | Solo existe en Figma: dibuja los estados que pone el navegador al pasar el ratón, al recibir el foco o al pulsar, que en el código no son props. |
+
+**Capas:** `container`, `track`, `input`, `thumb`, `label`.
+
 ## Textarea
 
 Contrato: [`contracts/textarea.json`](../contracts/textarea.json).

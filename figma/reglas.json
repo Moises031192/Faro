@@ -24,7 +24,6 @@
           "rows",
           "required",
           "readOnly",
-          "checked",
           "autoComplete",
           "inputMode",
           "min",
@@ -54,7 +53,7 @@
       "$description": "true/false que cambia cómo se ve el componente (color, tamaño o ancho): VARIANT con el mismo nombre y los valores false y true.",
       "why": "Es un true/false que cambia el color, el tamaño o el ancho del componente: en Figma tiene que haber una variante para cada aspecto.",
       "match": {
-        "names": ["disabled", "isLoading", "fullWidth", "invalid", "interactive"],
+        "names": ["disabled", "isLoading", "fullWidth", "invalid", "interactive", "checked"],
         "types": ["boolean"]
       },
       "figma": [{ "name": "{prop}", "type": "VARIANT", "values": ["false", "true"] }]

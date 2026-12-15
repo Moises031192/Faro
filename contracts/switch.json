@@ -1,0 +1,232 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Switch",
+  "file": "src/components/Switch.tsx",
+  "import": "import { Switch } from '@/components'",
+  "purpose": "Interruptor para activar o desactivar una opción al momento, como los recordatorios de la medicación, con su texto al lado. El cambio se aplica al pulsarlo, sin guardar.",
+  "neverUseFor": [
+    "Una opción que no se aplica hasta enviar un formulario, como aceptar unas condiciones: hace falta una casilla, que Faro DS todavía no tiene.",
+    "Elegir entre dos o más opciones con nombre, como «Mañana» o «Tarde»: hace falta un selector o un grupo de opciones, que Faro DS todavía no tiene.",
+    "Lanzar una acción, como enviar o borrar: usa Button.",
+    "Mostrar un estado que la persona no puede cambiar: usa Badge."
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "Texto al lado del interruptor, que dice qué opción es. También es su nombre accesible, y pulsarlo cambia el interruptor.",
+      "inherited": false
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "default": null,
+      "required": true,
+      "description": "true si la opción está activada. Lo controla la pantalla: el interruptor no cambia solo, cambia cuando la pantalla cambia checked en onChange.",
+      "inherited": true
+    },
+    {
+      "name": "onChange",
+      "type": "ChangeEventHandler<HTMLInputElement>",
+      "default": null,
+      "required": false,
+      "description": "Qué pasa al pulsarlo con el ratón o con Espacio. Recibe el evento de React; el valor nuevo está en event.target.checked.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Desactiva el interruptor: se pinta en gris, no responde y el tabulador se lo salta. Se sigue viendo si la opción está activada o no.",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Id del <input>.",
+      "inherited": true
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Nombre del dato, si el interruptor va dentro de un formulario.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases extra para el <label> que rodea todo el componente. En una pantalla, solo clases de colocación (ADR-001, principio 2, regla 5).",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "hover",
+        "description": "Con el ratón encima del interruptor o de su texto, el fondo de la pista se oscurece un paso, esté activado o no."
+      },
+      {
+        "name": "focus-visible",
+        "description": "Al llegar con el teclado aparece el anillo de foco doble alrededor de la pista: el de color por dentro y un aro blanco por fuera. Al hacer clic con el ratón no aparece."
+      }
+    ],
+    "authored": [
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "Pista, bolita y texto en gris de desactivado, sin respuesta al ratón y fuera del orden del tabulador. La bolita mantiene su lado."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "label",
+      "optional": false,
+      "description": "Rodea el interruptor y su texto, los pone uno al lado del otro y hace que los dos se puedan pulsar."
+    },
+    {
+      "part": "track",
+      "element": "span",
+      "optional": false,
+      "description": "La pista: fondo, borde (sin activar), extremos redondos y anillo de foco."
+    },
+    {
+      "part": "input",
+      "element": "input (type=\"checkbox\", role=\"switch\")",
+      "optional": false,
+      "description": "El control de verdad, transparente y del tamaño de la pista. Recibe el foco, el clic y los atributos de HTML."
+    },
+    {
+      "part": "thumb",
+      "element": "span",
+      "optional": false,
+      "description": "La bolita: a la izquierda sin activar y a la derecha activado."
+    },
+    {
+      "part": "label",
+      "element": "span",
+      "optional": false,
+      "description": "El texto de la opción, detrás de la pista."
+    }
+  ],
+  "tokens": [
+    "component.switch.background.neutral.default",
+    "component.switch.background.neutral.hover",
+    "component.switch.background.neutral.disabled",
+    "component.switch.background.brand.default",
+    "component.switch.background.brand.hover",
+    "component.switch.text.neutral.default",
+    "component.switch.text.neutral.disabled",
+    "component.switch.icon.neutral.subtle",
+    "component.switch.icon.neutral.disabled",
+    "component.switch.icon.brand.inverted",
+    "component.switch.border.neutral.strong",
+    "component.switch.border.focus",
+    "component.switch.border-width.default",
+    "component.switch.border-width.focus",
+    "component.switch.padding.default",
+    "component.switch.gap.default",
+    "component.switch.width.default",
+    "component.switch.height.default",
+    "component.switch.radius.default",
+    "component.switch.icon-size.default",
+    "component.switch.font-size.label",
+    "component.switch.line-height.label",
+    "component.switch.font-weight.label",
+    "component.switch.elevation.focus"
+  ],
+  "a11y": {
+    "role": "switch",
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Lleva el foco al interruptor y muestra el anillo doble. Se salta los desactivados."
+      },
+      {
+        "key": "Shift+Tab",
+        "action": "Lleva el foco al elemento pulsable anterior."
+      },
+      {
+        "key": "Space",
+        "action": "Activa o desactiva la opción."
+      }
+    ],
+    "notes": [
+      "Es un <input type=\"checkbox\"> nativo con role=\"switch\": el lector de pantalla dice el texto, que es un interruptor y si está activado.",
+      "Contraste (regla 1): el texto llega a 4,5:1; el borde de la pista sin activar, la pista activada, la bolita y el anillo de foco llegan a 3:1.",
+      "Teclado (regla 2): se alcanza con Tab y se cambia con Espacio. Enter no lo cambia, igual que en una casilla de HTML. El foco no se mueve al cambiarlo.",
+      "Nombre accesible (regla 3): sale de label, que es obligatorio; TypeScript no deja crearlo sin él ni sustituirlo por aria-label.",
+      "Lectura con lector de pantalla (regla 4): la pista y la bolita son dibujo y no se anuncian.",
+      "Zona táctil (regla 5): responde todo el componente, texto incluido, y mide al menos 24 px de alto.",
+      "No depender solo del color (regla 6): activado y desactivado se distinguen también por el lado en el que está la bolita."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Colocarlo con clases de colocación (márgenes, posición), según ADR-001, principio 2, regla 5.",
+      "Decidir su texto, si está activado y si está desactivado."
+    ],
+    "mustEscalateToDS": [
+      "Un tamaño, un estado (como cargando) o una ayuda bajo el texto, que hoy no tiene.",
+      "Poner el texto delante de la pista o esconderlo.",
+      "Cualquier cambio de color, medida, radio o letra: se cambia en sus tokens de component.switch.",
+      "Props nuevas o cambios de nombre de las existentes: siguen docs/prop-map.md (ADR-005)."
+    ]
+  },
+  "guidelines": {
+    "do": [
+      "Aplica el cambio en cuanto se pulsa, sin un botón de guardar.",
+      "Si el cambio no se puede guardar, devuelve checked a su valor anterior y avisa con un Toast.",
+      "Si varias opciones van juntas, ponlas una debajo de otra, con un Switch para cada una y un encabezado que diga de qué son.",
+      "Si está desactivado, explica cerca por qué: «Activa antes las notificaciones del móvil»."
+    ],
+    "dont": [
+      "No lo uses en un formulario que se envía con un botón: la persona no sabrá si el cambio ya vale.",
+      "No pidas confirmación después de cada cambio. Si la opción es tan delicada que hace falta, usa un Button y un Dialog.",
+      "No hagas que un Switch cambie otros sin decirlo."
+    ],
+    "combinations": [
+      {
+        "with": "Card",
+        "guidance": "Las opciones de un mismo tema van en el cuerpo de una Card con su título. No lo pongas dentro de una Card con interactive: habría dos cosas que pulsar en el mismo sitio."
+      },
+      {
+        "with": "Toast",
+        "guidance": "Usa Toast con variant=\"error\" si el cambio no se ha podido guardar. Si ha ido bien no hace falta aviso: ya se ve en el interruptor."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "El texto nombra la opción, no la acción ni el estado: «Recordatorios de medicación».",
+      "El texto es el mismo esté activado o no: el estado ya lo dicen el interruptor y el lector de pantalla.",
+      "Dilo en positivo, para que activado signifique que sí: «Avisos por correo», no «No recibir correos».",
+      "Pocas palabras, sin punto final y con mayúscula solo al principio."
+    ],
+    "examples": [
+      {
+        "do": "Recordatorios de medicación",
+        "dont": "Activar recordatorios",
+        "why": "Con el interruptor ya activado, «Activar recordatorios» no deja claro si están activados o si hay que activarlos."
+      },
+      {
+        "do": "Avisos por correo",
+        "dont": "No recibir correos",
+        "why": "En negativo, activarlo significa que no: hay que pensarlo dos veces."
+      }
+    ]
+  }
+}
