@@ -48,8 +48,13 @@ for (const nivel of ['semantic', 'component']) {
     filas.push({ token, clase: principal.clase, todas: entradas.map((e) => e.clase) })
   }
 }
+// La letra de la página: la que Tailwind pone en <html> y heredan todos los componentes.
+// No es una clase ni cambia una escala, así que sale directamente del primitivo.
+const FUENTE = 'primitive.font-family.sans'
+if (!porRuta.has(FUENTE)) throw new Error(`Falta el token ${FUENTE}, la letra de toda la librería.`)
+const letraBase = `\n  /* La letra de toda la página */\n  --default-font-family: var(${variableCss(FUENTE)});\n`
 // «inline»: las clases usan directamente var(--semantic-…), sin crear otra variable.
-const themeCss = `/*\n  ${AVISO.replace('\n', '\n  ')}\n*/\n\n@theme inline {${lineasTema.join('\n')}\n}\n`
+const themeCss = `/*\n  ${AVISO.replace('\n', '\n  ')}\n*/\n\n@theme inline {${letraBase}${lineasTema.join('\n')}\n}\n`
 
 /* ---------- Comprobaciones: nada choca con Tailwind ---------- */
 
@@ -144,7 +149,8 @@ Ninguna de estas clases existe en Tailwind, y las escalas de Tailwind (\`p-4\`,
 \`text-sm\`, \`bg-red-500\`…) no cambian: el script lo comprueba cada vez.
 
 Los primitivos no tienen clase, porque no se usan directamente; solo tienen su variable
-CSS en \`src/styles/tokens.css\`.
+CSS en \`src/styles/tokens.css\`. La excepción es \`font-family.sans\` (Inter), que es la
+letra de toda la página: la heredan todos los componentes, sin ninguna clase.
 
 ## Semánticos
 

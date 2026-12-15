@@ -49,6 +49,9 @@ su component. Cada cambio tiene un único sitio.
 - El código de un componente (`src/components/`) solo usa **sus** tokens de component.
 - Los niveles primitive y semantic no se usan en el código: sirven para construir el
   nivel de encima.
+- La única excepción es `primitive.font-family.sans` (Inter), la letra de toda la página:
+  `npm run tokens` se la da a Tailwind como letra por defecto y la heredan todos los
+  componentes. Por eso ningún componente tiene un token de `font-family`.
 - Las pantallas no usan tokens directamente: usan componentes (ADR-001, principio 2).
   Solo las clases de colocación (`gap-4`, `p-4`…) leen la escala de espacios.
 
