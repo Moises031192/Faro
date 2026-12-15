@@ -508,4 +508,28 @@
   --component-toast-icon-size-default: var(--semantic-icon-size-xl);
   --component-toast-icon-stroke-default: var(--semantic-icon-stroke-default);
   --component-toast-elevation-default: var(--semantic-elevation-md);
+  --component-switch-background-neutral-default: var(--semantic-color-background-neutral-default);
+  --component-switch-background-neutral-hover: var(--semantic-color-background-neutral-hover);
+  --component-switch-background-neutral-disabled: var(--semantic-color-background-neutral-disabled);
+  --component-switch-background-brand-default: var(--semantic-color-background-brand-default);
+  --component-switch-background-brand-hover: var(--semantic-color-background-brand-hover);
+  --component-switch-text-neutral-default: var(--semantic-color-text-neutral-default);
+  --component-switch-text-neutral-disabled: var(--semantic-color-text-neutral-disabled);
+  --component-switch-icon-neutral-subtle: var(--semantic-color-icon-neutral-subtle);
+  --component-switch-icon-neutral-disabled: var(--semantic-color-icon-neutral-disabled);
+  --component-switch-icon-brand-inverted: var(--semantic-color-icon-brand-inverted);
+  --component-switch-border-neutral-strong: var(--semantic-color-border-neutral-strong);
+  --component-switch-border-focus: var(--semantic-color-border-focus);
+  --component-switch-border-width-default: var(--semantic-border-width-default);
+  --component-switch-border-width-focus: var(--semantic-border-width-focus);
+  --component-switch-padding-default: var(--semantic-space-2xs);
+  --component-switch-gap-default: var(--semantic-space-sm);
+  --component-switch-width-default: var(--semantic-size-lg);
+  --component-switch-height-default: var(--semantic-size-sm);
+  --component-switch-radius-default: var(--semantic-radius-full);
+  --component-switch-icon-size-default: var(--semantic-icon-size-lg);
+  --component-switch-font-size-label: var(--semantic-typography-font-size-label);
+  --component-switch-line-height-label: var(--semantic-typography-line-height-label);
+  --component-switch-font-weight-label: var(--semantic-typography-font-weight-label);
+  --component-switch-elevation-focus: var(--semantic-elevation-focus);
 }

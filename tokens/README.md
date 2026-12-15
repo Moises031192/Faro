@@ -218,13 +218,13 @@ component.[component].[propiedad].[talla | parte | default]
 ```
 
 - `component` es el nombre del componente en minúsculas: `button`, `input`, `card`,
-  `badge`, `textarea`, `dialog`, `toast`.
+  `badge`, `textarea`, `dialog`, `toast`, `switch`.
 - **Colores**: `element`, `role`, `modifier` y `state` usan las listas de semantic.
   Ejemplo: `component.button.background.brand.hover` →
   `{semantic.color.background.brand.hover}`.
 - **Medidas, tipografía y sombras**: la propiedad (`padding-x`, `padding`, `gap`,
   `padding-y`, `radius`, `border-width`, `font-size`, `line-height`, `font-weight`,
-  `elevation`, `height`, `content-width`, `icon-size`, `icon-stroke`, `icon-box`) y
+  `elevation`, `height`, `width`, `content-width`, `icon-size`, `icon-stroke`, `icon-box`) y
   después:
   - la **talla** del componente si cambia con ella (`sm`, `md`, `lg`):
     `component.button.padding-x.md` → `{semantic.space.lg}`;
@@ -234,6 +234,10 @@ component.[component].[propiedad].[talla | parte | default]
   - `default` si solo hay un valor: `component.button.radius.default`.
 
   Así cada propiedad es un grupo con un solo `$type` (regla 2 del formato).
+
+  `width` es el ancho fijo de una pieza que no crece con su contenido, como la pista de
+  `Switch`, y apunta a `size`. No sirve `content-width`, que es el ancho máximo de una
+  columna de contenido.
 - **El role es el del semántico, no la variante del componente.** La variante `primary`
   usa los tokens `brand`, la variante `error` usa los `error` (ADR-005), y variantes como
   `secondary` o `ghost` usan los `neutral`. La descripción de cada token dice qué
@@ -262,7 +266,7 @@ necesita un ADR nuevo.
 | **Radio** | `radius.[talla]` | `none`, `sm`, `md`, `lg`, `xl`, `full` | `primitive.radius` |
 | **Grosor de borde** | `border-width.[uso]` | `default`, `strong`, `focus` | `primitive.border-width` |
 | **Sombra** | `elevation.[talla]`, o `elevation.focus` para el aro blanco del anillo de foco | `sm`, `md`, `lg`, `focus` | Las piezas de `primitive.shadow` (regla 6 del formato) |
-| **Alto de pieza** | `size.[talla]` | `xs` (20px), `sm` (24px), `md` (32px), `lg` (40px), `xl` (48px) | `primitive.spacing` |
+| **Alto de pieza** (y ancho, si es fijo) | `size.[talla]` | `xs` (20px), `sm` (24px), `md` (32px), `lg` (40px), `xl` (48px) | `primitive.spacing` |
 | **Ancho máximo de contenido** | `content-width.[talla]` | `sm` (384px), `md` (448px), `lg` (512px) | `primitive.container` |
 | **Tamaño de icono** | `icon-size.[talla]` | `xs` (12px), `sm` (14px), `md` (16px), `lg` (18px), `xl` (20px) | `primitive.icon-size` |
 | **Grosor de icono** | `icon-stroke.[uso]` | `light`, `default`, `strong` | `primitive.stroke-width` |
@@ -322,8 +326,9 @@ pero no que use **el que toca**: estas reglas se miran al revisar la PR.
 - **Un role de estado solo con su significado.** `success`, `info`, `warning` y `error`
   solo dicen lo del principio 5 del ADR-001. Lo que no es un estado, como «Disponible» o
   «Nuevo», va en `neutral`, aunque otro color «se parezca más».
-- **`brand` solo para la acción más importante.** No es un color de adorno: si todo es
-  `brand`, nada destaca.
+- **`brand` solo para la acción más importante y para marcar que un control está
+  activado**, como la pista de `Switch`. No es un color de adorno: si todo es `brand`,
+  nada destaca.
 - **`error` solo para problemas y acciones que no se pueden deshacer.** Cancelar o
   cerrar no es un error.
 - **`inverted` solo sobre su fondo intenso.** `text.brand.inverted` va sobre
