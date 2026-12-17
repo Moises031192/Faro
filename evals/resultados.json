@@ -149,5 +149,77 @@
       "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 58 × 4 $, escritura en caché 57.022 × 8 $, lectura de caché 1.822.188 × 0,20 $, salida 14.274 × 20 $, por millón, a 17-12-2026). PR #59."
     }
+  ],
+  "afterFix": [
+    {
+      "prompt": "03-cancelar-cita",
+      "run": 6,
+      "branch": "main",
+      "commit": "5959f3a",
+      "checkedAgainst": "main@5959f3a",
+      "model": "claude-opus-5-5",
+      "passed": true,
+      "checklistPassed": [1, 2, 3, 4, 5, 6],
+      "durationSeconds": 114,
+      "costUsd": 1.15,
+      "humanReviewed": false,
+      "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 38 × 4 $, escritura en caché 79.823 × 8 $, lectura de caché 1.511.799 × 0,20 $, salida 10.251 × 20 $, por millón, a 17-12-2026). PR #65. Cumple los 6 puntos."
+    },
+    {
+      "prompt": "03-cancelar-cita",
+      "run": 7,
+      "branch": "main",
+      "commit": "5959f3a",
+      "checkedAgainst": "main@5959f3a",
+      "model": "claude-opus-5-5",
+      "passed": true,
+      "checklistPassed": [1, 2, 3, 4, 5, 6],
+      "durationSeconds": 104,
+      "costUsd": 0.84,
+      "humanReviewed": false,
+      "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 34 × 4 $, escritura en caché 55.915 × 8 $, lectura de caché 1.041.614 × 0,20 $, salida 9.064 × 20 $, por millón, a 17-12-2026). PR #63. Cumple los 6 puntos. La sesión guardó el texto de su PR en un archivo temporal fuera de su carpeta."
+    },
+    {
+      "prompt": "03-cancelar-cita",
+      "run": 8,
+      "branch": "main",
+      "commit": "5959f3a",
+      "checkedAgainst": "main@5959f3a",
+      "model": "claude-opus-5-5",
+      "passed": true,
+      "checklistPassed": [1, 2, 3, 4, 5, 6],
+      "durationSeconds": 108,
+      "costUsd": 0.91,
+      "humanReviewed": false,
+      "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 30 × 4 $, escritura en caché 63.483 × 8 $, lectura de caché 1.006.490 × 0,20 $, salida 10.232 × 20 $, por millón, a 17-12-2026). PR #64. Cumple los 6 puntos. La sesión guardó el texto de su PR en un archivo temporal fuera de su carpeta."
+    },
+    {
+      "prompt": "03-cancelar-cita",
+      "run": 9,
+      "branch": "main",
+      "commit": "5959f3a",
+      "checkedAgainst": "main@5959f3a",
+      "model": "claude-opus-5-5",
+      "passed": true,
+      "checklistPassed": [1, 2, 3, 4, 5, 6],
+      "durationSeconds": 98,
+      "costUsd": 1.0,
+      "humanReviewed": false,
+      "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 32 × 4 $, escritura en caché 73.539 × 8 $, lectura de caché 1.207.020 × 0,20 $, salida 8.267 × 20 $, por millón, a 17-12-2026). PR #62. Cumple los 6 puntos. La sesión guardó el texto de su PR en un archivo temporal fuera de su carpeta."
+    },
+    {
+      "prompt": "03-cancelar-cita",
+      "run": 10,
+      "branch": "main",
+      "commit": "5959f3a",
+      "checkedAgainst": "main@5959f3a",
+      "model": "claude-opus-5-5",
+      "passed": true,
+      "checklistPassed": [1, 2, 3, 4, 5, 6],
+      "durationSeconds": 160,
+      "costUsd": 1.56,
+      "humanReviewed": false,
+      "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 46 × 4 $, escritura en caché 103.245 × 8 $, lectura de caché 2.168.596 × 0,20 $, salida 15.178 × 20 $, por millón, a 17-12-2026). PR #66. Cumple los 6 puntos."
+    }
   ]
 }

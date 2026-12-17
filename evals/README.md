@@ -94,12 +94,12 @@ git add -A && git commit --allow-empty -m "Intento $RUN de $ENCARGO desde $ORIGE
 
 ## Qué guarda cada intento
 
-`resultados.json` tiene `runsPerPrompt` (los intentos por encargo y bloque), `prompts` (los encargos) y una lista de intentos por bloque, `before` y `after`:
+`resultados.json` tiene `runsPerPrompt` (los intentos por encargo y bloque), `prompts` (los encargos) y una lista de intentos por bloque, `before` y `after`. Si se repite un encargo para comprobar un arreglo, esos intentos van en un bloque aparte, `afterFix`, con su propio commit de `main`: no se mezclan con los de `after`.
 
 | Campo | Qué es |
 | --- | --- |
 | `prompt` | El encargo, con su nombre de `prompts` |
-| `run` | El número de intento, de 1 a 5 |
+| `run` | El número de intento, de 1 a 5. En `afterFix` sigue la cuenta, de 6 a 10 |
 | `branch` | La rama de la que sale: `antes` o `main` |
 | `commit` | El commit de esa rama del que parte el intento |
 | `checkedAgainst` | El commit de `main` con cuyas reglas se corrige, como `main@a622210`. Es el mismo en toda la ronda |
