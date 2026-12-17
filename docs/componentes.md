@@ -12,3 +12,4 @@ Una columna en ✅ significa que el componente ya cumple esa casilla.
 | Button | ✅ |
 | Card | ✅ |
 | Input | ✅ |
+| Switch | ✅ |
