@@ -14,7 +14,8 @@ import {
   IconSearch,
   IconTrash,
 } from '@tabler/icons-react'
-import { Badge, Button, Card, Input } from './components'
+import { useState } from 'react'
+import { Badge, Button, Card, Input, Switch } from './components'
 
 function Bloque({
   titulo,
@@ -39,6 +40,36 @@ function Fila({ etiqueta, children }: { etiqueta: string; children: React.ReactN
     <div className="flex flex-wrap items-center gap-3">
       <span className="w-24 shrink-0 text-xs text-gray-500">{etiqueta}</span>
       {children}
+    </div>
+  )
+}
+
+function EjemploSwitch() {
+  const [avisos, setAvisos] = useState(true)
+  const [resumen, setResumen] = useState(false)
+  const [suelto, setSuelto] = useState(true)
+
+  return (
+    <div className="max-w-sm space-y-5">
+      <Switch
+        checked={avisos}
+        onCheckedChange={setAvisos}
+        label="Avisos de medicación"
+        description="Te avisamos en el móvil a la hora de cada toma."
+      />
+      <Switch
+        checked={resumen}
+        onCheckedChange={setResumen}
+        label="Resumen semanal por correo"
+      />
+      <Switch checked disabled label="Avisos de citas (bloqueado)" />
+      <Fila etiqueta="sin etiqueta">
+        <Switch
+          checked={suelto}
+          onCheckedChange={setSuelto}
+          aria-label="Recordatorio de Omeprazol a las 8:00"
+        />
+      </Fila>
     </div>
   )
 }
@@ -227,6 +258,13 @@ export function ComponentsPreview() {
             </p>
           </Card>
         </div>
+      </Bloque>
+
+      <Bloque
+        titulo="Switch"
+        descripcion="Interruptor para encender y apagar una opción al momento. Con etiqueta visible o, si no la hay, con aria-label obligatorio."
+      >
+        <EjemploSwitch />
       </Bloque>
     </>
   )
