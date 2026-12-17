@@ -14,7 +14,8 @@ import {
   IconSearch,
   IconTrash,
 } from '@tabler/icons-react'
-import { Badge, Button, Card, Input } from './components'
+import { useState } from 'react'
+import { Badge, Button, Card, Input, Switch } from './components'
 
 function Bloque({
   titulo,
@@ -44,6 +45,9 @@ function Fila({ etiqueta, children }: { etiqueta: string; children: React.ReactN
 }
 
 export function ComponentsPreview() {
+  const [avisos, setAvisos] = useState(true)
+  const [resumen, setResumen] = useState(false)
+
   return (
     <>
       <Bloque
@@ -137,6 +141,30 @@ export function ComponentsPreview() {
           />
           <Input label="Historial" defaultValue="No editable" disabled />
           <Input label="Dosis" size="sm" placeholder="1 comprimido" />
+        </div>
+      </Bloque>
+
+      <Bloque
+        titulo="Switch"
+        descripcion="Interruptor para encender o apagar algo al momento, sin botón de guardar. Con etiqueta y ayuda opcionales; sin etiqueta exige aria-label."
+      >
+        <div className="max-w-sm space-y-5">
+          <Switch
+            label="Avisos de medicación"
+            hint="Te avisamos a la hora de cada toma."
+            checked={avisos}
+            onCheckedChange={setAvisos}
+          />
+          <Switch
+            label="Resumen semanal"
+            checked={resumen}
+            onCheckedChange={setResumen}
+          />
+          <Switch label="Desactivado" checked disabled />
+          <Fila etiqueta="tamaños">
+            <Switch size="sm" checked aria-label="Pequeño" />
+            <Switch size="md" checked aria-label="Mediano" />
+          </Fila>
         </div>
       </Bloque>
 
