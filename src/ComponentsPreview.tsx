@@ -14,7 +14,31 @@ import {
   IconSearch,
   IconTrash,
 } from '@tabler/icons-react'
-import { Badge, Button, Card, Input } from './components'
+import { useState } from 'react'
+import { Badge, Button, Card, Input, Switch } from './components'
+
+function SwitchDeMuestra() {
+  const [avisos, setAvisos] = useState(true)
+  const [resumen, setResumen] = useState(false)
+
+  return (
+    <div className="max-w-sm space-y-5">
+      <Switch
+        label="Avisarme de cada toma"
+        description="Te avisamos a la hora de cada medicamento."
+        checked={avisos}
+        onChange={setAvisos}
+      />
+      <Switch
+        label="Resumen semanal"
+        size="sm"
+        checked={resumen}
+        onChange={setResumen}
+      />
+      <Switch label="Desactivado" checked disabled onChange={() => {}} />
+    </div>
+  )
+}
 
 function Bloque({
   titulo,
@@ -138,6 +162,13 @@ export function ComponentsPreview() {
           <Input label="Historial" defaultValue="No editable" disabled />
           <Input label="Dosis" size="sm" placeholder="1 comprimido" />
         </div>
+      </Bloque>
+
+      <Bloque
+        titulo="Switch"
+        descripcion="Interruptor para encender o apagar una opción. Lleva siempre etiqueta para los lectores de pantalla, aunque se pueda ocultar en pantalla."
+      >
+        <SwitchDeMuestra />
       </Bloque>
 
       <Bloque
