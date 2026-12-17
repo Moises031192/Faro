@@ -25,7 +25,7 @@ Todo lo que se haga aquí debe servir a esa app: interfaces claras, accesibles y
 
 ## Antes de escribir código
 
-1. **Lee el contrato** del componente que vas a usar o cambiar, en `contracts/`.
+1. **Lee entero el contrato** de cada componente que vas a usar o cambiar, en `contracts/`. No te quedes en las props: las reglas de uso (`guidelines` y `content`) están al final del archivo.
 2. **Usa los nombres de [`docs/prop-map.md`](docs/prop-map.md)** para cada prop y cada valor de `variant` (ADR-005).
 3. **Pasa el checklist de [`docs/accesibilidad.md`](docs/accesibilidad.md)** de cada regla que toque lo que vas a hacer.
 4. **Antes de crear un componente nuevo, busca uno parecido** en `src/components/`. Si hace la misma función, añade una variante o una prop al que existe. Si hace otra función, aunque se parezca (un acordeón no es un desplegable), crea uno nuevo.

@@ -40,7 +40,11 @@ export interface DialogProps
   size?: DialogSize
   /** Cuerpo del diálogo. */
   children?: ReactNode
-  /** Pie con las acciones, alineadas a la derecha: normalmente uno o dos Button. */
+  /**
+   * Pie con las acciones, alineadas a la derecha: normalmente uno o dos Button. Si la
+   * acción no se puede deshacer, el botón de cancelar lleva `autoFocus` y el de
+   * confirmar, `variant="error"`: así pulsar Enter sin querer no la confirma.
+   */
   footer?: ReactNode
 }
 
