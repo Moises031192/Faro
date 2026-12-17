@@ -74,6 +74,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `docs/accesibilidad.md`: las reglas de accesibilidad y sus checklists.
 - `docs/audit.md`: la auditoría inicial del design system, de donde salen los errores típicos.
 - `docs/adr/`: las decisiones.
+- `evals/`: los encargos que miden cuántas veces acierta Claude con Faro DS. **Solo se lee para corregir un intento, nunca al construir**: dentro están las respuestas.
 - `.claude/skills/`: las skills del proyecto, como `tokens-to-figma`.
 - `figma/variables.json`: el registro de la última vez que se pasaron los tokens a Figma; lo escribe `tokens-to-figma`.
 - `figma/components.json`: los componentes que ya están en Figma, con su clave y sus propiedades; lo escribe `components-to-figma`.
