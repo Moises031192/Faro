@@ -14,7 +14,8 @@ import {
   IconSearch,
   IconTrash,
 } from '@tabler/icons-react'
-import { Badge, Button, Card, Input } from './components'
+import { useState } from 'react'
+import { Badge, Button, Card, Input, Switch } from './components'
 
 function Bloque({
   titulo,
@@ -39,6 +40,40 @@ function Fila({ etiqueta, children }: { etiqueta: string; children: React.ReactN
     <div className="flex flex-wrap items-center gap-3">
       <span className="w-24 shrink-0 text-xs text-gray-500">{etiqueta}</span>
       {children}
+    </div>
+  )
+}
+
+function DemoSwitch() {
+  const [avisos, setAvisos] = useState(true)
+  const [resumen, setResumen] = useState(false)
+  const [pequeno, setPequeno] = useState(true)
+
+  return (
+    <div className="max-w-md space-y-5">
+      <Switch
+        checked={avisos}
+        onCheckedChange={setAvisos}
+        label="Omeprazol 20 mg"
+        description="08:00 · 1 comprimido en ayunas"
+      />
+      <Switch
+        checked={resumen}
+        onCheckedChange={setResumen}
+        label="Resumen semanal"
+      />
+      <Switch
+        checked={pequeno}
+        onCheckedChange={setPequeno}
+        size="sm"
+        label="Tamaño pequeño"
+      />
+      <Switch
+        checked
+        onCheckedChange={() => {}}
+        disabled
+        label="Desactivado"
+      />
     </div>
   )
 }
@@ -165,6 +200,13 @@ export function ComponentsPreview() {
             </Badge>
           </Fila>
         </div>
+      </Bloque>
+
+      <Bloque
+        titulo="Switch"
+        descripcion="Interruptor para encender o apagar algo al momento, como un recordatorio. Dos tamaños, etiqueta y frase de ayuda opcionales."
+      >
+        <DemoSwitch />
       </Bloque>
 
       <Bloque
