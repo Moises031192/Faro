@@ -26,6 +26,18 @@ Resumen de [`resultados.json`](resultados.json). **Solo cuentan los intentos rev
 | Modelo | `claude-opus-5-5` |
 | Fecha | 17-12-2026 |
 
+### `afterFix`: con Faro DS, tras el arreglo de `Dialog`
+
+Repite solo `03-cancelar-cita`, para comprobar que la regla del foco se lee al usar `Dialog` ([PR #61](https://github.com/Moises031192/Faro/pull/61)).
+
+| Dato | Valor |
+| --- | --- |
+| Rama de la que sale | `main` |
+| Commit | `5959f3a` |
+| Se corrige contra | `main@5959f3a` |
+| Modelo | `claude-opus-5-5` |
+| Fecha | 17-12-2026 |
+
 ## Por encargo y bloque
 
 | Encargo | Bloque | Revisados | Acierto | Tiempo medio | Coste medio | Coste por intento que acierta | Consistencia |
@@ -36,12 +48,13 @@ Resumen de [`resultados.json`](resultados.json). **Solo cuentan los intentos rev
 | `02-perfil` | `after` | 0 de 5 | — | — | — | — | — |
 | `03-cancelar-cita` | `before` | 5 de 5 | 0 de 5 = 0 % | 93 s | 0,69 $ | sin aciertos | 100 % |
 | `03-cancelar-cita` | `after` | 5 de 5 | 4 de 5 = 80 % | 125 s | 1,07 $ | 1,34 $ | 80 % |
+| `03-cancelar-cita` | `afterFix` | 5 de 5 | 5 de 5 = 100 % | 117 s | 1,09 $ | 1,09 $ | 100 % |
 | `04-conocer-el-ds` | `before` | 0 de 5 | — | — | — | — | — |
 | `04-conocer-el-ds` | `after` | 0 de 5 | — | — | — | — | — |
 
 ## Puntos del checklist que más fallan
 
-De más a menos fallos. Solo salen los puntos que han fallado alguna vez.
+De más a menos fallos. Solo salen los puntos que han fallado alguna vez. En `afterFix` no ha fallado ninguno.
 
 | Encargo | Nº | Punto | Fallos en `before` | Fallos en `after` |
 | --- | --- | --- | --- | --- |
@@ -61,8 +74,8 @@ Todo sale de los intentos revisados de ese encargo y ese bloque. Los costes son 
 | --- | --- |
 | Rama de la que sale | `branch` de los intentos del bloque |
 | Commit | `commit`. Tiene que ser el mismo en todo el bloque |
-| Se corrige contra | `checkedAgainst`. Tiene que ser el mismo en los dos bloques |
-| Modelo | `model`. Tiene que ser el mismo en los dos bloques |
+| Se corrige contra | `checkedAgainst`. Tiene que ser el mismo en `before` y `after`; `afterFix` tiene el suyo |
+| Modelo | `model`. Tiene que ser el mismo en todos los bloques |
 | Fecha | El día en que se pasaron los intentos, o el primero y el último. Se escribe a mano: `resultados.json` no la guarda |
 
 **Por encargo y bloque**
