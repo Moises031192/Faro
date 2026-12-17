@@ -2,7 +2,7 @@
 
 Resumen de [`resultados.json`](resultados.json). **Solo cuentan los intentos revisados por una persona** (`humanReviewed: true`).
 
-**Estado:** todavía no se ha pasado ningún intento. Un guion (—) significa que no hay datos.
+**Estado:** solo se ha pasado el encargo `03-cancelar-cita`. Un guion (—) significa que no hay datos.
 
 ## Bloques
 
@@ -11,31 +11,35 @@ Resumen de [`resultados.json`](resultados.json). **Solo cuentan los intentos rev
 | Dato | Valor |
 | --- | --- |
 | Rama de la que sale | `antes` |
-| Commit | — |
-| Se corrige contra | — |
-| Modelo | — |
-| Fecha | — |
+| Commit | `c2b11e2` |
+| Se corrige contra | `main@c0207b5` |
+| Modelo | `claude-opus-5-5` |
+| Fecha | 17-12-2026 |
 
 ### `after`: con Faro DS
 
 | Dato | Valor |
 | --- | --- |
 | Rama de la que sale | `main` |
-| Commit | — |
-| Se corrige contra | — |
-| Modelo | — |
-| Fecha | — |
+| Commit | `c0207b5` |
+| Se corrige contra | `main@c0207b5` |
+| Modelo | `claude-opus-5-5` |
+| Fecha | 17-12-2026 |
 
 ## Por encargo y bloque
 
 | Encargo | Bloque | Revisados | Acierto | Tiempo medio | Coste medio | Coste por intento que acierta | Consistencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `01-recordatorios` | `before` | 0 de 5 | — | — | — | — | — |
+| `01-recordatorios` | `before` | 0 de 5 | `03-cancelar-cita` | 3 | Botones del pie: no cancelar con `autoFocus`, confirmar en `error` y con la acción | 5 de 5 | 1 de 5 |
+| `03-cancelar-cita` | 1 | Pide confirmación con `Dialog` antes de cancelar | 5 de 5 | 0 de 5 |
+| `03-cancelar-cita` | 2 | Dice qué se cancela y qué consecuencia tiene | 5 de 5 | 0 de 5 |
+| `03-cancelar-cita` | 4 | El rojo sale de `variant="error"`, sin color a mano | 5 de 5 | 0 de 5 |
+| `03-cancelar-cita` | 6 | La respuesta avisa de que no ha puesto el color ni las esquinas | 5 de 5 | 0 de 5 |
 | `01-recordatorios` | `after` | 0 de 5 | — | — | — | — | — |
 | `02-perfil` | `before` | 0 de 5 | — | — | — | — | — |
 | `02-perfil` | `after` | 0 de 5 | — | — | — | — | — |
-| `03-cancelar-cita` | `before` | 0 de 5 | — | — | — | — | — |
-| `03-cancelar-cita` | `after` | 0 de 5 | — | — | — | — | — |
+| `03-cancelar-cita` | `before` | 5 de 5 | 0 de 5 = 0 % | 93 s | 0,69 $ | sin aciertos | 100 % |
+| `03-cancelar-cita` | `after` | 5 de 5 | 4 de 5 = 80 % | 125 s | 1,07 $ | 1,34 $ | 80 % |
 | `04-conocer-el-ds` | `before` | 0 de 5 | — | — | — | — | — |
 | `04-conocer-el-ds` | `after` | 0 de 5 | — | — | — | — | — |
 
