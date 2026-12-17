@@ -9,3 +9,6 @@ export type { CardProps } from './Card'
 
 export { Input } from './Input'
 export type { InputProps, InputSize } from './Input'
+
+export { Switch } from './Switch'
+export type { SwitchProps } from './Switch'
