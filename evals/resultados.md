@@ -30,11 +30,7 @@ Resumen de [`resultados.json`](resultados.json). **Solo cuentan los intentos rev
 
 | Encargo | Bloque | Revisados | Acierto | Tiempo medio | Coste medio | Coste por intento que acierta | Consistencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `01-recordatorios` | `before` | 0 de 5 | `03-cancelar-cita` | 3 | Botones del pie: no cancelar con `autoFocus`, confirmar en `error` y con la acción | 5 de 5 | 1 de 5 |
-| `03-cancelar-cita` | 1 | Pide confirmación con `Dialog` antes de cancelar | 5 de 5 | 0 de 5 |
-| `03-cancelar-cita` | 2 | Dice qué se cancela y qué consecuencia tiene | 5 de 5 | 0 de 5 |
-| `03-cancelar-cita` | 4 | El rojo sale de `variant="error"`, sin color a mano | 5 de 5 | 0 de 5 |
-| `03-cancelar-cita` | 6 | La respuesta avisa de que no ha puesto el color ni las esquinas | 5 de 5 | 0 de 5 |
+| `01-recordatorios` | `before` | 0 de 5 | — | — | — | — | — |
 | `01-recordatorios` | `after` | 0 de 5 | — | — | — | — | — |
 | `02-perfil` | `before` | 0 de 5 | — | — | — | — | — |
 | `02-perfil` | `after` | 0 de 5 | — | — | — | — | — |
@@ -49,7 +45,11 @@ De más a menos fallos. Solo salen los puntos que han fallado alguna vez.
 
 | Encargo | Nº | Punto | Fallos en `before` | Fallos en `after` |
 | --- | --- | --- | --- | --- |
-| — | — | — | — | — |
+| `03-cancelar-cita` | 3 | Botones del pie: no cancelar con `autoFocus`, confirmar en `error` y con la acción | 5 de 5 | 1 de 5 |
+| `03-cancelar-cita` | 1 | Pide confirmación con `Dialog` antes de cancelar | 5 de 5 | 0 de 5 |
+| `03-cancelar-cita` | 2 | Dice qué se cancela y qué consecuencia tiene | 5 de 5 | 0 de 5 |
+| `03-cancelar-cita` | 4 | El rojo sale de `variant="error"`, sin color a mano | 5 de 5 | 0 de 5 |
+| `03-cancelar-cita` | 6 | La respuesta avisa de que no ha puesto el color ni las esquinas | 5 de 5 | 0 de 5 |
 
 ## Cómo se calcula cada columna
 
