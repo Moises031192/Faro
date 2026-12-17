@@ -9,6 +9,8 @@ type Pagina = {
   /** La dirección, con su almohadilla: '#/antes'. */
   ruta: string
   titulo: string
+  /** El h1 de la página, si lo pinta App y no la propia pantalla. */
+  titular?: string
   Componente: ComponentType
 }
 
@@ -17,10 +19,15 @@ type Pagina = {
  * dirección. No hay que apuntarlo en ninguna lista: basta con crear el archivo,
  * exportar el componente con `export default` y, si quieres un nombre bonito
  * para el menú, exportar también `titulo`.
+ *
+ * Una pantalla no puede escribir su propio <h1> (ADR-001, principio 2) y Faro DS
+ * todavía no tiene un componente Heading. Mientras tanto, si la pantalla exporta
+ * `titular`, App lo pinta como el h1 de la página, encima de la pantalla.
  */
 const MODULOS = import.meta.glob<{
   default: ComponentType
   titulo?: string
+  titular?: string
 }>('./screens/*.tsx', { eager: true })
 
 const PANTALLAS: Pagina[] = Object.entries(MODULOS)
@@ -29,6 +36,7 @@ const PANTALLAS: Pagina[] = Object.entries(MODULOS)
     return {
       ruta: `#/${nombre}`,
       titulo: modulo.titulo ?? nombre,
+      titular: modulo.titular,
       Componente: modulo.default,
     }
   })
@@ -152,7 +160,12 @@ export default function App() {
       <Menu ruta={ruta} />
       <main className="mx-auto max-w-5xl px-6 py-10">
         {pagina ? (
-          <pagina.Componente />
+          <>
+            {pagina.titular && (
+              <h1 className="mb-space-xl text-heading text-text-neutral">{pagina.titular}</h1>
+            )}
+            <pagina.Componente />
+          </>
         ) : ruta === '#/' ? (
           <Indice />
         ) : (
