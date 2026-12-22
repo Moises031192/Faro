@@ -17,6 +17,10 @@ type Pagina = {
  * dirección. No hay que apuntarlo en ninguna lista: basta con crear el archivo,
  * exportar el componente con `export default` y, si quieres un nombre bonito
  * para el menú, exportar también `titulo`.
+ *
+ * El archivo y `titulo` van en español, porque los ve la persona en la dirección y en
+ * el menú. El componente, sus piezas y sus props van en inglés (ADR-001, «Idioma»):
+ * historial.tsx exporta `MedicalHistory`, no `Historial`.
  */
 const MODULOS = import.meta.glob<{
   default: ComponentType
