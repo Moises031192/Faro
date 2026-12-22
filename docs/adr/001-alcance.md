@@ -4,6 +4,8 @@
 - **Fecha:** 2026-11-26
 - **Actualizado:** 27 de noviembre de 2026: los tokens pasan a vivir en
   `tokens/tokens.json` en lugar del bloque `@theme` de `src/index.css`
+- **Actualizado:** 22 de diciembre de 2026: la tabla del resumen dice qué check o qué eval
+  comprueba cada principio. Los principios no cambian
 - **Autor:** Moisés ([@Moises031192](https://github.com/Moises031192))
 
 > Un ADR (*Architecture Decision Record*, «registro de decisión») es un documento corto
@@ -253,13 +255,17 @@ es la única señal.
 
 ### Resumen: cómo se comprueba cada principio
 
-| Principio | Qué se comprueba | Dónde |
-| --- | --- | --- |
-| 1. Todo valor visual sale de un token | Los valores solo están en `tokens/tokens.json`; el CSS generado está al día y nadie lo ha tocado; en `src/` no hay colores de la paleta, `white`/`black`, hexadecimales, valores entre corchetes ni números sueltos en los iconos | Revisando el código |
-| 2. Las pantallas solo usan piezas de Faro DS | En `src/screens/` solo hay imports de Faro DS, React, Tabler y `src/lib/`; solo elementos de HTML para agrupar; nada de texto suelto ni iconos dibujados directamente; solo clases de colocación y ningún `style` | Revisando el código |
-| 3. Accesible por defecto | Panel de accesibilidad sin infracciones, recorrido con teclado, foco solo con teclado y zonas de 24 × 24 px, en modo claro y oscuro | Mirándolo en Storybook (y `aria-label` obligatorio, revisando el código) |
-| 4. Un mismo concepto, un mismo nombre | Las props de cada componente coinciden en nombre, valores y valor por defecto con la tabla del principio | Revisando el código |
-| 5. Calma en la información de salud | Cada variante de estado se usa con su significado de la tabla y siempre va con texto | Revisando el código y mirándolo en Storybook |
+La última columna dice qué lo comprueba solo: un **check** (un script que pasa en cada PR
+con `npm run checks`) o un **eval** (un encargo que se repite para medir cuántas veces lo
+cumple Claude). Está al día a 22 de diciembre de 2026.
+
+| Principio | Qué se comprueba | Dónde | Qué lo comprueba hoy |
+| --- | --- | --- | --- |
+| 1. Todo valor visual sale de un token | Los valores solo están en `tokens/tokens.json`; el CSS generado está al día y nadie lo ha tocado; en `src/` no hay colores de la paleta, `white`/`black`, hexadecimales, valores entre corchetes ni números sueltos en los iconos | Revisando el código | Check [`raw-values`](../../scripts/checks/raw-values.mjs) en los componentes; en las pantallas solo mira las piezas de Faro DS que usan. Evals [`01-recordatorios`](../../evals/prompts/01-recordatorios.md), [`02-perfil`](../../evals/prompts/02-perfil.md) y [`03-cancelar-cita`](../../evals/prompts/03-cancelar-cita.md) en las pantallas. Que el CSS generado esté al día lo mira `npm run tokens -- --check` |
+| 2. Las pantallas solo usan piezas de Faro DS | En `src/screens/` solo hay imports de Faro DS, React, Tabler y `src/lib/`; solo elementos de HTML para agrupar; nada de texto suelto ni iconos dibujados directamente; solo clases de colocación y ningún `style` | Revisando el código | **En parte.** Check [`raw-values`](../../scripts/checks/raw-values.mjs): que una pantalla no cambie el aspecto de una pieza. Evals [`01-recordatorios`](../../evals/prompts/01-recordatorios.md), [`02-perfil`](../../evals/prompts/02-perfil.md) y [`03-cancelar-cita`](../../evals/prompts/03-cancelar-cita.md): que use las piezas en vez de copiarlas. Los imports, los elementos de HTML, el texto suelto y los iconos dibujados no los mira nada |
+| 3. Accesible por defecto | Panel de accesibilidad sin infracciones, recorrido con teclado, foco solo con teclado y zonas de 24 × 24 px, en modo claro y oscuro | Mirándolo en Storybook (y `aria-label` obligatorio, revisando el código) | Check [`accesibilidad`](../../scripts/checks/accesibilidad.mjs): contraste, panel de accesibilidad y recorrido con teclado. Las zonas de 24 × 24 px y que el anillo no salga al hacer clic no los mira nada. Ningún eval |
+| 4. Un mismo concepto, un mismo nombre | Las props de cada componente coinciden en nombre, valores y valor por defecto con la tabla del principio | Revisando el código | Checks [`prop-map`](../../scripts/checks/prop-map.mjs) (nombres y valores de `variant`) y [`contracts`](../../scripts/checks/contracts.mjs) (el código y su contrato dicen lo mismo). Eval [`04-conocer-el-ds`](../../evals/prompts/04-conocer-el-ds.md). El valor por defecto no lo mira nada |
+| 5. Calma en la información de salud | Cada variante de estado se usa con su significado de la tabla y siempre va con texto | Revisando el código y mirándolo en Storybook | **Ningún check.** Eval [`03-cancelar-cita`](../../evals/prompts/03-cancelar-cita.md), solo para una de las cuatro variantes. El resto se mira al revisar la PR |
 
 ---
 
