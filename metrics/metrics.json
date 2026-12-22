@@ -1,0 +1,382 @@
+{
+  "$description": "Generado por «npm run checks». No se edita a mano. components es el estado de hoy; history guarda una entrada por día (la última de ese día).",
+  "generatedAt": "2026-12-22",
+  "components": {
+    "Badge": {
+      "status": "beta",
+      "criteria": [
+        {
+          "id": "contract",
+          "label": "Contrato",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "stories",
+          "label": "Historias y test",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "tokens",
+          "label": "Solo tokens",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "a11y",
+          "label": "Accesibilidad",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "evals",
+          "label": "Evals",
+          "passed": null,
+          "missing": []
+        }
+      ],
+      "figma": {
+        "passed": false,
+        "missing": [
+          "todavía no está en Figma."
+        ]
+      }
+    },
+    "Button": {
+      "status": "beta",
+      "criteria": [
+        {
+          "id": "contract",
+          "label": "Contrato",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "stories",
+          "label": "Historias y test",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "tokens",
+          "label": "Solo tokens",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "a11y",
+          "label": "Accesibilidad",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "evals",
+          "label": "Evals",
+          "passed": true,
+          "missing": []
+        }
+      ],
+      "figma": {
+        "passed": false,
+        "missing": [
+          "«size» empieza en «sm» en Figma y en «md» en el mapa.",
+          "el orden en Figma es iconStart, iconStart., iconEnd, iconEnd., children., children, variant, size, isLoading, fullWidth, disabled, state y en el mapa variant, size, iconStart, iconStart., iconEnd, iconEnd., isLoading, fullWidth, children., children, disabled, state."
+        ]
+      }
+    },
+    "Card": {
+      "status": "draft",
+      "criteria": [
+        {
+          "id": "contract",
+          "label": "Contrato",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "stories",
+          "label": "Historias y test",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "tokens",
+          "label": "Solo tokens",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "a11y",
+          "label": "Accesibilidad",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "evals",
+          "label": "Evals",
+          "passed": false,
+          "missing": [
+            "el eval 01-recordatorios acierta 2 de 5."
+          ]
+        }
+      ],
+      "figma": {
+        "passed": false,
+        "missing": [
+          "todavía no está en Figma."
+        ]
+      }
+    },
+    "Dialog": {
+      "status": "beta",
+      "criteria": [
+        {
+          "id": "contract",
+          "label": "Contrato",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "stories",
+          "label": "Historias y test",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "tokens",
+          "label": "Solo tokens",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "a11y",
+          "label": "Accesibilidad",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "evals",
+          "label": "Evals",
+          "passed": true,
+          "missing": []
+        }
+      ],
+      "figma": {
+        "passed": false,
+        "missing": [
+          "todavía no está en Figma."
+        ]
+      }
+    },
+    "Input": {
+      "status": "beta",
+      "criteria": [
+        {
+          "id": "contract",
+          "label": "Contrato",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "stories",
+          "label": "Historias y test",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "tokens",
+          "label": "Solo tokens",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "a11y",
+          "label": "Accesibilidad",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "evals",
+          "label": "Evals",
+          "passed": true,
+          "missing": []
+        }
+      ],
+      "figma": {
+        "passed": false,
+        "missing": [
+          "todavía no está en Figma."
+        ]
+      }
+    },
+    "Switch": {
+      "status": "draft",
+      "criteria": [
+        {
+          "id": "contract",
+          "label": "Contrato",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "stories",
+          "label": "Historias y test",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "tokens",
+          "label": "Solo tokens",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "a11y",
+          "label": "Accesibilidad",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "evals",
+          "label": "Evals",
+          "passed": false,
+          "missing": [
+            "el eval 01-recordatorios acierta 2 de 5."
+          ]
+        }
+      ],
+      "figma": {
+        "passed": false,
+        "missing": [
+          "su contrato cambió (22/12/2026) después de pasarlo a Figma (15/12/2026)."
+        ]
+      }
+    },
+    "Textarea": {
+      "status": "beta",
+      "criteria": [
+        {
+          "id": "contract",
+          "label": "Contrato",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "stories",
+          "label": "Historias y test",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "tokens",
+          "label": "Solo tokens",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "a11y",
+          "label": "Accesibilidad",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "evals",
+          "label": "Evals",
+          "passed": null,
+          "missing": []
+        }
+      ],
+      "figma": {
+        "passed": false,
+        "missing": [
+          "todavía no está en Figma."
+        ]
+      }
+    },
+    "Toast": {
+      "status": "beta",
+      "criteria": [
+        {
+          "id": "contract",
+          "label": "Contrato",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "stories",
+          "label": "Historias y test",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "tokens",
+          "label": "Solo tokens",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "a11y",
+          "label": "Accesibilidad",
+          "passed": true,
+          "missing": []
+        },
+        {
+          "id": "evals",
+          "label": "Evals",
+          "passed": null,
+          "missing": []
+        }
+      ],
+      "figma": {
+        "passed": false,
+        "missing": [
+          "todavía no está en Figma."
+        ]
+      }
+    }
+  },
+  "history": [
+    {
+      "date": "2026-12-22",
+      "checks": {
+        "raw-values": {
+          "passed": true,
+          "failures": 0
+        },
+        "prop-map": {
+          "passed": true,
+          "failures": 0
+        },
+        "contracts": {
+          "passed": true,
+          "failures": 0
+        },
+        "accesibilidad": {
+          "passed": false,
+          "failures": 3
+        },
+        "drift": {
+          "passed": false,
+          "failures": 2
+        }
+      },
+      "totals": {
+        "draft": 2,
+        "beta": 6,
+        "stable": 0,
+        "deprecated": 0
+      },
+      "components": {
+        "Badge": "beta",
+        "Button": "beta",
+        "Card": "draft",
+        "Dialog": "beta",
+        "Input": "beta",
+        "Switch": "draft",
+        "Textarea": "beta",
+        "Toast": "beta"
+      }
+    }
+  ]
+}

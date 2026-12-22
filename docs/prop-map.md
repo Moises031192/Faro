@@ -111,7 +111,7 @@ pasa.
 
 ## Cómo se comprueba
 
-`npm run props` (el script `scripts/check-props.mjs`) lee las tablas de este documento y
+`npm run props` (el script `scripts/checks/prop-map.mjs`) lee las tablas de este documento y
 revisa los componentes y los contratos. También se ejecuta dentro de `npm run lint`.
 Falla si:
 

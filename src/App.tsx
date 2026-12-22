@@ -25,7 +25,7 @@ type Pagina = {
 const MODULOS = import.meta.glob<{
   default: ComponentType
   titulo?: string
-}>('./screens/*.tsx', { eager: true })
+}>(['./screens/*.tsx', '!./screens/*.stories.tsx'], { eager: true })
 
 const PANTALLAS: Pagina[] = Object.entries(MODULOS)
   .map(([archivo, modulo]) => {
@@ -63,11 +63,11 @@ function useRuta() {
 
 function Menu({ ruta }: { ruta: string }) {
   return (
-    <nav className="sticky top-0 z-10 border-b border-gray-200 bg-white/90 backdrop-blur">
+    <nav className="sticky top-0 z-10 border-b-border-width border-border-neutral bg-background-neutral">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-1 px-6 py-3">
         <a
           href="#/"
-          className="mr-3 text-sm font-semibold tracking-wide text-gray-900 uppercase"
+          className="mr-3 text-label tracking-wide text-text-neutral uppercase"
         >
           Faro DS
         </a>
@@ -79,10 +79,10 @@ function Menu({ ruta }: { ruta: string }) {
               href={pagina.ruta}
               aria-current={activa ? 'page' : undefined}
               className={cn(
-                'rounded-full px-3 py-1.5 text-sm transition-colors',
+                'rounded-radius-full px-3 py-1.5 text-label transition-colors',
                 activa
-                  ? 'bg-teal-50 font-medium text-teal-700'
-                  : 'text-gray-600 hover:bg-gray-100',
+                  ? 'bg-background-brand-subtle text-text-brand'
+                  : 'text-text-neutral-subtle hover:bg-background-neutral-hover',
               )}
             >
               {pagina.titulo}
@@ -98,8 +98,8 @@ function Indice() {
   return (
     <div>
       <header className="pb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Índice</h1>
-        <p className="mt-2 max-w-2xl text-base text-gray-600">
+        <h1 className="text-heading text-text-neutral">Índice</h1>
+        <p className="mt-2 max-w-2xl text-body text-text-neutral-subtle">
           El catálogo de Faro DS y las pantallas construidas con él. Cada una
           tiene su propia dirección, así que se puede compartir el enlace.
         </p>
@@ -116,9 +116,7 @@ function Indice() {
             title={pagina.titulo}
             action={
               <IconArrowRight
-                size={18}
-                stroke={2}
-                className="text-gray-400"
+                className="size-card-icon-size stroke-card-icon-stroke text-icon-neutral-subtle"
                 aria-hidden="true"
               />
             }
@@ -133,13 +131,13 @@ function Indice() {
 function NoEncontrada({ ruta }: { ruta: string }) {
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">Aquí no hay nada</h1>
-      <p className="mt-2 text-base text-gray-600">
-        La dirección <code className="text-gray-900">{ruta}</code> no
+      <h1 className="text-heading text-text-neutral">Aquí no hay nada</h1>
+      <p className="mt-2 text-body text-text-neutral-subtle">
+        La dirección <code className="text-text-neutral">{ruta}</code> no
         corresponde a ninguna página.
       </p>
       <p className="mt-4">
-        <a href="#/" className="text-sm font-medium text-teal-700">
+        <a href="#/" className="text-label text-text-brand">
           Volver al índice
         </a>
       </p>

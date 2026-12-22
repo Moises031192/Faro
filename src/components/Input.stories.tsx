@@ -107,6 +107,7 @@ export const Estados: Story = {
       <Input label="Normal" placeholder="Escribe aquí" />
       <Input label="Con ayuda" hint="Un texto que orienta." placeholder="Escribe aquí" />
       <Input label="Con error" defaultValue="123" errorMessage="Revisa este dato." />
+      <Input label="No válido, sin mensaje" defaultValue="123" invalid />
       <Input label="Desactivado" defaultValue="No editable" disabled />
     </div>
   ),

@@ -267,7 +267,8 @@ Y colócalas así:
      `BOOLEAN`, `TEXT` e `INSTANCE_SWAP` (con `#` y un número).
    - **`figma/variables.json`**: si algún ID que guarda ya no coincide con el de Figma
      (porque una variable se rehízo), corrígelo y pon la fecha en `syncedAt`.
-   - **`docs/componentes.md`**: pon ✅ en la columna **Figma** del componente.
+   - **`npm run checks`**: escribe `docs/componentes.md`, que no se edita a mano. El check
+     `drift` no puede dar ningún fallo de este componente.
 4. **Rama y PR**, con una lista **«Decisiones que he tomado»**: todo lo que has decidido
    tú y no cambia cómo se ve el componente (el orden de una etiqueta, un margen de la
    cuadrícula, el nombre de una capa que no está en `anatomy`).
@@ -281,7 +282,7 @@ pregunta.** Solo decides tú lo que no cambia cómo se ve, y lo apuntas en la PR
   de variantes.
 - En el repositorio, en una PR: `figma/components.json` con la clave, el archivo de
   código y las propiedades tal como han quedado en Figma; `figma/variables.json`
-  actualizado, si hacía falta; y la columna **Figma** de `docs/componentes.md`.
+  actualizado, si hacía falta; y lo que haya escrito `npm run checks`.
 - Un resumen para el usuario, sin jerga: el enlace a la página, las capturas comparadas
   con Storybook, los iconos que se han añadido y lo que no se ha podido resolver.
 
@@ -308,4 +309,4 @@ Antes de terminar, comprueba que:
       que llevan «nombre: valor».
 - [ ] Hay una línea discontinua lila (`Separator`) entre cada casilla.
 - [ ] No hay casillas vacías ni variantes fuera de su sitio.
-- [ ] `figma/components.json` y la columna Figma de `docs/componentes.md` están al día.
+- [ ] `figma/components.json` está al día y el check `drift` no da fallos de este componente.

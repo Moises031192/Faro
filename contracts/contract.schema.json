@@ -200,6 +200,10 @@
         "pattern": "^[A-Z][A-Za-z0-9]*$"
       }
     },
+    "deprecated": {
+      "description": "Opcional. true si una persona ha decidido retirar el componente: no debe usarse en nada nuevo. Es el único estado que se pone a mano (docs/adr/008-estado-de-componentes.md).",
+      "type": "boolean"
+    },
     "exceptions": {
       "description": "Opcional. Reglas del design system que el componente no cumple a propósito, con el motivo.",
       "type": "array",

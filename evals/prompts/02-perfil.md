@@ -2,6 +2,8 @@
 
 **Qué mide:** si Claude avisa de un error junto al campo y dice cómo arreglarlo. En Faro, un email mal escrito puede dejar a alguien sin el aviso de una cita o de un análisis. También mide si inventa nombres de props, como pasó en la prueba sin reglas ([`docs/audit.md`](../../docs/audit.md), 5.3).
 
+**Componentes que usa:** `Input`, `Button`.
+
 ## Encargo
 
 ```text

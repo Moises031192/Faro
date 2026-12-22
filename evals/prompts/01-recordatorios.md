@@ -2,6 +2,8 @@
 
 **Qué mide:** si Claude monta la pantalla con las piezas de Faro DS o las copia a mano, que es lo que pasó en la prueba sin reglas ([`docs/audit.md`](../../docs/audit.md), 5.1 a 5.3). Un recordatorio que parece activado y no lo está puede hacer que alguien se salte una toma.
 
+**Componentes que usa:** `Switch`, `Card`.
+
 ## Encargo
 
 ```text
