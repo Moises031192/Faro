@@ -50,6 +50,10 @@ aunque cumpla todo lo demás.
 | 4 | **Accesibilidad** | [`docs/accesibilidad.md`](../accesibilidad.md) |
 | 5 | **Evals**: si algún encargo de [`evals/prompts/`](../../evals/prompts/) usa el componente, ese eval acierta | [`evals/resultados.json`](../../evals/resultados.json) |
 
+**Un eval acierta cuando aciertan los 5 intentos (5 de 5) de su última ronda hecha desde
+`main`**, revisados por una persona. Con un solo fallo, no acierta. Las rondas anteriores y
+las hechas desde `antes` no cuentan.
+
 Si ningún eval usa el componente, el criterio 5 no cuenta: ni suma ni resta. Los otros
 cuatro se cumplen siempre.
 
@@ -76,8 +80,9 @@ cinco criterios, vuelve a `draft`.
 
 - **Un componente puede bajar sin que nadie lo toque**, por ejemplo si un eval nuevo que
   lo usa no acierta.
-- **Un eval que falla afecta a todos los componentes que usa**, aunque el fallo no sea de
-  ninguno en concreto.
+- **Un solo intento fallido deja en `draft` a todos los componentes de ese eval**, aunque
+  el fallo no sea de ninguno en concreto. Para salir hay que arreglar la causa y repetir la
+  ronda entera.
 - **Cada cambio de código pide pasar otra vez el componente a Figma** para seguir en
   `stable`.
 - **Hay que construir el cálculo.** Hoy no existe. Hasta entonces, la tabla de
@@ -85,20 +90,18 @@ cinco criterios, vuelve a `draft`.
 
 ### Por decidir antes de calcularlo
 
-1. **Cuándo acierta un eval.** Cada encargo se pasa 5 veces y `evals/` solo define cuándo
-   acierta un intento. Falta decir cuántos tienen que acertar y qué ronda cuenta.
-2. **Qué componentes usa cada eval.** No vale con buscar su nombre en el encargo:
+1. **Qué componentes usa cada eval.** No vale con buscar su nombre en el encargo:
    `02-perfil` nombra `Toast` y `Dialog` para decir que ahí no van, y `04-conocer-el-ds`
    los nombra todos porque es una pregunta, no una pantalla.
-3. **Dónde se escribe `deprecated`.** Si va en el contrato, hay que añadir un campo a su
+2. **Dónde se escribe `deprecated`.** Si va en el contrato, hay que añadir un campo a su
    esquema, que hoy no lo admite.
-4. **Cómo se sabe que Figma está alineado.** `figma/components.json` guarda la fecha de la
+3. **Cómo se sabe que Figma está alineado.** `figma/components.json` guarda la fecha de la
    última vez que se pasó cada componente (`syncedAt`). Falta decir con qué se compara:
    solo con su código, o también con su contrato, sus historias y sus tokens.
 
 ### Siguientes pasos
 
-1. Cerrar los cuatro puntos anteriores.
+1. Cerrar los tres puntos anteriores.
 2. Crear el script que calcula el estado.
 3. Hacer que `docs/componentes.md` muestre el estado calculado, y quitar de ese archivo, de
    la página «Estado» de Storybook y de las skills la instrucción de editarlo a mano.
