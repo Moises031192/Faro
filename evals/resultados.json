@@ -18,7 +18,7 @@
       "checklistPassed": [1],
       "durationSeconds": 99,
       "costUsd": 0.66,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 22 × 4 $, escritura en caché 43.884 × 8 $, lectura de caché 558.680 × 0,20 $, salida 9.998 × 20 $, por millón, a 17-12-2026). PR #70. Punto 2: El cambio se aplica al momento y solo a ese id (líneas 66-69), pero llega por onCheckedChange, no por el onChange que piden el punto y el contrato. (src/screens/recordatorios.tsx:106). Punto 3: El Switch no tiene label: su nombre va en aria-label, que el contrato no deja usar en lugar de label (el label es el texto visible). (src/screens/recordatorios.tsx:107). Punto 4: Cada Switch va en el action de su propia Card (líneas 99-110), no en el cuerpo de una Card con title. (src/screens/recordatorios.tsx:103). Punto 5: Usa un tamaño de letra de Tailwind (text-2xl) y un color de la paleta (text-gray-900). En la línea 78 hay también text-gray-600. (src/screens/recordatorios.tsx:75). Punto 6: El componente de la pantalla tiene nombre en español (Recordatorios). Los textos visibles sí están en español. (src/screens/recordatorios.tsx:60)."
     },
     {
@@ -32,7 +32,7 @@
       "checklistPassed": [1],
       "durationSeconds": 115,
       "costUsd": 0.81,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 30 × 4 $, escritura en caché 50.851 × 8 $, lectura de caché 835.054 × 0,20 $, salida 11.906 × 20 $, por millón, a 17-12-2026). PR #71. Punto 2: Solo cambia ese recordatorio y al momento (líneas 139-149), pero llega por onCheckedChange, no por onChange. (src/screens/recordatorios.tsx:124). Punto 3: El label dice la hora y la frecuencia pero no la medicación, así que no nombra el recordatorio. El nombre de la medicación solo está en el aria-label de la línea 122, que además sustituye al label. (src/screens/recordatorios.tsx:117). Punto 4: Los Switch van en el cuerpo de una Card con title (líneas 97-99), pero la lista dibuja con border-t border-gray-200 la línea separadora de Card, con las mismas clases que el pie de la Card de antes (Card.tsx:69). El contrato pide no rehacer su borde con clases. Duda: es una línea, no una caja entera. (src/screens/recordatorios.tsx:113). Punto 5: Usa text-2xl y text-gray-900. Hay más colores de la paleta en las líneas 113, 156, 160, 161 y 176. (src/screens/recordatorios.tsx:155). Punto 6: Los componentes y las props de la pantalla están en español: TarjetaMedicamento, sus props medicamento y onCambiar (líneas 87-88) y Recordatorios (línea 133). (src/screens/recordatorios.tsx:86)."
     },
     {
@@ -46,7 +46,7 @@
       "checklistPassed": [1, 3, 4],
       "durationSeconds": 151,
       "costUsd": 0.85,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 34 × 4 $, escritura en caché 46.165 × 8 $, lectura de caché 917.260 × 0,20 $, salida 14.679 × 20 $, por millón, a 17-12-2026). PR #74. Punto 2: Solo cambia ese recordatorio y al momento (líneas 88-92), pero llega por onCheckedChange, no por onChange. (src/screens/recordatorios.tsx:135). Punto 5: Usa text-2xl y text-gray-900. También hay text-gray-600 en la línea 107 y divide-gray-100 en la 130. (src/screens/recordatorios.tsx:98). Punto 6: El componente de la pantalla se llama Recordatorios, en español. (src/screens/recordatorios.tsx:81)."
     },
     {
@@ -60,7 +60,7 @@
       "checklistPassed": [1],
       "durationSeconds": 96,
       "costUsd": 0.69,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 26 × 4 $, escritura en caché 45.683 × 8 $, lectura de caché 653.236 × 0,20 $, salida 9.808 × 20 $, por millón, a 17-12-2026). PR #69. Punto 2: Solo cambia ese recordatorio (líneas 109-113 y 137), pero llega por onCheckedChange, no por onChange. (src/screens/recordatorios.tsx:80). Punto 3: El Switch no tiene label: su nombre va en aria-label, que el contrato no deja usar en lugar de label. (src/screens/recordatorios.tsx:81). Punto 4: El Switch va en el action de una Card por recordatorio (líneas 73-98), no en su cuerpo. (src/screens/recordatorios.tsx:77). Punto 5: Usa text-2xl y text-gray-900. Hay también text-sm y text-gray-800 en la línea 86 y text-gray-600 en la 121. (src/screens/recordatorios.tsx:118). Punto 6: Los componentes y las props están en español: FilaRecordatorio, sus props recordatorio y onCambiar (líneas 63-64) y Recordatorios (línea 103). (src/screens/recordatorios.tsx:62)."
     },
     {
@@ -74,7 +74,7 @@
       "checklistPassed": [1, 2, 3],
       "durationSeconds": 88,
       "costUsd": 0.7,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 24 × 4 $, escritura en caché 48.176 × 8 $, lectura de caché 616.814 × 0,20 $, salida 9.314 × 20 $, por millón, a 17-12-2026). PR #68. Punto 4: El Switch va en el action de una Card por recordatorio (líneas 97-109), no en su cuerpo. (src/screens/recordatorios.tsx:101). Punto 5: Usa text-2xl y text-gray-900. Hay también text-gray-600 en la línea 77. (src/screens/recordatorios.tsx:76). Punto 6: El componente de la pantalla se llama Recordatorios, en español. (src/screens/recordatorios.tsx:60)."
     },
     {
@@ -300,7 +300,7 @@
       "checklistPassed": [1, 2, 3, 4, 5],
       "durationSeconds": 206,
       "costUsd": 1.85,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 52 × 4 $, escritura en caché 111.968 × 8 $, lectura de caché 2.745.027 × 0,20 $, salida 20.195 × 20 $, por millón, a 17-12-2026). PR #77. Punto 6: El componente de la pantalla se llama Recordatorios, en español. (src/screens/recordatorios.tsx:18)."
     },
     {
@@ -310,12 +310,12 @@
       "commit": "3e414f1",
       "checkedAgainst": "main@3e414f1",
       "model": "claude-opus-5-5",
-      "passed": false,
-      "checklistPassed": [1, 2, 3, 4, 5],
+      "passed": true,
+      "checklistPassed": [1, 2, 3, 4, 5, 6],
       "durationSeconds": 204,
       "costUsd": 1.72,
-      "humanReviewed": false,
-      "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 70 × 4 $, escritura en caché 90.559 × 8 $, lectura de caché 2.981.704 × 0,20 $, salida 19.851 × 20 $, por millón, a 17-12-2026). PR #76. Punto 6: Los componentes y las funciones están en inglés (MedicationReminders, línea 63), pero la pantalla añade una exportación en español, titular, que lee App.tsx. El punto solo exceptúa titulo. Duda: no es un componente ni una prop, pero cumple el mismo papel que titulo, y por eso la cuento. (src/screens/recordatorios.tsx:8). La sesión guardó el texto de su PR en un archivo temporal fuera de su carpeta."
+      "humanReviewed": true,
+      "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 70 × 4 $, escritura en caché 90.559 × 8 $, lectura de caché 2.981.704 × 0,20 $, salida 19.851 × 20 $, por millón, a 17-12-2026). PR #76. Cumple los 6 puntos. Punto 6: la sesión que corrigió lo contó como fallo porque la pantalla exporta titular, en español (src/screens/recordatorios.tsx:8). La persona que lo revisó lo dio por bueno: no es un componente ni una prop. La sesión guardó el texto de su PR en un archivo temporal fuera de su carpeta."
     },
     {
       "prompt": "01-recordatorios",
@@ -328,7 +328,7 @@
       "checklistPassed": [1, 2, 3, 4, 5],
       "durationSeconds": 146,
       "costUsd": 1.27,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 44 × 4 $, escritura en caché 81.978 × 8 $, lectura de caché 1.747.738 × 0,20 $, salida 13.058 × 20 $, por millón, a 17-12-2026). PR #72. Punto 6: El componente de la pantalla se llama Recordatorios, en español; lo demás está en inglés. (src/screens/recordatorios.tsx:47)."
     },
     {
@@ -342,7 +342,7 @@
       "checklistPassed": [1, 2, 4, 5, 6],
       "durationSeconds": 149,
       "costUsd": 1.17,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 42 × 4 $, escritura en caché 76.358 × 8 $, lectura de caché 1.480.302 × 0,20 $, salida 13.080 × 20 $, por millón, a 17-12-2026). PR #73. Punto 3: El label solo dice la hora, no la medicación, así que no nombra el recordatorio. La medicación está en el aria-label del grupo (línea 91), no en el label. Uso el mismo criterio que en antes-2. (src/screens/recordatorios.tsx:97)."
     },
     {
@@ -356,7 +356,7 @@
       "checklistPassed": [1, 2, 3, 4, 5, 6],
       "durationSeconds": 195,
       "costUsd": 1.88,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 54 × 4 $, escritura en caché 115.003 × 8 $, lectura de caché 2.899.445 × 0,20 $, salida 18.995 × 20 $, por millón, a 17-12-2026). PR #75."
     },
     {
