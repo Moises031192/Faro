@@ -44,3 +44,8 @@ jobs:
       - name: Los cinco checks (npm run checks -- --check)
         if: ${{ !cancelled() }}
         run: npm run checks -- --check
+      # La tabla de docs/componentes.md, en la página de resumen de la ejecución. Si no está al
+      # día, el paso anterior ya ha fallado y lo dice.
+      - name: Enseñar el estado de los componentes
+        if: ${{ !cancelled() }}
+        run: cat docs/componentes.md >> "$GITHUB_STEP_SUMMARY"
