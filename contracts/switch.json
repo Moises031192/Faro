@@ -212,6 +212,7 @@
   "content": {
     "rules": [
       "El texto nombra la opción, no la acción ni el estado: «Recordatorios de medicación».",
+      "Si varias opciones se parecen, cada texto dice de cuál es, aunque ya lo diga el título de la Card: «Aviso de citas un día antes», no «Un día antes».",
       "El texto es el mismo esté activado o no: el estado ya lo dicen el interruptor y el lector de pantalla.",
       "Dilo en positivo, para que activado signifique que sí: «Avisos por correo», no «No recibir correos».",
       "Pocas palabras, sin punto final y con mayúscula solo al principio."
@@ -226,6 +227,11 @@
         "do": "Avisos por correo",
         "dont": "No recibir correos",
         "why": "En negativo, activarlo significa que no: hay que pensarlo dos veces."
+      },
+      {
+        "do": "Aviso de citas un día antes",
+        "dont": "Un día antes",
+        "why": "El lector de pantalla puede leer el interruptor sin el título de la Card, y «Un día antes» suelto no dice de qué es."
       }
     ]
   }

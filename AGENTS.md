@@ -87,8 +87,9 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `npm run storybook`: abre Storybook.
 - `npm test`: pasa los tests.
 - `npm run build`: comprueba los tipos y construye la app.
-- `npm run lint`: revisa el código y ejecuta `npm run props`.
+- `npm run lint`: revisa el código y ejecuta `npm run props` y `npm run screens`.
 - `npm run props`: compara las props con el mapa de props.
+- `npm run screens`: avisa si el componente de una pantalla se llama igual que su archivo.
 - `npm run tokens`: genera el CSS y `docs/tokens.md` (con `-- --check`, solo comprueba).
 - `npm run contrast`: genera `docs/contraste.md` (con `-- --check`, solo comprueba).
 - `npm run figma-map`: genera `docs/figma-map.md` (con `-- --check`, solo comprueba).

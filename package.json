@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint . && npm run props",
+    "lint": "eslint . && npm run props && npm run screens",
     "test": "vitest run",
     "props": "node scripts/check-props.mjs",
+    "screens": "node scripts/check-screens.mjs",
     "tokens": "node scripts/build-tokens.mjs",
     "contrast": "node scripts/contrast.mjs",
     "figma-map": "node scripts/figma-map.mjs",
