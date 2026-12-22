@@ -26,17 +26,22 @@ Resumen de [`resultados.json`](resultados.json). **Solo cuentan los intentos rev
 | Modelo | `claude-opus-5-5` |
 | Fecha | 22-12-2026 (`02-perfil` y `04-conocer-el-ds`) y 17-12-2026 (`01-recordatorios` y `03-cancelar-cita`) |
 
-### `afterFix`: con Faro DS, tras el arreglo de `Dialog`
+### `afterFix`: con Faro DS, tras un arreglo
 
-Repite solo `03-cancelar-cita`, para comprobar que la regla del foco se lee al usar `Dialog` ([PR #61](https://github.com/Moises031192/Faro/pull/61)).
+Repite un encargo que fallaba, después de arreglar lo que fallaba:
+
+- `03-cancelar-cita`: que la regla del foco se lee al usar `Dialog` ([PR #61](https://github.com/Moises031192/Faro/pull/61)).
+- `01-recordatorios`: que los nombres de la pantalla van en inglés y que el texto de cada `Switch` dice de qué medicación es (commit `8cb7e33`). Estos intentos se hicieron sin conexión con GitHub, así que no tienen PR.
 
 | Dato | Valor |
 | --- | --- |
 | Rama de la que sale | `main` |
-| Commit | `5959f3a` |
-| Se corrige contra | `main@5959f3a` |
+| Commit | `90892ac` en `01-recordatorios` y `5959f3a` en `03-cancelar-cita` |
+| Se corrige contra | `main@90892ac` en `01-recordatorios` y `main@5959f3a` en `03-cancelar-cita` |
 | Modelo | `claude-opus-5-5` |
-| Fecha | 17-12-2026 |
+| Fecha | 22-12-2026 (`01-recordatorios`) y 17-12-2026 (`03-cancelar-cita`) |
+
+**Lo que el checklist no vio:** en 4 de los 5 intentos de `01-recordatorios` (del 7 al 10), la app construida se quedaba en blanco. `src/App.tsx` cargaba como página el test que Claude deja junto a la pantalla. No cuenta como fallo de los intentos, porque no está en el checklist, y `App.tsx` se arregló al acabar la ronda.
 
 ## Por encargo y bloque
 
@@ -44,6 +49,7 @@ Repite solo `03-cancelar-cita`, para comprobar que la regla del foco se lee al u
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `01-recordatorios` | `before` | 5 de 5 | 0 de 5 = 0 % | 110 s | 0,74 $ | sin aciertos | 100 % |
 | `01-recordatorios` | `after` | 5 de 5 | 2 de 5 = 40 % | 180 s | 1,58 $ | 3,95 $ | 60 % |
+| `01-recordatorios` | `afterFix` | 5 de 5 | 5 de 5 = 100 % | 140 s | 1,43 $ | 1,43 $ | 100 % |
 | `02-perfil` | `before` | 5 de 5 | 0 de 5 = 0 % | 70 s | 0,47 $ | sin aciertos | 100 % |
 | `02-perfil` | `after` | 5 de 5 | 5 de 5 = 100 % | 174 s | 1,77 $ | 1,77 $ | 100 % |
 | `03-cancelar-cita` | `before` | 5 de 5 | 0 de 5 = 0 % | 93 s | 0,69 $ | sin aciertos | 100 % |
