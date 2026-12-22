@@ -127,3 +127,4 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 | [ADR-005 · Nombres de props y variantes](docs/adr/005-api.md) | Que las props se nombran según `docs/prop-map.md` y quién decide un nombre nuevo | Aceptado (lo amplía el ADR-006) |
 | [ADR-006 · Props compartidas de Card, Dialog y Toast](docs/adr/006-props-de-superficies.md) | Qué props compartidas de las superficies entran en el mapa de props | Aceptado |
 | [ADR-007 · La fuente de verdad](docs/adr/007-fuente-de-verdad.md) | Los tokens y los contratos mandan; Figma y Storybook son reflejos y, si no coinciden, se actualiza Figma | Aceptado |
+| [ADR-008 · El estado de cada componente se calcula](docs/adr/008-estado-de-componentes.md) | Los estados `draft`, `beta`, `stable` y `deprecated`, qué pide cada uno y que solo `deprecated` se pone a mano | Propuesto |
