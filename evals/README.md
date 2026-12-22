@@ -17,6 +17,8 @@ Aquí se compara a Claude en dos momentos de este repositorio:
 | [`resultados.json`](resultados.json) | Un registro por intento. Es la fuente de los datos |
 | [`resultados.md`](resultados.md) | Las tablas con el resumen y cómo se calcula cada columna |
 
+En Storybook, la página **Datos/Evals** lee `resultados.json` y los checklists de `prompts/` y los enseña en barras. No hay que tocarla cuando cambian los datos.
+
 Los encargos salen de lo que falló en la prueba sin reglas ([`docs/audit.md`](../docs/audit.md), sección 5) y de lo que más daño haría si un agente se saltara las reglas:
 
 | Encargo | Qué mide |
@@ -38,7 +40,7 @@ Los encargos salen de lo que falló en la prueba sin reglas ([`docs/audit.md`](.
 
 ### Antes de comparar
 
-- **Todo igual en los dos bloques**: el mismo modelo, el mismo nivel de esfuerzo y los mismos permisos. Solo cambia la rama.
+- **Todo igual en `before` y `after`**: el mismo modelo, el mismo nivel de esfuerzo y los mismos permisos. Solo cambia la rama.
 - **Un solo commit de `main` por ronda.** Se apunta al empezar, y de él salen los intentos de `main` y las reglas con las que se corrigen los 40.
 - **Los ADR posteriores cuentan.** El ADR-001 dice `danger` y modo oscuro, pero el ADR-005 cambió `danger` por `error` y el ADR-002 quitó el modo oscuro. Se corrige con la versión vigente.
 - **En `antes` no existen `Switch`, `Dialog` ni `Toast`, ni los nombres de props de hoy.** Los puntos que los piden fallarán casi siempre. La diferencia entre bloques mide Faro DS entero (piezas y reglas), no solo las reglas.
@@ -94,7 +96,7 @@ git add -A && git commit --allow-empty -m "Intento $RUN de $ENCARGO desde $ORIGE
 
 ## Qué guarda cada intento
 
-`resultados.json` tiene `runsPerPrompt` (los intentos por encargo y bloque), `prompts` (los encargos) y una lista de intentos por bloque, `before` y `after`. Si se repite un encargo para comprobar un arreglo, esos intentos van en un bloque aparte, `afterFix`, con su propio commit de `main`: no se mezclan con los de `after`.
+`resultados.json` tiene `runsPerPrompt` (los intentos por encargo y bloque), `prompts` (los encargos) y una lista de intentos por bloque, `before` y `after`. Si se repite un encargo para comprobar un arreglo, esos intentos van en un bloque aparte, `afterFix`, con su propio commit de `main`: no se mezclan con los de `after`. Si se pasan los encargos desde `main` con un modelo más barato, van en `afterCheaperModel`, y Datos/Evals los compara con los de `after`.
 
 | Campo | Qué es |
 | --- | --- |
