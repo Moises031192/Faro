@@ -17,7 +17,8 @@ type Pagina = {
  * Cada archivo de src/screens/ se convierte solo en una página con su propia
  * dirección. No hay que apuntarlo en ninguna lista: basta con crear el archivo,
  * exportar el componente con `export default` y, si quieres un nombre bonito
- * para el menú, exportar también `titulo`.
+ * para el menú, exportar también `titulo`. Sus historias y sus tests van al lado y no
+ * son páginas.
  *
  * El archivo y `titulo` van en español, porque los ve la persona en la dirección y en
  * el menú. El componente, sus piezas y sus props van en inglés (ADR-001, «Idioma»):
@@ -26,7 +27,7 @@ type Pagina = {
 const MODULOS = import.meta.glob<{
   default: ComponentType
   titulo?: string
-}>(['./screens/*.tsx', '!./screens/*.stories.tsx'], { eager: true })
+}>(['./screens/*.tsx', '!./screens/*.stories.tsx', '!./screens/*.test.tsx'], { eager: true })
 
 const PANTALLAS: Pagina[] = Object.entries(MODULOS)
   .map(([archivo, modulo]) => {

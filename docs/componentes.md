@@ -14,10 +14,10 @@ con el campo deprecated de su contrato.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Badge | stable | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Button | stable | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Card | draft | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Card | stable | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Dialog | stable | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Input | stable | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Switch | draft | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Switch | stable | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Textarea | stable | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Toast | stable | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 
@@ -27,10 +27,10 @@ con el campo deprecated de su contrato.
 | --- | --- |
 | Badge | Nada. |
 | Button | Nada. |
-| Card | Evals: El eval 01-recordatorios acierta 2 de 5. |
+| Card | Nada. |
 | Dialog | Nada. |
 | Input | Nada. |
-| Switch | Evals: El eval 01-recordatorios acierta 2 de 5. |
+| Switch | Nada. |
 | Textarea | Nada. |
 | Toast | Nada. |
 

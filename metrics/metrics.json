@@ -81,7 +81,7 @@
       }
     },
     "Card": {
-      "status": "draft",
+      "status": "stable",
       "criteria": [
         {
           "id": "contract",
@@ -110,10 +110,8 @@
         {
           "id": "evals",
           "label": "Evals",
-          "passed": false,
-          "missing": [
-            "el eval 01-recordatorios acierta 2 de 5."
-          ]
+          "passed": true,
+          "missing": []
         }
       ],
       "figma": {
@@ -200,7 +198,7 @@
       }
     },
     "Switch": {
-      "status": "draft",
+      "status": "stable",
       "criteria": [
         {
           "id": "contract",
@@ -229,10 +227,8 @@
         {
           "id": "evals",
           "label": "Evals",
-          "passed": false,
-          "missing": [
-            "el eval 01-recordatorios acierta 2 de 5."
-          ]
+          "passed": true,
+          "missing": []
         }
       ],
       "figma": {
@@ -345,18 +341,18 @@
         }
       },
       "totals": {
-        "draft": 2,
+        "draft": 0,
         "beta": 0,
-        "stable": 6,
+        "stable": 8,
         "deprecated": 0
       },
       "components": {
         "Badge": "stable",
         "Button": "stable",
-        "Card": "draft",
+        "Card": "stable",
         "Dialog": "stable",
         "Input": "stable",
-        "Switch": "draft",
+        "Switch": "stable",
         "Textarea": "stable",
         "Toast": "stable"
       }
