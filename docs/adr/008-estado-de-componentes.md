@@ -1,6 +1,6 @@
 # ADR-008 · El estado de cada componente se calcula
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado
 - **Fecha:** 2026-12-22
 - **Autor:** Claude, a petición de Moisés ([@Moises031192](https://github.com/Moises031192))
 
