@@ -16,6 +16,12 @@ export const leer = (ruta) => readFileSync(enRaiz(ruta), 'utf8')
 export const leerJson = (ruta) => JSON.parse(leer(ruta))
 export const existe = (ruta) => existsSync(enRaiz(ruta))
 
+/**
+ * Al calcular un día pasado (scripts/historico.mjs), las reglas de hoy que ese día aún no
+ * existían y se le prestan para poder medir. Vacío en una ejecución normal.
+ */
+export const prestados = process.env.FARO_PRESTADOS?.split(',') ?? []
+
 const esAuxiliar = (f) => /\.(test|stories)\.tsx$/.test(f)
 // Git no guarda carpetas vacías: sin pantallas, src/screens/ no existe.
 const archivosDe = (carpeta) => (existsSync(enRaiz(carpeta)) ? readdirSync(enRaiz(carpeta)) : []).filter((f) => f.endsWith('.tsx')).sort()

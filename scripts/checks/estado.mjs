@@ -47,16 +47,21 @@ export function usaElEncargo(texto) {
 }
 
 /**
- * Si un encargo acierta: los 5 intentos de su última ronda desde main, revisados por una
- * persona. Una ronda son los intentos seguidos de un mismo commit. No cuentan ni «before»
- * ni los de un modelo más barato, que se pasan para comparar modelos.
+ * Los intentos de un encargo en su última ronda desde main. Una ronda son los intentos
+ * seguidos de un mismo commit. No cuentan ni «before» ni los de un modelo más barato, que se
+ * pasan para comparar modelos.
  */
-export function aciertoDe(encargo, resultados) {
+export function ultimaRonda(encargo, resultados) {
   const intentos = [...(resultados.after ?? []), ...(resultados.afterFix ?? [])]
     .filter((i) => i.prompt === encargo && i.branch === 'main')
     .toSorted((a, b) => a.run - b.run)
-  if (intentos.length === 0) return { acierta: false, detalle: 'no se ha pasado desde main' }
-  const ronda = intentos.filter((i) => i.commit === intentos.at(-1).commit)
+  return intentos.filter((i) => i.commit === intentos.at(-1).commit)
+}
+
+/** Si un encargo acierta: los 5 intentos de su última ronda, revisados por una persona. */
+export function aciertoDe(encargo, resultados) {
+  const ronda = ultimaRonda(encargo, resultados)
+  if (ronda.length === 0) return { acierta: false, detalle: 'no se ha pasado desde main' }
   const bien = ronda.filter((i) => i.passed && i.humanReviewed).length
   return {
     acierta: ronda.length >= resultados.runsPerPrompt && bien === ronda.length,

@@ -12,6 +12,7 @@
     "screens": "node scripts/check-screens.mjs",
     "tokens": "node scripts/build-tokens.mjs",
     "checks": "node scripts/checks.mjs",
+    "historico": "node scripts/historico.mjs",
     "contrast": "node scripts/contrast.mjs",
     "figma-map": "node scripts/figma-map.mjs",
     "preview": "vite preview",

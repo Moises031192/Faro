@@ -88,27 +88,28 @@ function compararTokens(fallo) {
   return ahora.size
 }
 
-/** Qué no coincide entre las propiedades guardadas de un componente y su mapa. */
+/** Qué no coincide entre las propiedades guardadas de un componente y su mapa: [{ propiedad, mensaje }]. */
 export function diferencias(guardadas, delMapa) {
   const lista = []
+  const difiere = (propiedad, mensaje) => lista.push({ propiedad, mensaje })
   const g = new Map(guardadas.map((p) => [p.name, p]))
   const m = new Map(delMapa.map((p) => [p.name, p]))
   for (const [nombre, p] of m) {
     const suya = g.get(nombre)
     if (!suya) {
-      lista.push(`falta en Figma la propiedad «${nombre}» (${p.type}).`)
+      difiere(nombre, `falta en Figma la propiedad «${nombre}» (${p.type}).`)
       continue
     }
-    if (suya.type !== p.type) lista.push(`«${nombre}» es ${suya.type} en Figma y ${p.type} en el mapa.`)
+    if (suya.type !== p.type) difiere(nombre, `«${nombre}» es ${suya.type} en Figma y ${p.type} en el mapa.`)
     if (String(suya.values ?? '') !== String(p.values ?? '')) {
-      lista.push(`«${nombre}» tiene en Figma los valores ${suya.values?.join(', ') ?? '—'} y en el mapa ${p.values?.join(', ') ?? '—'}.`)
+      difiere(nombre, `«${nombre}» tiene en Figma los valores ${suya.values?.join(', ') ?? '—'} y en el mapa ${p.values?.join(', ') ?? '—'}.`)
     }
     // null: el mapa no sabe el valor por defecto, así que no se compara.
     if (p.default !== null && String(suya.default) !== String(p.default)) {
-      lista.push(`«${nombre}» empieza en «${suya.default}» en Figma y en «${p.default}» en el mapa.`)
+      difiere(nombre, `«${nombre}» empieza en «${suya.default}» en Figma y en «${p.default}» en el mapa.`)
     }
   }
-  for (const nombre of g.keys()) if (!m.has(nombre)) lista.push(`Figma tiene la propiedad «${nombre}», que no está en el mapa.`)
+  for (const nombre of g.keys()) if (!m.has(nombre)) difiere(nombre, `Figma tiene la propiedad «${nombre}», que no está en el mapa.`)
 
   // Figma da siempre las VARIANT detrás de las demás, se creen en el orden que se creen, y su
   // API no deja mezclarlas. Por eso el orden se compara dentro de cada grupo.
@@ -116,7 +117,7 @@ export function diferencias(guardadas, delMapa) {
     const delGrupo = (props) => [...props].filter(([n, p]) => g.has(n) && m.has(n) && (p.type === 'VARIANT') === esVariante).map(([n]) => n)
     const ordenG = delGrupo(g)
     const ordenM = delGrupo(m)
-    if (ordenG.join() !== ordenM.join()) lista.push(`el orden en Figma es ${ordenG.join(', ')} y en el mapa ${ordenM.join(', ')}.`)
+    if (ordenG.join() !== ordenM.join()) difiere('orden', `el orden en Figma es ${ordenG.join(', ')} y en el mapa ${ordenM.join(', ')}.`)
   }
   return lista
 }
@@ -124,7 +125,8 @@ export function diferencias(guardadas, delMapa) {
 export async function comprobar() {
   const fallos = []
   const avisos = []
-  // Por componente: si está en Figma y qué le falta para estar alineado. Lo usa el estado.
+  // Por componente: si está en Figma, qué le falta para estar alineado y en qué propiedades
+  // difiere. Lo usan el estado y las notas.
   const figma = {}
 
   if (sinHistoria()) {
@@ -136,6 +138,7 @@ export async function comprobar() {
   }
 
   const numTokens = compararTokens((mensaje) => fallos.push({ mensaje }))
+  const tokens = { total: numTokens, fallos: fallos.map((f) => f.mensaje) }
 
   for (const e of errores) fallos.push({ mensaje: e })
   if (leer('docs/figma-map.md') !== mapaAlDia) fallos.push({ mensaje: 'docs/figma-map.md no está al día. Ejecuta «npm run figma-map».' })
@@ -147,7 +150,8 @@ export async function comprobar() {
   for (const c of componentes) {
     const guardado = registro[c.nombre]
     const falta = []
-    figma[c.nombre] = { enFigma: Boolean(guardado), falta }
+    const propiedades = []
+    figma[c.nombre] = { enFigma: Boolean(guardado), falta, propiedades }
     if (!guardado) {
       falta.push('todavía no está en Figma.')
       avisos.push({ componente: c.nombre, mensaje: 'todavía no está en Figma. Pásalo con components-to-figma.' })
@@ -162,7 +166,10 @@ export async function comprobar() {
     else if (claves.has(guardado.key)) mal(`tiene en ${COMPONENTES} la misma clave que ${claves.get(guardado.key)}.`)
     claves.set(guardado.key, c.nombre)
     if (guardado.file !== c.archivo) mal(`${COMPONENTES} dice que su archivo es «${guardado.file}».`)
-    diferencias(guardado.properties, propiedadesDeFigma.get(c.nombre) ?? []).forEach(mal)
+    for (const d of diferencias(guardado.properties, propiedadesDeFigma.get(c.nombre) ?? [])) {
+      propiedades.push(d)
+      mal(d.mensaje)
+    }
 
     // ¿Ha cambiado después de pasarlo? Vale también si el cambio va en el mismo commit que el registro.
     const viejo = (mensaje) => {
@@ -191,6 +198,7 @@ export async function comprobar() {
     fallos,
     avisos,
     figma,
+    tokens,
   }
 }
 

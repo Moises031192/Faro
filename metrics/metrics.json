@@ -1,5 +1,5 @@
 {
-  "$description": "Generado por «npm run checks». No se edita a mano. components es el estado de hoy; history guarda una entrada por día (la última de ese día).",
+  "$description": "Generado por «npm run checks». No se edita a mano. components es el estado de hoy; health, audit, brand, a11y, figma y ai son las notas de hoy (scripts/checks/notas.mjs). history guarda una entrada por día (la última de ese día); las que llevan reconstructed las calculó después scripts/historico.mjs con el código de ese día.",
   "generatedAt": "2026-12-22",
   "components": {
     "Badge": {
@@ -315,7 +315,1289 @@
       }
     }
   },
+  "health": {
+    "components": 100,
+    "a11y": 100,
+    "figma": 100,
+    "evals": 100,
+    "ai": 100
+  },
+  "audit": {
+    "open": 3,
+    "total": 20,
+    "findings": [
+      {
+        "section": "3.1",
+        "title": "Colores de Tailwind escritos a mano en los componentes",
+        "status": "fixed"
+      },
+      {
+        "section": "3.2",
+        "title": "Tamaños de icono en píxeles sueltos",
+        "status": "fixed"
+      },
+      {
+        "section": "3.3",
+        "title": "Grosores de icono distintos en cada componente",
+        "status": "fixed"
+      },
+      {
+        "section": "3.4",
+        "title": "Posición del icono de Input calculada a mano",
+        "status": "fixed"
+      },
+      {
+        "section": "3.5",
+        "title": "El anillo de foco también sale al hacer clic",
+        "status": "fixed"
+      },
+      {
+        "section": "3.6",
+        "title": "cn no resuelve conflictos y no está avisado en ninguna parte",
+        "status": "fixed"
+      },
+      {
+        "section": "4.1",
+        "title": "El icono se llama distinto en cada componente",
+        "status": "fixed"
+      },
+      {
+        "section": "4.3",
+        "title": "La variante de error se llama danger",
+        "status": "fixed"
+      },
+      {
+        "section": "4.3",
+        "title": "El tamaño por defecto de Badge es sm y el de los demás, md",
+        "status": "open"
+      },
+      {
+        "section": "4.4",
+        "title": "La prop error de Input es un texto y a la vez hace de interruptor",
+        "status": "fixed"
+      },
+      {
+        "section": "4.6",
+        "title": "Card interactive no se puede usar con el teclado",
+        "status": "fixed"
+      },
+      {
+        "section": "4.8",
+        "title": "Badge dibuja su borde de otra manera (ring)",
+        "status": "fixed"
+      },
+      {
+        "section": "4.8",
+        "title": "Button lleva siempre puesto el color del anillo de foco",
+        "status": "fixed"
+      },
+      {
+        "section": "4.8",
+        "title": "A ningún componente se le puede pasar una ref",
+        "status": "open"
+      },
+      {
+        "section": "5.1",
+        "title": "Valores escritos a mano en la pantalla",
+        "status": "retired"
+      },
+      {
+        "section": "5.2",
+        "title": "No hay componente de burbuja para la conversación",
+        "status": "open"
+      },
+      {
+        "section": "5.2",
+        "title": "La barra inferior copia el pie de Card",
+        "status": "retired"
+      },
+      {
+        "section": "5.2",
+        "title": "No hay una escala de titulares",
+        "status": "fixed"
+      },
+      {
+        "section": "5.3",
+        "title": "La pantalla nombra sus piezas y sus props en español",
+        "status": "retired"
+      },
+      {
+        "section": "5.3",
+        "title": "«Disponible» se pinta con success",
+        "status": "retired"
+      }
+    ]
+  },
+  "brand": {
+    "tokens": [
+      "primitive.color.brand.50",
+      "primitive.color.brand.600",
+      "primitive.color.brand.700",
+      "primitive.color.brand.800",
+      "primitive.color.brand.900"
+    ],
+    "count": 5,
+    "target": 1
+  },
+  "a11y": {
+    "score": 100,
+    "rules": [
+      {
+        "id": "contrast",
+        "label": "Contraste",
+        "score": 100
+      },
+      {
+        "id": "keyboard",
+        "label": "Teclado",
+        "score": 100
+      },
+      {
+        "id": "name",
+        "label": "Nombre accesible",
+        "score": 100
+      },
+      {
+        "id": "screenReader",
+        "label": "Lectura con lector de pantalla",
+        "score": 100
+      }
+    ],
+    "components": {
+      "Badge": {
+        "score": 100,
+        "rules": {
+          "contrast": {
+            "score": 100,
+            "passed": 75,
+            "total": 75,
+            "missing": []
+          },
+          "keyboard": {
+            "score": 100,
+            "passed": 2,
+            "total": 2,
+            "missing": []
+          },
+          "name": {
+            "score": 100,
+            "passed": 6,
+            "total": 6,
+            "missing": []
+          },
+          "screenReader": {
+            "score": 100,
+            "passed": 10,
+            "total": 10,
+            "missing": []
+          }
+        },
+        "other": []
+      },
+      "Button": {
+        "score": 100,
+        "rules": {
+          "contrast": {
+            "score": 100,
+            "passed": 48,
+            "total": 48,
+            "missing": []
+          },
+          "keyboard": {
+            "score": 100,
+            "passed": 12,
+            "total": 12,
+            "missing": []
+          },
+          "name": {
+            "score": 100,
+            "passed": 22,
+            "total": 22,
+            "missing": []
+          },
+          "screenReader": {
+            "score": 100,
+            "passed": 40,
+            "total": 40,
+            "missing": []
+          }
+        },
+        "other": []
+      },
+      "Card": {
+        "score": 100,
+        "rules": {
+          "contrast": {
+            "score": 100,
+            "passed": 17,
+            "total": 17,
+            "missing": []
+          },
+          "keyboard": {
+            "score": 100,
+            "passed": 5,
+            "total": 5,
+            "missing": []
+          },
+          "name": {
+            "score": 100,
+            "passed": 18,
+            "total": 18,
+            "missing": []
+          },
+          "screenReader": {
+            "score": 100,
+            "passed": 20,
+            "total": 20,
+            "missing": []
+          }
+        },
+        "other": []
+      },
+      "Dialog": {
+        "score": 100,
+        "rules": {
+          "contrast": {
+            "score": 100,
+            "passed": 7,
+            "total": 7,
+            "missing": []
+          },
+          "keyboard": {
+            "score": 100,
+            "passed": 6,
+            "total": 6,
+            "missing": []
+          },
+          "name": {
+            "score": 100,
+            "passed": 10,
+            "total": 10,
+            "missing": []
+          },
+          "screenReader": {
+            "score": 100,
+            "passed": 15,
+            "total": 15,
+            "missing": []
+          }
+        },
+        "other": []
+      },
+      "Input": {
+        "score": 100,
+        "rules": {
+          "contrast": {
+            "score": 100,
+            "passed": 24,
+            "total": 24,
+            "missing": []
+          },
+          "keyboard": {
+            "score": 100,
+            "passed": 1,
+            "total": 1,
+            "missing": []
+          },
+          "name": {
+            "score": 100,
+            "passed": 36,
+            "total": 36,
+            "missing": []
+          },
+          "screenReader": {
+            "score": 100,
+            "passed": 50,
+            "total": 50,
+            "missing": []
+          }
+        },
+        "other": []
+      },
+      "Switch": {
+        "score": 100,
+        "rules": {
+          "contrast": {
+            "score": 100,
+            "passed": 19,
+            "total": 19,
+            "missing": []
+          },
+          "keyboard": {
+            "score": 100,
+            "passed": 7,
+            "total": 7,
+            "missing": []
+          },
+          "name": {
+            "score": 100,
+            "passed": 24,
+            "total": 24,
+            "missing": []
+          },
+          "screenReader": {
+            "score": 100,
+            "passed": 36,
+            "total": 36,
+            "missing": []
+          }
+        },
+        "other": []
+      },
+      "Textarea": {
+        "score": 100,
+        "rules": {
+          "contrast": {
+            "score": 100,
+            "passed": 18,
+            "total": 18,
+            "missing": []
+          },
+          "keyboard": {
+            "score": 100,
+            "passed": 1,
+            "total": 1,
+            "missing": []
+          },
+          "name": {
+            "score": 100,
+            "passed": 28,
+            "total": 28,
+            "missing": []
+          },
+          "screenReader": {
+            "score": 100,
+            "passed": 39,
+            "total": 39,
+            "missing": []
+          }
+        },
+        "other": []
+      },
+      "Toast": {
+        "score": 100,
+        "rules": {
+          "contrast": {
+            "score": 100,
+            "passed": 12,
+            "total": 12,
+            "missing": []
+          },
+          "keyboard": {
+            "score": 100,
+            "passed": 4,
+            "total": 4,
+            "missing": []
+          },
+          "name": {
+            "score": 100,
+            "passed": 8,
+            "total": 8,
+            "missing": []
+          },
+          "screenReader": {
+            "score": 100,
+            "passed": 55,
+            "total": 55,
+            "missing": []
+          }
+        },
+        "other": []
+      }
+    }
+  },
+  "figma": {
+    "score": 100,
+    "totals": {
+      "aligned": 8,
+      "outdated": 0,
+      "missing": 0
+    },
+    "tokens": {
+      "total": 523,
+      "failures": 0,
+      "missing": []
+    },
+    "components": {
+      "Badge": {
+        "status": "aligned",
+        "properties": [],
+        "reasons": []
+      },
+      "Button": {
+        "status": "aligned",
+        "properties": [],
+        "reasons": []
+      },
+      "Card": {
+        "status": "aligned",
+        "properties": [],
+        "reasons": []
+      },
+      "Dialog": {
+        "status": "aligned",
+        "properties": [],
+        "reasons": []
+      },
+      "Input": {
+        "status": "aligned",
+        "properties": [],
+        "reasons": []
+      },
+      "Switch": {
+        "status": "aligned",
+        "properties": [],
+        "reasons": []
+      },
+      "Textarea": {
+        "status": "aligned",
+        "properties": [],
+        "reasons": []
+      },
+      "Toast": {
+        "status": "aligned",
+        "properties": [],
+        "reasons": []
+      }
+    }
+  },
+  "ai": {
+    "score": 100,
+    "reads": {
+      "score": 100,
+      "parts": [
+        {
+          "id": "agents",
+          "label": "AGENTS.md",
+          "how": "Comprobaciones que pasa: que existe, que CLAUDE.md lo carga, que cada archivo y cada comando que nombra existen y que apunta todos los ADR.",
+          "passed": 49,
+          "total": 49,
+          "missing": [],
+          "score": 100
+        },
+        {
+          "id": "contracts",
+          "label": "Contratos",
+          "how": "Componentes que tienen contrato y cuyo código dice lo mismo que él (check contracts).",
+          "passed": 8,
+          "total": 8,
+          "missing": [],
+          "score": 100
+        },
+        {
+          "id": "prop-map",
+          "label": "Mapa de props",
+          "how": "Comprobaciones que pasa: que existe y que cada componente usa solo sus nombres (check prop-map).",
+          "passed": 9,
+          "total": 9,
+          "missing": [],
+          "score": 100
+        },
+        {
+          "id": "skills",
+          "label": "Skills",
+          "how": "Comprobaciones que pasan: que cada skill tiene su nombre y dice cuándo usarla, y que los archivos y comandos que nombra existen.",
+          "passed": 74,
+          "total": 74,
+          "missing": [],
+          "score": 100
+        }
+      ]
+    },
+    "uses": {
+      "score": 100,
+      "prompts": [
+        {
+          "id": "01-recordatorios",
+          "title": "01 · Recordatorios de la medicación",
+          "passed": 5,
+          "total": 5,
+          "commit": "90892ac",
+          "before": {
+            "passed": 0,
+            "total": 5
+          }
+        },
+        {
+          "id": "02-perfil",
+          "title": "02 · Editar el perfil",
+          "passed": 5,
+          "total": 5,
+          "commit": "b9c8aa9",
+          "before": {
+            "passed": 0,
+            "total": 5
+          }
+        },
+        {
+          "id": "03-cancelar-cita",
+          "title": "03 · Cancelar una cita",
+          "passed": 5,
+          "total": 5,
+          "commit": "5959f3a",
+          "before": {
+            "passed": 0,
+            "total": 5
+          }
+        },
+        {
+          "id": "04-conocer-el-ds",
+          "title": "04 · Conocer el DS",
+          "passed": 5,
+          "total": 5,
+          "commit": "ac8f919",
+          "before": {
+            "passed": 0,
+            "total": 5
+          }
+        }
+      ]
+    }
+  },
   "history": [
+    {
+      "date": "2026-11-20",
+      "reconstructed": true,
+      "commit": "daa11d3",
+      "checks": {
+        "raw-values": {
+          "passed": false,
+          "failures": 175
+        },
+        "prop-map": {
+          "passed": false,
+          "failures": 14
+        },
+        "contracts": {
+          "passed": false,
+          "failures": 8
+        },
+        "accesibilidad": {
+          "passed": false,
+          "failures": 11
+        },
+        "drift": {
+          "passed": false,
+          "failures": null
+        }
+      },
+      "totals": {
+        "draft": 4,
+        "beta": 0,
+        "stable": 0,
+        "deprecated": 0
+      },
+      "components": {
+        "Badge": "draft",
+        "Button": "draft",
+        "Card": "draft",
+        "Input": "draft"
+      },
+      "health": {
+        "components": 0,
+        "a11y": 80,
+        "figma": null,
+        "evals": null,
+        "ai": null
+      },
+      "a11y": {
+        "rules": {
+          "contrast": 84,
+          "keyboard": 39,
+          "name": 100,
+          "screenReader": 100
+        },
+        "components": {
+          "Badge": 75,
+          "Button": 81,
+          "Card": 91,
+          "Input": 75
+        }
+      },
+      "figma": null,
+      "ai": {
+        "reads": 25,
+        "uses": null
+      },
+      "audit": null,
+      "brandTokens": null
+    },
+    {
+      "date": "2026-11-26",
+      "reconstructed": true,
+      "commit": "fb562cb",
+      "checks": {
+        "raw-values": {
+          "passed": false,
+          "failures": 164
+        },
+        "prop-map": {
+          "passed": false,
+          "failures": 14
+        },
+        "contracts": {
+          "passed": false,
+          "failures": 8
+        },
+        "accesibilidad": {
+          "passed": false,
+          "failures": 12
+        },
+        "drift": {
+          "passed": false,
+          "failures": null
+        }
+      },
+      "totals": {
+        "draft": 4,
+        "beta": 0,
+        "stable": 0,
+        "deprecated": 0
+      },
+      "components": {
+        "Badge": "draft",
+        "Button": "draft",
+        "Card": "draft",
+        "Input": "draft"
+      },
+      "health": {
+        "components": 0,
+        "a11y": 80,
+        "figma": null,
+        "evals": null,
+        "ai": null
+      },
+      "a11y": {
+        "rules": {
+          "contrast": 84,
+          "keyboard": 39,
+          "name": 100,
+          "screenReader": 100
+        },
+        "components": {
+          "Badge": 75,
+          "Button": 81,
+          "Card": 91,
+          "Input": 75
+        }
+      },
+      "figma": null,
+      "ai": {
+        "reads": 25,
+        "uses": null
+      },
+      "audit": {
+        "open": 20,
+        "total": 20
+      },
+      "brandTokens": null
+    },
+    {
+      "date": "2026-11-27",
+      "reconstructed": true,
+      "commit": "0b06962",
+      "checks": {
+        "raw-values": {
+          "passed": false,
+          "failures": 164
+        },
+        "prop-map": {
+          "passed": false,
+          "failures": 14
+        },
+        "contracts": {
+          "passed": false,
+          "failures": 8
+        },
+        "accesibilidad": {
+          "passed": false,
+          "failures": 12
+        },
+        "drift": {
+          "passed": false,
+          "failures": null
+        }
+      },
+      "totals": {
+        "draft": 4,
+        "beta": 0,
+        "stable": 0,
+        "deprecated": 0
+      },
+      "components": {
+        "Badge": "draft",
+        "Button": "draft",
+        "Card": "draft",
+        "Input": "draft"
+      },
+      "health": {
+        "components": 0,
+        "a11y": 80,
+        "figma": null,
+        "evals": null,
+        "ai": null
+      },
+      "a11y": {
+        "rules": {
+          "contrast": 84,
+          "keyboard": 39,
+          "name": 100,
+          "screenReader": 100
+        },
+        "components": {
+          "Badge": 75,
+          "Button": 81,
+          "Card": 91,
+          "Input": 75
+        }
+      },
+      "figma": null,
+      "ai": {
+        "reads": 25,
+        "uses": null
+      },
+      "audit": {
+        "open": 20,
+        "total": 20
+      },
+      "brandTokens": null
+    },
+    {
+      "date": "2026-11-29",
+      "reconstructed": true,
+      "commit": "139add3",
+      "checks": {
+        "raw-values": {
+          "passed": false,
+          "failures": 20
+        },
+        "prop-map": {
+          "passed": false,
+          "failures": 14
+        },
+        "contracts": {
+          "passed": false,
+          "failures": 8
+        },
+        "accesibilidad": {
+          "passed": false,
+          "failures": 5
+        },
+        "drift": {
+          "passed": false,
+          "failures": null
+        }
+      },
+      "totals": {
+        "draft": 4,
+        "beta": 0,
+        "stable": 0,
+        "deprecated": 0
+      },
+      "components": {
+        "Badge": "draft",
+        "Button": "draft",
+        "Card": "draft",
+        "Input": "draft"
+      },
+      "health": {
+        "components": 18,
+        "a11y": 84,
+        "figma": null,
+        "evals": null,
+        "ai": null
+      },
+      "a11y": {
+        "rules": {
+          "contrast": 100,
+          "keyboard": 39,
+          "name": 100,
+          "screenReader": 100
+        },
+        "components": {
+          "Badge": 75,
+          "Button": 97,
+          "Card": 91,
+          "Input": 75
+        }
+      },
+      "figma": null,
+      "ai": {
+        "reads": 25,
+        "uses": null
+      },
+      "audit": {
+        "open": 12,
+        "total": 20
+      },
+      "brandTokens": 5
+    },
+    {
+      "date": "2026-12-03",
+      "reconstructed": true,
+      "commit": "80ef482",
+      "checks": {
+        "raw-values": {
+          "passed": false,
+          "failures": 21
+        },
+        "prop-map": {
+          "passed": false,
+          "failures": 28
+        },
+        "contracts": {
+          "passed": false,
+          "failures": 16
+        },
+        "accesibilidad": {
+          "passed": false,
+          "failures": 1
+        },
+        "drift": {
+          "passed": false,
+          "failures": null
+        }
+      },
+      "totals": {
+        "draft": 4,
+        "beta": 0,
+        "stable": 0,
+        "deprecated": 0
+      },
+      "components": {
+        "Badge": "draft",
+        "Button": "draft",
+        "Card": "draft",
+        "Input": "draft"
+      },
+      "health": {
+        "components": 43,
+        "a11y": 100,
+        "figma": null,
+        "evals": null,
+        "ai": null
+      },
+      "a11y": {
+        "rules": {
+          "contrast": 100,
+          "keyboard": 100,
+          "name": 100,
+          "screenReader": 100
+        },
+        "components": {
+          "Badge": 100,
+          "Button": 100,
+          "Card": 100,
+          "Input": 100
+        }
+      },
+      "figma": null,
+      "ai": {
+        "reads": 25,
+        "uses": null
+      },
+      "audit": {
+        "open": 11,
+        "total": 20
+      },
+      "brandTokens": 5
+    },
+    {
+      "date": "2026-12-07",
+      "reconstructed": true,
+      "commit": "17db5c6",
+      "checks": {
+        "raw-values": {
+          "passed": false,
+          "failures": 14
+        },
+        "prop-map": {
+          "passed": true,
+          "failures": 0
+        },
+        "contracts": {
+          "passed": false,
+          "failures": 11
+        },
+        "accesibilidad": {
+          "passed": false,
+          "failures": 1
+        },
+        "drift": {
+          "passed": false,
+          "failures": null
+        }
+      },
+      "totals": {
+        "draft": 7,
+        "beta": 0,
+        "stable": 0,
+        "deprecated": 0
+      },
+      "components": {
+        "Badge": "draft",
+        "Button": "draft",
+        "Card": "draft",
+        "Dialog": "draft",
+        "Input": "draft",
+        "Textarea": "draft",
+        "Toast": "draft"
+      },
+      "health": {
+        "components": 71,
+        "a11y": 100,
+        "figma": null,
+        "evals": null,
+        "ai": null
+      },
+      "a11y": {
+        "rules": {
+          "contrast": 100,
+          "keyboard": 100,
+          "name": 100,
+          "screenReader": 100
+        },
+        "components": {
+          "Badge": 100,
+          "Button": 100,
+          "Card": 100,
+          "Dialog": 100,
+          "Input": 100,
+          "Textarea": 100,
+          "Toast": 100
+        }
+      },
+      "figma": null,
+      "ai": {
+        "reads": 50,
+        "uses": null
+      },
+      "audit": {
+        "open": 8,
+        "total": 20
+      },
+      "brandTokens": 5
+    },
+    {
+      "date": "2026-12-09",
+      "reconstructed": true,
+      "commit": "c3c8c44",
+      "checks": {
+        "raw-values": {
+          "passed": false,
+          "failures": 14
+        },
+        "prop-map": {
+          "passed": true,
+          "failures": 0
+        },
+        "contracts": {
+          "passed": true,
+          "failures": 0
+        },
+        "accesibilidad": {
+          "passed": false,
+          "failures": 1
+        },
+        "drift": {
+          "passed": false,
+          "failures": null
+        }
+      },
+      "totals": {
+        "draft": 1,
+        "beta": 6,
+        "stable": 0,
+        "deprecated": 0
+      },
+      "components": {
+        "Badge": "beta",
+        "Button": "beta",
+        "Card": "beta",
+        "Dialog": "beta",
+        "Input": "draft",
+        "Textarea": "beta",
+        "Toast": "beta"
+      },
+      "health": {
+        "components": 96,
+        "a11y": 100,
+        "figma": null,
+        "evals": null,
+        "ai": null
+      },
+      "a11y": {
+        "rules": {
+          "contrast": 100,
+          "keyboard": 100,
+          "name": 100,
+          "screenReader": 100
+        },
+        "components": {
+          "Badge": 100,
+          "Button": 100,
+          "Card": 100,
+          "Dialog": 100,
+          "Input": 100,
+          "Textarea": 100,
+          "Toast": 100
+        }
+      },
+      "figma": null,
+      "ai": {
+        "reads": 75,
+        "uses": null
+      },
+      "audit": {
+        "open": 7,
+        "total": 20
+      },
+      "brandTokens": 5
+    },
+    {
+      "date": "2026-12-14",
+      "reconstructed": true,
+      "commit": "08588dd",
+      "checks": {
+        "raw-values": {
+          "passed": false,
+          "failures": 14
+        },
+        "prop-map": {
+          "passed": true,
+          "failures": 0
+        },
+        "contracts": {
+          "passed": true,
+          "failures": 0
+        },
+        "accesibilidad": {
+          "passed": false,
+          "failures": 1
+        },
+        "drift": {
+          "passed": false,
+          "failures": 2
+        }
+      },
+      "totals": {
+        "draft": 1,
+        "beta": 6,
+        "stable": 0,
+        "deprecated": 0
+      },
+      "components": {
+        "Badge": "beta",
+        "Button": "beta",
+        "Card": "beta",
+        "Dialog": "beta",
+        "Input": "draft",
+        "Textarea": "beta",
+        "Toast": "beta"
+      },
+      "health": {
+        "components": 96,
+        "a11y": 100,
+        "figma": 0,
+        "evals": null,
+        "ai": null
+      },
+      "a11y": {
+        "rules": {
+          "contrast": 100,
+          "keyboard": 100,
+          "name": 100,
+          "screenReader": 100
+        },
+        "components": {
+          "Badge": 100,
+          "Button": 100,
+          "Card": 100,
+          "Dialog": 100,
+          "Input": 100,
+          "Textarea": 100,
+          "Toast": 100
+        }
+      },
+      "figma": {
+        "aligned": 0,
+        "outdated": 1,
+        "missing": 6
+      },
+      "ai": {
+        "reads": 100,
+        "uses": null
+      },
+      "audit": {
+        "open": 7,
+        "total": 20
+      },
+      "brandTokens": 5
+    },
+    {
+      "date": "2026-12-15",
+      "reconstructed": true,
+      "commit": "a622210",
+      "checks": {
+        "raw-values": {
+          "passed": false,
+          "failures": 14
+        },
+        "prop-map": {
+          "passed": true,
+          "failures": 0
+        },
+        "contracts": {
+          "passed": true,
+          "failures": 0
+        },
+        "accesibilidad": {
+          "passed": false,
+          "failures": 1
+        },
+        "drift": {
+          "passed": false,
+          "failures": 2
+        }
+      },
+      "totals": {
+        "draft": 1,
+        "beta": 6,
+        "stable": 1,
+        "deprecated": 0
+      },
+      "components": {
+        "Badge": "beta",
+        "Button": "beta",
+        "Card": "beta",
+        "Dialog": "beta",
+        "Input": "draft",
+        "Switch": "stable",
+        "Textarea": "beta",
+        "Toast": "beta"
+      },
+      "health": {
+        "components": 96,
+        "a11y": 100,
+        "figma": 12,
+        "evals": null,
+        "ai": null
+      },
+      "a11y": {
+        "rules": {
+          "contrast": 100,
+          "keyboard": 100,
+          "name": 100,
+          "screenReader": 100
+        },
+        "components": {
+          "Badge": 100,
+          "Button": 100,
+          "Card": 100,
+          "Dialog": 100,
+          "Input": 100,
+          "Switch": 100,
+          "Textarea": 100,
+          "Toast": 100
+        }
+      },
+      "figma": {
+        "aligned": 1,
+        "outdated": 1,
+        "missing": 6
+      },
+      "ai": {
+        "reads": 100,
+        "uses": null
+      },
+      "audit": {
+        "open": 7,
+        "total": 20
+      },
+      "brandTokens": 5
+    },
+    {
+      "date": "2026-12-17",
+      "reconstructed": true,
+      "commit": "3e414f1",
+      "checks": {
+        "raw-values": {
+          "passed": false,
+          "failures": 14
+        },
+        "prop-map": {
+          "passed": true,
+          "failures": 0
+        },
+        "contracts": {
+          "passed": true,
+          "failures": 0
+        },
+        "accesibilidad": {
+          "passed": false,
+          "failures": 1
+        },
+        "drift": {
+          "passed": false,
+          "failures": 2
+        }
+      },
+      "totals": {
+        "draft": 1,
+        "beta": 6,
+        "stable": 1,
+        "deprecated": 0
+      },
+      "components": {
+        "Badge": "beta",
+        "Button": "beta",
+        "Card": "beta",
+        "Dialog": "beta",
+        "Input": "draft",
+        "Switch": "stable",
+        "Textarea": "beta",
+        "Toast": "beta"
+      },
+      "health": {
+        "components": 96,
+        "a11y": 100,
+        "figma": 12,
+        "evals": 25,
+        "ai": 62
+      },
+      "a11y": {
+        "rules": {
+          "contrast": 100,
+          "keyboard": 100,
+          "name": 100,
+          "screenReader": 100
+        },
+        "components": {
+          "Badge": 100,
+          "Button": 100,
+          "Card": 100,
+          "Dialog": 100,
+          "Input": 100,
+          "Switch": 100,
+          "Textarea": 100,
+          "Toast": 100
+        }
+      },
+      "figma": {
+        "aligned": 1,
+        "outdated": 1,
+        "missing": 6
+      },
+      "ai": {
+        "reads": 100,
+        "uses": 25
+      },
+      "audit": {
+        "open": 7,
+        "total": 20
+      },
+      "brandTokens": 5
+    },
     {
       "date": "2026-12-22",
       "checks": {
@@ -355,7 +1637,46 @@
         "Switch": "stable",
         "Textarea": "stable",
         "Toast": "stable"
-      }
+      },
+      "health": {
+        "components": 100,
+        "a11y": 100,
+        "figma": 100,
+        "evals": 100,
+        "ai": 100
+      },
+      "a11y": {
+        "rules": {
+          "contrast": 100,
+          "keyboard": 100,
+          "name": 100,
+          "screenReader": 100
+        },
+        "components": {
+          "Badge": 100,
+          "Button": 100,
+          "Card": 100,
+          "Dialog": 100,
+          "Input": 100,
+          "Switch": 100,
+          "Textarea": 100,
+          "Toast": 100
+        }
+      },
+      "figma": {
+        "aligned": 8,
+        "outdated": 0,
+        "missing": 0
+      },
+      "ai": {
+        "reads": 100,
+        "uses": 100
+      },
+      "audit": {
+        "open": 3,
+        "total": 20
+      },
+      "brandTokens": 5
     }
   ]
 }
