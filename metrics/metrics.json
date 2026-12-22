@@ -3,7 +3,7 @@
   "generatedAt": "2026-12-22",
   "components": {
     "Badge": {
-      "status": "beta",
+      "status": "stable",
       "criteria": [
         {
           "id": "contract",
@@ -37,10 +37,8 @@
         }
       ],
       "figma": {
-        "passed": false,
-        "missing": [
-          "todavía no está en Figma."
-        ]
+        "passed": true,
+        "missing": []
       }
     },
     "Button": {
@@ -119,14 +117,12 @@
         }
       ],
       "figma": {
-        "passed": false,
-        "missing": [
-          "todavía no está en Figma."
-        ]
+        "passed": true,
+        "missing": []
       }
     },
     "Dialog": {
-      "status": "beta",
+      "status": "stable",
       "criteria": [
         {
           "id": "contract",
@@ -160,14 +156,12 @@
         }
       ],
       "figma": {
-        "passed": false,
-        "missing": [
-          "todavía no está en Figma."
-        ]
+        "passed": true,
+        "missing": []
       }
     },
     "Input": {
-      "status": "beta",
+      "status": "stable",
       "criteria": [
         {
           "id": "contract",
@@ -201,10 +195,8 @@
         }
       ],
       "figma": {
-        "passed": false,
-        "missing": [
-          "todavía no está en Figma."
-        ]
+        "passed": true,
+        "missing": []
       }
     },
     "Switch": {
@@ -244,14 +236,12 @@
         }
       ],
       "figma": {
-        "passed": false,
-        "missing": [
-          "su contrato cambió (22/12/2026) después de pasarlo a Figma (15/12/2026)."
-        ]
+        "passed": true,
+        "missing": []
       }
     },
     "Textarea": {
-      "status": "beta",
+      "status": "stable",
       "criteria": [
         {
           "id": "contract",
@@ -285,14 +275,12 @@
         }
       ],
       "figma": {
-        "passed": false,
-        "missing": [
-          "todavía no está en Figma."
-        ]
+        "passed": true,
+        "missing": []
       }
     },
     "Toast": {
-      "status": "beta",
+      "status": "stable",
       "criteria": [
         {
           "id": "contract",
@@ -326,10 +314,8 @@
         }
       ],
       "figma": {
-        "passed": false,
-        "missing": [
-          "todavía no está en Figma."
-        ]
+        "passed": true,
+        "missing": []
       }
     }
   },
@@ -360,19 +346,19 @@
       },
       "totals": {
         "draft": 2,
-        "beta": 5,
-        "stable": 1,
+        "beta": 0,
+        "stable": 6,
         "deprecated": 0
       },
       "components": {
-        "Badge": "beta",
+        "Badge": "stable",
         "Button": "stable",
         "Card": "draft",
-        "Dialog": "beta",
-        "Input": "beta",
+        "Dialog": "stable",
+        "Input": "stable",
         "Switch": "draft",
-        "Textarea": "beta",
-        "Toast": "beta"
+        "Textarea": "stable",
+        "Toast": "stable"
       }
     }
   ]

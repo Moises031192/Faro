@@ -193,12 +193,14 @@ Y colócalas así:
   estado, en `true` y con `state` en `default`. En `Button`: `default`, `hover`,
   `focus`, `pressed`, `isLoading: true`, `disabled: true`. Si no hay ningún estado, el
   último nivel es el último de columnas; si no hay nada, una columna sin etiqueta.
-- **Todos los grupos de un mismo nivel tienen las mismas columnas** (y las mismas filas).
+- **Todos los grupos de un mismo nivel tienen las mismas columnas** (y las mismas filas),
+  salvo por la regla de los estados que solo existen con otro valor, más abajo.
 - **Las propiedades `TEXT`, `BOOLEAN` e `INSTANCE_SWAP` no crean filas ni columnas**:
   en todas las casillas tienen su valor por defecto.
-- Si un caso no encaja en estas reglas (por ejemplo, un estado que solo tiene sentido con
-  otro valor, como el `hover` de una `Card` que no es `interactive`) y cambia lo que se
-  ve, **para y pregunta**.
+- **Un estado que solo existe con otro valor no se dibuja donde no existe**, aunque así ese
+  grupo tenga menos columnas que los demás. En `Card`, `interactive: false` lleva solo
+  `default`; `interactive: true` lleva `default`, `hover` y `focus`.
+- Si un caso no encaja en estas reglas y cambia lo que se ve, **para y pregunta**.
 
 ### Etiquetas
 

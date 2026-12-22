@@ -117,7 +117,7 @@
       "key": "b7d04e00912c74142dfc2d704d5d67c677d664fb",
       "nodeId": "27:37",
       "pageId": "27:2",
-      "syncedAt": "2026-12-15T09:37:59Z",
+      "syncedAt": "2026-12-22T10:44:09Z",
       "properties": [
         {
           "name": "label",
@@ -153,6 +153,453 @@
             "focus"
           ],
           "default": "default"
+        }
+      ]
+    },
+    "Badge": {
+      "file": "src/components/Badge.tsx",
+      "key": "4ada164e84d3f5979ac00797f6156c1419fea481",
+      "nodeId": "84:48",
+      "pageId": "84:7",
+      "syncedAt": "2026-12-22T10:44:09Z",
+      "properties": [
+        {
+          "name": "iconStart",
+          "type": "INSTANCE_SWAP",
+          "values": null,
+          "default": "Check",
+          "id": "iconStart#84:0"
+        },
+        {
+          "name": "iconStart.",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": false,
+          "id": "iconStart.#84:11"
+        },
+        {
+          "name": "children",
+          "type": "TEXT",
+          "values": null,
+          "default": "Al día",
+          "id": "children#84:22"
+        },
+        {
+          "name": "variant",
+          "type": "VARIANT",
+          "values": [
+            "neutral",
+            "info",
+            "success",
+            "warning",
+            "error"
+          ],
+          "default": "neutral"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "values": [
+            "sm",
+            "md"
+          ],
+          "default": "sm"
+        }
+      ]
+    },
+    "Input": {
+      "file": "src/components/Input.tsx",
+      "key": "0efee8ff14d83b1a4061d6f3b42e57349da35822",
+      "nodeId": "85:114",
+      "pageId": "85:2",
+      "syncedAt": "2026-12-22T10:44:09Z",
+      "properties": [
+        {
+          "name": "label.",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": true,
+          "id": "label.#85:0"
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "values": null,
+          "default": "Nombre",
+          "id": "label#85:13"
+        },
+        {
+          "name": "hint.",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": false,
+          "id": "hint.#85:26"
+        },
+        {
+          "name": "hint",
+          "type": "TEXT",
+          "values": null,
+          "default": "Lo usamos para avisarte de tus citas.",
+          "id": "hint#85:39"
+        },
+        {
+          "name": "errorMessage.",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": false,
+          "id": "errorMessage.#85:52"
+        },
+        {
+          "name": "errorMessage",
+          "type": "TEXT",
+          "values": null,
+          "default": "El teléfono debe tener 9 cifras.",
+          "id": "errorMessage#85:65"
+        },
+        {
+          "name": "iconStart",
+          "type": "INSTANCE_SWAP",
+          "values": null,
+          "default": "Search",
+          "id": "iconStart#85:78"
+        },
+        {
+          "name": "iconStart.",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": false,
+          "id": "iconStart.#85:91"
+        },
+        {
+          "name": "invalid",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "disabled",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "values": [
+            "default",
+            "focus"
+          ],
+          "default": "default"
+        }
+      ]
+    },
+    "Textarea": {
+      "file": "src/components/Textarea.tsx",
+      "key": "7745dc7faccd3459abb383b73d32b2875cc6ee33",
+      "nodeId": "85:226",
+      "pageId": "85:138",
+      "syncedAt": "2026-12-22T10:44:09Z",
+      "properties": [
+        {
+          "name": "label.",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": true,
+          "id": "label.#85:104"
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "values": null,
+          "default": "Notas de la consulta",
+          "id": "label#85:117"
+        },
+        {
+          "name": "hint.",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": false,
+          "id": "hint.#85:130"
+        },
+        {
+          "name": "hint",
+          "type": "TEXT",
+          "values": null,
+          "default": "Te responderá en un plazo de 48 horas.",
+          "id": "hint#85:143"
+        },
+        {
+          "name": "errorMessage.",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": false,
+          "id": "errorMessage.#85:156"
+        },
+        {
+          "name": "errorMessage",
+          "type": "TEXT",
+          "values": null,
+          "default": "Cuéntanos un poco más: al menos 20 letras.",
+          "id": "errorMessage#85:169"
+        },
+        {
+          "name": "invalid",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "disabled",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "values": [
+            "default",
+            "focus"
+          ],
+          "default": "default"
+        }
+      ]
+    },
+    "Card": {
+      "file": "src/components/Card.tsx",
+      "key": "39b7e1e22b773e74d0f4b5a0d893cb734c594db5",
+      "nodeId": "86:512",
+      "pageId": "86:2",
+      "syncedAt": "2026-12-22T10:44:09Z",
+      "properties": [
+        {
+          "name": "title.",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": true,
+          "id": "title.#86:0"
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "values": null,
+          "default": "Omeprazol 20 mg",
+          "id": "title#86:21"
+        },
+        {
+          "name": "description.",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": true,
+          "id": "description.#86:42"
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "values": null,
+          "default": "1 comprimido en ayunas",
+          "id": "description#86:63"
+        },
+        {
+          "name": "iconStart",
+          "type": "INSTANCE_SWAP",
+          "values": null,
+          "default": "Pill",
+          "id": "iconStart#86:84"
+        },
+        {
+          "name": "iconStart.",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": false,
+          "id": "iconStart.#86:105"
+        },
+        {
+          "name": "action",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": false,
+          "id": "action#86:126"
+        },
+        {
+          "name": "footer",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": false,
+          "id": "footer#86:147"
+        },
+        {
+          "name": "children",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": true,
+          "id": "children#86:168"
+        },
+        {
+          "name": "headingLevel",
+          "type": "VARIANT",
+          "values": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "default": "3"
+        },
+        {
+          "name": "interactive",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "values": [
+            "default",
+            "hover",
+            "focus"
+          ],
+          "default": "default"
+        }
+      ]
+    },
+    "Dialog": {
+      "file": "src/components/Dialog.tsx",
+      "key": "8060e16600fd15b39c980564b6ae1f0253c418b1",
+      "nodeId": "86:655",
+      "pageId": "86:546",
+      "syncedAt": "2026-12-22T10:44:09Z",
+      "properties": [
+        {
+          "name": "title",
+          "type": "TEXT",
+          "values": null,
+          "default": "Cambiar la cita",
+          "id": "title#86:189"
+        },
+        {
+          "name": "description.",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": true,
+          "id": "description.#86:193"
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "values": null,
+          "default": "Revisión dental · Jueves 12, a las 17:30",
+          "id": "description#86:197"
+        },
+        {
+          "name": "children",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": true,
+          "id": "children#86:201"
+        },
+        {
+          "name": "footer",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": true,
+          "id": "footer#86:205"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        }
+      ]
+    },
+    "Toast": {
+      "file": "src/components/Toast.tsx",
+      "key": "dd9bd295e7502d72627a39f3eb8bbb2397359575",
+      "nodeId": "86:797",
+      "pageId": "86:668",
+      "syncedAt": "2026-12-22T10:44:09Z",
+      "properties": [
+        {
+          "name": "title",
+          "type": "TEXT",
+          "values": null,
+          "default": "Nota guardada",
+          "id": "title#86:209"
+        },
+        {
+          "name": "description.",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": true,
+          "id": "description.#86:215"
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "values": null,
+          "default": "La encontrarás en tus notas de la consulta.",
+          "id": "description#86:221"
+        },
+        {
+          "name": "action",
+          "type": "BOOLEAN",
+          "values": null,
+          "default": false,
+          "id": "action#86:227"
+        },
+        {
+          "name": "variant",
+          "type": "VARIANT",
+          "values": [
+            "neutral",
+            "info",
+            "success",
+            "warning",
+            "error"
+          ],
+          "default": "success"
         }
       ]
     }

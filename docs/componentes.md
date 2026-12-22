@@ -12,27 +12,27 @@ con el campo deprecated de su contrato.
 
 | Componente | Estado | Contrato | Historias y test | Solo tokens | Accesibilidad | Evals | Figma |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Badge | beta | ✅ | ✅ | ✅ | ✅ | — | ❌ |
+| Badge | stable | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Button | stable | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Card | draft | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
-| Dialog | beta | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Input | beta | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Switch | draft | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
-| Textarea | beta | ✅ | ✅ | ✅ | ✅ | — | ❌ |
-| Toast | beta | ✅ | ✅ | ✅ | ✅ | — | ❌ |
+| Card | draft | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Dialog | stable | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Input | stable | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Switch | draft | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Textarea | stable | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| Toast | stable | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 
 ## Qué falta
 
 | Componente | Qué falta |
 | --- | --- |
-| Badge | Figma: Todavía no está en Figma. |
+| Badge | Nada. |
 | Button | Nada. |
-| Card | Evals: El eval 01-recordatorios acierta 2 de 5. Figma: Todavía no está en Figma. |
-| Dialog | Figma: Todavía no está en Figma. |
-| Input | Figma: Todavía no está en Figma. |
-| Switch | Evals: El eval 01-recordatorios acierta 2 de 5. Figma: Su contrato cambió (22/12/2026) después de pasarlo a Figma (15/12/2026). |
-| Textarea | Figma: Todavía no está en Figma. |
-| Toast | Figma: Todavía no está en Figma. |
+| Card | Evals: El eval 01-recordatorios acierta 2 de 5. |
+| Dialog | Nada. |
+| Input | Nada. |
+| Switch | Evals: El eval 01-recordatorios acierta 2 de 5. |
+| Textarea | Nada. |
+| Toast | Nada. |
 
 ## Qué mira cada columna
 
