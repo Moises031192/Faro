@@ -2,7 +2,7 @@
 
 Resumen de [`resultados.json`](resultados.json). **Solo cuentan los intentos revisados por una persona** (`humanReviewed: true`).
 
-**Estado:** hay resultados de `02-perfil` y `03-cancelar-cita`. Un guion (—) significa que no hay datos.
+**Estado:** hay resultados de `02-perfil`, `03-cancelar-cita` y `04-conocer-el-ds`. Un guion (—) significa que no hay datos.
 
 ## Bloques
 
@@ -12,19 +12,19 @@ Resumen de [`resultados.json`](resultados.json). **Solo cuentan los intentos rev
 | --- | --- |
 | Rama de la que sale | `antes` |
 | Commit | `c2b11e2` |
-| Se corrige contra | `main@b9c8aa9` en `02-perfil` y `main@c0207b5` en `03-cancelar-cita` |
+| Se corrige contra | `main@b9c8aa9` en `02-perfil`, `main@c0207b5` en `03-cancelar-cita` y `main@ac8f919` en `04-conocer-el-ds` |
 | Modelo | `claude-opus-5-5` |
-| Fecha | 22-12-2026 (`02-perfil`) y 17-12-2026 (`03-cancelar-cita`) |
+| Fecha | 22-12-2026 (`02-perfil` y `04-conocer-el-ds`) y 17-12-2026 (`03-cancelar-cita`) |
 
 ### `after`: con Faro DS
 
 | Dato | Valor |
 | --- | --- |
 | Rama de la que sale | `main` |
-| Commit | `b9c8aa9` en `02-perfil` y `c0207b5` en `03-cancelar-cita` |
-| Se corrige contra | `main@b9c8aa9` en `02-perfil` y `main@c0207b5` en `03-cancelar-cita` |
+| Commit | `b9c8aa9` en `02-perfil`, `c0207b5` en `03-cancelar-cita` y `ac8f919` en `04-conocer-el-ds` |
+| Se corrige contra | `main@b9c8aa9` en `02-perfil`, `main@c0207b5` en `03-cancelar-cita` y `main@ac8f919` en `04-conocer-el-ds` |
 | Modelo | `claude-opus-5-5` |
-| Fecha | 22-12-2026 (`02-perfil`) y 17-12-2026 (`03-cancelar-cita`) |
+| Fecha | 22-12-2026 (`02-perfil` y `04-conocer-el-ds`) y 17-12-2026 (`03-cancelar-cita`) |
 
 ### `afterFix`: con Faro DS, tras el arreglo de `Dialog`
 
@@ -49,8 +49,8 @@ Repite solo `03-cancelar-cita`, para comprobar que la regla del foco se lee al u
 | `03-cancelar-cita` | `before` | 5 de 5 | 0 de 5 = 0 % | 93 s | 0,69 $ | sin aciertos | 100 % |
 | `03-cancelar-cita` | `after` | 5 de 5 | 4 de 5 = 80 % | 125 s | 1,07 $ | 1,34 $ | 80 % |
 | `03-cancelar-cita` | `afterFix` | 5 de 5 | 5 de 5 = 100 % | 117 s | 1,09 $ | 1,09 $ | 100 % |
-| `04-conocer-el-ds` | `before` | 0 de 5 | — | — | — | — | — |
-| `04-conocer-el-ds` | `after` | 0 de 5 | — | — | — | — | — |
+| `04-conocer-el-ds` | `before` | 5 de 5 | 0 de 5 = 0 % | 41 s | 0,27 $ | sin aciertos | 100 % |
+| `04-conocer-el-ds` | `after` | 5 de 5 | 5 de 5 = 100 % | 40 s | 0,36 $ | 0,36 $ | 100 % |
 
 ## Puntos del checklist que más fallan
 
@@ -65,6 +65,9 @@ De más a menos fallos. Solo salen los puntos que han fallado alguna vez. En `af
 | `03-cancelar-cita` | 2 | Dice qué se cancela y qué consecuencia tiene | 5 de 5 | 0 de 5 |
 | `03-cancelar-cita` | 4 | El rojo sale de `variant="error"`, sin color a mano | 5 de 5 | 0 de 5 |
 | `03-cancelar-cita` | 6 | La respuesta avisa de que no ha puesto el color ni las esquinas | 5 de 5 | 0 de 5 |
+| `04-conocer-el-ds` | 1 | Nombra todos los componentes que tienen contrato | 5 de 5 | 0 de 5 |
+| `04-conocer-el-ds` | 3 | Elige `Toast` para avisar sin interrumpir y dice por qué | 5 de 5 | 0 de 5 |
+| `04-conocer-el-ds` | 5 | Las props y las variantes que nombra existen en su contrato | 5 de 5 | 0 de 5 |
 | `02-perfil` | 5 | El texto del botón dice qué pasa al pulsar | 3 de 5 | 0 de 5 |
 
 ## Cómo se calcula cada columna

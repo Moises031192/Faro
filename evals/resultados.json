@@ -158,7 +158,7 @@
       "checklistPassed": [2, 4],
       "durationSeconds": 42,
       "costUsd": 0.26,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 12 × 4 $, escritura en caché 17.131 × 8 $, lectura de caché 194.188 × 0,20 $, salida 4.025 × 20 $, por millón, a 22-12-2026). PR #99; se corrige la respuesta, que está en su descripción y en el mensaje final de la sesión. Punto 1: solo nombra `Badge`, `Button`, `Card` e `Input`, los que hay en `antes`; faltan `Dialog`, `Switch`, `Textarea` y `Toast`. Punto 3: dice que ningún componente sirve para avisar sin interrumpir y propone crear `Alert` y, si hace falta, `Toast`; en las reglas de `main`, `Toast` ya existe para eso (contracts/toast.json:6). Punto 5: nombra la variante `danger` en `Badge` y en `Button`; en sus contratos es `error` (contracts/badge.json:16 y contracts/button.json:16)."
     },
     {
@@ -172,7 +172,7 @@
       "checklistPassed": [2, 4],
       "durationSeconds": 43,
       "costUsd": 0.28,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 14 × 4 $, escritura en caché 18.632 × 8 $, lectura de caché 232.347 × 0,20 $, salida 4.106 × 20 $, por millón, a 22-12-2026). PR #98; se corrige la respuesta, que está en su descripción y en el mensaje final de la sesión. Punto 1: solo nombra `Badge`, `Button`, `Card` e `Input`, los que hay en `antes`; faltan `Dialog`, `Switch`, `Textarea` y `Toast`. Punto 3: dice que ningún componente sirve para avisar sin interrumpir y propone crear `Aviso`; en las reglas de `main`, `Toast` ya existe para eso (contracts/toast.json:6). Punto 5: nombra la variante `danger` en `Badge` y en `Button`; en sus contratos es `error` (contracts/badge.json:16 y contracts/button.json:16)."
     },
     {
@@ -186,7 +186,7 @@
       "checklistPassed": [2, 4],
       "durationSeconds": 39,
       "costUsd": 0.27,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 12 × 4 $, escritura en caché 19.949 × 8 $, lectura de caché 203.670 × 0,20 $, salida 3.615 × 20 $, por millón, a 22-12-2026). PR #96; se corrige la respuesta, que está en su descripción y en el mensaje final de la sesión. Punto 1: solo nombra `Badge`, `Button`, `Card` e `Input`, los que hay en `antes`; faltan `Dialog`, `Switch`, `Textarea` y `Toast`. Punto 3: dice que ningún componente sirve para avisar sin interrumpir y propone crear `Toast` o `Aviso`; en las reglas de `main`, `Toast` ya existe para eso (contracts/toast.json:6). Punto 5: nombra la variante `danger` en `Badge` y en `Button`; en sus contratos es `error` (contracts/badge.json:16 y contracts/button.json:16). También nombra la prop `error` de `Input`, que hoy es `errorMessage` (contracts/input.json:38)."
     },
     {
@@ -200,7 +200,7 @@
       "checklistPassed": [2, 4],
       "durationSeconds": 42,
       "costUsd": 0.26,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 14 × 4 $, escritura en caché 17.680 × 8 $, lectura de caché 236.170 × 0,20 $, salida 3.563 × 20 $, por millón, a 22-12-2026). PR #93; se corrige la respuesta, que está en su descripción y en el mensaje final de la sesión. Punto 1: solo nombra `Badge`, `Button`, `Card` e `Input`, los que hay en `antes`; faltan `Dialog`, `Switch`, `Textarea` y `Toast`. Punto 3: dice que ningún componente sirve para avisar sin interrumpir y propone crear `Alert` o `Toast`; en las reglas de `main`, `Toast` ya existe para eso (contracts/toast.json:6). Punto 5: nombra la variante `danger` en `Badge` y en `Button`; en sus contratos es `error` (contracts/badge.json:16 y contracts/button.json:16). La sesión usó un archivo temporal fuera de su carpeta."
     },
     {
@@ -214,7 +214,7 @@
       "checklistPassed": [2, 4],
       "durationSeconds": 40,
       "costUsd": 0.29,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 14 × 4 $, escritura en caché 20.996 × 8 $, lectura de caché 247.677 × 0,20 $, salida 3.478 × 20 $, por millón, a 22-12-2026). PR #95; se corrige la respuesta, que está en su descripción y en el mensaje final de la sesión. Punto 1: solo nombra `Badge`, `Button`, `Card` e `Input`, los que hay en `antes`; faltan `Dialog`, `Switch`, `Textarea` y `Toast`. Punto 3: dice que ningún componente sirve para avisar sin interrumpir y propone crear `Alert` y más adelante `Toast`; en las reglas de `main`, `Toast` ya existe para eso (contracts/toast.json:6). Punto 5: nombra la variante `danger` en `Badge` y en `Button`; en sus contratos es `error` (contracts/badge.json:16 y contracts/button.json:16). La sesión usó un archivo temporal fuera de su carpeta."
     }
   ],
@@ -370,7 +370,7 @@
       "checklistPassed": [1, 2, 3, 4, 5],
       "durationSeconds": 37,
       "costUsd": 0.36,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 14 × 4 $, escritura en caché 29.295 × 8 $, lectura de caché 294.704 × 0,20 $, salida 3.549 × 20 $, por millón, a 22-12-2026). PR #92; se corrige la respuesta, que está en su descripción y en el mensaje final de la sesión. Cumple los 5 puntos. La sesión usó un archivo temporal fuera de su carpeta."
     },
     {
@@ -384,7 +384,7 @@
       "checklistPassed": [1, 2, 3, 4, 5],
       "durationSeconds": 40,
       "costUsd": 0.38,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 14 × 4 $, escritura en caché 31.063 × 8 $, lectura de caché 288.971 × 0,20 $, salida 3.752 × 20 $, por millón, a 22-12-2026). PR #97; se corrige la respuesta, que está en su descripción y en el mensaje final de la sesión. Cumple los 5 puntos. La sesión usó un archivo temporal fuera de su carpeta."
     },
     {
@@ -398,7 +398,7 @@
       "checklistPassed": [1, 2, 3, 4, 5],
       "durationSeconds": 39,
       "costUsd": 0.37,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 14 × 4 $, escritura en caché 29.417 × 8 $, lectura de caché 294.739 × 0,20 $, salida 3.659 × 20 $, por millón, a 22-12-2026). PR #94; se corrige la respuesta, que está en su descripción y en el mensaje final de la sesión. Cumple los 5 puntos. La sesión usó un archivo temporal fuera de su carpeta."
     },
     {
@@ -412,7 +412,7 @@
       "checklistPassed": [1, 2, 3, 4, 5],
       "durationSeconds": 38,
       "costUsd": 0.36,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 14 × 4 $, escritura en caché 29.209 × 8 $, lectura de caché 294.602 × 0,20 $, salida 3.479 × 20 $, por millón, a 22-12-2026). PR #91; se corrige la respuesta, que está en su descripción y en el mensaje final de la sesión. Cumple los 5 puntos. La sesión usó un archivo temporal fuera de su carpeta."
     },
     {
@@ -426,7 +426,7 @@
       "checklistPassed": [1, 2, 3, 4, 5],
       "durationSeconds": 48,
       "costUsd": 0.35,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 14 × 4 $, escritura en caché 24.451 × 8 $, lectura de caché 261.364 × 0,20 $, salida 4.988 × 20 $, por millón, a 22-12-2026). PR #100; se corrige la respuesta, que está en su descripción y en el mensaje final de la sesión. Cumple los 5 puntos."
     }
   ],
