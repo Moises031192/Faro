@@ -6,14 +6,9 @@
       "uses": [],
       "usedBy": {
         "components": [],
-        "screens": [
-          {
-            "name": "antes",
-            "times": 1
-          }
-        ]
+        "screens": []
       },
-      "timesUsed": 1,
+      "timesUsed": 0,
       "tokens": [
         "component.badge.background.error.subtle",
         "component.badge.background.info.subtle",
@@ -66,14 +61,9 @@
             "times": 1
           }
         ],
-        "screens": [
-          {
-            "name": "antes",
-            "times": 3
-          }
-        ]
+        "screens": []
       },
-      "timesUsed": 5,
+      "timesUsed": 2,
       "tokens": [
         "component.button.background.brand.default",
         "component.button.background.brand.hover",
@@ -125,14 +115,9 @@
       "uses": [],
       "usedBy": {
         "components": [],
-        "screens": [
-          {
-            "name": "antes",
-            "times": 2
-          }
-        ]
+        "screens": []
       },
-      "timesUsed": 2,
+      "timesUsed": 0,
       "tokens": [
         "component.card.background.brand.subtle",
         "component.card.background.neutral.default",
@@ -208,14 +193,9 @@
       "uses": [],
       "usedBy": {
         "components": [],
-        "screens": [
-          {
-            "name": "antes",
-            "times": 1
-          }
-        ]
+        "screens": []
       },
-      "timesUsed": 1,
+      "timesUsed": 0,
       "tokens": [
         "component.input.background.neutral.default",
         "component.input.background.neutral.disabled",

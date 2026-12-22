@@ -13,7 +13,7 @@ con el campo deprecated de su contrato.
 | Componente | Estado | Contrato | Historias y test | Solo tokens | Accesibilidad | Evals | Figma |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Badge | beta | ✅ | ✅ | ✅ | ✅ | — | ❌ |
-| Button | beta | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| Button | stable | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Card | draft | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
 | Dialog | beta | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
 | Input | beta | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
@@ -26,7 +26,7 @@ con el campo deprecated de su contrato.
 | Componente | Qué falta |
 | --- | --- |
 | Badge | Figma: Todavía no está en Figma. |
-| Button | Figma: «size» empieza en «sm» en Figma y en «md» en el mapa. El orden en Figma es iconStart, iconStart., iconEnd, iconEnd., children., children, variant, size, isLoading, fullWidth, disabled, state y en el mapa variant, size, iconStart, iconStart., iconEnd, iconEnd., isLoading, fullWidth, children., children, disabled, state. |
+| Button | Nada. |
 | Card | Evals: El eval 01-recordatorios acierta 2 de 5. Figma: Todavía no está en Figma. |
 | Dialog | Figma: Todavía no está en Figma. |
 | Input | Figma: Todavía no está en Figma. |

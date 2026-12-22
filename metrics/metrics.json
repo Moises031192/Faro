@@ -44,7 +44,7 @@
       }
     },
     "Button": {
-      "status": "beta",
+      "status": "stable",
       "criteria": [
         {
           "id": "contract",
@@ -78,11 +78,8 @@
         }
       ],
       "figma": {
-        "passed": false,
-        "missing": [
-          "«size» empieza en «sm» en Figma y en «md» en el mapa.",
-          "el orden en Figma es iconStart, iconStart., iconEnd, iconEnd., children., children, variant, size, isLoading, fullWidth, disabled, state y en el mapa variant, size, iconStart, iconStart., iconEnd, iconEnd., isLoading, fullWidth, children., children, disabled, state."
-        ]
+        "passed": true,
+        "missing": []
       }
     },
     "Card": {
@@ -353,23 +350,23 @@
           "failures": 0
         },
         "accesibilidad": {
-          "passed": false,
-          "failures": 3
+          "passed": true,
+          "failures": 0
         },
         "drift": {
-          "passed": false,
-          "failures": 2
+          "passed": true,
+          "failures": 0
         }
       },
       "totals": {
         "draft": 2,
-        "beta": 6,
-        "stable": 0,
+        "beta": 5,
+        "stable": 1,
         "deprecated": 0
       },
       "components": {
         "Badge": "beta",
-        "Button": "beta",
+        "Button": "stable",
         "Card": "draft",
         "Dialog": "beta",
         "Input": "beta",

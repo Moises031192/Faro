@@ -76,7 +76,8 @@ de que hay que ejecutar antes `tokens-to-figma`, y para. Usa siempre el `fileKey
 ### Propiedades
 
 - **Exactamente como dice el mapa**: los mismos nombres, tipos y valores, en el mismo
-  orden, y ninguna más. La única que no sale de una prop es `state`, y solo si el mapa
+  orden, y ninguna más. Figma pone siempre las `VARIANT` detrás de las demás: el orden del
+  mapa se respeta dentro de cada grupo. La única que no sale de una prop es `state`, y solo si el mapa
   la pone.
 - Cada propiedad hace lo que dice su regla en el mapa: una `BOOLEAN` con punto
   (`hint.`) enseña u oculta la capa de su texto, una `BOOLEAN` de hueco (`footer`)
@@ -182,7 +183,9 @@ Y colócalas así:
 
 - **Filas**: la primera de filas es el grupo de fuera y la segunda, el de dentro. Por
   ejemplo, en `Button`, `variant` agrupa a `primary`, `secondary`, `ghost` y `error`, y
-  dentro de cada una van `sm`, `md` y `lg`. Con una sola, hay un nivel; con ninguna, una
+  dentro de cada una van los tamaños. **El valor por defecto va siempre el primero** (`md`,
+  `sm`, `lg`): Figma toma como valor inicial la variante de arriba a la izquierda. Con una
+  sola, hay un nivel; con ninguna, una
   fila sin etiqueta.
 - **Columnas**: cada una de columnas es un nivel de grupo, en su orden (por ejemplo,
   `fullWidth`: `fullWidth: false` y `fullWidth: true`). En el **último nivel**, una

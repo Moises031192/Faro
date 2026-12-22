@@ -63,6 +63,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 
 - `src/components/`: los componentes, con sus historias y sus tests.
 - `src/screens/`: las pantallas de Faro.
+- `src/ejemplos/`: fuera del sistema. Guarda la pantalla de antes de las reglas, que no se copia ni se comprueba.
 - `src/stories/`: las páginas de Storybook que no son de un componente, como Datos/Evals, que pinta los resultados de `evals/`, y Datos/Estado de componentes, que pinta `metrics/metrics.json`.
 - `contracts/`: un contrato por componente.
 - `contracts/contract.schema.json`: qué campos lleva un contrato.

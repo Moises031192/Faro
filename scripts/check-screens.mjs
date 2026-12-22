@@ -7,6 +7,7 @@
 //
 // Uso:
 //   npm run screens
+import { existsSync } from 'node:fs'
 import { readFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -28,7 +29,9 @@ function nombrePorDefecto(fuente) {
   }
 }
 
-const archivos = (await readdir(path.join(raiz, CARPETA))).filter(
+// Git no guarda carpetas vacías: sin pantallas, src/screens/ no existe.
+const carpeta = path.join(raiz, CARPETA)
+const archivos = (existsSync(carpeta) ? await readdir(carpeta) : []).filter(
   (f) => f.endsWith('.tsx') && !/\.(test|stories)\.tsx$/.test(f),
 )
 const fallos = []

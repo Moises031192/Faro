@@ -7,7 +7,7 @@ import {
   IconTrash,
 } from '@tabler/icons-react'
 import { Badge, Button, Card, Input } from '@/components'
-// NO COPIAR: es la pantalla de antes de las reglas (docs/audit.md). Tiene nombres en español y piezas copiadas a mano.
+// NO COPIAR: es la pantalla de antes de las reglas (docs/audit.md). Está fuera del sistema: los checks no la miran. Tiene nombres en español y piezas copiadas a mano.
 export const titulo = 'Asistente (antes)'
 
 type Mensaje = {

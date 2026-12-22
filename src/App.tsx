@@ -3,10 +3,11 @@ import { IconArrowRight, IconDeviceDesktop } from '@tabler/icons-react'
 import { Card } from '@/components'
 import { ComponentsPreview } from './ComponentsPreview'
 import TailwindTokens from './TailwindTokens'
+import BeforeScreen, { titulo as tituloAntes } from './ejemplos/antes'
 import { cn } from './lib/cn'
 
 type Pagina = {
-  /** La dirección, con su almohadilla: '#/antes'. */
+  /** La dirección, con su almohadilla: '#/tailwind'. */
   ruta: string
   titulo: string
   Componente: ComponentType
@@ -45,6 +46,8 @@ const PAGINAS: Pagina[] = [
     titulo: 'Componentes',
     Componente: ComponentsPreview,
   },
+  // Fuera del sistema: la muestra de antes de las reglas (docs/audit.md).
+  { ruta: '#/antes', titulo: tituloAntes, Componente: BeforeScreen },
   ...PANTALLAS,
 ]
 

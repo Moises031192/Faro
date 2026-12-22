@@ -17,7 +17,8 @@ export const leerJson = (ruta) => JSON.parse(leer(ruta))
 export const existe = (ruta) => existsSync(enRaiz(ruta))
 
 const esAuxiliar = (f) => /\.(test|stories)\.tsx$/.test(f)
-const archivosDe = (carpeta) => readdirSync(enRaiz(carpeta)).filter((f) => f.endsWith('.tsx')).sort()
+// Git no guarda carpetas vacías: sin pantallas, src/screens/ no existe.
+const archivosDe = (carpeta) => (existsSync(enRaiz(carpeta)) ? readdirSync(enRaiz(carpeta)) : []).filter((f) => f.endsWith('.tsx')).sort()
 
 /** Los componentes: un archivo de src/components/ que no es ni una historia ni un test. */
 export const componentes = archivosDe('src/components')

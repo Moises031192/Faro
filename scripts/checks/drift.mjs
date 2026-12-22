@@ -110,9 +110,14 @@ export function diferencias(guardadas, delMapa) {
   }
   for (const nombre of g.keys()) if (!m.has(nombre)) lista.push(`Figma tiene la propiedad «${nombre}», que no está en el mapa.`)
 
-  const ordenG = [...g.keys()].filter((n) => m.has(n))
-  const ordenM = [...m.keys()].filter((n) => g.has(n))
-  if (ordenG.join() !== ordenM.join()) lista.push(`el orden en Figma es ${ordenG.join(', ')} y en el mapa ${ordenM.join(', ')}.`)
+  // Figma da siempre las VARIANT detrás de las demás, se creen en el orden que se creen, y su
+  // API no deja mezclarlas. Por eso el orden se compara dentro de cada grupo.
+  for (const esVariante of [false, true]) {
+    const delGrupo = (props) => [...props].filter(([n, p]) => g.has(n) && m.has(n) && (p.type === 'VARIANT') === esVariante).map(([n]) => n)
+    const ordenG = delGrupo(g)
+    const ordenM = delGrupo(m)
+    if (ordenG.join() !== ordenM.join()) lista.push(`el orden en Figma es ${ordenG.join(', ')} y en el mapa ${ordenM.join(', ')}.`)
+  }
   return lista
 }
 
