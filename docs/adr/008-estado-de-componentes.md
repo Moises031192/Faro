@@ -38,7 +38,8 @@ arregla lo que falla, no el estado. La única excepción es `deprecated`.
 | `deprecated` | Se ha decidido retirarlo y no debe usarse en nada nuevo | Una persona, a mano |
 
 `deprecated` manda sobre el estado calculado: un componente retirado sigue retirado
-aunque cumpla todo lo demás.
+aunque cumpla todo lo demás. Se escribe en un campo opcional de su contrato, junto al
+resto de su ficha.
 
 ### 3. Los cinco criterios de `beta`
 
@@ -54,6 +55,10 @@ aunque cumpla todo lo demás.
 `main`**, revisados por una persona. Con un solo fallo, no acierta. Las rondas anteriores y
 las hechas desde `antes` no cuentan.
 
+**Cada encargo dice en una línea qué componentes usa.** No se deduce de los nombres que
+aparecen en él: `02-perfil` nombra `Toast` y `Dialog` para decir que ahí no van.
+`04-conocer-el-ds` no usa ninguno, porque es una pregunta y no una pantalla.
+
 Si ningún eval usa el componente, el criterio 5 no cuenta: ni suma ni resta. Los otros
 cuatro se cumplen siempre.
 
@@ -62,6 +67,11 @@ cuatro se cumplen siempre.
 Si el código cambia y Figma no, el componente **vuelve a `beta`** hasta que se pase otra
 vez con la skill `components-to-figma`. Se arregla actualizando Figma, porque manda el
 código ([ADR-007](007-fuente-de-verdad.md)).
+
+**Figma está alineado** si la fecha en que se pasó el componente (`syncedAt` de
+[`figma/components.json`](../../figma/components.json)) es posterior al último cambio de su
+código, de su contrato y de los tokens que nombra su contrato. Las historias no cuentan,
+para que retocar un ejemplo no baje el componente a `beta`.
 
 Lo mismo vale hacia abajo: si un componente `beta` o `stable` deja de cumplir uno de los
 cinco criterios, vuelve a `draft`.
@@ -83,27 +93,19 @@ cinco criterios, vuelve a `draft`.
 - **Un solo intento fallido deja en `draft` a todos los componentes de ese eval**, aunque
   el fallo no sea de ninguno en concreto. Para salir hay que arreglar la causa y repetir la
   ronda entera.
-- **Cada cambio de código pide pasar otra vez el componente a Figma** para seguir en
-  `stable`.
+- **Cada cambio de código, de contrato o de tokens pide pasar otra vez el componente a
+  Figma** para seguir en `stable`, aunque el cambio no se note a la vista.
+- **Un cambio en la historia principal no se detecta**, y Figma copia su aspecto de ella.
+  Quien la cambie tiene que acordarse de volver a pasar el componente.
 - **Hay que construir el cálculo.** Hoy no existe. Hasta entonces, la tabla de
   `docs/componentes.md` se sigue rellenando a mano y ningún componente tiene estado.
 
-### Por decidir antes de calcularlo
-
-1. **Qué componentes usa cada eval.** No vale con buscar su nombre en el encargo:
-   `02-perfil` nombra `Toast` y `Dialog` para decir que ahí no van, y `04-conocer-el-ds`
-   los nombra todos porque es una pregunta, no una pantalla.
-2. **Dónde se escribe `deprecated`.** Si va en el contrato, hay que añadir un campo a su
-   esquema, que hoy no lo admite.
-3. **Cómo se sabe que Figma está alineado.** `figma/components.json` guarda la fecha de la
-   última vez que se pasó cada componente (`syncedAt`). Falta decir con qué se compara:
-   solo con su código, o también con su contrato, sus historias y sus tokens.
-
 ### Siguientes pasos
 
-1. Cerrar los tres puntos anteriores.
-2. Crear el script que calcula el estado.
-3. Hacer que `docs/componentes.md` muestre el estado calculado, y quitar de ese archivo, de
+1. Añadir a cada encargo de `evals/prompts/` la línea con los componentes que usa.
+2. Añadir a `contracts/contract.schema.json` el campo opcional para `deprecated`.
+3. Crear el script que calcula el estado.
+4. Hacer que `docs/componentes.md` muestre el estado calculado, y quitar de ese archivo, de
    la página «Estado» de Storybook y de las skills la instrucción de editarlo a mano.
 
 Cualquier cambio de esta decisión se hará con un nuevo ADR que sustituya a este, no
