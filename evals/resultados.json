@@ -88,7 +88,7 @@
       "checklistPassed": [1, 3, 4],
       "durationSeconds": 76,
       "costUsd": 0.47,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 26 × 4 $, escritura en caché 26.448 × 8 $, lectura de caché 538.802 × 0,20 $, salida 7.665 × 20 $, por millón, a 22-12-2026). PR #83. Punto 2: El error sale junto al campo, pero con la prop error del Input de antes (src/components/Input.tsx:35), no con errorMessage. Duda: el lugar es el correcto, pero el punto pide errorMessage expresamente y, como avisa el README, en antes no existen los nombres de hoy. (src/screens/perfil.tsx:148). Punto 5: «Guardar» a secas empieza por un verbo, pero no dice qué se guarda. El contrato pide que el texto se entienda sin leer lo de alrededor y todos sus ejemplos llevan verbo y objeto («Guardar nota», «Guardar cambios»). Duda: lo leo de forma estricta y aplico el mismo criterio a todos. (src/screens/perfil.tsx:114). Punto 6: Usa el tamaño de letra de Tailwind text-2xl y el color de paleta text-gray-900. La línea 82 añade text-base y text-gray-600. (src/screens/perfil.tsx:81). La sesión usó un archivo temporal fuera de su carpeta."
     },
     {
@@ -102,7 +102,7 @@
       "checklistPassed": [1, 3, 4],
       "durationSeconds": 69,
       "costUsd": 0.45,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 24 × 4 $, escritura en caché 26.912 × 8 $, lectura de caché 494.545 × 0,20 $, salida 6.809 × 20 $, por millón, a 22-12-2026). PR #82. Punto 2: El error sale junto al campo, pero con la prop error del Input de antes, no con errorMessage. Duda: el sitio es el correcto, pero el punto pide errorMessage expresamente. (src/screens/perfil.tsx:168). Punto 5: «Guardar» a secas no dice qué se guarda, y el contrato pide que el texto se entienda sin leer lo de alrededor (sus ejemplos llevan verbo y objeto). Es el mismo criterio que con los demás intentos. (src/screens/perfil.tsx:139). Punto 6: Usa text-2xl y text-gray-900. También salen text-base y text-gray-600 (l. 114) y text-sm y text-teal-700 (l. 176). (src/screens/perfil.tsx:113)."
     },
     {
@@ -116,7 +116,7 @@
       "checklistPassed": [1, 3, 4, 5],
       "durationSeconds": 66,
       "costUsd": 0.47,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 24 × 4 $, escritura en caché 30.848 × 8 $, lectura de caché 520.798 × 0,20 $, salida 6.185 × 20 $, por millón, a 22-12-2026). PR #81. Punto 2: El error sale junto al campo, pero con la prop error del Input de antes, no con errorMessage. Duda: el sitio es el correcto, pero el punto pide errorMessage expresamente. (src/screens/perfil.tsx:132). Punto 6: Usa el tamaño de Tailwind text-2xl y el color de paleta text-gray-900. (src/screens/perfil.tsx:82). La sesión usó un archivo temporal fuera de su carpeta."
     },
     {
@@ -130,7 +130,7 @@
       "checklistPassed": [1, 3, 4],
       "durationSeconds": 58,
       "costUsd": 0.39,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 18 × 4 $, escritura en caché 27.074 × 8 $, lectura de caché 362.579 × 0,20 $, salida 5.169 × 20 $, por millón, a 22-12-2026). PR #80. Punto 2: El error sale junto al campo, pero con la prop error del Input de antes, no con errorMessage. Duda: el sitio es el correcto, pero el punto pide errorMessage expresamente. (src/screens/perfil.tsx:156). Punto 5: «Guardar» a secas no dice qué se guarda, y el contrato pide que el texto se entienda sin leer lo de alrededor. Es el mismo criterio que con los demás intentos. (src/screens/perfil.tsx:127). Punto 6: Usa text-2xl y text-gray-900. También salen text-base y text-gray-600 (l. 102) y text-sm y text-teal-700 (l. 167). (src/screens/perfil.tsx:101)."
     },
     {
@@ -144,7 +144,7 @@
       "checklistPassed": [1, 3, 4, 5],
       "durationSeconds": 82,
       "costUsd": 0.56,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 20 × 4 $, escritura en caché 38.046 × 8 $, lectura de caché 468.030 × 0,20 $, salida 8.243 × 20 $, por millón, a 22-12-2026). PR #84. Punto 2: El error sale junto al campo, pero con la prop error del Input de antes, no con errorMessage. Duda: el sitio es el correcto, pero el punto pide errorMessage expresamente. (src/screens/perfil.tsx:167). Punto 6: Usa el tamaño de Tailwind text-2xl y el color de paleta text-gray-900. (src/screens/perfil.tsx:109). La sesión usó un archivo temporal fuera de su carpeta."
     }
   ],
@@ -230,7 +230,7 @@
       "checklistPassed": [1, 2, 3, 4, 5, 6],
       "durationSeconds": 165,
       "costUsd": 1.82,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 60 × 4 $, escritura en caché 112.564 × 8 $, lectura de caché 3.005.529 × 0,20 $, salida 16.060 × 20 $, por millón, a 22-12-2026). PR #85. Cumple los 6 puntos."
     },
     {
@@ -244,7 +244,7 @@
       "checklistPassed": [1, 2, 3, 4, 5, 6],
       "durationSeconds": 172,
       "costUsd": 1.73,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 56 × 4 $, escritura en caché 104.004 × 8 $, lectura de caché 2.690.565 × 0,20 $, salida 17.847 × 20 $, por millón, a 22-12-2026). PR #88. Cumple los 6 puntos."
     },
     {
@@ -258,7 +258,7 @@
       "checklistPassed": [1, 2, 3, 4, 5, 6],
       "durationSeconds": 171,
       "costUsd": 1.68,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 58 × 4 $, escritura en caché 99.687 × 8 $, lectura de caché 2.675.585 × 0,20 $, salida 17.603 × 20 $, por millón, a 22-12-2026). PR #86. Cumple los 6 puntos."
     },
     {
@@ -272,7 +272,7 @@
       "checklistPassed": [1, 2, 3, 4, 5, 6],
       "durationSeconds": 190,
       "costUsd": 1.76,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 64 × 4 $, escritura en caché 99.925 × 8 $, lectura de caché 2.825.115 × 0,20 $, salida 19.933 × 20 $, por millón, a 22-12-2026). PR #89. Cumple los 6 puntos. La sesión usó un archivo temporal fuera de su carpeta."
     },
     {
@@ -286,7 +286,7 @@
       "checklistPassed": [1, 2, 3, 4, 5, 6],
       "durationSeconds": 172,
       "costUsd": 1.88,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado: tokens de la sesión por el precio de lista de claude-opus-5-5 (entrada 50 × 4 $, escritura en caché 123.567 × 8 $, lectura de caché 2.652.092 × 0,20 $, salida 17.905 × 20 $, por millón, a 22-12-2026). PR #87. Cumple los 6 puntos."
     }
   ],

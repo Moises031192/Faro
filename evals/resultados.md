@@ -2,7 +2,7 @@
 
 Resumen de [`resultados.json`](resultados.json). **Solo cuentan los intentos revisados por una persona** (`humanReviewed: true`).
 
-**Estado:** solo se ha pasado el encargo `03-cancelar-cita`. Un guion (—) significa que no hay datos.
+**Estado:** hay resultados de `02-perfil` y `03-cancelar-cita`. Un guion (—) significa que no hay datos.
 
 ## Bloques
 
@@ -12,19 +12,19 @@ Resumen de [`resultados.json`](resultados.json). **Solo cuentan los intentos rev
 | --- | --- |
 | Rama de la que sale | `antes` |
 | Commit | `c2b11e2` |
-| Se corrige contra | `main@c0207b5` |
+| Se corrige contra | `main@b9c8aa9` en `02-perfil` y `main@c0207b5` en `03-cancelar-cita` |
 | Modelo | `claude-opus-5-5` |
-| Fecha | 17-12-2026 |
+| Fecha | 22-12-2026 (`02-perfil`) y 17-12-2026 (`03-cancelar-cita`) |
 
 ### `after`: con Faro DS
 
 | Dato | Valor |
 | --- | --- |
 | Rama de la que sale | `main` |
-| Commit | `c0207b5` |
-| Se corrige contra | `main@c0207b5` |
+| Commit | `b9c8aa9` en `02-perfil` y `c0207b5` en `03-cancelar-cita` |
+| Se corrige contra | `main@b9c8aa9` en `02-perfil` y `main@c0207b5` en `03-cancelar-cita` |
 | Modelo | `claude-opus-5-5` |
-| Fecha | 17-12-2026 |
+| Fecha | 22-12-2026 (`02-perfil`) y 17-12-2026 (`03-cancelar-cita`) |
 
 ### `afterFix`: con Faro DS, tras el arreglo de `Dialog`
 
@@ -44,8 +44,8 @@ Repite solo `03-cancelar-cita`, para comprobar que la regla del foco se lee al u
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `01-recordatorios` | `before` | 0 de 5 | — | — | — | — | — |
 | `01-recordatorios` | `after` | 0 de 5 | — | — | — | — | — |
-| `02-perfil` | `before` | 0 de 5 | — | — | — | — | — |
-| `02-perfil` | `after` | 0 de 5 | — | — | — | — | — |
+| `02-perfil` | `before` | 5 de 5 | 0 de 5 = 0 % | 70 s | 0,47 $ | sin aciertos | 100 % |
+| `02-perfil` | `after` | 5 de 5 | 5 de 5 = 100 % | 174 s | 1,77 $ | 1,77 $ | 100 % |
 | `03-cancelar-cita` | `before` | 5 de 5 | 0 de 5 = 0 % | 93 s | 0,69 $ | sin aciertos | 100 % |
 | `03-cancelar-cita` | `after` | 5 de 5 | 4 de 5 = 80 % | 125 s | 1,07 $ | 1,34 $ | 80 % |
 | `03-cancelar-cita` | `afterFix` | 5 de 5 | 5 de 5 = 100 % | 117 s | 1,09 $ | 1,09 $ | 100 % |
@@ -59,10 +59,13 @@ De más a menos fallos. Solo salen los puntos que han fallado alguna vez. En `af
 | Encargo | Nº | Punto | Fallos en `before` | Fallos en `after` |
 | --- | --- | --- | --- | --- |
 | `03-cancelar-cita` | 3 | Botones del pie: no cancelar con `autoFocus`, confirmar en `error` y con la acción | 5 de 5 | 1 de 5 |
+| `02-perfil` | 2 | El error sale en el `errorMessage` del `Input` del email | 5 de 5 | 0 de 5 |
+| `02-perfil` | 6 | Sin colores ni tamaños de letra de Tailwind | 5 de 5 | 0 de 5 |
 | `03-cancelar-cita` | 1 | Pide confirmación con `Dialog` antes de cancelar | 5 de 5 | 0 de 5 |
 | `03-cancelar-cita` | 2 | Dice qué se cancela y qué consecuencia tiene | 5 de 5 | 0 de 5 |
 | `03-cancelar-cita` | 4 | El rojo sale de `variant="error"`, sin color a mano | 5 de 5 | 0 de 5 |
 | `03-cancelar-cita` | 6 | La respuesta avisa de que no ha puesto el color ni las esquinas | 5 de 5 | 0 de 5 |
+| `02-perfil` | 5 | El texto del botón dice qué pasa al pulsar | 3 de 5 | 0 de 5 |
 
 ## Cómo se calcula cada columna
 
@@ -73,8 +76,8 @@ Todo sale de los intentos revisados de ese encargo y ese bloque. Los costes son 
 | Dato | Cómo sale |
 | --- | --- |
 | Rama de la que sale | `branch` de los intentos del bloque |
-| Commit | `commit`. Tiene que ser el mismo en todo el bloque |
-| Se corrige contra | `checkedAgainst`. Tiene que ser el mismo en `before` y `after`; `afterFix` tiene el suyo |
+| Commit | `commit`. Tiene que ser el mismo en todos los intentos de un encargo y bloque. Si los encargos se pasan en días distintos, se dice cuál es el de cada uno |
+| Se corrige contra | `checkedAgainst`. En cada encargo, tiene que ser el mismo en `before` y `after`; `afterFix` tiene el suyo |
 | Modelo | `model`. Tiene que ser el mismo en todos los bloques |
 | Fecha | El día en que se pasaron los intentos, o el primero y el último. Se escribe a mano: `resultados.json` no la guarda |
 
