@@ -20,11 +20,14 @@ import path from 'node:path'
 import { promisify } from 'node:util'
 import { chromium } from 'playwright-core'
 import { aplanar } from '../tokens-lib.mjs'
-import { componentes, contratoDe, enRaiz, existe, leer, leerJson, pantallas, raiz, siEsElPrincipal } from './lib.mjs'
+import { crearReglas, reglaDeAxe } from './reglas-accesibilidad.mjs'
+import { componentes, contratoDe, enRaiz, existe, leer, leerJson, pantallas, prestados, raiz, siEsElPrincipal } from './lib.mjs'
 
 /* ---------- Contraste ---------- */
 
-function contraste(fallos) {
+function contraste(fallos, reglas) {
+  // Un día pasado sin parejas definidas: solo cuenta el contraste que ve axe en las historias.
+  if (prestados.includes('tokens/contrast-pairs.json')) return 0
   execFileSync(process.execPath, [enRaiz('scripts/contrast.mjs')], { cwd: raiz, stdio: 'pipe' })
   const filas = leer('docs/contraste.md').split('\n').filter((l) => /^\| `color\./.test(l))
   const parejas = new Map(filas.map((l) => {
@@ -37,9 +40,11 @@ function contraste(fallos) {
   const usa = componentes.map((c) => [c.nombre, new Set((contratoDe(c)?.tokens ?? []).map((t) => String(valor.get(t)).replace(/^\{semantic\.|\}$/g, '')))])
 
   for (const p of parejas.values()) {
-    if (p.pasa || p.delante.endsWith('.disabled')) continue
+    if (p.delante.endsWith('.disabled')) continue
     const mensaje = `${p.delante} sobre ${p.fondo} tiene un contraste de ${p.ratio} y necesita ${p.minimo}.`
     const duenos = usa.filter(([, colores]) => colores.has(p.delante) && colores.has(p.fondo))
+    for (const [componente] of duenos) reglas.apuntar(componente, 'contrast', p.pasa, mensaje)
+    if (p.pasa) continue
     if (duenos.length === 0) fallos.push({ mensaje })
     for (const [componente] of duenos) fallos.push({ componente, mensaje })
   }
@@ -142,7 +147,9 @@ async function revisarHistoria({ nombres }) {
     terminada: final !== null,
     error,
     revisada: Boolean(axe?.violations),
-    fallos: (axe?.violations ?? []).map((v) => ({ regla: v.id, que: v.help, elementos: v.nodes.map((n) => n.target.join(' ')) })),
+    // Qué reglas de axe han pasado: hacen falta para saber sobre cuántas se calcula la nota.
+    pasan: (axe?.passes ?? []).map((v) => ({ regla: v.id, etiquetas: v.tags })),
+    fallos: (axe?.violations ?? []).map((v) => ({ regla: v.id, etiquetas: v.tags, que: v.help, elementos: v.nodes.map((n) => n.target.join(' ')) })),
     props,
   }
 }
@@ -162,7 +169,7 @@ async function pasarHistorias(historias, url) {
         const r = await pagina
           .goto(`${url}/iframe.html?id=${h.id}&viewMode=story`)
           .then(() => pagina.evaluate(revisarHistoria, { nombres }))
-          .catch((e) => ({ terminada: false, error: e.message.split('\n')[0], revisada: false, fallos: [], props: [] }))
+          .catch((e) => ({ terminada: false, error: e.message.split('\n')[0], revisada: false, pasan: [], fallos: [], props: [] }))
         resultados.set(h.id, r)
       }
       await contexto.close()
@@ -180,7 +187,9 @@ export async function comprobar() {
   const fallos = []
   // Qué props se han visto en las historias de cada componente. Lo usa el estado (ADR-008).
   const vistas = Object.fromEntries(componentes.map((c) => [c.nombre, []]))
-  const parejas = contraste(fallos)
+  // Cuántas comprobaciones pasa cada componente en cada regla. Lo usan las notas.
+  const reglas = crearReglas(componentes.map((c) => c.nombre))
+  const parejas = contraste(fallos, reglas)
   let revisadas = 0
 
   let storybook
@@ -196,20 +205,27 @@ export async function comprobar() {
 
     for (const pieza of piezas) {
       const fallo = (mensaje) => fallos.push({ ...pieza.dueno, mensaje })
+      const apuntar = (regla, pasa, mensaje) => pieza.dueno.componente && reglas.apuntar(pieza.nombre, regla, pasa, mensaje)
       const historias = suyas(pieza)
       if (historias.length === 0) {
+        reglas.sinRevisar(pieza.dueno.componente, 'no tiene historias que revisar.')
         fallo(existe(pieza.historias) ? `Storybook no encuentra las historias de ${pieza.historias}.` : `no tiene historia en Storybook (${pieza.historias}).`)
         continue
       }
       const teclado = historias.find((h) => h.exportName === 'Teclado')
       if (!teclado) fallo('no tiene la historia «Teclado».')
       else if (!teclado.tags.includes('play-fn')) fallo('su historia «Teclado» no recorre nada: le falta play.')
+      const recorrida = Boolean(teclado?.tags.includes('play-fn')) && resultados.get(teclado.id).terminada && !resultados.get(teclado.id).error
+      apuntar('keyboard', recorrida, teclado ? 'su historia «Teclado» no pasa.' : 'no tiene la historia «Teclado».')
 
       for (const h of historias) {
         const r = resultados.get(h.id)
         if (r.error) fallo(`la historia «${h.name}» falla: ${r.error.replaceAll(/\u001b\[\d+m/g, '').split('\n')[0]}`)
         else if (!r.terminada || !r.revisada) fallo(`la historia «${h.name}» no se ha podido revisar.`)
         for (const v of r.fallos) fallo(`en la historia «${h.name}», ${v.regla} (${v.que}): ${v.elementos.join(' · ')}`)
+        if (!r.revisada) reglas.sinRevisar(pieza.dueno.componente, `la historia «${h.name}» no se ha podido revisar.`)
+        for (const p of r.pasan) apuntar(reglaDeAxe(p), true)
+        for (const v of r.fallos) apuntar(reglaDeAxe(v), false, `en la historia «${h.name}», ${v.regla}: ${v.que}.`)
         if (pieza.dueno.componente) vistas[pieza.nombre].push(...r.props.filter((p) => p.componente === pieza.nombre).map((p) => p.props))
       }
     }
@@ -217,6 +233,7 @@ export async function comprobar() {
     const mensaje = `no se han podido abrir las historias: ${e.message}`
     // Lo que no se ha comprobado no está aprobado, para nadie.
     fallos.push({ mensaje }, ...componentes.map((c) => ({ componente: c.nombre, mensaje: 'no se ha podido comprobar.' })))
+    for (const c of componentes) reglas.sinRevisar(c.nombre, 'no se han podido abrir las historias.')
   } finally {
     await storybook?.cerrar()
   }
@@ -228,6 +245,7 @@ export async function comprobar() {
     fallos,
     avisos: [],
     vistas,
+    reglas: reglas.porComponente,
   }
 }
 

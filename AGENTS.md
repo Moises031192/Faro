@@ -64,7 +64,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `src/components/`: los componentes, con sus historias y sus tests.
 - `src/screens/`: las pantallas de Faro.
 - `src/ejemplos/`: fuera del sistema. Guarda la pantalla de antes de las reglas, que no se copia ni se comprueba.
-- `src/stories/`: las páginas de Storybook que no son de un componente, como Datos/Evals, que pinta los resultados de `evals/`, y Datos/Estado de componentes, que pinta `metrics/metrics.json`.
+- `src/stories/`: las páginas de Storybook que no son de un componente, como Datos/Evals, que pinta los resultados de `evals/`, y Datos/Estado de componentes, Datos/Salud del DS, Datos/Accesibilidad, Datos/Figma y Datos/Preparación para IA, que pintan `metrics/metrics.json`.
 - `contracts/`: un contrato por componente.
 - `contracts/contract.schema.json`: qué campos lleva un contrato.
 - `tokens/tokens.json`: todos los tokens.
@@ -74,8 +74,9 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `docs/contraste.md`: generado por `npm run contrast`; no se edita a mano.
 - `docs/componentes.md`: el estado de cada componente. Generado por `npm run checks`; no se edita a mano.
 - `docs/relaciones.json`: qué componentes usa cada uno, quién lo usa y qué tokens usa. Generado por `npm run checks`; no se edita a mano.
-- `metrics/metrics.json`: el estado en datos, con un histórico por fecha. Generado por `npm run checks`; no se edita a mano.
-- `scripts/checks/`: un check por regla crítica, y el cálculo del estado de los componentes.
+- `metrics/metrics.json`: el estado y las notas en datos, con un histórico por fecha. Generado por `npm run checks`; no se edita a mano.
+- `scripts/checks/`: un check por regla crítica, el cálculo del estado de los componentes y el de las notas (`notas.mjs`).
+- `scripts/historico.mjs`: rellena los días que faltan en el histórico de `metrics/metrics.json`.
 - `.github/workflows/checks.yml`: lo que se comprueba solo en cada PR.
 - `docs/prop-map.md`: los nombres de props y variantes.
 - `docs/accesibilidad.md`: las reglas de accesibilidad y sus checklists.
@@ -96,6 +97,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `npm run build`: comprueba los tipos y construye la app.
 - `npm run lint`: revisa el código y ejecuta `npm run props` y `npm run screens`.
 - `npm run checks`: ejecuta los cinco checks, calcula el estado de cada componente y escribe los archivos generados (con `-- --check`, no los escribe: falla si no están al día). Necesita Google Chrome.
+- `npm run historico`: rellena los días que faltan en el histórico, pasando los checks de hoy sobre el código de cada día (con `-- --todo`, vuelve a calcular los reconstruidos).
 - `npm run props`: compara las props con el mapa de props.
 - `npm run screens`: avisa si el componente de una pantalla se llama igual que su archivo.
 - `npm run tokens`: genera el CSS y `docs/tokens.md` (con `-- --check`, solo comprueba).

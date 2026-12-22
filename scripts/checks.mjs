@@ -1,7 +1,8 @@
 // Ejecuta los cinco checks de scripts/checks/ (las reglas críticas de AGENTS.md), calcula el
 // estado de cada componente (docs/adr/008-estado-de-componentes.md) y escribe:
 //   - docs/componentes.md    el estado de cada componente y qué le falta;
-//   - metrics/metrics.json   lo mismo en datos, con un histórico por fecha;
+//   - metrics/metrics.json   lo mismo en datos, con las notas de las páginas de Datos de
+//                            Storybook (scripts/checks/notas.mjs) y un histórico por fecha;
 //   - docs/relaciones.json   quién usa a quién y qué tokens usa cada componente;
 //   - docs/contraste.md      lo reescribe el check de accesibilidad.
 //
@@ -11,6 +12,9 @@
 //   npm run checks             ejecuta los checks y escribe los archivos
 //   npm run checks -- --check  en vez de escribirlos, falla si los que hay no están al día
 //                              (contraste.md sí se reescribe). Es lo que corre en cada PR
+//
+// scripts/historico.mjs lo usa con --entrada=<archivo> y --fecha=<día>: mide y escribe solo la
+// entrada del histórico de ese día, sin tocar nada más.
 import { execFile } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -20,11 +24,14 @@ import { comprobar as contracts } from './checks/contracts.mjs'
 import { comprobar as drift } from './checks/drift.mjs'
 import { calcularEstados } from './checks/estado.mjs'
 import { componentes, enRaiz, existe, leer, leerJson, pintar, raiz } from './checks/lib.mjs'
+import { calcularNotas, resumenDelDia } from './checks/notas.mjs'
 import { comprobar as propMap } from './checks/prop-map.mjs'
 import { comprobar as rawValues } from './checks/raw-values.mjs'
 import { calcularRelaciones } from './checks/relaciones.mjs'
 
 const soloComprobar = process.argv.includes('--check')
+const opcion = (nombre) => process.argv.find((a) => a.startsWith(`--${nombre}=`))?.split('=')[1]
+const archivoDeEntrada = opcion('entrada')
 const ESTADOS = ['draft', 'beta', 'stable', 'deprecated']
 const DOC = 'docs/componentes.md'
 const METRICAS = 'metrics/metrics.json'
@@ -69,6 +76,7 @@ async function sinRomper(id, comprobar) {
     const mensaje = `el check ${id} no ha podido terminar: ${e.message}`
     return {
       id,
+      roto: true,
       resumen: 'no ha podido terminar.',
       fallos: [{ mensaje }, ...componentes.map((c) => ({ componente: c.nombre, mensaje: 'no se ha podido comprobar.' }))],
       avisos: [],
@@ -146,7 +154,6 @@ const [valores, props, contratos, figma] = rapidos
 const checks = [valores, props, contratos, resultadoAccesibilidad, figma]
 
 const { estados, sinLinea } = calcularEstados({ checks, tests })
-const relaciones = calcularRelaciones()
 
 console.log('')
 for (const c of checks) pintar(c)
@@ -158,13 +165,33 @@ for (const [nombre, e] of Object.entries(estados)) {
 }
 for (const encargo of sinLinea) console.log(`  · evals/prompts/${encargo}.md no dice qué componentes usa («**Componentes que usa:** …»).`)
 
+const notas = calcularNotas({ checks, estados })
+console.log('\nNotas (de 0 a 100; — es que no se ha podido medir):')
+for (const [area, nota] of Object.entries(notas.health)) console.log(`  ${area.padEnd(10)} ${nota ?? '—'}`)
+
 /* ---------- Escribir ---------- */
 
 // La fecha del ordenador, no la de Londres: a las 00:30 en Madrid ya es el día siguiente.
 const ahora = new Date()
 const hoy = [ahora.getFullYear(), ahora.getMonth() + 1, ahora.getDate()].map((n) => String(n).padStart(2, '0')).join('-')
+/** La entrada de un día en el histórico. Un check que no ha podido terminar no tiene fallos que contar. */
+const entradaDe = (date) => ({
+  date,
+  checks: Object.fromEntries(checks.map((c) => [c.id, { passed: c.fallos.length === 0, failures: c.roto ? null : c.fallos.length }])),
+  totals: Object.fromEntries(ESTADOS.map((s) => [s, Object.values(estados).filter((e) => e.status === s).length])),
+  components: Object.fromEntries(Object.entries(estados).map(([nombre, e]) => [nombre, e.status])),
+  ...resumenDelDia(notas),
+})
+
+if (archivoDeEntrada) {
+  await writeFile(archivoDeEntrada, JSON.stringify(entradaDe(opcion('fecha') ?? hoy)))
+  process.exit(0)
+}
+
+const relaciones = calcularRelaciones()
 const doc = documento(estados)
 let desfasado = []
+const numerosDe = (m) => (m?.health ? resumenDelDia(m) : null)
 
 if (soloComprobar) {
   const relacionesAntes = existe(RELACIONES) ? leerJson(RELACIONES).components : null
@@ -172,19 +199,17 @@ if (soloComprobar) {
     [DOC, existe(DOC) && leer(DOC) === doc],
     [RELACIONES, JSON.stringify(relacionesAntes) === JSON.stringify(relaciones)],
     [CONTRASTE, contrasteAntes === leer(CONTRASTE)],
+    // Solo los números que enseñan las páginas de Datos; la fecha y los detalles pueden variar.
+    [METRICAS, JSON.stringify(numerosDe(existe(METRICAS) ? leerJson(METRICAS) : null)) === JSON.stringify(numerosDe(notas))],
   ].filter(([, alDia]) => !alDia).map(([archivo]) => archivo)
 } else {
   const historico = existe(METRICAS) ? leerJson(METRICAS).history : []
-  const entrada = {
-    date: hoy,
-    checks: Object.fromEntries(checks.map((c) => [c.id, { passed: c.fallos.length === 0, failures: c.fallos.length }])),
-    totals: Object.fromEntries(ESTADOS.map((s) => [s, Object.values(estados).filter((e) => e.status === s).length])),
-    components: Object.fromEntries(Object.entries(estados).map(([nombre, e]) => [nombre, e.status])),
-  }
+  const entrada = entradaDe(hoy)
   const metricas = {
-    $description: 'Generado por «npm run checks». No se edita a mano. components es el estado de hoy; history guarda una entrada por día (la última de ese día).',
+    $description: 'Generado por «npm run checks». No se edita a mano. components es el estado de hoy; health, audit, brand, a11y, figma y ai son las notas de hoy (scripts/checks/notas.mjs). history guarda una entrada por día (la última de ese día); las que llevan reconstructed las calculó después scripts/historico.mjs con el código de ese día.',
     generatedAt: hoy,
     components: estados,
+    ...notas,
     history: [...historico.filter((h) => h.date !== hoy), entrada].toSorted((a, b) => a.date.localeCompare(b.date)),
   }
   const mapa = {
