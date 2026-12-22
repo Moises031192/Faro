@@ -144,8 +144,8 @@ export function TablaEstado() {
       })}
 
       <p className="mt-6 text-xs text-gray-400">
-        Esta página se genera a partir de docs/componentes.md. Para cambiarla,
-        edita ese archivo.
+        Esta página pinta docs/componentes.md, que genera npm run checks. No se
+        edita a mano.
       </p>
     </div>
   )

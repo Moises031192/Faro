@@ -76,7 +76,8 @@ de que hay que ejecutar antes `tokens-to-figma`, y para. Usa siempre el `fileKey
 ### Propiedades
 
 - **Exactamente como dice el mapa**: los mismos nombres, tipos y valores, en el mismo
-  orden, y ninguna más. La única que no sale de una prop es `state`, y solo si el mapa
+  orden, y ninguna más. Figma pone siempre las `VARIANT` detrás de las demás: el orden del
+  mapa se respeta dentro de cada grupo. La única que no sale de una prop es `state`, y solo si el mapa
   la pone.
 - Cada propiedad hace lo que dice su regla en el mapa: una `BOOLEAN` con punto
   (`hint.`) enseña u oculta la capa de su texto, una `BOOLEAN` de hueco (`footer`)
@@ -182,7 +183,9 @@ Y colócalas así:
 
 - **Filas**: la primera de filas es el grupo de fuera y la segunda, el de dentro. Por
   ejemplo, en `Button`, `variant` agrupa a `primary`, `secondary`, `ghost` y `error`, y
-  dentro de cada una van `sm`, `md` y `lg`. Con una sola, hay un nivel; con ninguna, una
+  dentro de cada una van los tamaños. **El valor por defecto va siempre el primero** (`md`,
+  `sm`, `lg`): Figma toma como valor inicial la variante de arriba a la izquierda. Con una
+  sola, hay un nivel; con ninguna, una
   fila sin etiqueta.
 - **Columnas**: cada una de columnas es un nivel de grupo, en su orden (por ejemplo,
   `fullWidth`: `fullWidth: false` y `fullWidth: true`). En el **último nivel**, una
@@ -267,7 +270,8 @@ Y colócalas así:
      `BOOLEAN`, `TEXT` e `INSTANCE_SWAP` (con `#` y un número).
    - **`figma/variables.json`**: si algún ID que guarda ya no coincide con el de Figma
      (porque una variable se rehízo), corrígelo y pon la fecha en `syncedAt`.
-   - **`docs/componentes.md`**: pon ✅ en la columna **Figma** del componente.
+   - **`npm run checks`**: escribe `docs/componentes.md`, que no se edita a mano. El check
+     `drift` no puede dar ningún fallo de este componente.
 4. **Rama y PR**, con una lista **«Decisiones que he tomado»**: todo lo que has decidido
    tú y no cambia cómo se ve el componente (el orden de una etiqueta, un margen de la
    cuadrícula, el nombre de una capa que no está en `anatomy`).
@@ -281,7 +285,7 @@ pregunta.** Solo decides tú lo que no cambia cómo se ve, y lo apuntas en la PR
   de variantes.
 - En el repositorio, en una PR: `figma/components.json` con la clave, el archivo de
   código y las propiedades tal como han quedado en Figma; `figma/variables.json`
-  actualizado, si hacía falta; y la columna **Figma** de `docs/componentes.md`.
+  actualizado, si hacía falta; y lo que haya escrito `npm run checks`.
 - Un resumen para el usuario, sin jerga: el enlace a la página, las capturas comparadas
   con Storybook, los iconos que se han añadido y lo que no se ha podido resolver.
 
@@ -308,4 +312,4 @@ Antes de terminar, comprueba que:
       que llevan «nombre: valor».
 - [ ] Hay una línea discontinua lila (`Separator`) entre cada casilla.
 - [ ] No hay casillas vacías ni variantes fuera de su sitio.
-- [ ] `figma/components.json` y la columna Figma de `docs/componentes.md` están al día.
+- [ ] `figma/components.json` está al día y el check `drift` no da fallos de este componente.

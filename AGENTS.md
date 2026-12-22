@@ -32,7 +32,7 @@ Todo lo que se haga aquí debe servir a esa app: interfaces claras, accesibles y
 
 ## Reglas críticas
 
-Se pueden comprobar. Si una falla, se corrige el código; no se apunta como excepción.
+Se comprueban con `npm run checks`, que tiene un check por regla en `scripts/checks/`: `raw-values`, `prop-map`, `contracts`, `accesibilidad` y `drift`, en este orden. Si una falla, se corrige el código; no se apunta como excepción.
 
 1. **Sin valores escritos a mano**: todo color, medida, radio, letra, sombra o icono sale de un token (ADR-001, principio 1). Lo resume la columna «Solo tokens» de [`docs/componentes.md`](docs/componentes.md).
 2. **Solo nombres de [`docs/prop-map.md`](docs/prop-map.md)**, nunca uno de su columna «Prohibido». Lo comprueba `npm run props`.
@@ -52,6 +52,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - [ ] Solo usa tokens y nombres de `docs/prop-map.md` (`npm run lint` pasa).
 - [ ] Cumple las cuatro reglas comprobadas de `docs/accesibilidad.md`: contraste, teclado, nombre accesible y lector de pantalla.
 - [ ] Pasan `npm run tokens -- --check`, `npm run build` y `npm test`.
+- [ ] Pasa `npm run checks`, y lo que escribe va en la misma PR.
 
 ## Permisos
 
@@ -62,7 +63,8 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 
 - `src/components/`: los componentes, con sus historias y sus tests.
 - `src/screens/`: las pantallas de Faro.
-- `src/stories/`: las páginas de Storybook que no son de un componente, como Datos/Evals, que pinta los resultados de `evals/`.
+- `src/ejemplos/`: fuera del sistema. Guarda la pantalla de antes de las reglas, que no se copia ni se comprueba.
+- `src/stories/`: las páginas de Storybook que no son de un componente, como Datos/Evals, que pinta los resultados de `evals/`, y Datos/Estado de componentes, que pinta `metrics/metrics.json`.
 - `contracts/`: un contrato por componente.
 - `contracts/contract.schema.json`: qué campos lleva un contrato.
 - `tokens/tokens.json`: todos los tokens.
@@ -70,7 +72,11 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `tokens/contrast-pairs.json`: qué parejas de colores se comprueban.
 - `src/styles/tokens.css`, `src/styles/theme.css` y `docs/tokens.md`: generados por `npm run tokens`; no se editan a mano.
 - `docs/contraste.md`: generado por `npm run contrast`; no se edita a mano.
-- `docs/componentes.md`: el estado de cada componente.
+- `docs/componentes.md`: el estado de cada componente. Generado por `npm run checks`; no se edita a mano.
+- `docs/relaciones.json`: qué componentes usa cada uno, quién lo usa y qué tokens usa. Generado por `npm run checks`; no se edita a mano.
+- `metrics/metrics.json`: el estado en datos, con un histórico por fecha. Generado por `npm run checks`; no se edita a mano.
+- `scripts/checks/`: un check por regla crítica, y el cálculo del estado de los componentes.
+- `.github/workflows/checks.yml`: lo que se comprueba solo en cada PR.
 - `docs/prop-map.md`: los nombres de props y variantes.
 - `docs/accesibilidad.md`: las reglas de accesibilidad y sus checklists.
 - `docs/audit.md`: la auditoría inicial del design system, de donde salen los errores típicos.
@@ -89,6 +95,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `npm test`: pasa los tests.
 - `npm run build`: comprueba los tipos y construye la app.
 - `npm run lint`: revisa el código y ejecuta `npm run props` y `npm run screens`.
+- `npm run checks`: ejecuta los cinco checks, calcula el estado de cada componente y escribe los archivos generados (con `-- --check`, no los escribe: falla si no están al día). Necesita Google Chrome.
 - `npm run props`: compara las props con el mapa de props.
 - `npm run screens`: avisa si el componente de una pantalla se llama igual que su archivo.
 - `npm run tokens`: genera el CSS y `docs/tokens.md` (con `-- --check`, solo comprueba).
@@ -108,7 +115,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 
 ## Mantenimiento
 
-- Cuando crees o cambies algo, actualiza en la misma PR su propio archivo: el contrato, los tokens, `docs/componentes.md`, la skill o el ADR.
+- Cuando crees o cambies algo, actualiza en la misma PR su propio archivo: el contrato, los tokens, la skill o el ADR.
 - En AGENTS.md solo se añade una línea en «Dónde está cada cosa» si hay un archivo nuevo y una fila en «Decisiones» si hay un ADR nuevo. Nunca se copia lo que ya está en otro archivo.
 
 ## Decisiones

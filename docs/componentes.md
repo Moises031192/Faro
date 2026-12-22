@@ -1,43 +1,46 @@
 # Estado de los componentes
 
-Esta tabla es la fuente única del estado de los componentes de Faro DS.
-Para cambiar algo, cámbialo aquí: Storybook lee este archivo y lo pinta en su
-página «Estado», así que no hay que tocar dos sitios.
+Archivo generado por npm run checks (scripts/checks.mjs). No lo edites a mano: si un estado
+no es el que esperabas, se arregla lo que falla. Las reglas están en
+docs/adr/008-estado-de-componentes.md.
 
-Una columna en ✅ significa que el componente ya cumple esa casilla, y ❌ que todavía no.
+draft: falla algún criterio. beta: cumple los cinco. stable: es beta y además está en Figma,
+alineado con el código. deprecated: se ha decidido retirarlo; es el único que se pone a mano,
+con el campo deprecated de su contrato.
 
-Solo tokens: todos los colores, espacios, radios, bordes, letras, sombras, altos y
-tamaños de icono del componente salen de sus tokens de componente (tokens/tokens.json),
-sin clases de la paleta ni de las escalas de Tailwind ni números sueltos. Las clases que
-solo colocan las piezas (flex, items-center, w-full, min-w-0…) no cuentan, porque no
-pintan nada.
+✅ cumple, ❌ no cumple y — no cuenta (ningún eval usa el componente).
 
-Accesibilidad: el componente cumple las cuatro reglas comprobadas de
-docs/accesibilidad.md: contraste (npm run contrast), navegación por teclado (su historia
-«Teclado»), nombre accesible (TypeScript no deja crearlo sin nombre) y lectura con lector
-de pantalla (encabezados en orden e iconos decorativos ocultos). Además, el panel de
-accesibilidad de Storybook no marca fallos en ninguna de sus historias. El texto
-desactivado no llega a 4,5:1 sobre los fondos grises, pero la norma no pide contraste a lo
-desactivado.
+| Componente | Estado | Contrato | Historias y test | Solo tokens | Accesibilidad | Evals | Figma |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Badge | beta | ✅ | ✅ | ✅ | ✅ | — | ❌ |
+| Button | stable | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Card | draft | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Dialog | beta | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| Input | beta | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| Switch | draft | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Textarea | beta | ✅ | ✅ | ✅ | ✅ | — | ❌ |
+| Toast | beta | ✅ | ✅ | ✅ | ✅ | — | ❌ |
 
-Contrato: el componente tiene su ficha en contracts/ (por ejemplo, contracts/button.json),
-que cumple el esquema contracts/contract.schema.json y solo nombra tokens que existen en
-tokens/tokens.json.
+## Qué falta
 
-Mapa de props: las props y los valores de variant del componente y de su contrato siguen
-docs/prop-map.md (ADR-005). Lo comprueba npm run props.
+| Componente | Qué falta |
+| --- | --- |
+| Badge | Figma: Todavía no está en Figma. |
+| Button | Nada. |
+| Card | Evals: El eval 01-recordatorios acierta 2 de 5. Figma: Todavía no está en Figma. |
+| Dialog | Figma: Todavía no está en Figma. |
+| Input | Figma: Todavía no está en Figma. |
+| Switch | Evals: El eval 01-recordatorios acierta 2 de 5. Figma: Su contrato cambió (22/12/2026) después de pasarlo a Figma (15/12/2026). |
+| Textarea | Figma: Todavía no está en Figma. |
+| Toast | Figma: Todavía no está en Figma. |
 
-Figma: el componente está en el archivo de Figma de Faro DS, en su propia página, con las
-propiedades de docs/figma-map.md y el aspecto de su historia principal de Storybook. Lo
-pone la skill components-to-figma, que lo apunta en figma/components.json.
+## Qué mira cada columna
 
-| Componente | Storybook | Solo tokens | Accesibilidad | Contrato | Mapa de props | Figma |
-| --- | --- | --- | --- | --- | --- | --- |
-| Badge | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Button | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Card | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Input | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Switch | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Textarea | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Toast | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| Columna | Qué mira |
+| --- | --- |
+| Contrato | Su ficha de contracts/ cumple el esquema y dice lo mismo que el código (check contracts). |
+| Historias y test | Alguna historia enseña cada variante, cada tamaño y cada estado, y su test pasa. |
+| Solo tokens | Ningún color ni medida escritos a mano: todo sale de sus tokens (check raw-values). |
+| Accesibilidad | Contraste, recorrido con teclado y revisión automática de todas sus historias (check accesibilidad). |
+| Evals | Los encargos de evals/ que lo usan aciertan 5 de 5 en su última ronda desde main. |
+| Figma | Está en Figma con las mismas propiedades y no ha cambiado desde que se pasó (check drift). |

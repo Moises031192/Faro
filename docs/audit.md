@@ -304,6 +304,9 @@ En `src/components/Button.tsx:106-116`:
 
 ## 5. Prueba sin reglas
 
+> Desde el 22/12/2026 esta pantalla está fuera del sistema, en `src/ejemplos/antes.tsx`. Abajo
+> se cita con la ruta que tenía al hacer la auditoría.
+
 `src/screens/antes.tsx` es la primera pantalla construida con estos componentes, escrita
 sin ninguna regla por encima: sin tokens con nombre, sin convención de nomenclatura
 escrita y sin más componentes que los cuatro existentes. Sirve como experimento: lo que

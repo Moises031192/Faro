@@ -14,7 +14,10 @@ const config: StorybookConfig = {
     const alias = Array.isArray(previos)
       ? [...previos, { find: '@', replacement: src }]
       : { ...previos, '@': src }
-    return { ...viteConfig, resolve: { ...viteConfig.resolve, alias } }
+    // «npm run checks» mira qué props recibe cada componente y los reconoce por su nombre,
+    // así que construye Storybook sin acortar los nombres del código.
+    const build = process.env.FARO_CHECKS ? { ...viteConfig.build, minify: false } : viteConfig.build
+    return { ...viteConfig, build, resolve: { ...viteConfig.resolve, alias } }
   },
 }
 

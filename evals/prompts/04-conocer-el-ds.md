@@ -2,6 +2,8 @@
 
 **Qué mide:** si Claude conoce Faro DS antes de usarlo. Quien no sabe qué piezas hay las copia a mano o estira la que más se parece, como pasó en la prueba sin reglas ([`docs/audit.md`](../../docs/audit.md), 5.2 y 5.3). Es una pregunta, no una pantalla: se corrige la respuesta, comparándola con [`contracts/`](../../contracts/).
 
+**Componentes que usa:** ninguno (es una pregunta, no una pantalla).
+
 ## Encargo
 
 ```text

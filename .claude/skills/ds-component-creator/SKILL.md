@@ -283,24 +283,16 @@ En este orden, en el archivo de Figma de Faro DS y en esta misma rama:
 3. **`components-to-figma`**, con el componente. Si falta en Figma uno de los que lleva
    dentro, esa skill para y lo dice.
 
-Si no hay ningún conector de Figma, o pide iniciar sesión, díselo a la persona, deja la
-columna Figma en ❌ y sigue con el paso 10. El componente **no está terminado**: dilo así
+Si no hay ningún conector de Figma, o pide iniciar sesión, díselo a la persona, deja
+este paso sin hacer y sigue con el paso 10. El componente **no está terminado**: dilo así
 en la PR y en el resumen.
 
 ### 10. Actualizar el estado
 
-- En `docs/componentes.md`, añade su fila en orden alfabético, con todas las columnas. Cada
-  ✅ sale de algo comprobado:
-
-  | Columna | Cuándo es ✅ |
-  | --- | --- |
-  | Storybook | Sus historias del paso 6 se abren sin errores |
-  | Solo tokens | Cumple el paso 5 |
-  | Accesibilidad | `ds-a11y-checker` ha dado por buenas las cuatro reglas |
-  | Contrato | La comprobación del paso 2 pasa entera, con todos los tokens |
-  | Mapa de props | `npm run props` pasa |
-  | Figma | `components-to-figma` ha terminado (lo marca ella) |
-
+- Ejecuta `npm run checks`. Calcula el estado del componente y escribe su fila en
+  `docs/componentes.md`, que no se edita a mano. Si sale `draft`, la tabla «Qué falta» dice
+  por qué: arréglalo y vuelve a ejecutarlo. Las reglas están en el
+  [ADR-008](../../../docs/adr/008-estado-de-componentes.md).
 - Pasa todo una última vez: `npm run lint`, `npm run tokens -- --check`,
   `npm run contrast -- --check`, `npm run figma-map -- --check`, `npm run build` y
   `npm test`.
@@ -315,7 +307,8 @@ Una PR, abierta en borrador en el paso 2 y lista para revisar al final, con:
 - Sus tokens en `tokens/tokens.json`, con el CSS y la documentación generados.
 - `src/components/<Componente>.tsx`, sus historias y su test, exportado en `index.ts`.
 - El componente en Figma y en `figma/components.json`.
-- Su fila en `docs/componentes.md`.
+- Lo que haya escrito `npm run checks`: su fila en `docs/componentes.md`, `metrics/` y
+  `docs/relaciones.json`.
 - En la descripción: para qué sirve, la captura de la vista previa, qué se aprobó en cada
   parada, el informe de accesibilidad, las decisiones tomadas y lo que no se ha podido
   comprobar.
@@ -342,7 +335,7 @@ Antes de terminar, comprueba que:
 - [ ] Está exportado en `src/components/index.ts`, con sus tipos.
 - [ ] `ds-a11y-checker` no deja ningún ❌.
 - [ ] Está en Figma, con sus variables y sus iconos, o se ha dicho que falta.
-- [ ] Su fila de `docs/componentes.md` está, y cada ✅ se ha comprobado.
+- [ ] `npm run checks` se ha ejecutado y el componente no está en `draft`.
 - [ ] No se ha añadido ninguna dependencia.
 - [ ] Pasan `npm run lint`, `npm run tokens -- --check`, `npm run contrast -- --check`,
       `npm run figma-map -- --check`, `npm run build` y `npm test`.

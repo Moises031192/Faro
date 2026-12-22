@@ -241,8 +241,9 @@ llegue y que signifique lo mismo.
   bien.
 - Ejecuta `npm run lint`, `npm run tokens -- --check`, `npm run contrast -- --check`,
   `npm run build` y `npm test`. Si algo ya fallaba antes de empezar, dilo.
-- **`docs/componentes.md`**: en la columna **Accesibilidad** del componente, ✅ solo si
-  las cuatro reglas pasan; si queda algún fallo, ❌.
+- **`npm run checks`**: vuelve a pasar el contraste, el teclado y axe en todas las historias
+  y escribe `docs/componentes.md`, que no se edita a mano. Lo que esta skill encuentra
+  mirando y el check no ve se queda en el informe.
 - Cierra lo que hayas abierto tú (Storybook, la app de prueba) y nada más.
 - Si ha habido cambios, van en una rama propia y con una PR, con el informe en la
   descripción.
@@ -287,8 +288,8 @@ cuántos quedan.>
   teclado). Nunca ✅ en algo que no se ha mirado.
 - Los ejemplos de arriba son solo la forma: los números y los textos salen de la
   revisión.
-- Además, en el repositorio: los arreglos, con su historia o su test, y la columna
-  **Accesibilidad** de `docs/componentes.md` si ha cambiado.
+- Además, en el repositorio: los arreglos, con su historia o su test, y lo que
+  haya escrito `npm run checks`.
 
 ## Checklist
 

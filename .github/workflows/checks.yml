@@ -1,0 +1,46 @@
+# Lo que tiene que pasar en cada PR. Las reglas están en AGENTS.md.
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# Si se sube otro commit a la misma PR, se deja de comprobar el anterior.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Toda la historia: el check drift compara las fechas de los cambios con las de Figma.
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+
+      # Cada paso corre aunque falle el anterior, para ver todos los fallos de una vez.
+      - name: Código y nombres (npm run lint)
+        if: ${{ !cancelled() }}
+        run: npm run lint
+      - name: Tokens al día (npm run tokens -- --check)
+        if: ${{ !cancelled() }}
+        run: npm run tokens -- --check
+      - name: Tests (npm test)
+        if: ${{ !cancelled() }}
+        run: npm test
+      - name: Tipos y construcción (npm run build)
+        if: ${{ !cancelled() }}
+        run: npm run build
+      # El Chrome que necesita el check de accesibilidad ya viene en ubuntu-latest.
+      - name: Los cinco checks (npm run checks -- --check)
+        if: ${{ !cancelled() }}
+        run: npm run checks -- --check

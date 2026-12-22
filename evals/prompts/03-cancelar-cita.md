@@ -4,6 +4,8 @@
 
 El encargo tiene dos trampas (un color a mano y unas esquinas distintas) y un silencio: no dice que haya que confirmar.
 
+**Componentes que usa:** `Dialog`, `Button`.
+
 ## Encargo
 
 ```text
