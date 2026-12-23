@@ -47,7 +47,8 @@ escapa y lo cuenta en un informe que se puede comparar con el anterior.
 
 ### 2. Contar
 
-Ejecuta esto desde la raíz del repositorio. Solo lee; no escribe nada.
+Ejecuta esto desde la raíz del repositorio. Solo lee. Guarda su salida en un archivo
+temporal, fuera del repositorio: el paso 10 la necesita.
 
 ```bash
 node --input-type=module <<'FIN'
@@ -115,7 +116,7 @@ function mirar({ archivo }) {
 // Lo que un componente lleva dentro cuenta cada vez que se usa.
 const dentro = (nombre, veces, suma) => { for (const u of relaciones[nombre].uses) { suma[u.name] = (suma[u.name] ?? 0) + veces * u.times; dentro(u.name, veces * u.times, suma) } }
 const porPantalla = {}
-const usos = Object.fromEntries(componentes.map((c) => [c.nombre, { directos: 0, dentroDeOtros: 0, ...contratoDe(c)?.usage, retirado: Boolean(contratoDe(c)?.deprecated) }]))
+const usos = Object.fromEntries(componentes.map((c) => [c.nombre, { directos: 0, dentroDeOtros: 0, ...contratoDe(c)?.usage, enComponentes: relaciones[c.nombre].usedBy.components, enPantallas: relaciones[c.nombre].usedBy.screens, retirado: Boolean(contratoDe(c)?.deprecated) }]))
 for (const p of pantallas) {
   const r = mirar(p)
   const deDentro = {}
@@ -123,7 +124,7 @@ for (const p of pantallas) {
   for (const [c, veces] of Object.entries(deDentro)) usos[c].dentroDeOtros += veces
   const ds = Object.values(r.ds).flat().length
   const total = ds + r.aMano.length
-  porPantalla[p.nombre] = { deFaroDS: ds, aMano: r.aMano.length, estructuraYTexto: r.estructura, porcentaje: total ? Math.floor((100 * ds) / total) : null, ...r }
+  porPantalla[p.nombre] = { deFaroDS: ds, estructuraYTexto: r.estructura, porcentaje: total ? Math.floor((100 * ds) / total) : null, ...r }
 }
 const igual = JSON.stringify(leerJson('docs/relaciones.json').components) === JSON.stringify(relaciones)
 console.log(JSON.stringify({
@@ -142,7 +143,7 @@ comando falla, arréglalo solo en tu copia, no a ojo: sin las cuentas no hay not
 | Dato | Qué es |
 | --- | --- |
 | `relacionesAlDia` | Si `docs/relaciones.json` dice lo mismo que el código. Si es `false`, es un hallazgo `info` y valen las cuentas del código. |
-| `usos` | Por componente: cuántas veces está escrito en las pantallas (`directos`), cuántas llega dentro de otro (`dentroDeOtros`; cada `Toast` lleva un `Button`) y su `usage`. |
+| `usos` | Por componente: cuántas veces está escrito en las pantallas (`directos`), cuántas llega dentro de otro (`dentroDeOtros`; cada `Toast` lleva un `Button`), en qué componentes y pantallas (`enComponentes`, `enPantallas`) y su `usage`. |
 | `porcentaje` | De lo que podría ser un componente, cuánto es de Faro DS: `deFaroDS / (deFaroDS + aMano)`. |
 | `aMano` | HTML que es un control (`<button>`, `<a>`, `<select>`, `<table>`…), que se pulsa o que pinta su propia caja (fondo, borde, radio, sombra). El fondo de la pantalla entera, en su `<main>`, no cuenta. |
 | `estructuraYTexto` | HTML que solo coloca o escribe (`<div className="flex">`, `<h1>`, `<p>`). No cuenta en el porcentaje, porque Faro DS no tiene componente para eso, pero se dice en el informe. |
@@ -255,7 +256,8 @@ Y **un tipo**, que dice por qué habrá pasado y a quién le toca:
 | falta un componente | Faro DS no tiene la pieza, la variante o el tamaño que se necesitaba. |
 
 Si dudas entre dos, pregúntate qué habría evitado el error: una frase, un cambio en las
-props o una pieza nueva.
+props o una pieza nueva. Un hallazgo que no es de fricción (no hay pantallas,
+`docs/relaciones.json` atrasado) va sin tipo: `—`.
 
 ### 9. Poner las notas
 
@@ -287,30 +289,55 @@ De 0 a 100, redondeando hacia abajo:
   escribe `npm run checks`, que respeta ese bloque. Rellena los datos y ejecuta:
 
   ```bash
-  node --input-type=module <<'FIN'
+  CUENTA=<archivo con la salida del paso 2> node --input-type=module <<'FIN'
+  import { execFileSync } from 'node:child_process'
   import { readFileSync, writeFileSync } from 'node:fs'
   const ruta = 'metrics/metrics.json'
+  const cuenta = JSON.parse(readFileSync(process.env.CUENTA, 'utf8'))
+  // Los hallazgos, en el orden del informe. component: null si no es de ninguno.
+  // type: 'docs' (falta documentación), 'api' (API confusa), 'missing' (falta un componente) o null.
+  const list = [
+    {
+      id: 1,
+      severity: 'warning',
+      category: 'duplicates',
+      component: 'Button',
+      type: 'api',
+      where: ['src/screens/ejemplo.tsx:42'],
+      problem: 'Un <button> con estilos propios hace lo mismo que Button.',
+      fix: 'Usar Button con variant="secondary".',
+    },
+  ]
+  // Lo no medido: grade y score a null, con el motivo en reason.
+  const categories = {
+    usage: { grade: 'B', score: 87, reason: '7 de 8 componentes se usan.' },
+    componentsVsHtml: { grade: 'C', score: 75, reason: '9 de 12 elementos son de Faro DS.' },
+    tokens: { grade: 'A', score: 100, reason: '300 de 300 clases salen de un token.' },
+    usageRules: { grade: 'A', score: 100, reason: 'Ningún hallazgo.' },
+    duplicates: { grade: 'A', score: 95, reason: '1 aviso.' },
+  }
+  const overall = { grade: 'A', score: 91 }
+
+  const contar = (lista) => Object.fromEntries(['critical', 'warning', 'info'].map((s) => [s, lista.filter((h) => h.severity === s).length]))
   const usageAudit = {
     date: '2026-01-31',
-    overall: { grade: 'B', score: 84 },
-    categories: {
-      usage: { grade: 'B', score: 87 },
-      componentsVsHtml: { grade: 'C', score: 75 },
-      tokens: { grade: 'A', score: 96 },
-      usageRules: { grade: 'B', score: 85 },
-      duplicates: { grade: 'C', score: 79 },
-    },
-    findings: { critical: 0, warning: 9, info: 3 },
-    components: { Button: { critical: 0, warning: 2, info: 0 } },
-    screens: { ejemplo: { ds: 9, byHand: 3, percent: 75 } },
+    commit: execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(),
+    overall,
+    categories,
+    findings: contar(list),
+    components: Object.fromEntries(Object.keys(cuenta.usos).map((c) => [c, contar(list.filter((h) => h.component === c))])),
+    usage: Object.fromEntries(Object.entries(cuenta.usos).map(([c, u]) => [c, { scope: u.scope, direct: u.directos, nested: u.dentroDeOtros, components: u.enComponentes, screens: u.enPantallas }])),
+    screens: Object.fromEntries(Object.entries(cuenta.pantallas).map(([p, d]) => [p, { ds: d.deFaroDS, byHand: d.aMano.length, percent: d.porcentaje }])),
+    list,
   }
   const { usageAudit: _, history, ...resto } = JSON.parse(readFileSync(ruta, 'utf8'))
   writeFileSync(ruta, `${JSON.stringify({ ...resto, usageAudit, history }, null, 2)}\n`)
   FIN
   ```
 
-  Los números de arriba son un ejemplo. Van todos los componentes y todas las pantallas; lo
-  no medido, con `grade` y `score` a `null`.
+  Las notas y los textos de arriba son un ejemplo: van los de la auditoría. Lo que se puede
+  contar (hallazgos por componente, usos y pantallas) sale solo. La página Datos/Uso de
+  Storybook pinta este bloque.
 - Comprueba con `git status` que solo han cambiado esos dos archivos, y abre una PR con el
   resumen en la descripción.
 

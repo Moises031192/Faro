@@ -64,7 +64,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `src/components/`: los componentes, con sus historias y sus tests.
 - `src/screens/`: las pantallas de Faro.
 - `src/ejemplos/`: fuera del sistema. Guarda la pantalla de antes de las reglas, que no se copia ni se comprueba.
-- `src/stories/`: las páginas de Storybook que no son de un componente, como Datos/Evals, que pinta los resultados de `evals/`, y Datos/Estado de componentes, Datos/Salud del DS, Datos/Accesibilidad, Datos/Figma y Datos/Preparación para IA, que pintan `metrics/metrics.json`.
+- `src/stories/`: las páginas de Storybook que no son de un componente, como Datos/Evals, que pinta los resultados de `evals/`, y Datos/Estado de componentes, Datos/Salud del DS, Datos/Accesibilidad, Datos/Figma, Datos/Preparación para IA y Datos/Uso, que pintan `metrics/metrics.json`.
 - `contracts/`: un contrato por componente.
 - `contracts/contract.schema.json`: qué campos lleva un contrato.
 - `tokens/tokens.json`: todos los tokens.
@@ -81,7 +81,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `docs/prop-map.md`: los nombres de props y variantes.
 - `docs/accesibilidad.md`: las reglas de accesibilidad y sus checklists.
 - `docs/audit.md`: la auditoría inicial del design system, de donde salen los errores típicos.
-- `docs/auditoria.md`: la última auditoría de uso de Faro DS. La escribe la skill `ds-audit`; no existe hasta la primera auditoría.
+- `docs/auditoria.md`: la última auditoría de uso de Faro DS. La escribe la skill `ds-audit`; no se edita a mano.
 - `docs/adr/`: las decisiones.
 - `evals/`: los encargos que miden cuántas veces acierta Claude con Faro DS. **Solo se lee para corregir un intento, nunca al construir**: dentro están las respuestas.
 - `.claude/skills/`: las skills del proyecto, como `tokens-to-figma`.

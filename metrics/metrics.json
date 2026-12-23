@@ -770,8 +770,8 @@
           "id": "agents",
           "label": "AGENTS.md",
           "how": "Comprobaciones que pasa: que existe, que CLAUDE.md lo carga, que cada archivo y cada comando que nombra existen y que apunta todos los ADR.",
-          "passed": 49,
-          "total": 49,
+          "passed": 50,
+          "total": 50,
           "missing": [],
           "score": 100
         },
@@ -797,8 +797,8 @@
           "id": "skills",
           "label": "Skills",
           "how": "Comprobaciones que pasan: que cada skill tiene su nombre y dice cuándo usarla, y que los archivos y comandos que nombra existen.",
-          "passed": 90,
-          "total": 90,
+          "passed": 91,
+          "total": 91,
           "missing": [],
           "score": 100
         }
@@ -853,6 +853,235 @@
         }
       ]
     }
+  },
+  "usageAudit": {
+    "date": "2026-12-23",
+    "commit": "28eb5cb",
+    "overall": {
+      "grade": "A",
+      "score": 97
+    },
+    "categories": {
+      "usage": {
+        "grade": null,
+        "score": null,
+        "reason": "No hay pantallas."
+      },
+      "componentsVsHtml": {
+        "grade": null,
+        "score": null,
+        "reason": "No hay pantallas."
+      },
+      "tokens": {
+        "grade": "A",
+        "score": 100,
+        "reason": "Las 287 clases con valor visual de los componentes salen de un token que existe."
+      },
+      "usageRules": {
+        "grade": "A",
+        "score": 92,
+        "reason": "1 aviso y 3 info."
+      },
+      "duplicates": {
+        "grade": "A",
+        "score": 99,
+        "reason": "1 info."
+      }
+    },
+    "findings": {
+      "critical": 0,
+      "warning": 1,
+      "info": 5
+    },
+    "components": {
+      "Badge": {
+        "critical": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "Button": {
+        "critical": 0,
+        "warning": 0,
+        "info": 1
+      },
+      "Card": {
+        "critical": 0,
+        "warning": 0,
+        "info": 1
+      },
+      "Dialog": {
+        "critical": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "Input": {
+        "critical": 0,
+        "warning": 0,
+        "info": 1
+      },
+      "Switch": {
+        "critical": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "Textarea": {
+        "critical": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "Toast": {
+        "critical": 0,
+        "warning": 1,
+        "info": 1
+      }
+    },
+    "usage": {
+      "Badge": {
+        "scope": "general",
+        "direct": 0,
+        "nested": 0,
+        "components": [],
+        "screens": []
+      },
+      "Button": {
+        "scope": "general",
+        "direct": 0,
+        "nested": 0,
+        "components": [
+          {
+            "name": "Dialog",
+            "times": 1
+          },
+          {
+            "name": "Toast",
+            "times": 1
+          }
+        ],
+        "screens": []
+      },
+      "Card": {
+        "scope": "general",
+        "direct": 0,
+        "nested": 0,
+        "components": [],
+        "screens": []
+      },
+      "Dialog": {
+        "scope": "general",
+        "direct": 0,
+        "nested": 0,
+        "components": [],
+        "screens": []
+      },
+      "Input": {
+        "scope": "general",
+        "direct": 0,
+        "nested": 0,
+        "components": [],
+        "screens": []
+      },
+      "Switch": {
+        "scope": "general",
+        "direct": 0,
+        "nested": 0,
+        "components": [],
+        "screens": []
+      },
+      "Textarea": {
+        "scope": "general",
+        "direct": 0,
+        "nested": 0,
+        "components": [],
+        "screens": []
+      },
+      "Toast": {
+        "scope": "general",
+        "direct": 0,
+        "nested": 0,
+        "components": [],
+        "screens": []
+      }
+    },
+    "screens": {},
+    "list": [
+      {
+        "id": 1,
+        "severity": "warning",
+        "category": "usageRules",
+        "component": "Toast",
+        "type": "docs",
+        "where": [
+          "src/components/Toast.tsx:154",
+          "tokens/tokens.json:3512"
+        ],
+        "problem": "La frase bajo el título usa el estilo label, y en Card y en Dialog esa misma frase usa body. La regla es «Un solo estilo de texto por papel» y dice que el párrafo es body (tokens/README.md, sección 7).",
+        "fix": "Apuntar component.toast.font-size.description a body, o escribir en la regla que un aviso breve usa label. Lo decide una persona."
+      },
+      {
+        "id": 2,
+        "severity": "info",
+        "category": "usageRules",
+        "component": "Card",
+        "type": "docs",
+        "where": [
+          "src/components/Card.tsx:100"
+        ],
+        "problem": "El recuadro del icono lleva el color de marca de adorno. La regla dice que brand «no es un color de adorno» (tokens/README.md, sección 7), pero el contrato de Card lo describe así y el token background.brand.subtle dice que sirve «para destacar una zona». Los documentos se contradicen.",
+        "fix": "Decidir cuál manda: añadir la excepción a la regla, o pasar el recuadro a neutral. Lo decide una persona."
+      },
+      {
+        "id": 3,
+        "severity": "info",
+        "category": "usageRules",
+        "component": "Button",
+        "type": "docs",
+        "where": [
+          "src/components/Dialog.tsx:157"
+        ],
+        "problem": "El botón de cerrar de Dialog se llama «Cerrar» y el de Toast, «Cerrar aviso». El contrato de Button pide en un botón solo con icono «la acción completa», pero el de Dialog fija «Cerrar».",
+        "fix": "Poner el mismo criterio en los dos contratos, por ejemplo «Cerrar diálogo». Cambiar un contrato lo decide una persona."
+      },
+      {
+        "id": 4,
+        "severity": "info",
+        "category": "usageRules",
+        "component": "Toast",
+        "type": "docs",
+        "where": [
+          "src/components/Toast.tsx:149",
+          "src/components/Card.tsx:101",
+          "tokens/README.md:350"
+        ],
+        "problem": "Dos iconos del mismo tamaño (xl, 20 px) tienen distinto grosor: default en Toast y light en Card. La regla dice light «para los grandes o decorativos», pero no desde qué tamaño un icono es grande.",
+        "fix": "Escribir en la regla qué grosor toca a cada icon-size y, después, revisar los dos."
+      },
+      {
+        "id": 5,
+        "severity": "info",
+        "category": "duplicates",
+        "component": "Input",
+        "type": "missing",
+        "where": [
+          "src/components/Textarea.tsx:69",
+          "src/components/Textarea.tsx:97",
+          "src/components/Textarea.tsx:36"
+        ],
+        "problem": "Textarea repite de Input la etiqueta, el mensaje de ayuda o de error y las reglas del nombre accesible. Un cambio en uno hay que acordarse de hacerlo en el otro.",
+        "fix": "Una pieza común para lo que rodea a un campo, que Input y Textarea lleven dentro. No existe: lo decide una persona."
+      },
+      {
+        "id": 6,
+        "severity": "info",
+        "category": "usage",
+        "component": null,
+        "type": null,
+        "where": [
+          "src/screens/"
+        ],
+        "problem": "No hay ninguna pantalla, así que no se puede medir si los componentes se usan ni cuánto de cada pantalla es de Faro DS.",
+        "fix": "Repetir la auditoría cuando haya pantallas."
+      }
+    ]
   },
   "history": [
     {

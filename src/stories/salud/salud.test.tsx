@@ -3,10 +3,11 @@ import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { AccessibilityPage } from './AccessibilityPage'
 import { AiReadinessPage } from './AiReadinessPage'
-import { fallosDelDia, serie, type Dia, type Metricas, type Regla } from './datos'
+import { fallosDelDia, serie, type AuditoriaDeUso, type Dia, type Metricas, type Regla } from './datos'
 import { FigmaPage } from './FigmaPage'
 import { HealthPage } from './HealthPage'
 import { TrendChart } from './TrendChart'
+import { UsagePage } from './UsagePage'
 
 const regla = (passed: number, total: number, missing: string[] = []): Regla => ({
   score: total === 0 ? null : Math.floor((passed / total) * 100),
@@ -158,5 +159,52 @@ describe('AiReadinessPage', () => {
     expect(screen.getByText('Una skill nombra algo que no existe.')).toBeInTheDocument()
     expect(fila(/^Encargo uno/).getByText('4 de 5')).toBeInTheDocument()
     expect(fila(/^Encargo dos/).getAllByText('Sin pasar')).toHaveLength(2)
+  })
+})
+
+describe('UsagePage', () => {
+  const nota = (grade: string | null, score: number | null) => ({ grade, score, reason: 'Por esto.' })
+  const uso = (direct: number, nested: number) => ({ scope: 'general' as const, direct, nested, components: [], screens: direct ? [{ name: 'citas', times: direct }] : [] })
+  const hallazgo = { category: 'duplicates' as const, type: 'api' as const, where: ['a.tsx:1'], problem: 'Pasa algo.', fix: 'Así.' }
+  const usageAudit: AuditoriaDeUso = {
+    date: '2026-12-20',
+    commit: 'abc1234',
+    overall: nota('B', 85),
+    categories: { usage: nota('A', 90), componentsVsHtml: nota(null, null), tokens: nota('A', 95), usageRules: nota('A', 99), duplicates: nota('C', 70) },
+    findings: { critical: 0, warning: 1, info: 2 },
+    usage: { Una: uso(3, 0), Dos: uso(0, 2), Tres: uso(0, 0) },
+    screens: { citas: { ds: 3, byHand: 1, percent: 75 } },
+    list: [
+      { ...hallazgo, id: 1, severity: 'warning', component: 'Una' },
+      { ...hallazgo, id: 2, severity: 'info', component: 'Dos' },
+      { ...hallazgo, id: 3, severity: 'info', component: 'Dos', type: null },
+    ],
+  }
+
+  it('sin auditoría, dice cómo hacer la primera', () => {
+    render(<UsagePage data={datos} />)
+    expect(screen.getByText(/Todavía no se ha hecho ninguna auditoría/)).toBeInTheDocument()
+  })
+
+  it('dice la fecha, lo que no se ha medido y el porcentaje de cada pantalla', () => {
+    render(<UsagePage data={{ ...datos, usageAudit }} />)
+    expect(screen.getByText(/Última auditoría: 20\/12\/2026/)).toBeInTheDocument()
+    expect(screen.getAllByText('Sin medir')).toHaveLength(1)
+    expect(screen.getByText(/Faltan por medir 1 de 5/)).toBeInTheDocument()
+    expect(fila(/^citas/).getByText('75 %')).toBeInTheDocument()
+  })
+
+  it('un componente que solo llega dentro de otro no sale como sin usar', () => {
+    render(<UsagePage data={{ ...datos, usageAudit }} />)
+    const tabla = screen.getByRole('region', { name: 'Componentes sin usar' })
+    expect(within(tabla).getAllByRole('rowheader').map((c) => c.textContent)).toEqual(['Tres'])
+  })
+
+  it('la fricción va de más a menos hallazgos, y los hallazgos, por gravedad', () => {
+    render(<UsagePage data={{ ...datos, usageAudit }} />)
+    const tabla = screen.getByRole('region', { name: 'Componentes por número de hallazgos' })
+    expect(within(tabla).getAllByRole('rowheader').map((c) => c.textContent)).toEqual(['Dos', 'Una'])
+    expect(within(screen.getByRole('list', { name: 'Hallazgos: info' })).getAllByRole('heading', { level: 4 })).toHaveLength(2)
+    expect(screen.queryByRole('list', { name: 'Hallazgos: críticos' })).not.toBeInTheDocument()
   })
 })

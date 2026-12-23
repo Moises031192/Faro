@@ -14,12 +14,26 @@ export function HowItWorks({ children }: { children: ReactNode }) {
   )
 }
 
-export function Page({ title, intro, data, children }: { title: string; intro: ReactNode; data: Metricas; children: ReactNode }) {
+export interface PageProps {
+  title: string
+  intro: ReactNode
+  data: Metricas
+  /** De cuándo son los datos, si no son de «npm run checks». */
+  source?: ReactNode
+  children: ReactNode
+}
+
+export function Page({ title, intro, data, source, children }: PageProps) {
   return (
     <div className="text-text-neutral">
       <h1 className="text-heading">{title}</h1>
       <p className="mt-space-sm max-w-content-width-lg text-body text-text-neutral-subtle">
-        {intro} Calculado el {fecha(data.generatedAt)} con <code>npm run checks</code>.
+        {intro}{' '}
+        {source ?? (
+          <>
+            Calculado el {fecha(data.generatedAt)} con <code>npm run checks</code>.
+          </>
+        )}
       </p>
       {children}
     </div>
