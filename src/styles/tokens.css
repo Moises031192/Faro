@@ -181,7 +181,7 @@
   --semantic-color-background-error-hover: var(--primitive-color-red-800);
   --semantic-color-background-error-pressed: var(--primitive-color-red-900);
   --semantic-color-text-neutral-default: var(--primitive-color-gray-900);
-  --semantic-color-text-neutral-subtle: var(--primitive-color-gray-400);
+  --semantic-color-text-neutral-subtle: var(--primitive-color-gray-600);
   --semantic-color-text-neutral-inverted: var(--primitive-color-gray-50);
   --semantic-color-text-neutral-disabled: var(--primitive-color-gray-500);
   --semantic-color-text-brand-default: var(--primitive-color-brand-800);
