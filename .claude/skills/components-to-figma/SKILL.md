@@ -59,6 +59,27 @@ de que hay que ejecutar antes `tokens-to-figma`, y para. Usa siempre el `fileKey
    **Esta skill actualiza, no duplica**: el component set se actualiza en su sitio
    (mismo nodo, misma clave) para no romper los diseños que ya lo usan; si hay que
    rehacerlo entero, pregunta antes.
+5. **Los cambios hechos en Figma.** Si el componente ya estaba en Figma, busca lo que
+   alguien ha cambiado allí a mano **antes de escribir nada**: al actualizar se perdería, y
+   el check `drift` no lo ve porque no abre Figma.
+   - **Las propiedades**: compara las que hay en Figma con las que guarda
+     `figma/components.json`. Lo que no coincide se ha cambiado en Figma.
+   - **Lo que se ve**: compara las variantes, las capas, los textos, los iconos y las
+     variables y estilos enlazados con lo que decía el código la última vez que se pasó.
+     Ese código está en el commit que escribió el `syncedAt` del componente:
+
+     ```bash
+     git log -1 --format=%H -S'"syncedAt": "<syncedAt>"' -- figma/components.json
+     git diff <commit> -- src/components/<Componente>.tsx src/components/<Componente>.stories.tsx contracts/<componente>.json tokens/tokens.json
+     ```
+
+     Una diferencia que explica ese `git diff` es que Figma se ha quedado atrás, y se
+     actualiza sola. Una que no explica es un cambio hecho en Figma. Si ya es igual que el
+     código de hoy, no hay nada que decidir.
+   - **Si hay algún cambio hecho en Figma, para**: no escribas nada. Enseña una lista con lo
+     que dice Figma y lo que dice el código, y pregunta por cada uno si se lleva al código,
+     con su PR, o se descarta. Sigue cuando esté decidido
+     ([ADR-009](../../../docs/adr/009-autorreparacion.md)). Ante la duda, pregunta.
 
 ## Pasos
 
@@ -295,6 +316,8 @@ pregunta.** Solo decides tú lo que no cambia cómo se ve, y lo apuntas en la PR
 
 Antes de terminar, comprueba que:
 
+- [ ] Si ya estaba en Figma, antes de escribir se han buscado cambios hechos allí, y los que
+      había los ha decidido una persona.
 - [ ] Se ve igual que su historia de Storybook (capturas una al lado de la otra).
 - [ ] Todos los nombres en Figma están en inglés: página, marcos, capas, propiedades,
       valores y etiquetas.
