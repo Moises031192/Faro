@@ -56,8 +56,23 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 
 ## Permisos
 
-- **Claude decide**, y lo hace solo: arreglar un fallo sin cambiar cómo se usa un componente, añadir tests e historias, montar pantallas y prototipos con lo que ya existe, actualizar la documentación y abrir ramas y PR.
-- **Una persona decide**: Claude lo propone y espera a que se apruebe. Un token nuevo, un cambio de contrato (también un componente, una prop o una variante nuevos), un nombre que no está en el mapa de props, un ADR nuevo y fusionar a `main`.
+- **Claude decide**, y lo hace solo:
+  - arreglar un fallo sin cambiar cómo se usa un componente; si lo que falla es un check o sale de `docs/auditoria.md`, repara solo lo que dice el ADR-009;
+  - añadir tests e historias;
+  - montar pantallas y prototipos con lo que ya existe;
+  - actualizar la documentación;
+  - abrir ramas y PR.
+- **Una persona decide**: Claude lo propone y espera a que se apruebe.
+  - Un token nuevo.
+  - Un contraste que falla.
+  - Un cambio de contrato o de la API de un componente (también un componente, una prop o una variante nuevos).
+  - Un nombre que no está en el mapa de props.
+  - Un cambio hecho en Figma que no está en el código.
+  - Borrar un componente o marcarlo como `deprecated`; antes, Claude enseña dónde se usa según `docs/relaciones.json`.
+  - Un ADR nuevo.
+  - Fusionar a `main`.
+
+El detalle está en [`docs/adr/009-autorreparacion.md`](docs/adr/009-autorreparacion.md).
 
 ## Dónde está cada cosa
 
@@ -136,5 +151,6 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 | [ADR-004 · El CSS generado y las clases de Tailwind de los tokens](docs/adr/004-css-generado.md) | Qué archivos genera `npm run tokens` y cómo se forman las clases | Aceptado |
 | [ADR-005 · Nombres de props y variantes](docs/adr/005-api.md) | Que las props se nombran según `docs/prop-map.md` y quién decide un nombre nuevo | Aceptado (lo amplía el ADR-006) |
 | [ADR-006 · Props compartidas de Card, Dialog y Toast](docs/adr/006-props-de-superficies.md) | Qué props compartidas de las superficies entran en el mapa de props | Aceptado |
-| [ADR-007 · La fuente de verdad](docs/adr/007-fuente-de-verdad.md) | Los tokens y los contratos mandan; Figma y Storybook son reflejos y, si no coinciden, se actualiza Figma | Aceptado |
+| [ADR-007 · La fuente de verdad](docs/adr/007-fuente-de-verdad.md) | Los tokens y los contratos mandan; Figma y Storybook son reflejos y, si no coinciden, se actualiza Figma | Aceptado (lo amplía el ADR-009) |
 | [ADR-008 · El estado de cada componente se calcula](docs/adr/008-estado-de-componentes.md) | Los estados `draft`, `beta`, `stable` y `deprecated`, qué pide cada uno y que solo `deprecated` se pone a mano | Aceptado |
+| [ADR-009 · Qué repara Claude solo y qué decide una persona](docs/adr/009-autorreparacion.md) | Qué arregla Claude solo cuando falla un check o la auditoría encuentra algo, y qué decide siempre una persona | Aceptado |
