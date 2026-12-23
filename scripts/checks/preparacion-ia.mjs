@@ -44,6 +44,8 @@ function mirarReferencias(l, texto, donde) {
     // src/screens/ no existe si no hay pantallas (git no guarda carpetas vacías) y los
     // intentos de un eval trabajan sin evals/.
     if (/^src\/screens\/?$/.test(ruta) || (ruta.startsWith('evals/') && !existe('evals'))) continue
+    // El informe de la skill ds-audit no existe hasta la primera auditoría.
+    if (ruta === 'docs/auditoria.md') continue
     l.mirar(existe(ruta), `${donde} nombra ${ruta}, que no existe.`)
   }
   for (const c of comandosQueNombra(texto)) l.mirar(c in scripts, `${donde} nombra «npm run ${c}», que no existe.`)

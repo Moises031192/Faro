@@ -1,6 +1,6 @@
 {
   "$description": "Mapa del design system, generado por «npm run checks». No se edita a mano. uses: qué componentes usa; usedBy: quién lo usa; timesUsed: cuántas veces aparece en otros componentes y en pantallas; tokens: los que usa su código.",
-  "generatedAt": "2026-12-22",
+  "generatedAt": "2026-12-23",
   "components": {
     "Badge": {
       "uses": [],

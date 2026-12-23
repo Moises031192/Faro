@@ -74,13 +74,14 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - `docs/contraste.md`: generado por `npm run contrast`; no se edita a mano.
 - `docs/componentes.md`: el estado de cada componente. Generado por `npm run checks`; no se edita a mano.
 - `docs/relaciones.json`: qué componentes usa cada uno, quién lo usa y qué tokens usa. Generado por `npm run checks`; no se edita a mano.
-- `metrics/metrics.json`: el estado y las notas en datos, con un histórico por fecha. Generado por `npm run checks`; no se edita a mano.
+- `metrics/metrics.json`: el estado y las notas en datos, con un histórico por fecha. Generado por `npm run checks`, salvo `usageAudit`, el resumen de la auditoría de uso, que lo escribe `ds-audit`; no se edita a mano.
 - `scripts/checks/`: un check por regla crítica, el cálculo del estado de los componentes y el de las notas (`notas.mjs`).
 - `scripts/historico.mjs`: rellena los días que faltan en el histórico de `metrics/metrics.json`.
 - `.github/workflows/checks.yml`: lo que se comprueba solo en cada PR.
 - `docs/prop-map.md`: los nombres de props y variantes.
 - `docs/accesibilidad.md`: las reglas de accesibilidad y sus checklists.
 - `docs/audit.md`: la auditoría inicial del design system, de donde salen los errores típicos.
+- `docs/auditoria.md`: la última auditoría de uso de Faro DS. La escribe la skill `ds-audit`; no existe hasta la primera auditoría.
 - `docs/adr/`: las decisiones.
 - `evals/`: los encargos que miden cuántas veces acierta Claude con Faro DS. **Solo se lee para corregir un intento, nunca al construir**: dentro están las respuestas.
 - `.claude/skills/`: las skills del proyecto, como `tokens-to-figma`.
