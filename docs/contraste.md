@@ -19,11 +19,11 @@ fondo no está en ningún grupo, el script falla.
 
 ## Resumen
 
-**373 parejas, 7 no llegan al mínimo.**
+**373 parejas, 18 no llegan al mínimo.**
 
 | Regla | Tipo | Mínimo | Parejas | No pasan |
 | --- | --- | --- | --- | --- |
-| Texto normal sobre fondos claros | texto | 4,5:1 | 88 | 7 |
+| Texto normal sobre fondos claros | texto | 4,5:1 | 88 | 18 |
 | Texto inverted sobre fondos fuertes | texto | 4,5:1 | 60 | 0 |
 | Bordes de controles y anillo de foco sobre fondos claros | interfaz | 3:1 | 77 | 0 |
 | Iconos normales sobre fondos claros | interfaz | 3:1 | 88 | 0 |
@@ -40,6 +40,17 @@ fondo no está en ningún grupo, el script falla.
 
 | Delante | Fondo | Colores | Contraste | Mínimo | Pasa |
 | --- | --- | --- | --- | --- | --- |
+| `color.text.neutral.subtle` | `color.background.neutral.default` | #99A1AF sobre #FFFFFF | 2,60:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.neutral.subtle` | #99A1AF sobre #F3F4F6 | 2,36:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.neutral.strong` | #99A1AF sobre #E5E7EB | 2,10:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.neutral.hover` | #99A1AF sobre #F3F4F6 | 2,36:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.neutral.pressed` | #99A1AF sobre #E5E7EB | 2,10:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.neutral.disabled` | #99A1AF sobre #F3F4F6 | 2,36:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.brand.subtle` | #99A1AF sobre #F1FDFA | 2,49:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.info.subtle` | #99A1AF sobre #EFF6FF | 2,39:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.success.subtle` | #99A1AF sobre #F0FDF4 | 2,48:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.warning.subtle` | #99A1AF sobre #FFF7ED | 2,45:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.error.subtle` | #99A1AF sobre #FEF2F2 | 2,37:1 | 4,5:1 | ✗ |
 | `color.text.neutral.disabled` | `color.background.neutral.subtle` | #6A7282 sobre #F3F4F6 | 4,39:1 | 4,5:1 | ✗ |
 | `color.text.neutral.disabled` | `color.background.neutral.strong` | #6A7282 sobre #E5E7EB | 3,90:1 | 4,5:1 | ✗ |
 | `color.text.neutral.disabled` | `color.background.neutral.hover` | #6A7282 sobre #F3F4F6 | 4,39:1 | 4,5:1 | ✗ |
@@ -67,17 +78,17 @@ Colores de delante: `color.text.**` salvo `**.inverted`. Fondos: grupo `backgrou
 | `color.text.neutral.default` | `color.background.success.subtle` | #101828 sobre #F0FDF4 | 16,95:1 | 4,5:1 | ✓ |
 | `color.text.neutral.default` | `color.background.warning.subtle` | #101828 sobre #FFF7ED | 16,71:1 | 4,5:1 | ✓ |
 | `color.text.neutral.default` | `color.background.error.subtle` | #101828 sobre #FEF2F2 | 16,22:1 | 4,5:1 | ✓ |
-| `color.text.neutral.subtle` | `color.background.neutral.default` | #4A5565 sobre #FFFFFF | 7,55:1 | 4,5:1 | ✓ |
-| `color.text.neutral.subtle` | `color.background.neutral.subtle` | #4A5565 sobre #F3F4F6 | 6,86:1 | 4,5:1 | ✓ |
-| `color.text.neutral.subtle` | `color.background.neutral.strong` | #4A5565 sobre #E5E7EB | 6,10:1 | 4,5:1 | ✓ |
-| `color.text.neutral.subtle` | `color.background.neutral.hover` | #4A5565 sobre #F3F4F6 | 6,86:1 | 4,5:1 | ✓ |
-| `color.text.neutral.subtle` | `color.background.neutral.pressed` | #4A5565 sobre #E5E7EB | 6,10:1 | 4,5:1 | ✓ |
-| `color.text.neutral.subtle` | `color.background.neutral.disabled` | #4A5565 sobre #F3F4F6 | 6,86:1 | 4,5:1 | ✓ |
-| `color.text.neutral.subtle` | `color.background.brand.subtle` | #4A5565 sobre #F1FDFA | 7,25:1 | 4,5:1 | ✓ |
-| `color.text.neutral.subtle` | `color.background.info.subtle` | #4A5565 sobre #EFF6FF | 6,94:1 | 4,5:1 | ✓ |
-| `color.text.neutral.subtle` | `color.background.success.subtle` | #4A5565 sobre #F0FDF4 | 7,22:1 | 4,5:1 | ✓ |
-| `color.text.neutral.subtle` | `color.background.warning.subtle` | #4A5565 sobre #FFF7ED | 7,11:1 | 4,5:1 | ✓ |
-| `color.text.neutral.subtle` | `color.background.error.subtle` | #4A5565 sobre #FEF2F2 | 6,90:1 | 4,5:1 | ✓ |
+| `color.text.neutral.subtle` | `color.background.neutral.default` | #99A1AF sobre #FFFFFF | 2,60:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.neutral.subtle` | #99A1AF sobre #F3F4F6 | 2,36:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.neutral.strong` | #99A1AF sobre #E5E7EB | 2,10:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.neutral.hover` | #99A1AF sobre #F3F4F6 | 2,36:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.neutral.pressed` | #99A1AF sobre #E5E7EB | 2,10:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.neutral.disabled` | #99A1AF sobre #F3F4F6 | 2,36:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.brand.subtle` | #99A1AF sobre #F1FDFA | 2,49:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.info.subtle` | #99A1AF sobre #EFF6FF | 2,39:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.success.subtle` | #99A1AF sobre #F0FDF4 | 2,48:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.warning.subtle` | #99A1AF sobre #FFF7ED | 2,45:1 | 4,5:1 | ✗ |
+| `color.text.neutral.subtle` | `color.background.error.subtle` | #99A1AF sobre #FEF2F2 | 2,37:1 | 4,5:1 | ✗ |
 | `color.text.neutral.disabled` | `color.background.neutral.default` | #6A7282 sobre #FFFFFF | 4,83:1 | 4,5:1 | ✓ |
 | `color.text.neutral.disabled` | `color.background.neutral.subtle` | #6A7282 sobre #F3F4F6 | 4,39:1 | 4,5:1 | ✗ |
 | `color.text.neutral.disabled` | `color.background.neutral.strong` | #6A7282 sobre #E5E7EB | 3,90:1 | 4,5:1 | ✗ |

@@ -70,7 +70,7 @@ letra de toda la página: la heredan todos los componentes, sin ninguna clase.
 | `color.background.error.hover` | `bg-background-error-hover` | `primitive.color.red.800` | Fondo de una acción de error, como «Borrar», con el ratón encima. |
 | `color.background.error.pressed` | `bg-background-error-pressed` | `primitive.color.red.900` | Fondo de una acción de error, como «Borrar», mientras se pulsa. |
 | `color.text.neutral.default` | `text-text-neutral` | `primitive.color.gray.900` | Texto normal, sobre los fondos neutros. |
-| `color.text.neutral.subtle` | `text-text-neutral-subtle` | `primitive.color.gray.600` | Texto secundario, como una fecha o una ayuda. |
+| `color.text.neutral.subtle` | `text-text-neutral-subtle` | `primitive.color.gray.400` | Texto secundario, como una fecha o una ayuda. |
 | `color.text.neutral.inverted` | `text-text-neutral-inverted` | `primitive.color.gray.50` | Texto sobre el fondo neutro invertido (oscuro). |
 | `color.text.neutral.disabled` | `text-text-neutral-disabled` | `primitive.color.gray.500` | Texto de un control desactivado. |
 | `color.text.brand.default` | `text-text-brand` | `primitive.color.brand.800` | Texto de la marca, para la acción más importante, sobre un fondo neutro o suave. |
