@@ -1,6 +1,6 @@
 ---
 name: ds-a11y-checker
-description: Revisa la accesibilidad de un componente (src/components) o de una pantalla (src/screens) de Faro DS con las cuatro reglas comprobadas de docs/accesibilidad.md (contraste, teclado y foco visible, nombre accesible, y encabezados en orden y texto alternativo), da un informe por regla y arregla lo que falle. Úsala cuando se pida «revisa la accesibilidad del Button», «¿esta pantalla es accesible?», «pasa el checklist de accesibilidad», «¿se puede usar con el teclado?», «comprueba el contraste de esta pantalla» o «arregla los fallos de accesibilidad», y antes de dar por terminado un componente, una pantalla o un prototipo nuevos o que cambien lo que se ve o lo que se pulsa. No es para crear un componente (ds-component-creator) ni para pasar nada a Figma (tokens-to-figma, icons-to-figma, components-to-figma).
+description: Revisa la accesibilidad de un componente (src/components) o de una pantalla (src/screens) de Faro DS con las cuatro reglas comprobadas de docs/accesibilidad.md (contraste, teclado y foco visible, nombre accesible, y encabezados en orden y texto alternativo), da un informe por regla y arregla lo que no tenga que decidir una persona (un contraste que falla, siempre se propone). Úsala cuando se pida «revisa la accesibilidad del Button», «¿esta pantalla es accesible?», «pasa el checklist de accesibilidad», «¿se puede usar con el teclado?», «comprueba el contraste de esta pantalla» o «arregla los fallos de accesibilidad», y antes de dar por terminado un componente, una pantalla o un prototipo nuevos o que cambien lo que se ve o lo que se pulsa. No es para crear un componente (ds-component-creator) ni para pasar nada a Figma (tokens-to-figma, icons-to-figma, components-to-figma).
 ---
 
 # ds-a11y-checker
@@ -25,7 +25,7 @@ pruebas, arregla lo que falla y vuelve a comprobarlo.
   guía deja fuera en «Lo que no se cubre». Si ves un fallo de ese tipo, apúntalo en
   «Otros avisos» del informe, sin arreglarlo.
 - **Arregla lo que falla**, salvo que se pida solo el informe. Lo que tiene que aprobar
-  una persona (paso 6) se propone y no se toca.
+  una persona (paso 6), como un contraste que falla, se propone y no se toca.
 
 ## Archivos que lee
 
@@ -220,7 +220,8 @@ nombre) y sigue por el resto.
 - **Arregla la causa, donde está.** Si una pantalla falla por un componente, se arregla
   el componente, no se tapa en la pantalla; y después se revisan sus historias, porque
   el cambio llega a todas las pantallas que lo usan.
-- **Con lo que ya existe**: un color a mano pasa a su token; un `<div>` con `onClick`, a
+- **Con lo que ya existe**: un color a mano pasa al token con el
+  mismo valor y el mismo uso; un `<div>` con `onClick`, a
   `Button`; un título suelto, a su encabezado con su token de tipografía. Nunca con
   valores sueltos ni cambiando el aspecto de un componente con `className`.
 - **Nunca se arregla escondiendo el fallo**: ni apagar una regla de axe, ni quitar una
@@ -229,10 +230,15 @@ nombre) y sigue por el resto.
   («Teclado» si era del teclado) o el test que lo habría detectado.
 
 **Lo que decide una persona no se toca: se propone y se espera.** Es lo que dice
-«Permisos» de `AGENTS.md`: cambiar o crear un token, cambiar un contrato, y un
-componente, una prop o una variante nuevos. En el informe queda como ❌ con la propuesta
-al lado. Si el color de un token no llega al contraste, busca primero otro token que sí
-llegue y que signifique lo mismo.
+«Permisos» de `AGENTS.md`: **un contraste que falla**, cambiar o crear un token, cambiar
+un contrato, y un componente, una prop o una variante nuevos. En el informe queda como ❌
+con la propuesta al lado.
+
+**Un contraste que falla no se arregla nunca solo**, ni cambiando un token por otro que ya
+existe: cambiar el texto, el fondo o el token cambia lo que se ve
+([ADR-009](../../../docs/adr/009-autorreparacion.md)). Propón las opciones que haya, cada
+una con su contraste, empezando por un token que ya exista, que llegue y que signifique lo
+mismo.
 
 ### 7. Volver a comprobar
 
@@ -260,10 +266,10 @@ cuántos quedan.>
 
 | Regla | Antes | Ahora | Cómo se ha comprobado |
 | --- | --- | --- | --- |
-| 1. Contraste | ❌ 2 fallos | ✅ | axe en 3 estados y 8 parejas de `docs/contraste.md` |
+| 1. Contraste | ❌ 1 fallo | ❌ 1 fallo | axe en 3 estados y 8 parejas de `docs/contraste.md` |
 | 2. Teclado y foco visible | ✅ | ✅ | 6 paradas con Tab, Enter y Esc |
 | 3. Nombre accesible | ✅ | ✅ | 6 botones y 1 campo |
-| 4. Encabezados y texto alternativo | ❌ 1 fallo | ❌ 1 fallo | 3 encabezados y 5 iconos |
+| 4. Encabezados y texto alternativo | ❌ 1 fallo | ✅ | 3 encabezados y 5 iconos |
 
 ## Fallos
 
@@ -271,7 +277,8 @@ cuántos quedan.>
 - **Dónde**: `src/screens/<pantalla>.tsx:95`, la hora de cada mensaje.
 - **Qué pasa**: gris sobre blanco, 2,60:1; el mínimo es 4,5:1. Cuesta leerla con poca
   vista o al sol.
-- **Arreglo**: ✅ ahora usa el token `text-text-neutral-subtle` (7,55:1).
+- **Arreglo**: ❌ espera tu aprobación. Propuesta: el token `text-text-neutral-subtle`
+  (7,55:1).
 
 ## Necesita tu aprobación
 <Lo que decide una persona, con la propuesta y por qué. O «Nada».>
@@ -310,7 +317,8 @@ Antes de terminar, comprueba que:
 - [ ] Cada fallo del informe dice dónde está, qué pasa, a quién afecta y cómo queda.
 - [ ] Cada arreglo se ha vuelto a comprobar con la misma prueba que encontró el fallo.
 - [ ] Ningún arreglo esconde el fallo ni usa valores escritos a mano.
-- [ ] No se ha cambiado ningún token, contrato, prop ni variante sin aprobación.
+- [ ] No se ha cambiado ningún token, contrato, prop ni variante sin aprobación, ni se ha
+      arreglado ningún contraste sin ella.
 - [ ] Lo que no se ha podido comprobar está en «Sin comprobar», no como ✅.
 - [ ] Pasan `npm run lint`, `npm run tokens -- --check`, `npm run contrast -- --check`,
       `npm run build` y `npm test`.

@@ -51,6 +51,40 @@ con el JSON: avisa al usuario y no sigas hasta que se ejecute `npm run tokens`.
   página ya existe con el mismo nombre, se actualiza en su sitio para no romper los
   diseños que ya la usan.
 
+#### Buscar cambios hechos en Figma
+
+Si el archivo ya tenía los tokens, busca lo que alguien ha cambiado a mano en Figma **antes
+de escribir nada**: al actualizar se perdería, y el check `drift` no lo ve porque no abre
+Figma.
+
+- **Con qué se compara**: con los tokens de hoy y con los de la última vez que se pasaron.
+  Estos están en el commit que escribió el `syncedAt` de `figma/variables.json`:
+
+  ```bash
+  git log -1 --format=%H -S'"syncedAt": "<syncedAt>"' -- figma/variables.json
+  git show <commit>:tokens/tokens.json
+  ```
+
+- **Qué se compara**: el nombre, el valor o el alias, la descripción, el alcance y la
+  sintaxis de código de cada variable, y las propiedades de cada estilo de texto y de
+  efecto, escritos como dicen los pasos 3 a 5. Se buscan por su ID, para reconocer los que
+  han cambiado de nombre. Mira también las variables, los estilos y las colecciones que
+  faltan o que no están en el registro.
+- **Cómo se lee**:
+
+  | Lo que hay en Figma | Qué es | Qué se hace |
+  | --- | --- | --- |
+  | Es igual que los tokens de hoy | Está al día | Nada |
+  | Es igual que los tokens de la última vez | Figma se ha quedado atrás | Se actualiza solo |
+  | No es igual que ninguno de los dos | Un cambio hecho en Figma | Decide una persona |
+
+- **Si hay algún cambio hecho en Figma, para**: no escribas nada. Enseña una lista con el
+  nombre, lo que dice Figma y lo que dice el código, y pregunta por cada uno si se lleva al
+  código, con su PR, o se descarta. Sigue cuando esté decidido
+  ([ADR-009](../../../docs/adr/009-autorreparacion.md)).
+- Si no se puede saber cómo eran los tokens la última vez, trata cada diferencia con los de
+  hoy como un cambio hecho en Figma.
+
 ### 2. Crear las tres colecciones
 
 Una colección por nivel, cada una con un solo modo (Faro solo tiene modo claro,
@@ -229,6 +263,8 @@ Escribe `figma/variables.json` en el repositorio:
 Antes de terminar, comprueba que:
 
 - [ ] `npm run tokens -- --check` pasaba antes de empezar.
+- [ ] Antes de escribir se han buscado cambios hechos en Figma, y los que había los ha
+      decidido una persona.
 - [ ] Hay exactamente tres colecciones, **Primitives**, **Semantic** y **Component**,
       cada una con un solo modo.
 - [ ] Cada token de `tokens.json` tiene su variable (o su estilo de efecto, si es una

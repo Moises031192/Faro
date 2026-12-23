@@ -95,14 +95,8 @@ La skill `ds-audit` sigue sin arreglar nada: encuentra y apunta. Reparar es un p
 - **«El mismo uso» y «sin cambiar cómo se ve» hay que comprobarlos**: ningún script los
   confirma del todo. Ante la duda, decide una persona.
 - **El check `drift` no ve lo que se cambia a mano en Figma**, porque compara con lo
-  apuntado la última vez y no abre Figma. Hay que mirarlo en Figma antes de actualizarlo.
-
-### Siguientes pasos
-
-1. Ajustar la skill `ds-a11y-checker`: hoy, si un contraste falla, pide buscar otro token
-   que sí llegue, y desde este ADR eso se propone a una persona.
-2. Añadir a `tokens-to-figma` y `components-to-figma` el paso de buscar en Figma cambios que
-   no están en el código antes de actualizar.
+  apuntado la última vez y no abre Figma. Lo buscan las skills `tokens-to-figma` y
+  `components-to-figma` antes de actualizar, y eso alarga cada paso a Figma.
 
 Cualquier cambio de esta decisión se hará con un nuevo ADR que sustituya a este, no
 editándolo.
