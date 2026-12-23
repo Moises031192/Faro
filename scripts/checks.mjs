@@ -203,14 +203,16 @@ if (soloComprobar) {
     [METRICAS, JSON.stringify(numerosDe(existe(METRICAS) ? leerJson(METRICAS) : null)) === JSON.stringify(numerosDe(notas))],
   ].filter(([, alDia]) => !alDia).map(([archivo]) => archivo)
 } else {
-  const historico = existe(METRICAS) ? leerJson(METRICAS).history : []
+  const previas = existe(METRICAS) ? leerJson(METRICAS) : { history: [] }
   const entrada = entradaDe(hoy)
   const metricas = {
-    $description: 'Generado por «npm run checks». No se edita a mano. components es el estado de hoy; health, audit, brand, a11y, figma y ai son las notas de hoy (scripts/checks/notas.mjs). history guarda una entrada por día (la última de ese día); las que llevan reconstructed las calculó después scripts/historico.mjs con el código de ese día.',
+    $description: 'Generado por «npm run checks». No se edita a mano. components es el estado de hoy; health, audit, brand, a11y, figma y ai son las notas de hoy (scripts/checks/notas.mjs). usageAudit es el resumen de la última auditoría de uso (docs/auditoria.md): lo escribe la skill ds-audit. history guarda una entrada por día (la última de ese día); las que llevan reconstructed las calculó después scripts/historico.mjs con el código de ese día.',
     generatedAt: hoy,
     components: estados,
     ...notas,
-    history: [...historico.filter((h) => h.date !== hoy), entrada].toSorted((a, b) => a.date.localeCompare(b.date)),
+    // Lo escribe la skill ds-audit, no los checks: se deja como estaba.
+    ...(previas.usageAudit && { usageAudit: previas.usageAudit }),
+    history: [...previas.history.filter((h) => h.date !== hoy), entrada].toSorted((a, b) => a.date.localeCompare(b.date)),
   }
   const mapa = {
     $description: 'Mapa del design system, generado por «npm run checks». No se edita a mano. uses: qué componentes usa; usedBy: quién lo usa; timesUsed: cuántas veces aparece en otros componentes y en pantallas; tokens: los que usa su código.',

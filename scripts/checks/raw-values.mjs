@@ -110,7 +110,7 @@ const sinPrefijos = (clase) => clase.split(/:(?![^[]*\])/).at(-1).replace(/^!|!$
 
 // Solo colocan las piezas o dicen cómo se comportan. Ninguna lleva una medida, salvo el
 // cero y «todo el espacio».
-const COLOCAN = [
+export const COLOCAN = [
   /^(inline-)?(flex|grid|block)$|^inline$|^hidden$|^contents$|^group$|^peer$/,
   /^flex-(1|auto|none|row|col|wrap|nowrap)(-reverse)?$|^(shrink|grow)(-0)?$/,
   /^(items|justify|content|self|place)-[a-z]+(-[a-z]+)?$/,
