@@ -1,0 +1,73 @@
+{/*
+  Plantilla de la página de un componente. La usa la skill create-documentation, que la copia en
+  docs-site/paginas/componentes/ y cambia [Componente] por su nombre («Button»).
+
+  - Cada bloque lee sus datos en directo. Nunca se copia aquí lo que dice un archivo.
+  - Las rutas son las que valen en la página ya creada, no en esta carpeta.
+  - Los comentarios como este se borran al crear la página.
+*/}
+
+import {
+  Decisiones,
+  DelContrato,
+  EjemploEnVivo,
+  FichaTecnica,
+  TokensDelComponente,
+} from '../../bloques'
+
+{/* Qué es: el bloque pone el nombre del componente como título de la página y su definición. */}
+
+<DelContrato componente="[Componente]" campo="purpose" />
+
+## Ejemplo en vivo
+
+<EjemploEnVivo componente="[Componente]" historia="Default" />
+
+## Cuándo usarlo y cuándo no
+
+<DelContrato componente="[Componente]" campo="purpose" vista="lista" />
+
+<DelContrato componente="[Componente]" campo="neverUseFor" />
+
+## Anatomía
+
+<DelContrato componente="[Componente]" campo="anatomy" historia="Default" />
+
+## Props y variantes
+
+<DelContrato componente="[Componente]" campo="props" />
+
+## Tokens que usa y por qué
+
+{/*
+  El único texto que se escribe: por qué usa cada token, según «Reglas de uso» de
+  tokens/README.md. Va entre las dos etiquetas, con una línea en blanco antes y otra después. Si
+  no se puede explicar con lo que dicen los archivos, se deja sin texto (<TokensDelComponente … />)
+  y el bloque lo marca como pendiente.
+*/}
+
+<TokensDelComponente componente="[Componente]" />
+
+## Do's and don'ts
+
+<DelContrato componente="[Componente]" campo="guidelines" vista="cards" />
+
+## Buenas prácticas
+
+<DelContrato componente="[Componente]" campo="guidelines" vista="lista" />
+
+## Cómo se escribe
+
+<DelContrato componente="[Componente]" campo="content" />
+
+## Accesibilidad
+
+<DelContrato componente="[Componente]" campo="a11y" />
+
+## Decisiones
+
+<Decisiones componente="[Componente]" />
+
+## Ficha técnica
+
+<FichaTecnica componente="[Componente]" />

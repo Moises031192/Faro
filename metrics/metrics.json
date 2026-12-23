@@ -797,8 +797,8 @@
           "id": "skills",
           "label": "Skills",
           "how": "Comprobaciones que pasan: que cada skill tiene su nombre y dice cuándo usarla, y que los archivos y comandos que nombra existen.",
-          "passed": 91,
-          "total": 91,
+          "passed": 108,
+          "total": 108,
           "missing": [],
           "score": 100
         }
