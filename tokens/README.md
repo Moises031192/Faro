@@ -331,7 +331,9 @@ pero no que use **el que toca**: estas reglas se miran al revisar la PR.
   «Nuevo», va en `neutral`, aunque otro color «se parezca más».
 - **`brand` solo para la acción más importante y para marcar que un control está
   activado**, como la pista de `Switch`. No es un color de adorno: si todo es `brand`,
-  nada destaca.
+  nada destaca. **La única excepción es `Card`**: el icono de su cabecera va en `brand` sobre
+  un recuadro `brand.subtle`, y el borde de la que es pulsable pasa a `brand` con el ratón
+  encima.
 - **`error` solo para problemas y acciones que no se pueden deshacer.** Cancelar o
   cerrar no es un error.
 - **`inverted` solo sobre su fondo intenso.** `text.brand.inverted` va sobre
