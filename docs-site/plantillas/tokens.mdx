@@ -1,0 +1,26 @@
+{/*
+  Plantilla de una página de tokens. Para crear una, se copia en docs-site/paginas/tokens/ y se
+  cambia lo que va entre corchetes.
+
+  - Lo que va antes de la primera sección es el banner. Cada «##» es una sección en su propio bloque.
+  - Los datos salen de los bloques. Nunca se copia aquí un token ni su valor.
+  - Las rutas son las que valen en la página ya creada, no en esta carpeta.
+  - Su sitio en el menú se decide en docs-site/layout/paginas.ts.
+  - Los comentarios como este se borran al crear la página.
+*/}
+
+import { TablaDeTokens } from '../../bloques'
+
+# [Título]
+
+[Qué guarda este nivel, en una o dos frases.]
+
+## Todos los tokens
+
+{/* nivel: primitive, semantic o component. */}
+
+<TablaDeTokens nivel="[nivel]" />
+
+## Cómo se usan
+
+- [Quién los usa y cuándo, según tokens/README.md.]

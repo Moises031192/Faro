@@ -14,7 +14,7 @@ Todo lo que se haga aquí debe servir a esa app: interfaces claras, accesibles y
 - **Tailwind** para los estilos.
 - **Tabler Icons** para los iconos.
 - **Storybook** para ver y documentar los componentes, y **Vitest** con Testing Library para los tests.
-- **Ninguna librería de componentes**: los componentes se crean desde cero. No añadas dependencias como MUI, Chakra, Radix, shadcn, etc.
+- **Ninguna librería de componentes**: los componentes se crean desde cero. No añadas dependencias como MUI, Chakra, Radix, shadcn, etc., salvo en `docs-site/`, según el [ADR-010](docs/adr/010-shadcn-en-la-documentacion.md).
 
 ## Cómo trabajamos
 
@@ -32,13 +32,14 @@ Todo lo que se haga aquí debe servir a esa app: interfaces claras, accesibles y
 
 ## Reglas críticas
 
-Se comprueban con `npm run checks`, que tiene un check por regla en `scripts/checks/`: `raw-values`, `prop-map`, `contracts`, `accesibilidad` y `drift`, en este orden. Si una falla, se corrige el código; no se apunta como excepción.
+Se comprueban con `npm run checks`, que tiene un check por regla en `scripts/checks/`: `raw-values`, `prop-map`, `contracts`, `accesibilidad`, `drift` y `librerias`, en este orden. Si una falla, se corrige el código; no se apunta como excepción.
 
 1. **Sin valores escritos a mano**: todo color, medida, radio, letra, sombra o icono sale de un token (ADR-001, principio 1). Lo resume la columna «Solo tokens» de [`docs/componentes.md`](docs/componentes.md).
 2. **Solo nombres de [`docs/prop-map.md`](docs/prop-map.md)**, nunca uno de su columna «Prohibido». Lo comprueba `npm run props`.
 3. **Cada componente tiene su contrato** en `contracts/`, que cumple [`contracts/contract.schema.json`](contracts/contract.schema.json).
 4. **Accesibilidad según [`docs/accesibilidad.md`](docs/accesibilidad.md)**: cumple sus reglas comprobadas y el panel de accesibilidad de Storybook no marca fallos.
 5. **Tokens y Figma sin diferencias, y las skills antes que el código**: cada token de `tokens/tokens.json` tiene en Figma su variable con el mismo nombre y valor. Si no coinciden, se actualiza Figma con la skill `tokens-to-figma`, nunca los tokens (ADR-007). Antes de escribir código, usa las skills de `.claude/skills/` que cubran la tarea.
+6. **shadcn/ui y Radix, solo en `docs-site/`**, y solo cuando ningún componente de Faro DS sirva (ADR-010). En `src/` están prohibidos, y tampoco se importa nada de `docs-site/`.
 
 ## Reglas de uso
 
@@ -100,7 +101,13 @@ El detalle está en [`docs/adr/009-autorreparacion.md`](docs/adr/009-autorrepara
 - `docs/adr/`: las decisiones.
 - `evals/`: los encargos que miden cuántas veces acierta Claude con Faro DS. **Solo se lee para corregir un intento, nunca al construir**: dentro están las respuestas.
 - `docs-site/bloques/`: los bloques con los que se montan las páginas de documentación. Qué hace cada uno y de dónde lee está en su `README.md`.
-- `docs-site/plantillas/`: la plantilla de la página de un componente. La usa la skill `create-documentation`, que deja las páginas en `docs-site/paginas/componentes/`.
+- `docs-site/README.md`: la web de documentación, cómo se escribe una página y qué se cambia en cada carpeta.
+- `docs-site/tema/`: los fondos, los anchos y los espacios de la web, que apuntan a los tokens.
+- `docs-site/layout/`: lo común a todas las páginas: la barra, el buscador, el menú, el banner y las secciones.
+- `docs-site/paginas/`: un archivo `.mdx` por página. Se editan a mano.
+- `docs-site/plantillas/`: las plantillas de las páginas de componente, de tokens y de métricas. La de componente la usa la skill `create-documentation`, que deja las páginas en `docs-site/paginas/componentes/`.
+- `docs-site/ui/`: los componentes de shadcn/ui que faltan en Faro DS. Solo se usan en `docs-site/` (ADR-010).
+- `docs-web/`: la web ya generada por `npm run docs`. No se sube al repositorio ni se edita a mano.
 - `.claude/skills/`: las skills del proyecto, como `tokens-to-figma`.
 - `figma/variables.json`: el registro de la última vez que se pasaron los tokens a Figma; lo escribe `tokens-to-figma`.
 - `figma/components.json`: los componentes que ya están en Figma, con su clave y sus propiedades; lo escribe `components-to-figma`.
@@ -111,10 +118,12 @@ El detalle está en [`docs/adr/009-autorreparacion.md`](docs/adr/009-autorrepara
 
 - `npm run dev`: abre la app de prueba.
 - `npm run storybook`: abre Storybook.
+- `npm run docs:dev`: abre a la vez Storybook y la web de documentación, siempre en http://localhost:4000.
+- `npm run docs`: genera la web de documentación en `docs-web/`.
 - `npm test`: pasa los tests.
 - `npm run build`: comprueba los tipos y construye la app.
 - `npm run lint`: revisa el código y ejecuta `npm run props` y `npm run screens`.
-- `npm run checks`: ejecuta los cinco checks, calcula el estado de cada componente y escribe los archivos generados (con `-- --check`, no los escribe: falla si no están al día). Necesita Google Chrome.
+- `npm run checks`: ejecuta los seis checks, calcula el estado de cada componente y escribe los archivos generados (con `-- --check`, no los escribe: falla si no están al día). Necesita Google Chrome.
 - `npm run historico`: rellena los días que faltan en el histórico, pasando los checks de hoy sobre el código de cada día (con `-- --todo`, vuelve a calcular los reconstruidos).
 - `npm run props`: compara las props con el mapa de props.
 - `npm run screens`: avisa si el componente de una pantalla se llama igual que su archivo.
@@ -147,7 +156,7 @@ El detalle está en [`docs/adr/009-autorreparacion.md`](docs/adr/009-autorrepara
 
 | ADR | Qué decide | Estado |
 | --- | --- | --- |
-| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué es Faro DS, qué queda fuera y sus principios | Aceptado (lo cambian el ADR-002, el ADR-004 y el ADR-005) |
+| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué es Faro DS, qué queda fuera y sus principios | Aceptado (lo cambian el ADR-002, el ADR-004, el ADR-005 y el ADR-010) |
 | [ADR-002 · Tokens en tres niveles, nombre de los colores y solo modo claro](docs/adr/002-tokens-tres-niveles.md) | Cómo se organizan y se nombran los tokens, y que no hay modo oscuro | Aceptado (lo cambia el ADR-003) |
 | [ADR-003 · Roles `brand` y `error`, y el anillo de foco sin role](docs/adr/003-roles-brand-error.md) | Los nombres de dos roles de color y del token del anillo de foco | Aceptado (lo cambia el ADR-005) |
 | [ADR-004 · El CSS generado y las clases de Tailwind de los tokens](docs/adr/004-css-generado.md) | Qué archivos genera `npm run tokens` y cómo se forman las clases | Aceptado |
@@ -156,3 +165,4 @@ El detalle está en [`docs/adr/009-autorreparacion.md`](docs/adr/009-autorrepara
 | [ADR-007 · La fuente de verdad](docs/adr/007-fuente-de-verdad.md) | Los tokens y los contratos mandan; Figma y Storybook son reflejos y, si no coinciden, se actualiza Figma | Aceptado (lo amplía el ADR-009) |
 | [ADR-008 · El estado de cada componente se calcula](docs/adr/008-estado-de-componentes.md) | Los estados `draft`, `beta`, `stable` y `deprecated`, qué pide cada uno y que solo `deprecated` se pone a mano | Aceptado |
 | [ADR-009 · Qué repara Claude solo y qué decide una persona](docs/adr/009-autorreparacion.md) | Qué arregla Claude solo cuando falla un check o la auditoría encuentra algo, y qué decide siempre una persona | Aceptado |
+| [ADR-010 · shadcn/ui y Radix, solo en la web de documentación](docs/adr/010-shadcn-en-la-documentacion.md) | Que `docs-site/` puede usar shadcn/ui y Radix cuando falta un componente en Faro DS, y que está prohibido en cualquier otro sitio | Aceptado |

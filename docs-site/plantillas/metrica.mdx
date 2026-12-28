@@ -1,0 +1,33 @@
+{/*
+  Plantilla de la página de una métrica. Para crear una, se copia en docs-site/paginas/metricas/ y
+  se cambia lo que va entre corchetes.
+
+  - Lo que va antes de la primera sección es el banner. Su primer párrafo sale también en la
+    tarjeta de la vista general. Cada «##» es una sección en su propio bloque.
+  - Los datos salen de los bloques. Nunca se copia aquí un número.
+  - Las rutas son las que valen en la página ya creada, no en esta carpeta.
+  - Su sitio en el menú se decide en docs-site/layout/paginas.ts.
+  - Los comentarios como este se borran al crear la página.
+*/}
+
+import { Metrica, TablaDeMetrica } from '../../bloques'
+
+# [Título]
+
+[Qué pregunta contesta esta métrica, en una frase. Si tiene que bajar, se dice.]
+
+## Hoy y su evolución
+
+{/* nombre: uno de docs-site/bloques/metricas.ts. Si son varias, van dentro de <Rejilla>, de '../../layout'. */}
+
+<Metrica nombre="[nombre]" />
+
+## [Título del detalle]
+
+{/* detalle: uno de docs-site/bloques/TablaDeMetrica.tsx. */}
+
+<TablaDeMetrica detalle="[detalle]" />
+
+## Cómo se calcula
+
+- [Qué cuenta y qué no, según scripts/checks/notas.mjs.]

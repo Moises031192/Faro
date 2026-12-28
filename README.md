@@ -20,7 +20,7 @@ Qué entra en Faro DS, qué queda fuera y los principios con los que se construy
 
 ## Cómo está hecho
 
-React con TypeScript y Vite, Tailwind para los estilos y Tabler Icons para los iconos. Los componentes se escriben desde cero, sin librerías de componentes. Storybook sirve para verlos y documentarlos, y Vitest para los tests.
+React con TypeScript y Vite, Tailwind para los estilos y Tabler Icons para los iconos. Los componentes se escriben desde cero, sin librerías de componentes (la web de documentación es la única excepción: [ADR-010](docs/adr/010-shadcn-en-la-documentacion.md)). Storybook sirve para verlos y documentarlos, y Vitest para los tests.
 
 ## Dónde está cada cosa
 
@@ -32,6 +32,7 @@ React con TypeScript y Vite, Tailwind para los estilos y Tabler Icons para los i
 | Contratos de los componentes (una ficha por componente) | [`contracts/`](contracts/) |
 | Tokens y cómo se construyen | [`tokens/tokens.json`](tokens/tokens.json) y [`tokens/README.md`](tokens/README.md) |
 | Tabla de tokens y clases de Tailwind | [`docs/tokens.md`](docs/tokens.md) (generada) |
+| Web de documentación | [`docs-site/`](docs-site/) (se abre con `npm run docs:dev`) |
 | Contraste de los colores | [`docs/contraste.md`](docs/contraste.md) (generada) |
 | Nombres de las props | [`docs/prop-map.md`](docs/prop-map.md) |
 | Accesibilidad | [`docs/accesibilidad.md`](docs/accesibilidad.md) |
@@ -50,6 +51,12 @@ Abre Storybook para ver los componentes:
 
 ```bash
 npm run storybook
+```
+
+Abre la web de documentación, con Storybook a la vez:
+
+```bash
+npm run docs:dev
 ```
 
 Los demás comandos (tests, comprobaciones, generar los tokens…) están en los `scripts` de [`package.json`](package.json), y en [`AGENTS.md`](AGENTS.md) se explica cuáles ejecutar antes de cada PR.

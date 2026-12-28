@@ -1,0 +1,15 @@
+import { TablaDeTokens } from '../../bloques'
+
+# Tokens primitivos
+
+Los valores en bruto, sin significado: la paleta, la escala de espacios, los tamaños de letra. Es el único nivel con valores reales.
+
+## Todos los tokens
+
+<TablaDeTokens nivel="primitive" />
+
+## Cómo se usan
+
+- **No se usan en el código.** Sirven para construir los semánticos, que apuntan a ellos.
+- **La única excepción es la letra**, `primitive.font-family.sans`, que heredan todos los componentes.
+- Cómo se crea uno está en [Cómo crear tokens](/tokens/como-crear-tokens/).

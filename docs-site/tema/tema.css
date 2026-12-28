@@ -1,0 +1,62 @@
+/*
+  El tema de la web de documentación: sus fondos, sus anchos y sus espacios. Todos apuntan a
+  tokens de Faro DS (tokens/tokens.json), así que si cambia un token, cambia la web.
+
+  Cada variable crea una clase de Tailwind: --color-web-banner es «bg-web-banner» y
+  --spacing-web-section es «gap-web-section». La letra no está aquí porque es la de Faro DS.
+*/
+
+/* Tailwind y los tokens de Faro DS, con su letra y sus pesos. */
+@import '../../src/index.css';
+
+/* Dónde busca Tailwind las clases que se usan. */
+@source '..';
+@source '../../src';
+
+@theme inline {
+  /* Fondos */
+  --color-web-background: var(--semantic-color-background-neutral-default);
+  --color-web-banner: var(--semantic-color-background-neutral-subtle);
+  --color-web-hover: var(--semantic-color-background-neutral-hover);
+  --color-web-selected: var(--semantic-color-background-neutral-subtle);
+  --color-web-code: var(--semantic-color-background-neutral-subtle);
+
+  /* Anchos. Los de la página salen de los breakpoints porque content-width solo llega a 512px. */
+  --container-web-page: var(--primitive-breakpoint-500);
+  --container-web-content: var(--primitive-breakpoint-300);
+  --container-web-search: var(--semantic-content-width-sm);
+  /* No hay ningún token de 256px: son cuatro veces el espacio más grande. */
+  --container-web-menu: calc(var(--semantic-space-4xl) * 4);
+  /* La lista de resultados, sin salirse de una pantalla pequeña. */
+  --container-web-results: min(var(--semantic-content-width-md), calc(100vw - var(--semantic-space-lg) * 2));
+
+  /*
+    Espacios y altos. Ninguno se llama como un ancho de los de arriba: con el mismo nombre,
+    «max-w-…» usaría el espacio.
+  */
+  --spacing-web-bar: var(--semantic-space-4xl);
+  /* El margen de los lados: el de una pantalla pequeña y el de una grande. */
+  --spacing-web-gutter: var(--semantic-space-lg);
+  --spacing-web-gutter-wide: var(--semantic-space-2xl);
+  --spacing-web-banner-padding: var(--semantic-space-2xl);
+  /* Lo que queda de pantalla debajo de la barra: el alto del menú. */
+  --spacing-web-below-bar: calc(100vh - var(--semantic-space-4xl));
+  --spacing-web-results-height: calc(var(--semantic-space-4xl) * 6);
+  /* Entre una sección y la siguiente. */
+  --spacing-web-section: var(--semantic-space-4xl);
+  /* Entre los bloques de una misma sección. */
+  --spacing-web-block: var(--semantic-space-xl);
+  /* El alto de la caja de una vista previa: tampoco hay un token tan grande. */
+  --spacing-web-preview: calc(var(--semantic-space-4xl) * 4);
+}
+
+@layer base {
+  html {
+    /* Al ir a una sección, su título no queda debajo de la barra. */
+    scroll-padding-top: calc(var(--semantic-space-4xl) + var(--semantic-space-xl));
+  }
+  body {
+    background: var(--semantic-color-background-neutral-default);
+    color: var(--semantic-color-text-neutral-default);
+  }
+}

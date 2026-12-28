@@ -1,0 +1,19 @@
+import { Metrica, TablaDeMetrica } from '../../bloques'
+
+# Fallos de los checks
+
+Cuántas reglas de Faro DS se incumplen hoy en los componentes. Cuanto más bajo, mejor: el objetivo es 0.
+
+## Hoy y su evolución
+
+<Metrica nombre="checks.failures" />
+
+## Cada check
+
+<TablaDeMetrica detalle="checks" />
+
+## Cómo se calcula
+
+- Es la suma de los fallos de los cinco checks de `npm run checks` que miran los componentes.
+- Un check que no se ha podido pasar no suma.
+- El check `librerias` no cuenta aquí: mira todo el repositorio, no los componentes. Lo decide el [ADR-010](../../../docs/adr/010-shadcn-en-la-documentacion.md).

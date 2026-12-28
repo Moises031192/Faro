@@ -1,0 +1,27 @@
+import { Metrica, TablaDeMetrica } from '../../bloques'
+import { Rejilla } from '../../layout'
+
+# Accesibilidad
+
+Si los componentes cumplen las cuatro reglas que se comprueban solas: contraste, teclado, nombre accesible y lector de pantalla.
+
+## Hoy y su evolución
+
+<Rejilla>
+  <Metrica nombre="health.a11y" />
+  <Metrica nombre="a11y.contrast" />
+  <Metrica nombre="a11y.keyboard" />
+  <Metrica nombre="a11y.name" />
+  <Metrica nombre="a11y.screenReader" />
+</Rejilla>
+
+## Cada componente
+
+<TablaDeMetrica detalle="a11y" />
+
+## Cómo se calcula
+
+- La nota de un componente es la media de sus cuatro reglas, y la general es la media de los componentes.
+- La nota de una regla es el porcentaje de comprobaciones que pasa. Si un componente no tiene nada que comprobar en una regla, no cuenta.
+
+Las reglas están en [`docs/accesibilidad.md`](../../../docs/accesibilidad.md).

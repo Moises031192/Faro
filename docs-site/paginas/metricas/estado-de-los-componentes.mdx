@@ -1,0 +1,30 @@
+import { Metrica, TablaDeMetrica } from '../../bloques'
+
+# Estado de los componentes
+
+Qué componentes están listos para usarse y qué le falta a cada uno.
+
+## Hoy y su evolución
+
+<Metrica nombre="health.components" />
+
+## Cada componente
+
+<TablaDeMetrica detalle="components" />
+
+## Cómo se calcula
+
+- La nota es la media de los componentes. La de cada uno es el porcentaje que cumple de cinco criterios: contrato, historias y test, solo tokens, accesibilidad y evals.
+- El criterio de evals solo cuenta si algún encargo usa el componente.
+- Figma no cuenta en esta nota porque tiene la suya.
+
+El estado sale de esos criterios y nadie lo pone a mano, salvo `deprecated`:
+
+| Estado | Qué significa |
+| --- | --- |
+| `draft` | Falla algún criterio. |
+| `beta` | Cumple los cinco criterios. |
+| `stable` | Es beta y además está en Figma, alineado con el código. |
+| `deprecated` | Se ha decidido retirarlo. |
+
+Lo decide el [ADR-008](../../../docs/adr/008-estado-de-componentes.md).

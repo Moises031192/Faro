@@ -25,6 +25,8 @@ Las páginas de componente las crea la skill
 | `FichaTecnica` | El estado, los enlaces, cada criterio, qué usa y quién lo usa. | `metrics/metrics.json`, `figma/components.json`, `docs/relaciones.json` y, para el código y el `import`, el contrato. | Página de componente. |
 | `TablaDeTokens` | Los tokens de un nivel: cada token, una muestra, su valor, su descripción y su clase de Tailwind. | `tokens/tokens.json` y `docs/tokens.md`. | Páginas de Tokens (primitivos, semánticos y de componente). |
 | `Metrica` | Una métrica: su valor de hoy y cómo ha cambiado. | `metrics/metrics.json`. | Páginas de Métricas. |
+| `TablaDeMetrica` | Una tabla con lo que hay detrás del número: cada componente, cada encargo, cada hallazgo… | `metrics/metrics.json`. | Páginas de Métricas. |
+| `VistaPrevia` | Todos los componentes dibujados, con el nombre que lleva a su página. | `contracts/` y la historia `Playground` de cada uno. | Vista general de Componentes. |
 
 ## Cómo se usan
 
@@ -36,6 +38,8 @@ Las páginas de componente las crea la skill
 | `Decisiones` y `FichaTecnica` | `componente`. |
 | `TablaDeTokens` | `nivel`: `primitive`, `semantic` o `component`. |
 | `Metrica` | `nombre`: uno de los de [`metricas.ts`](metricas.ts), como `health.a11y`. |
+| `TablaDeMetrica` | `detalle`: `components`, `a11y`, `figma`, `evals`, `ai`, `checks`, `audit`, `brand`, `usage` o `usageFindings`. |
+| `VistaPrevia` | Ninguna. |
 
 ### Storybook
 

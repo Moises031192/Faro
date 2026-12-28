@@ -1,0 +1,18 @@
+import { Metrica, TablaDeMetrica } from '../../bloques'
+
+# Hallazgos de la auditoría
+
+Cuántos problemas de la auditoría inicial siguen en el código. Cuanto más bajo, mejor: el objetivo es 0.
+
+## Hoy y su evolución
+
+<Metrica nombre="audit.open" />
+
+## Cada hallazgo
+
+<TablaDeMetrica detalle="audit" />
+
+## Cómo se calcula
+
+- Cada hallazgo de [`docs/audit.md`](../../../docs/audit.md) tiene su comprobación automática.
+- «Ya no aplica» quiere decir que el problema estaba en la pantalla de muestra, que salió del sistema: no se corrigió ahí.

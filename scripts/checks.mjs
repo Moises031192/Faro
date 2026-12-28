@@ -1,10 +1,13 @@
-// Ejecuta los cinco checks de scripts/checks/ (las reglas críticas de AGENTS.md), calcula el
+// Ejecuta los seis checks de scripts/checks/ (las reglas críticas de AGENTS.md), calcula el
 // estado de cada componente (docs/adr/008-estado-de-componentes.md) y escribe:
 //   - docs/componentes.md    el estado de cada componente y qué le falta;
 //   - metrics/metrics.json   lo mismo en datos, con las notas de las páginas de Datos de
 //                            Storybook (scripts/checks/notas.mjs) y un histórico por fecha;
 //   - docs/relaciones.json   quién usa a quién y qué tokens usa cada componente;
 //   - docs/contraste.md      lo reescribe el check de accesibilidad.
+//
+// Cinco checks miran los componentes y dan su estado y sus notas. El sexto, librerias, mira todo
+// el repositorio y no cuenta para ninguna de las dos cosas (docs/adr/010-shadcn-en-la-documentacion.md).
 //
 // Falla si algún check no pasa. Que un componente esté en draft no hace fallar por sí solo.
 //
@@ -24,6 +27,7 @@ import { comprobar as contracts } from './checks/contracts.mjs'
 import { comprobar as drift } from './checks/drift.mjs'
 import { calcularEstados } from './checks/estado.mjs'
 import { componentes, enRaiz, existe, leer, leerJson, pintar, raiz } from './checks/lib.mjs'
+import { comprobar as librerias } from './checks/librerias.mjs'
 import { calcularNotas, resumenDelDia } from './checks/notas.mjs'
 import { comprobar as propMap } from './checks/prop-map.mjs'
 import { comprobar as rawValues } from './checks/raw-values.mjs'
@@ -142,21 +146,24 @@ ${falta.join('\n')}
 
 const contrasteAntes = existe(CONTRASTE) ? leer(CONTRASTE) : ''
 // Los tests y las historias van a la vez, que son lo que tarda.
-const [resultadoAccesibilidad, tests, ...rapidos] = await Promise.all([
+const [resultadoAccesibilidad, tests, delRepositorio, ...rapidos] = await Promise.all([
   sinRomper('accesibilidad', accesibilidad),
   pasarTests(),
+  sinRomper('librerias', librerias),
   sinRomper('raw-values', rawValues),
   sinRomper('prop-map', propMap),
   sinRomper('contracts', contracts),
   sinRomper('drift', drift),
 ])
 const [valores, props, contratos, figma] = rapidos
+/** Los que miran los componentes: de ellos salen el estado, las notas y el histórico. */
 const checks = [valores, props, contratos, resultadoAccesibilidad, figma]
+const todos = [...checks, delRepositorio]
 
 const { estados, sinLinea } = calcularEstados({ checks, tests })
 
 console.log('')
-for (const c of checks) pintar(c)
+for (const c of todos) pintar(c)
 
 console.log('\nEstado de cada componente:')
 for (const [nombre, e] of Object.entries(estados)) {
@@ -226,8 +233,8 @@ if (soloComprobar) {
   console.log(`\nEscritos ${DOC}, ${METRICAS} y ${RELACIONES}.`)
 }
 
-const malos = checks.filter((c) => c.fallos.length > 0)
+const malos = todos.filter((c) => c.fallos.length > 0)
 if (desfasado.length > 0) console.error(`\n✗ No están al día: ${desfasado.join(', ')}. Ejecuta «npm run checks» y sube el resultado.`)
-if (malos.length > 0) console.error(`\n✗ No pasan ${malos.length} de ${checks.length} checks: ${malos.map((c) => c.id).join(', ')}.`)
-else console.log(`\n✓ Pasan los ${checks.length} checks (${componentes.length} componentes).`)
+if (malos.length > 0) console.error(`\n✗ No pasan ${malos.length} de ${todos.length} checks: ${malos.map((c) => c.id).join(', ')}.`)
+else console.log(`\n✓ Pasan los ${todos.length} checks (${componentes.length} componentes).`)
 process.exitCode = malos.length > 0 || desfasado.length > 0 ? 1 : 0

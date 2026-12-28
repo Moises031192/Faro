@@ -1,0 +1,22 @@
+import { Metrica, TablaDeMetrica } from '../../bloques'
+import { Rejilla } from '../../layout'
+
+# Figma
+
+Si los componentes están en Figma y dicen lo mismo que el código.
+
+## Hoy y su evolución
+
+<Rejilla>
+  <Metrica nombre="health.figma" />
+  <Metrica nombre="figma.aligned" />
+</Rejilla>
+
+## Cada componente
+
+<TablaDeMetrica detalle="figma" />
+
+## Cómo se calcula
+
+- La nota es el porcentaje de componentes que están en Figma y no han cambiado en el código desde que se pasaron.
+- Si no coinciden, manda el código y se actualiza Figma. Lo decide el [ADR-007](../../../docs/adr/007-fuente-de-verdad.md).

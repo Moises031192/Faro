@@ -48,6 +48,10 @@ const contratos = import.meta.glob<Contrato>(['../../contracts/*.json', '!../../
 })
 export const rutaDelContrato = (componente: string) => `contracts/${componente.toLowerCase()}.json`
 export const contratoDe = (componente: string): Contrato | undefined => contratos[`../../${rutaDelContrato(componente)}`]
+/** Los nombres de todos los componentes, por orden alfabético. */
+export const componentesConContrato = Object.values(contratos)
+  .map((c) => c.name)
+  .sort()
 
 /* ---------- Historias y código ---------- */
 
