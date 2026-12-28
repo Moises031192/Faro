@@ -1,0 +1,72 @@
+import {
+  Decisiones,
+  DelContrato,
+  EjemploEnVivo,
+  FichaTecnica,
+  TokensDelComponente,
+} from '../../bloques'
+
+<DelContrato componente="Button" campo="purpose" />
+
+## Ejemplo en vivo
+
+<EjemploEnVivo componente="Button" historia="Playground" />
+
+## Cuándo usarlo y cuándo no
+
+<DelContrato componente="Button" campo="purpose" vista="lista" />
+
+<DelContrato componente="Button" campo="neverUseFor" />
+
+## Anatomía
+
+<DelContrato componente="Button" campo="anatomy" historia="Playground" />
+
+## Props y variantes
+
+<DelContrato componente="Button" campo="props" />
+
+## Tokens que usa y por qué
+
+<TokensDelComponente componente="Button">
+
+- **Fondo.** `primary` usa el role `brand`, que está reservado para la acción más importante. `error` usa el role `error`, que es solo para problemas y acciones que no se pueden deshacer. `secondary` y `ghost` van en `neutral`, porque no son ni una cosa ni la otra. Cada fondo tiene su paso para cuando el ratón está encima y para mientras se pulsa.
+- **Texto e iconos.** Sobre los fondos intensos de `primary` y `error` van los colores `inverted`, que solo tienen el contraste comprobado sobre su propio fondo. En `secondary` y `ghost` van los normales.
+- **Borde.** `secondary` lleva el borde `strong`, el de los controles que hay que ver para poder usarlos.
+- **Desactivado y cargando.** Usan los colores `disabled`, los de un control desactivado: mientras carga, el botón tampoco responde.
+- **Medidas.** El alto y el icono crecen con `size`: cada tamaño usa el alto de control y el icono de su talla. La letra es la de los controles (`label`) en `sm` y `md`, y la de los párrafos (`body`) en `lg`. El grosor de línea es el normal de los iconos.
+- **Foco.** El anillo es el mismo en todo Faro DS y lleva por fuera un aro blanco, para que se vea sobre cualquier fondo.
+- **Redondeo: pendiente.** El botón usa el redondeo de píldora, pero `docs/tokens.md` dice que el de los botones es el medio (`radius.md`). Falta decir en `tokens/tokens.json` cuál de los dos vale y por qué.
+
+</TokensDelComponente>
+
+## Do's and don'ts
+
+<DelContrato
+  componente="Button"
+  campo="guidelines"
+  vista="cards"
+  ejemplos={{
+    'Pon un solo Button primary': 'Variantes',
+  }}
+/>
+
+## Buenas prácticas
+
+<DelContrato componente="Button" campo="guidelines" vista="lista" />
+
+## Cómo se escribe
+
+<DelContrato componente="Button" campo="content" />
+
+## Accesibilidad
+
+<DelContrato componente="Button" campo="a11y" />
+
+## Decisiones
+
+<Decisiones componente="Button" />
+
+## Ficha técnica
+
+<FichaTecnica componente="Button" />

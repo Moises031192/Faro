@@ -1,0 +1,73 @@
+import {
+  Decisiones,
+  DelContrato,
+  EjemploEnVivo,
+  FichaTecnica,
+  TokensDelComponente,
+} from '../../bloques'
+
+<DelContrato componente="Card" campo="purpose" />
+
+## Ejemplo en vivo
+
+<EjemploEnVivo componente="Card" historia="Playground" />
+
+## Cuándo usarlo y cuándo no
+
+<DelContrato componente="Card" campo="purpose" vista="lista" />
+
+<DelContrato componente="Card" campo="neverUseFor" />
+
+## Anatomía
+
+<DelContrato componente="Card" campo="anatomy" historia="Playground" />
+
+## Props y variantes
+
+<DelContrato componente="Card" campo="props" />
+
+## Tokens que usa y por qué
+
+<TokensDelComponente componente="Card">
+
+- **Fondo y borde.** Usa el fondo de las superficies normales y el borde que separa zonas. Ese borde es decorativo: la tarjeta no es un campo, así que no necesita el borde `strong`.
+- **Texto.** El título es lo que la persona viene a leer y va en el color normal. La descripción acompaña y va en el secundario (`subtle`).
+- **Letra.** El título usa el estilo `title`, el de una tarjeta o una sección, y la descripción usa `body`, el de los párrafos.
+- **Icono.** Va en un recuadro con el fondo suave de la marca, que destaca una zona sin llamar mucho la atención. Su línea es la fina porque el icono es grande.
+- **Medidas.** El relleno y el redondeo son los tokens pensados para las tarjetas.
+- **Sombra.** En reposo usa la pequeña, la de las tarjetas sobre la página. La que es pulsable sube a la mediana con el ratón encima.
+- **Foco.** El anillo es el mismo en todo Faro DS y lleva por fuera un aro blanco, para que se vea sobre cualquier fondo. Solo lo lleva la tarjeta pulsable.
+- **Color de marca en el icono y en el borde: pendiente.** `tokens/README.md` reserva `brand` para la acción más importante y para un control activado, y dice que no es un color de adorno. Falta explicar por qué lo usan el icono de la cabecera y el borde de la tarjeta pulsable.
+
+</TokensDelComponente>
+
+## Do's and don'ts
+
+<DelContrato
+  componente="Card"
+  campo="guidelines"
+  vista="cards"
+  ejemplos={{
+    'Usa footer para la franja': 'ConPie',
+  }}
+/>
+
+## Buenas prácticas
+
+<DelContrato componente="Card" campo="guidelines" vista="lista" />
+
+## Cómo se escribe
+
+<DelContrato componente="Card" campo="content" />
+
+## Accesibilidad
+
+<DelContrato componente="Card" campo="a11y" />
+
+## Decisiones
+
+<Decisiones componente="Card" />
+
+## Ficha técnica
+
+<FichaTecnica componente="Card" />

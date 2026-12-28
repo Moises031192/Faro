@@ -1,0 +1,74 @@
+import {
+  Decisiones,
+  DelContrato,
+  EjemploEnVivo,
+  FichaTecnica,
+  TokensDelComponente,
+} from '../../bloques'
+
+<DelContrato componente="Dialog" campo="purpose" />
+
+## Ejemplo en vivo
+
+<EjemploEnVivo componente="Dialog" historia="Playground" />
+
+## Cuándo usarlo y cuándo no
+
+<DelContrato componente="Dialog" campo="purpose" vista="lista" />
+
+<DelContrato componente="Dialog" campo="neverUseFor" />
+
+## Anatomía
+
+<DelContrato componente="Dialog" campo="anatomy" historia="Playground" />
+
+## Props y variantes
+
+<DelContrato componente="Dialog" campo="props" />
+
+## Tokens que usa y por qué
+
+<TokensDelComponente componente="Dialog">
+
+- **Fondo.** El panel usa el fondo de las superficies normales. El velo de detrás apaga la página para que la atención vaya al diálogo.
+- **Texto.** El título y el cuerpo son lo que la persona viene a leer y van en el color normal. La descripción acompaña y va en el secundario (`subtle`).
+- **Letra.** El título usa el estilo `title`; la descripción y el cuerpo, `body`, el de los párrafos.
+- **Ancho.** Cada `size` usa un ancho de lectura (`content-width`), para que el mismo tipo de bloque mida siempre lo mismo.
+- **Redondeo y sombra.** Son los tokens pensados para diálogos y paneles, que tapan la pantalla.
+- **Márgenes.** El panel guarda siempre una distancia con el borde de la pantalla, para no tocarlo en el móvil. Los botones del pie llevan el hueco de los elementos de un mismo grupo.
+- **Foco.** El diálogo no tiene un token propio: sus botones son `Button` y traen su anillo.
+
+</TokensDelComponente>
+
+## Do's and don'ts
+
+<DelContrato
+  componente="Dialog"
+  campo="guidelines"
+  vista="cards"
+  ejemplos={{
+    'Escribe el título como': 'Playground',
+    'En una acción que no se puede deshacer': 'Confirmacion',
+    'Pon un solo Button primary': 'ConFormulario',
+  }}
+/>
+
+## Buenas prácticas
+
+<DelContrato componente="Dialog" campo="guidelines" vista="lista" />
+
+## Cómo se escribe
+
+<DelContrato componente="Dialog" campo="content" />
+
+## Accesibilidad
+
+<DelContrato componente="Dialog" campo="a11y" />
+
+## Decisiones
+
+<Decisiones componente="Dialog" />
+
+## Ficha técnica
+
+<FichaTecnica componente="Dialog" />

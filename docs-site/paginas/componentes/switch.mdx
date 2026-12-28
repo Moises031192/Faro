@@ -1,0 +1,74 @@
+import {
+  Decisiones,
+  DelContrato,
+  EjemploEnVivo,
+  FichaTecnica,
+  TokensDelComponente,
+} from '../../bloques'
+
+<DelContrato componente="Switch" campo="purpose" />
+
+## Ejemplo en vivo
+
+<EjemploEnVivo componente="Switch" historia="Playground" />
+
+## Cuándo usarlo y cuándo no
+
+<DelContrato componente="Switch" campo="purpose" vista="lista" />
+
+<DelContrato componente="Switch" campo="neverUseFor" />
+
+## Anatomía
+
+<DelContrato componente="Switch" campo="anatomy" historia="Playground" />
+
+## Props y variantes
+
+<DelContrato componente="Switch" campo="props" />
+
+## Tokens que usa y por qué
+
+<TokensDelComponente componente="Switch">
+
+- **Pista activada.** Usa el role `brand`, que además de la acción más importante marca que un control está activado.
+- **Pista sin activar.** Va en `neutral`, con el borde `strong`, el de los controles que hay que ver para poder usarlos.
+- **Bolita.** Activada usa el color `inverted` de la marca, que solo tiene el contraste comprobado sobre su fondo. Sin activar usa el gris secundario (`subtle`), que no es el de un control desactivado.
+- **Desactivado.** La pista, la bolita y el texto usan los colores `disabled`, que son solo para controles desactivados.
+- **Alto.** Es el mínimo de una zona que se puede pulsar.
+- **Redondeo.** Extremos redondos por completo, los de las píldoras.
+- **Texto.** Usa el color normal y el estilo `label`, el de los campos y los botones.
+- **Foco.** El anillo es el mismo en todo Faro DS y lleva por fuera un aro blanco, para que se vea sobre cualquier fondo.
+- **Ancho de la pista: pendiente.** `tokens/README.md` dice de qué grupo sale, pero ningún archivo explica por qué es esa talla. Falta en `tokens/tokens.json`.
+
+</TokensDelComponente>
+
+## Do's and don'ts
+
+<DelContrato
+  componente="Switch"
+  campo="guidelines"
+  vista="cards"
+  ejemplos={{
+    'Aplica el cambio en cuanto': 'Playground',
+  }}
+/>
+
+## Buenas prácticas
+
+<DelContrato componente="Switch" campo="guidelines" vista="lista" />
+
+## Cómo se escribe
+
+<DelContrato componente="Switch" campo="content" />
+
+## Accesibilidad
+
+<DelContrato componente="Switch" campo="a11y" />
+
+## Decisiones
+
+<Decisiones componente="Switch" />
+
+## Ficha técnica
+
+<FichaTecnica componente="Switch" />

@@ -1,0 +1,74 @@
+import {
+  Decisiones,
+  DelContrato,
+  EjemploEnVivo,
+  FichaTecnica,
+  TokensDelComponente,
+} from '../../bloques'
+
+<DelContrato componente="Textarea" campo="purpose" />
+
+## Ejemplo en vivo
+
+<EjemploEnVivo componente="Textarea" historia="Playground" />
+
+## Cuándo usarlo y cuándo no
+
+<DelContrato componente="Textarea" campo="purpose" vista="lista" />
+
+<DelContrato componente="Textarea" campo="neverUseFor" />
+
+## Anatomía
+
+<DelContrato componente="Textarea" campo="anatomy" historia="Playground" />
+
+## Props y variantes
+
+<DelContrato componente="Textarea" campo="props" />
+
+## Tokens que usa y por qué
+
+<TokensDelComponente componente="Textarea">
+
+- **Borde.** Usa el `strong`, el de los controles que hay que ver para poder usarlos: es lo que dice dónde escribir.
+- **Error.** El borde y el mensaje usan el role `error`, que es solo para problemas y acciones que no se pueden deshacer.
+- **Texto.** Lo escrito y la etiqueta van en el color normal. El texto de ejemplo y la ayuda acompañan y van en el secundario (`subtle`).
+- **Desactivado.** Usa los colores `disabled`, que son solo para controles desactivados.
+- **Medidas.** El relleno lateral es el habitual de un control y no cambia. El de arriba y abajo crece con `size`.
+- **Redondeo.** `md` y `lg` usan el de los campos; `sm`, el de las piezas pequeñas.
+- **Letra.** La etiqueta usa el estilo `label`, el de los campos, y el mensaje usa `caption`, el del texto pequeño de apoyo.
+- **Foco.** El anillo es el mismo en todo Faro DS y lleva por fuera un aro blanco, para que se vea sobre cualquier fondo.
+
+</TokensDelComponente>
+
+## Do's and don'ts
+
+<DelContrato
+  componente="Textarea"
+  campo="guidelines"
+  vista="cards"
+  ejemplos={{
+    'Pon siempre una etiqueta visible': 'Playground',
+    'Usa errorMessage': 'ConError',
+  }}
+/>
+
+## Buenas prácticas
+
+<DelContrato componente="Textarea" campo="guidelines" vista="lista" />
+
+## Cómo se escribe
+
+<DelContrato componente="Textarea" campo="content" />
+
+## Accesibilidad
+
+<DelContrato componente="Textarea" campo="a11y" />
+
+## Decisiones
+
+<Decisiones componente="Textarea" />
+
+## Ficha técnica
+
+<FichaTecnica componente="Textarea" />

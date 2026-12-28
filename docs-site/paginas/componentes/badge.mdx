@@ -1,0 +1,71 @@
+import {
+  Decisiones,
+  DelContrato,
+  EjemploEnVivo,
+  FichaTecnica,
+  TokensDelComponente,
+} from '../../bloques'
+
+<DelContrato componente="Badge" campo="purpose" />
+
+## Ejemplo en vivo
+
+<EjemploEnVivo componente="Badge" historia="Playground" />
+
+## Cuándo usarlo y cuándo no
+
+<DelContrato componente="Badge" campo="purpose" vista="lista" />
+
+<DelContrato componente="Badge" campo="neverUseFor" />
+
+## Anatomía
+
+<DelContrato componente="Badge" campo="anatomy" historia="Playground" />
+
+## Props y variantes
+
+<DelContrato componente="Badge" campo="props" />
+
+## Tokens que usa y por qué
+
+<TokensDelComponente componente="Badge">
+
+- **Fondo, texto, icono y borde.** Los cuatro usan el role de la variante, y cada role de estado se usa solo con su significado. Lo que no es un estado va en `neutral`, aunque otro color se parezca más.
+- **Intensidad.** El fondo es el suave (`subtle`) de cada role, el que se usa en avisos y etiquetas. El texto y el icono son los que van sobre un fondo neutro o suave.
+- **Redondeo.** Extremos redondos por completo, los de las píldoras.
+- **Medidas.** El alto y el icono son los tokens pensados para una etiqueta pequeña y una mediana. El hueco es el de un icono y su texto.
+- **Letra.** `sm` usa la del texto pequeño de apoyo y `md`, la de las etiquetas.
+- **Grosor del icono.** La línea es la gruesa, para que un icono tan pequeño se lea bien.
+
+</TokensDelComponente>
+
+## Do's and don'ts
+
+<DelContrato
+  componente="Badge"
+  campo="guidelines"
+  vista="cards"
+  ejemplos={{
+    'Usa info, success': 'Variantes',
+  }}
+/>
+
+## Buenas prácticas
+
+<DelContrato componente="Badge" campo="guidelines" vista="lista" />
+
+## Cómo se escribe
+
+<DelContrato componente="Badge" campo="content" />
+
+## Accesibilidad
+
+<DelContrato componente="Badge" campo="a11y" />
+
+## Decisiones
+
+<Decisiones componente="Badge" />
+
+## Ficha técnica
+
+<FichaTecnica componente="Badge" />
