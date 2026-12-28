@@ -136,10 +136,10 @@ letra de toda la página: la heredan todos los componentes, sin ninguna clase.
 | `space.4xl` | `p-space-4xl` | `primitive.spacing.1600` | El espacio más grande, para márgenes de página en pantallas anchas. |
 | `radius.none` | `rounded-radius-none` | `primitive.radius.0` | Esquinas rectas. |
 | `radius.sm` | `rounded-radius-sm` | `primitive.radius.100` | Redondeo pequeño, para piezas pequeñas como una etiqueta. |
-| `radius.md` | `rounded-radius-md` | `primitive.radius.200` | Redondeo medio, el de botones y campos. |
+| `radius.md` | `rounded-radius-md` | `primitive.radius.200` | Redondeo medio, el de los campos. |
 | `radius.lg` | `rounded-radius-lg` | `primitive.radius.300` | Redondeo grande, el de las tarjetas. |
 | `radius.xl` | `rounded-radius-xl` | `primitive.radius.400` | Redondeo muy grande, para paneles y diálogos. |
-| `radius.full` | `rounded-radius-full` | `primitive.radius.full` | Extremos redondos por completo, para píldoras y avatares. |
+| `radius.full` | `rounded-radius-full` | `primitive.radius.full` | Extremos redondos por completo, para píldoras, como un botón o una etiqueta, y avatares. |
 | `border-width.default` | `border-border-width` | `primitive.border-width.1` | Grosor normal de los bordes. |
 | `border-width.strong` | `border-border-width-strong` | `primitive.border-width.2` | Borde más grueso, para destacar un elemento elegido. |
 | `border-width.focus` | `outline-border-width-focus` | `primitive.border-width.2` | Grosor del anillo de foco. |

@@ -1,0 +1,74 @@
+import {
+  Decisiones,
+  DelContrato,
+  EjemploEnVivo,
+  FichaTecnica,
+  TokensDelComponente,
+} from '../../bloques'
+
+<DelContrato componente="Input" campo="purpose" />
+
+## Ejemplo en vivo
+
+<EjemploEnVivo componente="Input" historia="Playground" />
+
+## Cuándo usarlo y cuándo no
+
+<DelContrato componente="Input" campo="purpose" vista="lista" />
+
+<DelContrato componente="Input" campo="neverUseFor" />
+
+## Anatomía
+
+<DelContrato componente="Input" campo="anatomy" historia="Playground" />
+
+## Props y variantes
+
+<DelContrato componente="Input" campo="props" />
+
+## Tokens que usa y por qué
+
+<TokensDelComponente componente="Input">
+
+- **Borde.** Usa el `strong`, el de los controles que hay que ver para poder usarlos: es lo que dice dónde escribir.
+- **Error.** El borde, el icono y el mensaje usan el role `error`, que es solo para problemas y acciones que no se pueden deshacer.
+- **Texto.** Lo escrito y la etiqueta van en el color normal. El texto de ejemplo, la ayuda y el icono acompañan y van en el secundario (`subtle`).
+- **Desactivado.** Usa los colores `disabled`, que son solo para controles desactivados.
+- **Medidas.** El alto y el icono crecen con `size`: cada tamaño usa el alto de control y el icono de su talla. La letra es la de los controles (`label`) en `sm` y `md`, y la de los párrafos (`body`) en `lg`. El relleno lateral es el habitual de un control.
+- **Redondeo.** `md` y `lg` usan el de los campos; `sm`, el de las piezas pequeñas.
+- **Letra.** La etiqueta usa el estilo `label`, el de los campos, y el mensaje usa `caption`, el del texto pequeño de apoyo.
+- **Foco.** El anillo es el mismo en todo Faro DS y lleva por fuera un aro blanco, para que se vea sobre cualquier fondo.
+
+</TokensDelComponente>
+
+## Do's and don'ts
+
+<DelContrato
+  componente="Input"
+  campo="guidelines"
+  vista="cards"
+  ejemplos={{
+    'Pon siempre una etiqueta visible': 'Playground',
+    'Usa errorMessage': 'ConError',
+  }}
+/>
+
+## Buenas prácticas
+
+<DelContrato componente="Input" campo="guidelines" vista="lista" />
+
+## Cómo se escribe
+
+<DelContrato componente="Input" campo="content" />
+
+## Accesibilidad
+
+<DelContrato componente="Input" campo="a11y" />
+
+## Decisiones
+
+<Decisiones componente="Input" />
+
+## Ficha técnica
+
+<FichaTecnica componente="Input" />

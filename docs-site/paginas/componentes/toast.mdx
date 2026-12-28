@@ -1,0 +1,75 @@
+import {
+  Decisiones,
+  DelContrato,
+  EjemploEnVivo,
+  FichaTecnica,
+  TokensDelComponente,
+} from '../../bloques'
+
+<DelContrato componente="Toast" campo="purpose" />
+
+## Ejemplo en vivo
+
+<EjemploEnVivo componente="Toast" historia="Playground" />
+
+## Cuándo usarlo y cuándo no
+
+<DelContrato componente="Toast" campo="purpose" vista="lista" />
+
+<DelContrato componente="Toast" campo="neverUseFor" />
+
+## Anatomía
+
+<DelContrato componente="Toast" campo="anatomy" historia="Playground" />
+
+## Props y variantes
+
+<DelContrato componente="Toast" campo="props" />
+
+## Tokens que usa y por qué
+
+<TokensDelComponente componente="Toast">
+
+- **Fondo.** Es el mismo en todas las variantes: el significado lo da el icono, no el fondo.
+- **Icono.** Usa el role de la variante, y cada role de estado se usa solo con su significado. En `neutral` va en el gris secundario (`subtle`). Su tamaño acompaña al renglón del título.
+- **Borde.** Es el que separa zonas, porque separa el aviso de lo que tiene debajo.
+- **Texto.** El título es lo que la persona viene a leer y va en el color normal. La descripción acompaña y va en el secundario (`subtle`).
+- **Ancho.** Es la columna estrecha de `content-width`, para que se lea de un vistazo.
+- **Sombra.** Es la mediana, porque el aviso flota sobre la pantalla.
+- **Foco.** El aviso no tiene un token propio: sus botones son `Button` y traen su anillo.
+- **Letra: pendiente.** El título y la descripción usan el tamaño de `label`, que `docs/tokens.md` describe para botones, campos y pestañas. Falta explicar en `tokens/tokens.json` por qué no usan `title` y `body`, como `Card` y `Dialog`.
+
+</TokensDelComponente>
+
+## Do's and don'ts
+
+<DelContrato
+  componente="Toast"
+  campo="guidelines"
+  vista="cards"
+  ejemplos={{
+    'Úsalo para confirmar': 'SeCierraSolo',
+    'Usa success, warning': 'Variantes',
+    'Ofrece «Deshacer»': 'ConAccion',
+  }}
+/>
+
+## Buenas prácticas
+
+<DelContrato componente="Toast" campo="guidelines" vista="lista" />
+
+## Cómo se escribe
+
+<DelContrato componente="Toast" campo="content" />
+
+## Accesibilidad
+
+<DelContrato componente="Toast" campo="a11y" />
+
+## Decisiones
+
+<Decisiones componente="Toast" />
+
+## Ficha técnica
+
+<FichaTecnica componente="Toast" />
