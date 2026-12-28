@@ -99,6 +99,8 @@ El detalle está en [`docs/adr/009-autorreparacion.md`](docs/adr/009-autorrepara
 - `docs/auditoria.md`: la última auditoría de uso de Faro DS. La escribe la skill `ds-audit`; no se edita a mano.
 - `docs/adr/`: las decisiones.
 - `evals/`: los encargos que miden cuántas veces acierta Claude con Faro DS. **Solo se lee para corregir un intento, nunca al construir**: dentro están las respuestas.
+- `docs-site/bloques/`: los bloques con los que se montan las páginas de documentación. Qué hace cada uno y de dónde lee está en su `README.md`.
+- `docs-site/plantillas/`: la plantilla de la página de un componente. La usa la skill `create-documentation`, que deja las páginas en `docs-site/paginas/componentes/`.
 - `.claude/skills/`: las skills del proyecto, como `tokens-to-figma`.
 - `figma/variables.json`: el registro de la última vez que se pasaron los tokens a Figma; lo escribe `tokens-to-figma`.
 - `figma/components.json`: los componentes que ya están en Figma, con su clave y sus propiedades; lo escribe `components-to-figma`.
