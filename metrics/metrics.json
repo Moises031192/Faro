@@ -1,6 +1,6 @@
 {
   "$description": "Generado por «npm run checks». No se edita a mano. components es el estado de hoy; health, audit, brand, a11y, figma y ai son las notas de hoy (scripts/checks/notas.mjs). usageAudit es el resumen de la última auditoría de uso (docs/auditoria.md): lo escribe la skill ds-audit. history guarda una entrada por día (la última de ese día); las que llevan reconstructed las calculó después scripts/historico.mjs con el código de ese día.",
-  "generatedAt": "2026-12-23",
+  "generatedAt": "2026-12-28",
   "components": {
     "Badge": {
       "status": "stable",
@@ -1909,6 +1909,86 @@
     },
     {
       "date": "2026-12-23",
+      "checks": {
+        "raw-values": {
+          "passed": true,
+          "failures": 0
+        },
+        "prop-map": {
+          "passed": true,
+          "failures": 0
+        },
+        "contracts": {
+          "passed": true,
+          "failures": 0
+        },
+        "accesibilidad": {
+          "passed": true,
+          "failures": 0
+        },
+        "drift": {
+          "passed": true,
+          "failures": 0
+        }
+      },
+      "totals": {
+        "draft": 0,
+        "beta": 0,
+        "stable": 8,
+        "deprecated": 0
+      },
+      "components": {
+        "Badge": "stable",
+        "Button": "stable",
+        "Card": "stable",
+        "Dialog": "stable",
+        "Input": "stable",
+        "Switch": "stable",
+        "Textarea": "stable",
+        "Toast": "stable"
+      },
+      "health": {
+        "components": 100,
+        "a11y": 100,
+        "figma": 100,
+        "evals": 100,
+        "ai": 100
+      },
+      "a11y": {
+        "rules": {
+          "contrast": 100,
+          "keyboard": 100,
+          "name": 100,
+          "screenReader": 100
+        },
+        "components": {
+          "Badge": 100,
+          "Button": 100,
+          "Card": 100,
+          "Dialog": 100,
+          "Input": 100,
+          "Switch": 100,
+          "Textarea": 100,
+          "Toast": 100
+        }
+      },
+      "figma": {
+        "aligned": 8,
+        "outdated": 0,
+        "missing": 0
+      },
+      "ai": {
+        "reads": 100,
+        "uses": 100
+      },
+      "audit": {
+        "open": 3,
+        "total": 20
+      },
+      "brandTokens": 5
+    },
+    {
+      "date": "2026-12-28",
       "checks": {
         "raw-values": {
           "passed": true,

@@ -22,7 +22,7 @@ export type DelContratoProps = { /** El nombre del componente: «Button». */ co
   | { campo: 'purpose'; /** titulo: el nombre y la definición. lista: «Úsalo para». */ vista?: 'titulo' | 'lista' }
   | { campo: 'guidelines'; /** cards: Do y Don't. lista: combinaciones y errores típicos. */ vista?: 'cards'; ejemplos?: Ejemplos }
   | { campo: 'guidelines'; vista: 'lista' }
-  | { campo: 'anatomy'; /** La historia que se dibuja. Por defecto: Default. */ historia?: string }
+  | { campo: 'anatomy'; /** La historia que se dibuja. Por defecto: Playground. */ historia?: string }
   | { campo: 'neverUseFor' | 'props' | 'content' | 'a11y' }
 )
 
@@ -268,7 +268,7 @@ export function DelContrato(props: DelContratoProps) {
     case 'neverUseFor':
       return <Lista titulo="Nunca lo uses para" puntos={contrato.neverUseFor.map((n) => <Texto key={n}>{n}</Texto>)} />
     case 'anatomy':
-      return <Anatomia contrato={contrato} historia={props.historia ?? 'Default'} />
+      return <Anatomia contrato={contrato} historia={props.historia ?? 'Playground'} />
     case 'props':
       return <Props contrato={contrato} />
     case 'guidelines':

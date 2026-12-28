@@ -65,7 +65,7 @@ export function historiasDe(componente: string) {
   if (!titulo) return undefined
   return {
     nombres: [...texto.matchAll(/^export const (\w+)/gm)].map((m) => m[1]),
-    /** El id sale del title y del nombre con el que se exporta: componentes-button--default. */
+    /** El id sale del title y del nombre con el que se exporta: componentes-button--playground. */
     id: (historia: string) => toId(titulo, storyNameFromExport(historia)),
     idDeDocs: toId(titulo, 'docs'),
   }

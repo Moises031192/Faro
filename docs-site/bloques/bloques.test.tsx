@@ -158,6 +158,12 @@ describe('Metrica', () => {
 })
 
 describe('La plantilla', () => {
+  it('enseña una historia que tienen todos los componentes', () => {
+    const historias = [...plantilla.matchAll(/historia="(\w+)"/g)].map((m) => m[1])
+    expect(historias).toHaveLength(2)
+    for (const componente of COMPONENTES) expect(historiasDe(componente)?.nombres).toEqual(expect.arrayContaining(historias))
+  })
+
   it('tiene todas las secciones, en su orden', () => {
     const titulos = [...plantilla.matchAll(/^## (.+)$/gm)].map((m) => m[1])
     expect(titulos).toEqual([

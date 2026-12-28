@@ -31,7 +31,7 @@ Las páginas de componente las crea la skill
 | Bloque | Opciones |
 | --- | --- |
 | `DelContrato` | `componente` y `campo`. En `purpose`, `vista`: `titulo` (el nombre y la definición) o `lista` («Úsalo para»). En `guidelines`, `vista`: `cards` (Do y Don't) o `lista` (combinaciones y errores típicos). En `anatomy`, `historia`: la que se dibuja. |
-| `EjemploEnVivo` | `componente` e `historia`, con el nombre con el que se exporta: `Default`. |
+| `EjemploEnVivo` | `componente` e `historia`, con el nombre con el que se exporta: `Playground`. |
 | `TokensDelComponente` | `componente` y, entre las etiquetas, el texto. |
 | `Decisiones` y `FichaTecnica` | `componente`. |
 | `TablaDeTokens` | `nivel`: `primitive`, `semantic` o `component`. |

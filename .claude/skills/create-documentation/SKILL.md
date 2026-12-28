@@ -68,7 +68,7 @@ Todo sigue el estilo de Faro DS (esquinas redondeadas) y usa solo tokens de
 | Sección | Bloque | Cómo se ve | De dónde lee |
 | --- | --- | --- | --- |
 | Qué es | `DelContrato` (`purpose`) | Arriba del todo, el nombre del componente y debajo su definición. | `purpose` del contrato. |
-| Ejemplo en vivo | `EjemploEnVivo` (`historia`) | Un embed de Storybook: un marco (iframe) que enseña la historia dentro de la página, en vivo y que se puede tocar, con sus controles. Debajo, un enlace «Abrir en Storybook». | La historia `Default` de `src/components/<Componente>.stories.tsx`. La abre por su id de Storybook, que sale del `title` y del nombre de la historia (`componentes-button--default`). Si no existe, pendiente. |
+| Ejemplo en vivo | `EjemploEnVivo` (`historia`) | Un embed de Storybook: un marco (iframe) que enseña la historia dentro de la página, en vivo y que se puede tocar, con sus controles. Debajo, un enlace «Abrir en Storybook». | La historia `Playground` de `src/components/<Componente>.stories.tsx`. La abre por su id de Storybook, que sale del `title` y del nombre de la historia (`componentes-button--playground`). Si no existe, pendiente. |
 | Cuándo usarlo y cuándo no | `DelContrato` (`purpose` y `neverUseFor`) | Puntos: «Úsalo para» y «Nunca lo uses para». | `purpose` y `neverUseFor` del contrato. |
 | Anatomía | `DelContrato` (`anatomy`) | El componente en vivo con un número encima de cada parte: un círculo negro con borde blanco y el número en blanco. Debajo, una tabla de tres columnas: el número (con el mismo círculo), el nombre de la parte y su descripción. | El componente, de su historia; las partes, de `anatomy` del contrato. El sitio de cada una, del `data-part` de su código: si no lo marca, pendiente. |
 | Props y variantes | `DelContrato` (`props`) | Una tabla como la de Storybook, con la cabecera gris y el resto en blanco. Primero las props del código y al final las propiedades de Figma, diciendo de qué archivo sale cada una. | `props` del contrato; las de Figma, de `docs/figma-map.md` y `figma/components.json`. |
@@ -80,7 +80,7 @@ Todo sigue el estilo de Faro DS (esquinas redondeadas) y usa solo tokens de
 | Decisiones | `Decisiones` | Puntos: «Le afecta el ADR-00X: en qué», con su estado como `Badge`. | `docs/adr/`. |
 | Ficha técnica | `FichaTecnica` | Una card con el estado de salud, los enlaces a Figma, al código y a Storybook, y el `import`. Debajo, un desplegable «Más detalles del estado» (contrato, accesibilidad, tests, teclado y alineación con Figma) y una tabla de relaciones: cuántas veces se usa y dónde (pantallas y componentes). | `metrics/metrics.json`, `figma/components.json` y `docs/relaciones.json`. |
 
-- **Ejemplo en vivo**: comprueba que el archivo de historias tiene `export const Default`. Si no,
+- **Ejemplo en vivo**: comprueba que el archivo de historias tiene `export const Playground`. Si no,
   deja el bloque como está: él mismo lo marca como pendiente. No lo cambies por otra historia ni
   crees la que falta; apúntalo para el resumen.
 - **Anatomía**: comprueba si el código lleva `data-part` con los nombres de `anatomy`. Si no,
@@ -146,7 +146,7 @@ Antes de terminar, comprueba que:
 - [ ] Ningún dato de un archivo está copiado en la página: todos salen de un bloque.
 - [ ] El texto escrito explica por qué usa cada token y se apoya en `tokens/README.md` o en
       `docs/tokens.md`.
-- [ ] Se ha comprobado que la historia `Default` existe; si no, está marcada como pendiente.
+- [ ] Se ha comprobado que la historia `Playground` existe; si no, está marcada como pendiente.
 - [ ] Todo lo que falta está marcado como pendiente y contado en el resumen. Nada es inventado.
 - [ ] Si la página ya existía, no se ha cambiado nada y se ha avisado de los bloques que faltan.
 - [ ] No se ha tocado el contrato, el código, las historias, los tokens ni los bloques.

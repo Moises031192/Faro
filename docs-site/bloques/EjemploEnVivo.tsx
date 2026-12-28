@@ -5,7 +5,7 @@ import { Enlace, Pendiente } from './Piezas'
 
 export interface EjemploEnVivoProps {
   componente: string
-  /** El nombre con el que se exporta la historia: «Default». */
+  /** El nombre con el que se exporta la historia: «Playground». */
   historia: string
 }
 
