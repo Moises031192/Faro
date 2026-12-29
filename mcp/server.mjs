@@ -1,9 +1,9 @@
 // El servidor MCP de Faro DS: le da a un agente de IA lo que dice el design system, para que no
 // tenga que adivinarlo. MCP es el protocolo con el que un agente usa herramientas de fuera.
 //
-// Ninguna herramienta guarda nada ni escribe en el repositorio: cada una lee, en el momento en que
-// se la llama, los archivos que ya existen. Cómo se conecta y qué hace cada una está en
-// mcp/README.md.
+// Ninguna herramienta cambia los archivos del repositorio: cada una lee, en el momento en que se la
+// llama, los que ya existen. Solo una escribe, y fuera: ds_create_ticket abre una Issue en GitHub.
+// Cómo se conecta y qué hace cada una está en mcp/README.md.
 //
 // Uso: npm run mcp
 import { readdirSync, realpathSync } from 'node:fs'
@@ -14,13 +14,15 @@ import { z } from 'zod'
 import { aplanar, valorCss } from '../scripts/tokens-lib.mjs'
 import { buscar, raices } from './buscar.mjs'
 import { ejecutar, enRaiz, existe, filasDeTabla, leer, leerJson, seccion, sinComillas } from './leer.mjs'
+import { crearTicket, TIPOS } from './tickets.mjs'
 
 /* ---------- Componentes ---------- */
 
-const contratos = () =>
+const archivosDeContratos = () =>
   readdirSync(enRaiz('contracts'))
     .filter((f) => f.endsWith('.json') && f !== 'contract.schema.json')
-    .map((f) => leerJson(`contracts/${f}`))
+    .map((f) => `contracts/${f}`)
+const contratos = () => archivosDeContratos().map((f) => leerJson(f))
 const mismoNombre = (a, b) => String(a).toLowerCase() === String(b).trim().toLowerCase()
 
 /** Los componentes que exporta src/components/index.ts, sin sus tipos. */
@@ -254,9 +256,22 @@ function getIndex({ part }) {
   return { found: false, message: `El índice no tiene la parte «${part}». Las que tiene son ${Object.keys(indice).filter((p) => p !== '$description' && p !== 'generatedAt').join(', ')}.` }
 }
 
+/* ---------- Tickets ---------- */
+
+const createTicket = (pedido, { agente }) =>
+  crearTicket(pedido, {
+    agente,
+    contratos: archivosDeContratos().map((archivo) => ({ ...leerJson(archivo), archivo })),
+    // «danger» → ['error']: cómo se llama en Faro DS un nombre que está prohibido.
+    nombreCorrecto: (nombre) => (getPropMap({ name: nombre }).matches ?? []).flatMap((m) => m.correct.split(',').map((x) => x.trim())),
+  })
+
 /* ---------- Las herramientas ---------- */
 
-/** Las once, con lo que lee un agente de cada una. scripts/checks/indice.mjs las apunta en el índice. */
+/**
+ * Con lo que lee un agente de cada una. scripts/checks/indice.mjs las apunta en el índice. Todas
+ * son de solo lectura menos las que llevan writes.
+ */
 export const HERRAMIENTAS = [
   {
     name: 'faro_get_index',
@@ -359,28 +374,51 @@ export const HERRAMIENTAS = [
     input: {},
     run: getDone,
   },
+  {
+    name: 'ds_create_ticket',
+    title: 'Abrir un ticket',
+    writes: true,
+    description:
+      'Abre un ticket para el equipo de Faro DS, que es una Issue pública de GitHub: algo que no funciona, una variante que falta, una mejora o un componente nuevo. Úsala solo cuando la persona diga que quiere crear un ticket, pedir algo al design system o avisar de un problema; nunca por tu cuenta. Antes de crearlo mira si ya existe en Faro DS o si hay un ticket igual, y entonces no crea nada y da el enlace. Devuelve el número y el enlace: si no los devuelve, el ticket no se ha creado.',
+    input: {
+      type: z.enum(Object.keys(TIPOS)).describe('«no funciona» si algo falla; «variante» si falta una variante o una opción de un componente; «mejora» si algo que existe podría ser mejor; «componente nuevo» si falta un componente.'),
+      title: z.string().trim().min(5).max(120).describe('Un resumen corto, como «Button no enseña el anillo de foco en Safari».'),
+      summary: z
+        .string()
+        .trim()
+        .min(20)
+        .max(20_000)
+        .describe('El resumen de la conversación, escrito por ti: qué ha pedido la persona y por qué, y cómo se repite si es un fallo. Lo puede leer cualquiera: no pongas nombres, correos, datos de salud, contraseñas ni código privado.'),
+      component: z.string().trim().min(1).max(60).optional().describe('El componente afectado, como «Button», o el nombre en inglés que tendría el nuevo. Obligatorio en «variante» y en «componente nuevo». Sin él si no es de ninguno.'),
+      name: z.string().trim().min(1).max(60).optional().describe('Cómo se llama en el código lo que se pide y no existe: un valor («warning») o una prop («iconEnd»). Obligatorio en «variante». En «mejora», solo si se pide una prop o un valor nuevos.'),
+      model: z.string().trim().min(1).max(80).describe('El modelo que eres, como «Claude Opus 5.6».'),
+      differentFrom: z.array(z.number().int()).optional().describe('Los números de los tickets parecidos que la persona ya ha visto y dice que son otra cosa. Nunca lo decidas tú.'),
+    },
+    run: createTicket,
+  },
 ]
 
-export const INSTRUCCIONES = `Faro DS es el design system de Faro, una app de salud. Estas herramientas leen sus archivos en el momento: fíate de lo que dicen y no de lo que recuerdes. Ninguna escribe nada.
+export const INSTRUCCIONES = `Faro DS es el design system de Faro, una app de salud. Estas herramientas leen sus archivos en el momento: fíate de lo que dicen y no de lo que recuerdes. Todas son de solo lectura menos ds_create_ticket.
 
 1. Llama primero a faro_get_index.
 2. Antes de escribir código, elige los componentes con faro_list_components y lee sus contratos con faro_get_contracts.
 3. Busca cada color, medida o letra con faro_search_tokens. Nunca escribas un valor a mano.
 4. Si algo no existe (un componente, un token, una prop), no te lo inventes: dilo y propónlo. Lo aprueba una persona.
-5. Antes de entregar cualquier código, sin excepción: llama a faro_get_done y cumple su lista, y pasa el código por faro_validate_snippet. Corrige lo que diga y vuelve a pasarlo hasta que valid sea true. Si no has podido hacerlo, dilo.`
+5. Antes de entregar cualquier código, sin excepción: llama a faro_get_done y cumple su lista, y pasa el código por faro_validate_snippet. Corrige lo que diga y vuelve a pasarlo hasta que valid sea true. Si no has podido hacerlo, dilo.
+6. Cuando alguien diga que quiere crear un ticket, pedir algo al design system o avisar de un problema, usa ds_create_ticket con el resumen de la conversación. Nunca la llames sin que la persona lo haya pedido: si crees que hace falta un ticket, proponlo y espera. Al terminar, dale el número y el enlace. Si no se ha creado, di por qué.`
 
 export function crearServidor() {
   const servidor = new McpServer({ name: 'faro-ds', version: leerJson('package.json').version }, { instructions: INSTRUCCIONES })
-  for (const { name, title, description, input, run } of HERRAMIENTAS) {
+  for (const { name, title, description, input, run, writes = false } of HERRAMIENTAS) {
     servidor.registerTool(
       name,
-      { title, description, inputSchema: input, annotations: { title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
+      { title, description, inputSchema: input, annotations: { title, readOnlyHint: !writes, destructiveHint: false, idempotentHint: !writes, openWorldHint: writes } },
       async (argumentos) => {
         try {
-          const respuesta = await run(argumentos)
+          const respuesta = await run(argumentos, { agente: servidor.server.getClientVersion()?.name ?? 'No lo ha dicho' })
           return { content: [{ type: 'text', text: typeof respuesta === 'string' ? respuesta : JSON.stringify(respuesta) }] }
         } catch (e) {
-          return { isError: true, content: [{ type: 'text', text: `${name} no ha podido contestar: ${e.message}` }] }
+          return { isError: true, content: [{ type: 'text', text: `${name} no ha podido ${writes ? 'terminar' : 'contestar'}: ${e.message}` }] }
         }
       },
     )

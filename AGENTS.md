@@ -105,8 +105,8 @@ Todo está en [`docs/indice.json`](docs/indice.json), que se lee primero. Estas 
 - `npm run props`: compara las props con el mapa de props.
 - `npm run screens`: avisa si el componente de una pantalla se llama igual que su archivo.
 - `npm run tokens`: genera el CSS y `docs/tokens.md` (con `-- --check`, solo comprueba).
-- `npm run mcp`: arranca el servidor MCP, con el que un agente consulta Faro DS. Claude Code lo arranca solo, con `.mcp.json`.
-- `npm run mcp:test`: arranca el servidor MCP y llama a cada herramienta para ver que contesta bien.
+- `npm run mcp`: arranca el servidor MCP, con el que un agente consulta Faro DS y abre tickets. Claude Code lo arranca solo, con `.mcp.json`.
+- `npm run mcp:test`: arranca el servidor MCP y llama a cada herramienta para ver que contesta bien, sin abrir ningún ticket de verdad.
 - `npm run contrast`: genera `docs/contraste.md` (con `-- --check`, solo comprueba).
 - `npm run figma-map`: genera `docs/figma-map.md` (con `-- --check`, solo comprueba).
 

@@ -280,7 +280,7 @@
     },
     {
       "path": "mcp/",
-      "description": "el servidor MCP: las herramientas con las que un agente consulta Faro DS sin adivinar. Cómo se conecta y qué hace cada una está en `mcp/README.md`."
+      "description": "el servidor MCP: las herramientas con las que un agente consulta Faro DS sin adivinar y abre tickets. Cómo se conecta y qué hace cada una está en `mcp/README.md`."
     },
     {
       "path": "mcp/server.mjs",
@@ -297,6 +297,10 @@
     {
       "path": "mcp/buscar.mjs",
       "description": "el buscador de tokens y de páginas, con palabras normales."
+    },
+    {
+      "path": "mcp/tickets.mjs",
+      "description": "abre los tickets de `ds_create_ticket` en GitHub, después de mirar que no estén repetidos."
     },
     {
       "path": "mcp/leer.mjs",
@@ -321,6 +325,10 @@
     {
       "path": ".github/workflows/checks.yml",
       "description": "lo que se comprueba solo en cada PR."
+    },
+    {
+      "path": ".github/workflows/tickets.yml",
+      "description": "pone sus etiquetas a los tickets que abre `ds_create_ticket`."
     },
     {
       "path": ".storybook/",
@@ -780,11 +788,11 @@
     },
     {
       "command": "npm run mcp",
-      "description": "arranca el servidor MCP, con el que un agente consulta Faro DS. Claude Code lo arranca solo, con `.mcp.json`."
+      "description": "arranca el servidor MCP, con el que un agente consulta Faro DS y abre tickets. Claude Code lo arranca solo, con `.mcp.json`."
     },
     {
       "command": "npm run mcp:test",
-      "description": "arranca el servidor MCP y llama a cada herramienta para ver que contesta bien."
+      "description": "arranca el servidor MCP y llama a cada herramienta para ver que contesta bien, sin abrir ningún ticket de verdad."
     },
     {
       "command": "npm run contrast",
@@ -851,6 +859,10 @@
     {
       "name": "faro_get_done",
       "description": "La lista de lo que tiene que cumplir todo lo nuevo (un componente, una pantalla o un prototipo) antes de darlo por terminado. Úsala siempre antes de entregar cualquier código y repasa cada punto."
+    },
+    {
+      "name": "ds_create_ticket",
+      "description": "Abre un ticket para el equipo de Faro DS, que es una Issue pública de GitHub: algo que no funciona, una variante que falta, una mejora o un componente nuevo. Úsala solo cuando la persona diga que quiere crear un ticket, pedir algo al design system o avisar de un problema; nunca por tu cuenta. Antes de crearlo mira si ya existe en Faro DS o si hay un ticket igual, y entonces no crea nada y da el enlace. Devuelve el número y el enlace: si no los devuelve, el ticket no se ha creado."
     }
   ]
 }

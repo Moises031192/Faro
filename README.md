@@ -27,7 +27,7 @@ React con TypeScript y Vite, Tailwind para los estilos y Tabler Icons para los i
 | Qué | Dónde |
 | --- | --- |
 | **Web de documentación**: cada componente, cada token y cada métrica, explicados | [`docs-site/README.md`](docs-site/README.md) (se abre con `npm run docs:dev`) |
-| **Servidor MCP**: las herramientas con las que un agente de IA consulta Faro DS | [`mcp/README.md`](mcp/README.md) (Claude Code lo encuentra solo) |
+| **Servidor MCP**: las herramientas con las que un agente de IA consulta Faro DS y abre tickets | [`mcp/README.md`](mcp/README.md) (Claude Code lo encuentra solo) |
 | Componentes, con sus historias y sus tests | [`src/components/`](src/components/) (se importan desde `@/components`) |
 | Estado de cada componente | [`docs/componentes.md`](docs/componentes.md) (generada) |
 | Qué componente usa a cuál, y qué tokens | [`docs/relaciones.json`](docs/relaciones.json) (generada) |

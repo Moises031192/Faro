@@ -2,14 +2,20 @@
 // bien, también cuando se le pide algo que no existe. Al final comprueba que no ha cambiado nada
 // en el repositorio.
 //
+// ds_create_ticket se prueba sin abrir ninguna Issue: el servidor encuentra, en vez de gh, uno de
+// mentira que contesta lo que le dice cada prueba y apunta lo que se le pide. Nada sale a internet.
+//
 // Uso: npm run mcp:test
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
-import { enRaiz, existe, leerJson, raiz } from './leer.mjs'
+import { enRaiz, existe, leer, leerJson, raiz } from './leer.mjs'
+import { REPO, TIPOS } from './tickets.mjs'
 
 /** Una huella de todos los archivos del repositorio, con los que aún no están en git. */
 function huella() {
@@ -156,10 +162,10 @@ const PRUEBAS = {
   async validate_snippet() {
     const bien = await pedir('validate_snippet', { code: BIEN })
     assert.deepEqual(bien.problems, [], reglasDe(bien))
-    // De cuatro en cuatro: cada una abre un proceso.
-    for (let i = 0; i < MAL.length; i += 4) {
+    // De seis en seis: cada una abre un proceso.
+    for (let i = 0; i < MAL.length; i += 6) {
       await Promise.all(
-        MAL.slice(i, i + 4).map(async ([que, code, esperado]) => {
+        MAL.slice(i, i + 6).map(async ([que, code, esperado]) => {
           const r = await pedir('validate_snippet', { code })
           assert.equal(r.valid, false, `no ha visto ${que}`)
           assert.match(reglasDe(r), esperado, `no ha visto ${que}`)
@@ -171,13 +177,119 @@ const PRUEBAS = {
     const aviso = await pedir('validate_snippet', { code: '<Button form="cita">Guardar</Button>' })
     assert.deepEqual([aviso.valid, aviso.problems[0]?.severity], [true, 'warning'])
     // Los componentes de Faro DS cumplen sus propias reglas.
-    for (const c of ['Button', 'Card', 'Input']) {
+    await Promise.all(['Button', 'Card', 'Input'].map(async (c) => {
       const r = await pedir('validate_snippet', { code: readFileSync(enRaiz(`src/components/${c}.tsx`), 'utf8'), kind: 'component' })
       assert.ok(r.valid, `${c}: ${reglasDe(r)}`)
-    }
+    }))
   },
   async get_done() {
     assert.match(await pedir('get_done'), /^- \[ \] /m)
+  },
+}
+
+/* ---------- Los tickets, con un gh de mentira ---------- */
+
+const temporal = mkdtempSync(path.join(tmpdir(), 'faro-mcp-test-'))
+const ESCENA = path.join(temporal, 'escena.json')
+const LLAMADAS = path.join(temporal, 'llamadas.jsonl')
+writeFileSync(
+  path.join(temporal, 'gh'),
+  `#!${process.execPath}
+const fs = require('node:fs')
+const args = process.argv.slice(2)
+const escena = JSON.parse(fs.readFileSync(${JSON.stringify(ESCENA)}, 'utf8'))
+const crea = args.includes('POST')
+const datos = crea ? JSON.parse(fs.readFileSync(0, 'utf8')) : null
+const ruta = args.find((a) => a.startsWith('repos/')) ?? ''
+fs.appendFileSync(${JSON.stringify(LLAMADAS)}, JSON.stringify({ args, ruta, crea, datos }) + '\\n')
+const que = ruta.includes('/labels') ? (crea ? 'crearEtiqueta' : 'etiquetas') : crea ? 'crearTicket' : 'tickets'
+const { salida = '', error = '', codigo = 0 } = escena[que] ?? {}
+fs.writeSync(1, salida)
+fs.writeSync(2, error)
+process.exit(codigo)
+`,
+)
+chmodSync(path.join(temporal, 'gh'), 0o755)
+
+const lineas = (cosas) => ({ salida: cosas.map((c) => JSON.stringify(c)).join('\n') })
+const TODAS = ['bug', 'ticket', ...Object.keys(TIPOS)]
+const NUEVA = { number: 77, html_url: `https://github.com/${REPO}/issues/77` }
+/** Llama a ds_create_ticket con lo que contesta GitHub en esa prueba. Devuelve también lo que se le ha pedido a gh. */
+async function abrir(pedido, { tickets = [], leerTickets = lineas(tickets), etiquetas = TODAS, ...resto } = {}) {
+  const escena = { tickets: leerTickets, etiquetas: lineas(etiquetas), crearTicket: { salida: JSON.stringify({ ...NUEVA, labels: [{ name: 'ticket' }, { name: pedido.type }] }) }, ...resto }
+  writeFileSync(ESCENA, JSON.stringify(escena))
+  writeFileSync(LLAMADAS, '')
+  const { content, isError } = await cliente.callTool({ name: 'ds_create_ticket', arguments: { title: 'Button necesita un aspecto de aviso', summary: 'La persona quiere avisar de algo que no es un error.', model: 'Claude Opus 5.6', ...pedido } })
+  const llamadas = readFileSync(LLAMADAS, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))
+  // Solo la API REST y solo el repositorio de Faro DS.
+  for (const l of llamadas) assert.ok(l.args[0] === 'api' && !l.args.includes('graphql') && l.ruta.startsWith(`repos/${REPO}/`), `llamada que no toca: gh ${l.args.join(' ')}`)
+  const creadas = llamadas.filter((l) => l.crea && l.ruta.endsWith('/issues'))
+  return { isError: Boolean(isError), texto: content[0].text, r: isError ? null : JSON.parse(content[0].text), llamadas, creadas }
+}
+const VARIANTE = { type: 'variante', component: 'Button', name: 'warning' }
+
+const TICKETS = {
+  async 'crea la Issue con su título, su tabla y sus etiquetas'() {
+    const { r, creadas } = await abrir({ ...VARIANTE, summary: 'Lo pide por <!-- @alguien --> un aviso | importante.' })
+    assert.deepEqual([r.created, r.number, r.url], [true, 77, NUEVA.html_url])
+    assert.equal(creadas.length, 1)
+    const { title, body, labels } = creadas[0].datos
+    assert.equal(title, 'Button necesita un aspecto de aviso')
+    assert.deepEqual(labels, ['ticket', 'variante'])
+    for (const fila of ['| Tipo | variante |', '| Componente afectado | Button |', '| Agente | faro-mcp-test |', '| Modelo | Claude Opus 5.6 |']) assert.ok(body.includes(fila), `falta ${fila}`)
+    assert.ok(!body.includes('@alguien'), 'avisaría a una persona')
+    // Un segundo intento, con ese ticket ya en GitHub, no crea otro.
+    const otra = await abrir({ ...VARIANTE, title: 'Otro título distinto' }, { tickets: [{ number: 77, title, body, state: 'open', url: NUEVA.html_url }] })
+    assert.deepEqual([otra.r.created, otra.r.reason, otra.r.tickets[0].url, otra.creadas.length], [false, 'duplicate', NUEVA.html_url, 0])
+    // Cerrado, lo decide la persona.
+    const cerrado = { tickets: [{ number: 77, title, body, state: 'closed', url: NUEVA.html_url }] }
+    assert.equal((await abrir(VARIANTE, cerrado)).r.reason, 'similar')
+    assert.equal((await abrir({ ...VARIANTE, differentFrom: [77] }, cerrado)).r.created, true)
+  },
+  async 'no crea lo que ya está en los contratos'() {
+    for (const pedido of [{ ...VARIANTE, name: 'error' }, { ...VARIANTE, name: 'danger' }, { ...VARIANTE, name: 'iconEnd' }, { type: 'componente nuevo', component: 'button' }]) {
+      const { r, creadas } = await abrir(pedido)
+      assert.deepEqual([r.created, r.reason, creadas.length], [false, 'already-exists', 0], JSON.stringify(pedido))
+      assert.ok(r.existing.url.endsWith('contracts/button.json'))
+    }
+  },
+  async 'enseña los parecidos y deja pasar los distintos'() {
+    const ticket = { number: 5, title: 'El anillo de foco de Button no se ve en Safari', state: 'open', url: 'https://github.com/x/5', body: '<!-- ds-ticket {"type":"no funciona","component":"Button","name":null} -->' }
+    const fallo = { type: 'no funciona', component: 'Button', title: 'En Safari no aparece el anillo de foco' }
+    const { r, creadas } = await abrir(fallo, { tickets: [ticket] })
+    assert.deepEqual([r.reason, r.tickets[0].number, creadas.length], ['similar', 5, 0])
+    assert.equal((await abrir({ ...fallo, differentFrom: [5] }, { tickets: [ticket] })).r.created, true)
+    assert.equal((await abrir({ ...fallo, component: 'Input' }, { tickets: [ticket] })).r.created, true)
+    assert.equal((await abrir({ ...fallo, title: 'La rueda de carga gira demasiado deprisa' }, { tickets: [ticket] })).r.created, true)
+  },
+  async 'pide lo que falta'() {
+    assert.equal((await abrir({ type: 'variante', component: 'Button' })).r.reason, 'missing-data')
+    assert.equal((await abrir({ type: 'componente nuevo' })).r.reason, 'missing-data')
+    assert.equal((await abrir({ type: 'mejora', component: 'Select' })).r.reason, 'unknown-component')
+    assert.equal((await abrir({ type: 'otra cosa' })).isError, true)
+  },
+  async 'crea las etiquetas que faltan, y sigue si no tiene permiso'() {
+    const faltan = await abrir(VARIANTE, { etiquetas: ['bug', 'ticket', 'mejora'] })
+    assert.deepEqual(faltan.llamadas.filter((l) => l.crea && l.ruta.endsWith('/labels')).map((l) => l.datos.name), ['no funciona', 'variante', 'componente nuevo'])
+    const lector = await abrir(VARIANTE, { etiquetas: [], crearEtiqueta: { codigo: 1, error: 'gh: Not Found (HTTP 404)' }, crearTicket: { salida: JSON.stringify({ ...NUEVA, labels: [] }) } })
+    assert.equal(lector.r.created, true)
+    assert.ok(lector.r.labels, 'no dice que las etiquetas no se han puesto')
+    // Entonces las pone GitHub, si conoce todos los tipos.
+    const accion = leer('.github/workflows/tickets.yml')
+    for (const t of Object.keys(TIPOS)) assert.ok(accion.includes(`"${t}"`), `.github/workflows/tickets.yml no conoce «${t}»`)
+  },
+  async 'si gh falla, da el motivo y no dice que lo ha creado'() {
+    const sinSesion = { codigo: 4, error: 'To get started with GitHub CLI, please run:  gh auth login' }
+    const casos = [
+      [{ leerTickets: sinSesion }, /gh auth login/],
+      [{ crearTicket: { codigo: 1, error: 'gh: Issues has been disabled in this repository. (HTTP 410)' } }, /HTTP 410/],
+      [{ crearTicket: { salida: '{}' } }, /no ha devuelto el número/],
+      [{ crearTicket: { salida: '' } }, /no sé si el ticket se ha creado/],
+    ]
+    for (const [escena, motivo] of casos) {
+      const { isError, texto } = await abrir(VARIANTE, escena)
+      assert.ok(isError && motivo.test(texto), texto)
+    }
   },
 }
 
@@ -194,20 +306,23 @@ const probar = async (nombre, prueba) => {
   }
 }
 
-await cliente.connect(new StdioClientTransport({ command: process.execPath, args: [enRaiz('mcp/server.mjs')], cwd: raiz }))
+await cliente.connect(new StdioClientTransport({ command: process.execPath, args: [enRaiz('mcp/server.mjs')], cwd: raiz, env: { ...process.env, PATH: temporal + path.delimiter + process.env.PATH } }))
 try {
   await probar('El servidor y sus instrucciones', async () => {
     const { tools } = await cliente.listTools()
-    assert.deepEqual(tools.map((t) => t.name).sort(), Object.keys(PRUEBAS).map((n) => `faro_${n}`).sort())
+    assert.deepEqual(tools.map((t) => t.name).sort(), [...Object.keys(PRUEBAS).map((n) => `faro_${n}`), 'ds_create_ticket'].sort())
     for (const t of tools) {
-      assert.equal(t.annotations?.readOnlyHint, true, `${t.name} no está marcada como de solo lectura`)
+      const lee = t.name !== 'ds_create_ticket'
+      assert.equal(t.annotations?.readOnlyHint, lee, `${t.name} tendría que estar marcada como de ${lee ? 'solo lectura' : 'escritura'}`)
       assert.ok(t.description, `${t.name} no tiene descripción`)
     }
-    assert.match(cliente.getInstructions() ?? '', /faro_get_done[\s\S]*faro_validate_snippet/)
+    assert.match(cliente.getInstructions() ?? '', /faro_get_done[\s\S]*faro_validate_snippet[\s\S]*ds_create_ticket[\s\S]*Nunca la llames sin que la persona/)
   })
   for (const [nombre, prueba] of Object.entries(PRUEBAS)) await probar(`faro_${nombre}`, prueba)
+  for (const [nombre, prueba] of Object.entries(TICKETS)) await probar(`ds_create_ticket ${nombre}`, prueba)
 } finally {
   await cliente.close()
+  rmSync(temporal, { recursive: true, force: true })
 }
 await probar('No ha cambiado ningún archivo del repositorio', () => assert.equal(huella(), antes))
 
