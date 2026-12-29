@@ -53,7 +53,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - [ ] Solo usa componentes de Faro DS, importados desde `@/components`.
 - [ ] Solo usa tokens y nombres de `docs/prop-map.md` (`npm run lint` pasa).
 - [ ] Cumple las cuatro reglas comprobadas de `docs/accesibilidad.md`: contraste, teclado, nombre accesible y lector de pantalla.
-- [ ] Pasan `npm run tokens -- --check`, `npm run build` y `npm test`.
+- [ ] Pasan `npm run tokens -- --check`, `npm run paquete -- --check`, `npm run build` y `npm test`.
 - [ ] Pasa `npm run checks`, y lo que escribe va en la misma PR.
 
 ## Permisos
@@ -107,6 +107,7 @@ Todo está en [`docs/indice.json`](docs/indice.json), que se lee primero. Estas 
 - `npm run tokens`: genera el CSS y `docs/tokens.md` (con `-- --check`, solo comprueba).
 - `npm run mcp`: arranca el servidor MCP, con el que un agente consulta Faro DS y abre tickets. Claude Code lo arranca solo, con `.mcp.json`.
 - `npm run mcp:test`: arranca el servidor MCP y llama a cada herramienta para ver que contesta bien, sin abrir ningún ticket de verdad.
+- `npm run paquete`: genera en `paquete/` los componentes que importan otros proyectos (con `-- --check`, solo comprueba). Se pasa al cambiar un componente.
 - `npm run contrast`: genera `docs/contraste.md` (con `-- --check`, solo comprueba).
 - `npm run figma-map`: genera `docs/figma-map.md` (con `-- --check`, solo comprueba).
 
@@ -146,3 +147,4 @@ Todo está en [`docs/indice.json`](docs/indice.json), que se lee primero. Estas 
 | [ADR-008 · El estado de cada componente se calcula](docs/adr/008-estado-de-componentes.md) | Los estados `draft`, `beta`, `stable` y `deprecated`, qué pide cada uno y que solo `deprecated` se pone a mano | Aceptado |
 | [ADR-009 · Qué repara Claude solo y qué decide una persona](docs/adr/009-autorreparacion.md) | Qué arregla Claude solo cuando falla un check o la auditoría encuentra algo, y qué decide siempre una persona | Aceptado |
 | [ADR-010 · shadcn/ui y Radix, solo en la web de documentación](docs/adr/010-shadcn-en-la-documentacion.md) | Que `docs-site/` puede usar shadcn/ui y Radix cuando falta un componente en Faro DS, y que está prohibido en cualquier otro sitio | Aceptado |
+| [ADR-011 · Faro DS se puede usar desde otros proyectos](docs/adr/011-usar-faro-ds-en-otros-proyectos.md) | Que otros proyectos instalan Faro DS desde GitHub con las mismas reglas, y que lo que hay en él lo sigue decidiendo Faro | Propuesto (cambiaría el ADR-001) |

@@ -74,6 +74,20 @@ async function pasarTests() {
 }
 
 /**
+ * Pasa npm run mcp:test: { passed, mensaje }. Va solo, y no a la vez que los checks, porque mira que
+ * no cambie ningún archivo y el de accesibilidad reescribe docs/contraste.md.
+ */
+function pasarTestDelMcp() {
+  if (!existe('.mcp.json') || !existe('mcp/test.mjs')) return Promise.resolve({ passed: false, mensaje: 'no hay servidor.' })
+  return new Promise((ok) => {
+    execFile(process.execPath, [enRaiz('mcp/test.mjs')], { cwd: raiz, timeout: 180_000, maxBuffer: 16 * 1024 * 1024 }, (error, _salida, errores) => {
+      const [fallo] = errores.split('\n').filter((l) => l.startsWith('✗ '))
+      ok({ passed: !error, mensaje: fallo?.slice(2) ?? 'no ha podido terminar.' })
+    })
+  })
+}
+
+/**
  * Si un check se rompe a medias, cuenta como fallo de todos los componentes (lo que no se ha
  * comprobado no está aprobado) y los demás checks siguen.
  */
@@ -164,6 +178,8 @@ const [valores, props, contratos, figma] = rapidos
 const checks = [valores, props, contratos, resultadoAccesibilidad, figma]
 const todos = [...checks, delRepositorio]
 
+const testDelMcp = await pasarTestDelMcp()
+
 const { estados, sinLinea } = calcularEstados({ checks, tests })
 
 console.log('')
@@ -195,7 +211,7 @@ if (indice && !soloComprobar) {
   if (agentsAlDia !== null) await writeFile(enRaiz(AGENTS), agentsAlDia)
 }
 
-const notas = calcularNotas({ checks, estados })
+const notas = calcularNotas({ checks, estados, testDelMcp })
 console.log('\nNotas (de 0 a 100; — es que no se ha podido medir):')
 for (const [area, nota] of Object.entries(notas.health)) console.log(`  ${area.padEnd(10)} ${nota ?? '—'}`)
 

@@ -34,6 +34,9 @@ jobs:
       - name: Tokens al día (npm run tokens -- --check)
         if: ${{ !cancelled() }}
         run: npm run tokens -- --check
+      - name: Componentes para otros proyectos al día (npm run paquete -- --check)
+        if: ${{ !cancelled() }}
+        run: npm run paquete -- --check
       - name: Tests (npm test)
         if: ${{ !cancelled() }}
         run: npm test

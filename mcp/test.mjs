@@ -5,11 +5,14 @@
 // ds_create_ticket se prueba sin abrir ninguna Issue: el servidor encuentra, en vez de gh, uno de
 // mentira que contesta lo que le dice cada prueba y apunta lo que se le pide. Nada sale a internet.
 //
+// init y check se prueban en una carpeta temporal, como si fuera otro proyecto, y con un npm también
+// de mentira.
+//
 // Uso: npm run mcp:test
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, globSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
@@ -293,6 +296,117 @@ const TICKETS = {
   },
 }
 
+/* ---------- Desde otro proyecto ---------- */
+
+writeFileSync(path.join(temporal, 'npm'), `#!${process.execPath}\nrequire('node:fs').writeFileSync('npm.json', JSON.stringify(process.argv.slice(2)))\n`)
+chmodSync(path.join(temporal, 'npm'), 0o755)
+
+/** Un proyecto nuevo con esos archivos: { ruta: texto }. */
+function proyecto(nombre, archivos) {
+  const carpeta = path.join(temporal, nombre)
+  mkdirSync(carpeta, { recursive: true })
+  for (const [ruta, texto] of Object.entries(archivos)) {
+    mkdirSync(path.dirname(path.join(carpeta, ruta)), { recursive: true })
+    writeFileSync(path.join(carpeta, ruta), texto)
+  }
+  const { GITHUB_ACTIONS: _, ...entorno } = process.env
+  return {
+    carpeta,
+    lee: (ruta) => readFileSync(path.join(carpeta, ruta), 'utf8'),
+    faro(...argumentos) {
+      const { status, stdout, stderr } = spawnSync(process.execPath, [enRaiz('mcp/cli.mjs'), ...argumentos], { cwd: carpeta, encoding: 'utf8', env: { ...entorno, PATH: temporal + path.delimiter + process.env.PATH } })
+      return { codigo: status, texto: stdout + stderr }
+    },
+  }
+}
+
+const FUERA = {
+  async 'init prepara un proyecto, y repetirlo no cambia nada más'() {
+    const p = proyecto('nuevo', {
+      'package.json': '{"dependencies":{"react":"^19.0.0","react-dom":"^19.0.0"},"devDependencies":{"vite":"^8.0.0"}}',
+      '.mcp.json': '{"mcpServers":{"otro":{"command":"otro"}}}',
+      'AGENTS.md': '# Mi proyecto\n\nMis reglas.\n',
+      'src/index.css': '@import "tailwindcss";\nbody { margin: 0 }\n',
+      'vite.config.ts': "import react from '@vitejs/plugin-react'\nexport default { plugins: [react()] }\n",
+    })
+    const { codigo, texto } = p.faro('init')
+    assert.equal(codigo, 0, texto)
+    assert.deepEqual(JSON.parse(p.lee('npm.json')), ['install', `github:${REPO}`, '@tabler/icons-react', 'tailwindcss', '@tailwindcss/vite'])
+    assert.deepEqual(Object.keys(JSON.parse(p.lee('.mcp.json')).mcpServers), ['otro', 'faro-ds'])
+    assert.match(p.lee('AGENTS.md'), /^# Mi proyecto\n\nMis reglas\.\n[\s\S]*faro_get_done[\s\S]*faro_validate_snippet[\s\S]*ds_create_ticket/)
+    assert.equal(p.lee('CLAUDE.md'), '@AGENTS.md\n')
+    assert.match(p.lee('.github/workflows/ds-check.yml'), /pull_request:[\s\S]*npx --no faro-ds check/)
+    assert.equal(p.lee('src/index.css'), "@import 'faro-ds/styles.css';\nbody { margin: 0 }\n")
+    assert.match(p.lee('vite.config.ts'), /plugins: \[tailwindcss\(\), react\(\)\]/)
+    const todos = () => JSON.stringify(globSync('**/*', { cwd: p.carpeta, exclude: ['npm.json'], withFileTypes: true }).concat(globSync('.*', { cwd: p.carpeta, withFileTypes: true })).filter((a) => a.isFile()).map((a) => [a.name, readFileSync(path.join(a.parentPath, a.name), 'utf8')]))
+    const primero = todos()
+    assert.equal(p.faro('init').codigo, 0)
+    assert.equal(todos(), primero)
+  },
+  async 'init no toca nada si no puede hacerlo bien'() {
+    for (const archivos of [{ 'pnpm-lock.yaml': '' }, { '.mcp.json': '{' }]) {
+      const p = proyecto(`no-${Object.keys(archivos)[0]}`, archivos)
+      const { codigo, texto } = p.faro('init')
+      assert.equal(codigo, 1)
+      assert.match(texto, /No he cambiado nada/)
+      assert.throws(() => p.lee('AGENTS.md'))
+    }
+  },
+  async 'check falla con errores y pasa sin ellos'() {
+    const bien = BIEN.replace('@/components', 'faro-ds')
+    const p = proyecto('revisado', { 'package.json': '{"dependencies":{"faro-ds":"*","@tabler/icons-react":"*"}}', 'src/Bien.tsx': bien, 'src/Bien.test.tsx': '<img />', 'node_modules/x/Mal.tsx': '<img />' })
+    const primero = p.faro('check')
+    assert.equal(primero.codigo, 0, primero.texto)
+    assert.match(primero.texto, /1 archivo revisado: 0 errores y 0 avisos/)
+    // Cada fallo de faro_validate_snippet lo ve también el check, con todos los archivos a la vez.
+    // Los dos que faltan hablan de «@/components», que en otro proyecto son sus propios componentes.
+    const suyos = MAL.filter(([, code]) => !code.includes('@/components'))
+    for (const [i, [, code]] of suyos.entries()) {
+      mkdirSync(path.join(p.carpeta, 'src/mal'), { recursive: true })
+      writeFileSync(path.join(p.carpeta, `src/mal/${String(i).padStart(2, '0')}.tsx`), code)
+    }
+    const segundo = p.faro('check')
+    assert.equal(segundo.codigo, 1)
+    for (const [i, [que, , esperado]] of suyos.entries()) {
+      const trozo = segundo.texto.split(/\n(?=src\/)/).find((t) => t.startsWith(`src/mal/${String(i).padStart(2, '0')}.tsx`)) ?? ''
+      assert.match(trozo.replace(/\n\s+/g, ' '), esperado, `el check no ha visto ${que}`)
+    }
+    // Un componente suyo que se llama como uno de Faro DS no es el de Faro DS.
+    writeFileSync(path.join(p.carpeta, 'src/Suyo.tsx'), "import { Button } from '@/components/Button'\nexport const A = () => <Button loading>Hola</Button>")
+    assert.equal(p.faro('check', 'src/Suyo.tsx').codigo, 0)
+    assert.equal(p.faro('check', 'src/NoEsta.tsx').codigo, 1)
+  },
+  async 'el servidor sabe que está en otro proyecto'() {
+    const { carpeta } = proyecto('servidor', { 'package.json': '{}' })
+    const otro = new Client({ name: 'faro-mcp-test', version: '1.0.0' })
+    await otro.connect(new StdioClientTransport({ command: process.execPath, args: [enRaiz('mcp/cli.mjs')], cwd: carpeta }))
+    try {
+      const texto = async (name, argumentos = {}) => (await otro.callTool({ name, arguments: argumentos })).content[0].text
+      assert.match(otro.getInstructions(), /otro proyecto/)
+      const contratoDeFuera = await texto('faro_get_contracts', { components: ['Button'] })
+      assert.ok(contratoDeFuera.includes("from 'faro-ds'") && !contratoDeFuera.includes('@/components'))
+      assert.match(await texto('faro_get_done'), /npx --no faro-ds check/)
+      const { path: pagina } = JSON.parse(await texto('faro_get_docs', { component: 'Button' }))
+      assert.ok(pagina)
+    } finally {
+      await otro.close()
+    }
+  },
+  async 'lo que usa fuera del repositorio se instala con el paquete'() {
+    const { dependencies, peerDependencies, files, exports } = leerJson('package.json')
+    const usados = ['mcp/!(test).mjs', 'scripts/checks/{lib,contracts,prop-map,raw-values,librerias}.mjs', 'scripts/{contrast,tokens}-lib.mjs', 'docs-site/mdx.ts', 'vite.docs.config.ts', 'paquete/index.js'].flatMap((g) => globSync(g, { cwd: raiz }))
+    for (const f of usados) {
+      for (const [, origen] of leer(f).matchAll(/^import [^'"]*['"]([^'"]+)['"]/gm)) {
+        if (/^(?:\.|node:)/.test(origen)) continue
+        const [nombre] = /^(?:@[^/]+\/)?[^/]+/.exec(origen)
+        assert.ok(nombre in { ...dependencies, ...peerDependencies }, `${f} usa ${nombre}, que no está en dependencies: fuera de este repositorio no se instala`)
+      }
+    }
+    assert.ok(files.includes('src/screens'))
+    for (const e of Object.values(exports)) for (const ruta of typeof e === 'string' ? [e] : Object.values(e)) assert.ok(existe(ruta), `exports nombra ${ruta}, que no existe`)
+  },
+}
+
 const antes = huella()
 let fallos = 0
 const probar = async (nombre, prueba) => {
@@ -320,6 +434,7 @@ try {
   })
   for (const [nombre, prueba] of Object.entries(PRUEBAS)) await probar(`faro_${nombre}`, prueba)
   for (const [nombre, prueba] of Object.entries(TICKETS)) await probar(`ds_create_ticket ${nombre}`, prueba)
+  for (const [nombre, prueba] of Object.entries(FUERA)) await probar(nombre, prueba)
 } finally {
   await cliente.close()
   rmSync(temporal, { recursive: true, force: true })

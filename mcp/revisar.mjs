@@ -4,6 +4,8 @@
 //
 // Cada problema: { rule, severity, line, message, fix }. Un «error» hay que arreglarlo antes de
 // entregar el código; un «warning» hay que mirarlo.
+import { existsSync, readFileSync } from 'node:fs'
+import path from 'node:path'
 import ts from 'typescript'
 import { calcularParejas, contraste, sinMinimo } from '../scripts/contrast-lib.mjs'
 import { aplanar } from '../scripts/tokens-lib.mjs'
@@ -15,7 +17,7 @@ import {
   aspectosCambiados, atributo, atributosAMano, clasesDe, clasesDeTokens, clasesSinTokenDeComponente, COLOCAN, sinPrefijos, UTILIDADES,
   valoresAMano, valoresEscritosEn,
 } from '../scripts/checks/raw-values.mjs'
-import { contestar, leer, leerJson } from './leer.mjs'
+import { contestar, leer, leerJson, PAQUETE } from './leer.mjs'
 
 const tokensJson = leerJson('tokens/tokens.json')
 const tokens = new Map(aplanar(tokensJson).map((t) => [t.ruta, t]))
@@ -98,7 +100,7 @@ function montar(code, archivo) {
   return { line: fuenteDe(archivo).getLineAndCharacterOfPosition(e.start ?? 0).line + 1, message: ts.flattenDiagnosticMessageText(e.messageText, ' ') }
 }
 
-function revisarCodigo({ code, kind }) {
+function revisarCodigo({ code, kind, project = null }) {
   const archivo = kind === 'component' ? 'src/components/FragmentoSinGuardar.tsx' : 'src/screens/FragmentoSinGuardar.tsx'
   const problemas = []
   const apuntar = (rule, donde, message, fix, severity = 'error') => {
@@ -131,7 +133,9 @@ function revisarCodigo({ code, kind }) {
       declarado.add(n.name.text)
     }
   })
-  const deFaro = (origen) => /^@\/components(?:\/|$)|(?:^|\/)components(?:\/|$)|^\.\/[A-Z]/.test(origen)
+  const delPaquete = (origen) => origen === PAQUETE
+  // En otro proyecto, «@/components» son los suyos: los de Faro DS solo vienen del paquete.
+  const deFaro = (origen) => (project ? delPaquete(origen) : /^@\/components(?:\/|$)|(?:^|\/)components(?:\/|$)|^\.\/[A-Z]/.test(origen))
   const delDs = new Map()
   // Un trozo puede venir sin sus import: un nombre de Faro DS que nadie más declara es el de Faro DS.
   for (const c of componentes) if (!importado.has(c.nombre) && !declarado.has(c.nombre)) delDs.set(c.nombre, c)
@@ -192,18 +196,17 @@ function revisarCodigo({ code, kind }) {
   /* ---------- De dónde se importa (check librerias y src/components/index.ts) ---------- */
 
   function imports() {
-    const { dependencies, devDependencies } = leerJson('package.json')
-    const instaladas = { ...dependencies, ...devDependencies }
+    const instaladas = dependenciasDe(project)
     for (const { origen, linea } of importaciones(archivo, code)) {
       const porQue = motivo(archivo, origen)
       const paquete = /^(@[^/]+\/)?[^/]+/.exec(origen)[0]
       if (porQue) apuntar('librerias', linea, `Se ${porQue}.`, 'Usa un componente de Faro DS (faro_list_components). Si falta uno, propónlo: los aprueba una persona.')
-      else if (!/^(?:@\/|\.|node:)/.test(origen) && !(paquete in instaladas)) {
-        apuntar('librerias', linea, `Se importa «${origen}», que no está en package.json.`, 'Faro DS no usa librerías de componentes ni dependencias nuevas sin aprobar. Hazlo con lo que ya hay.')
+      else if (instaladas && !/^(?:@\/|[.~#/]|node:|virtual:)/.test(origen) && !(paquete in instaladas)) {
+        apuntar('librerias', linea, `Se importa «${origen}», que no está en package.json.`, 'Faro DS no usa librerías de componentes ni dependencias nuevas sin aprobar. Hazlo con lo que ya hay.', project ? 'warning' : 'error')
       }
     }
     recorrer(fuente, (n) => {
-      if (!ts.isImportDeclaration(n) || !/^@\/components$|(?:^|\/)components$/.test(n.moduleSpecifier.text)) return
+      if (!ts.isImportDeclaration(n) || !(project ? delPaquete(n.moduleSpecifier.text) : /^@\/components$|(?:^|\/)components$/.test(n.moduleSpecifier.text))) return
       const { namedBindings } = n.importClause ?? {}
       if (!namedBindings || !ts.isNamedImports(namedBindings)) return
       const exportados = new Set([...leer('src/components/index.ts').matchAll(/export (?:type )?\{([^}]+)\}/g)].flatMap((m) => m[1].split(',').map((x) => x.trim())))
@@ -559,6 +562,18 @@ function revisarCodigo({ code, kind }) {
   }
 }
 
+/** Las dependencias del proyecto en el que se escribe el código. null: no se sabe cuáles son. */
+function dependenciasDe(proyecto) {
+  if (!proyecto) {
+    const { dependencies, devDependencies } = leerJson('package.json')
+    return { ...dependencies, ...devDependencies }
+  }
+  const archivo = path.join(proyecto, 'package.json')
+  if (!existsSync(archivo)) return null
+  const { dependencies, devDependencies, peerDependencies } = JSON.parse(readFileSync(archivo, 'utf8'))
+  return { ...dependencies, ...devDependencies, ...peerDependencies }
+}
+
 /* ---------- Clases y valores sin token ---------- */
 
 // Lo que pinta: colores, letra, redondeos, bordes y sombras. Los espacios y los anchos solo
@@ -652,4 +667,9 @@ function revisarContrato({ contract }) {
   return acabar()
 }
 
-await contestar((entrada) => (entrada.contract === undefined ? revisarCodigo(entrada) : revisarContrato(entrada)))
+await contestar((entrada) => {
+  if (entrada.contract !== undefined) return revisarContrato(entrada)
+  // Muchos archivos de una vez, para «faro-ds check» (mcp/check.mjs): { files: [{ path, code }] }.
+  if (entrada.files) return entrada.files.map(({ path: archivo, code }) => ({ path: archivo, ...revisarCodigo({ code, kind: 'screen', project: entrada.project }) }))
+  return revisarCodigo(entrada)
+})
