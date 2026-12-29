@@ -100,8 +100,8 @@ El detalle está en [`docs/adr/009-autorreparacion.md`](docs/adr/009-autorrepara
 - `docs/auditoria.md`: la última auditoría de uso de Faro DS. La escribe la skill `ds-audit`; no se edita a mano.
 - `docs/adr/`: las decisiones.
 - `evals/`: los encargos que miden cuántas veces acierta Claude con Faro DS. **Solo se lee para corregir un intento, nunca al construir**: dentro están las respuestas.
+- `docs-site/`: la web de documentación, en http://localhost:4000 con `npm run docs:dev`. Cómo se escribe una página y qué se cambia en cada carpeta está en [`docs-site/README.md`](docs-site/README.md).
 - `docs-site/bloques/`: los bloques con los que se montan las páginas de documentación. Qué hace cada uno y de dónde lee está en su `README.md`.
-- `docs-site/README.md`: la web de documentación, cómo se escribe una página y qué se cambia en cada carpeta.
 - `docs-site/tema/`: los fondos, los anchos y los espacios de la web, que apuntan a los tokens.
 - `docs-site/layout/`: lo común a todas las páginas: la barra, el buscador, el menú, el banner y las secciones.
 - `docs-site/paginas/`: un archivo `.mdx` por página. Se editan a mano.

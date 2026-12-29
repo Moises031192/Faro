@@ -26,13 +26,13 @@ React con TypeScript y Vite, Tailwind para los estilos y Tabler Icons para los i
 
 | Qué | Dónde |
 | --- | --- |
+| **Web de documentación**: cada componente, cada token y cada métrica, explicados | [`docs-site/README.md`](docs-site/README.md) (se abre con `npm run docs:dev`) |
 | Componentes, con sus historias y sus tests | [`src/components/`](src/components/) (se importan desde `@/components`) |
 | Estado de cada componente | [`docs/componentes.md`](docs/componentes.md) (generada) |
 | Qué componente usa a cuál, y qué tokens | [`docs/relaciones.json`](docs/relaciones.json) (generada) |
 | Contratos de los componentes (una ficha por componente) | [`contracts/`](contracts/) |
 | Tokens y cómo se construyen | [`tokens/tokens.json`](tokens/tokens.json) y [`tokens/README.md`](tokens/README.md) |
 | Tabla de tokens y clases de Tailwind | [`docs/tokens.md`](docs/tokens.md) (generada) |
-| Web de documentación | [`docs-site/`](docs-site/) (se abre con `npm run docs:dev`) |
 | Contraste de los colores | [`docs/contraste.md`](docs/contraste.md) (generada) |
 | Nombres de las props | [`docs/prop-map.md`](docs/prop-map.md) |
 | Accesibilidad | [`docs/accesibilidad.md`](docs/accesibilidad.md) |
@@ -53,7 +53,7 @@ Abre Storybook para ver los componentes:
 npm run storybook
 ```
 
-Abre la web de documentación, con Storybook a la vez:
+Abre la web de documentación en <http://localhost:4000>, con Storybook a la vez:
 
 ```bash
 npm run docs:dev
