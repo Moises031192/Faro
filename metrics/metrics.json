@@ -770,8 +770,8 @@
           "id": "agents",
           "label": "AGENTS.md",
           "how": "Comprobaciones que pasa: que existe, que CLAUDE.md lo carga, que cada archivo y cada comando que nombra existen y que apunta todos los ADR.",
-          "passed": 47,
-          "total": 47,
+          "passed": 50,
+          "total": 50,
           "missing": [],
           "score": 100
         },
@@ -779,8 +779,8 @@
           "id": "index",
           "label": "Índice",
           "how": "Comprobaciones que pasa: que existe, que están todos los componentes, que cada archivo y cada comando que nombra existen, que AGENTS.md dice que se lee primero y que su lista coincide con las partes del índice.",
-          "passed": 177,
-          "total": 177,
+          "passed": 185,
+          "total": 185,
           "missing": [],
           "score": 100
         },
@@ -808,6 +808,15 @@
           "how": "Comprobaciones que pasan: que cada skill tiene su nombre y dice cuándo usarla, y que los archivos y comandos que nombra existen.",
           "passed": 107,
           "total": 107,
+          "missing": [],
+          "score": 100
+        },
+        {
+          "id": "mcp",
+          "label": "MCP",
+          "how": "Comprobaciones que pasa: que existe .mcp.json, con el que Claude Code encuentra el servidor, y que npm run mcp:test pasa, es decir, que cada herramienta contesta bien.",
+          "passed": 2,
+          "total": 2,
           "missing": [],
           "score": 100
         }
