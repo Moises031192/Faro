@@ -43,6 +43,9 @@ jobs:
       - name: Web de documentación (npm run docs)
         if: ${{ !cancelled() }}
         run: npm run docs
+      - name: Servidor MCP (npm run mcp:test)
+        if: ${{ !cancelled() }}
+        run: npm run mcp:test
       # El Chrome que necesita el check de accesibilidad ya viene en ubuntu-latest.
       - name: Los seis checks (npm run checks -- --check)
         if: ${{ !cancelled() }}

@@ -181,7 +181,7 @@ const ahora = new Date()
 const hoy = [ahora.getFullYear(), ahora.getMonth() + 1, ahora.getDate()].map((n) => String(n).padStart(2, '0')).join('-')
 
 // Al medir un día pasado (--entrada) no se toca el índice: cuenta el que hubiera ese día.
-const indice = archivoDeEntrada ? null : calcularIndice({ estados })
+const indice = archivoDeEntrada ? null : await calcularIndice({ estados })
 const agentsAntes = existe(AGENTS) ? leer(AGENTS) : ''
 const agentsAlDia = indice && conListaAlDia(agentsAntes, indice)
 // Se escriben antes de calcular las notas, que los leen.

@@ -94,17 +94,17 @@ export function textosDeClase(expresion, vistos = new Set()) {
   return []
 }
 
-const atributo = (elemento, nombre) =>
+export const atributo = (elemento, nombre) =>
   elemento.attributes.properties.find((a) => ts.isJsxAttribute(a) && a.name.getText() === nombre)
 
 /** Cada clase que usa un elemento, con el sitio donde está escrita. */
-const clasesDe = (elemento) =>
+export const clasesDe = (elemento) =>
   textosDeClase(atributo(elemento, 'className')?.initializer).flatMap((nodo) =>
     nodo.text.split(/\s+/).filter(Boolean).map((clase) => ({ clase, nodo })),
   )
 
 /** «hover:bg-x» → «bg-x». Los dos puntos dentro de corchetes no separan. */
-const sinPrefijos = (clase) => clase.split(/:(?![^[]*\])/).at(-1).replace(/^!|!$/g, '')
+export const sinPrefijos = (clase) => clase.split(/:(?![^[]*\])/).at(-1).replace(/^!|!$/g, '')
 
 /* ---------- Qué clases valen en un componente ---------- */
 
@@ -124,7 +124,7 @@ export const COLOCAN = [
   /^(bg|border|text)-(transparent|current|inherit)$/,
 ]
 
-const UTILIDADES = {
+export const UTILIDADES = {
   '--color-': ['bg', 'text', 'border', 'border-t', 'border-r', 'border-b', 'border-l', 'border-x', 'border-y', 'outline', 'ring', 'fill', 'stroke', 'divide', 'placeholder', 'caret', 'accent'],
   '--shadow-': ['shadow'],
   '--font-weight-': ['font'],
@@ -181,6 +181,65 @@ const SOLO_COLOCAN_FUERA = [
   /^(relative|absolute|sticky|fixed|static)$/, /^-?(inset|top|right|bottom|left|z)-/, /^(hidden|block|sr-only)$/,
 ]
 
+/* ---------- Las reglas, archivo a archivo ---------- */
+
+// Cada una devuelve [{ mensaje, nodo, valor }]: las usan el check y el servidor MCP.
+
+/** 1. Valores a mano en cualquier texto del código. */
+export const valoresEscritosEn = (fuente) =>
+  textos(fuente).flatMap((nodo) => valoresAMano(nodo.text).map(({ valor, que }) => ({ valor, nodo, mensaje: `«${valor}» ${que} (${sitio(nodo)}).` })))
+
+/** 2. En el código de un componente, clases que no salen de un token de componente. */
+export function clasesSinTokenDeComponente(fuente, { clases = clasesDeTokens(), excepciones = [] } = {}) {
+  const lista = []
+  recorrer(fuente, (n) => {
+    if (!esJsx(n)) return
+    for (const { clase, nodo } of clasesDe(n)) {
+      const limpia = sinPrefijos(clase)
+      if (COLOCAN.some((r) => r.test(limpia)) || valoresAMano(clase).length > 0) continue
+      const ruta = clases.get(limpia.replace(/^-/, ''))
+      if (ruta?.startsWith('component.')) continue
+      if (excepciones.some((motivo) => motivo.split(/[\s,.;«»()]+/).includes(clase))) continue
+      lista.push({
+        valor: clase,
+        nodo,
+        mensaje: ruta
+          ? `«${clase}» sale de ${ruta}, que no es un token de componente (${sitio(nodo)}).`
+          : `«${clase}» no sale de ningún token (${sitio(nodo)}).`,
+      })
+    }
+    lista.push(...atributosAMano(n))
+  })
+  return lista
+}
+
+/** style siempre es un valor a mano; size y stroke, solo si son un número suelto (iconos). */
+export function atributosAMano(elemento) {
+  return ['style', 'size', 'stroke'].flatMap((nombre) => {
+    const a = atributo(elemento, nombre)
+    const numero = a?.initializer && ts.isJsxExpression(a.initializer) && a.initializer.expression && ts.isNumericLiteral(a.initializer.expression)
+    if (!a || (nombre !== 'style' && !numero)) return []
+    return [{ valor: a.getText(), nodo: a, mensaje: `«${a.getText()}» es un valor escrito a mano (${sitio(a)}).` }]
+  })
+}
+
+/** 3. En una pantalla, componentes de Faro DS con el aspecto cambiado desde fuera. */
+export function aspectosCambiados(fuente, delDs = importadosDelDs(fuente)) {
+  const lista = []
+  recorrer(fuente, (n) => {
+    if (!esJsx(n) || !delDs.has(n.tagName.getText())) return
+    const etiqueta = n.tagName.getText()
+    for (const { clase, nodo } of clasesDe(n)) {
+      const mano = valoresAMano(clase).length > 0
+      if (!mano && SOLO_COLOCAN_FUERA.some((r) => r.test(sinPrefijos(clase)))) continue
+      lista.push({ valor: clase, nodo, mensaje: `<${etiqueta}> lleva «${clase}», que le cambia el aspecto (${sitio(nodo)}).` })
+    }
+    const estilo = atributo(n, 'style')
+    if (estilo) lista.push({ valor: 'style', nodo: estilo, mensaje: `<${etiqueta}> lleva style, que le cambia el aspecto (${sitio(estilo)}).` })
+  })
+  return lista
+}
+
 /* ---------- El check ---------- */
 
 export async function comprobar() {
@@ -196,11 +255,7 @@ export async function comprobar() {
   const deComponentes = readdirSync(enRaiz('src/components')).filter((f) => /\.tsx?$/.test(f) && !f.includes('.test.'))
   for (const archivo of [...deComponentes.map((f) => `src/components/${f}`), 'src/App.tsx']) {
     const componente = componentes.find((c) => c.archivo === archivo || c.historias === archivo)?.nombre
-    for (const nodo of textos(fuenteDe(archivo))) {
-      for (const { valor, que } of valoresAMano(nodo.text)) {
-        fallo({ componente }, `«${valor}» ${que} (${sitio(nodo)}).`)
-      }
-    }
+    for (const { mensaje } of valoresEscritosEn(fuenteDe(archivo))) fallo({ componente }, mensaje)
   }
 
   // 2. Las clases de cada componente.
@@ -208,46 +263,12 @@ export async function comprobar() {
   for (const c of componentes) {
     // Una excepción aprobada en el contrato nombra la clase exacta en su motivo.
     const excepciones = (contratoDe(c)?.exceptions ?? []).map((e) => e.reason)
-    recorrer(fuenteDe(c.archivo), (n) => {
-      if (!esJsx(n)) return
-      for (const { clase, nodo } of clasesDe(n)) {
-        const limpia = sinPrefijos(clase)
-        if (COLOCAN.some((r) => r.test(limpia)) || valoresAMano(clase).length > 0) continue
-        const ruta = clases.get(limpia.replace(/^-/, ''))
-        if (ruta?.startsWith('component.')) continue
-        if (excepciones.some((motivo) => motivo.split(/[\s,.;«»()]+/).includes(clase))) continue
-        fallo(
-          { componente: c.nombre },
-          ruta
-            ? `«${clase}» sale de ${ruta}, que no es un token de componente (${sitio(nodo)}).`
-            : `«${clase}» no sale de ningún token (${sitio(nodo)}).`,
-        )
-      }
-      for (const nombre of ['style', 'size', 'stroke']) {
-        const a = atributo(n, nombre)
-        // style siempre es un valor a mano; size y stroke, solo si son un número suelto (iconos).
-        const numero = a?.initializer && ts.isJsxExpression(a.initializer) && a.initializer.expression && ts.isNumericLiteral(a.initializer.expression)
-        if (a && (nombre === 'style' || numero)) fallo({ componente: c.nombre }, `«${a.getText()}» es un valor escrito a mano (${sitio(a)}).`)
-      }
-    })
+    for (const { mensaje } of clasesSinTokenDeComponente(fuenteDe(c.archivo), { clases, excepciones })) fallo({ componente: c.nombre }, mensaje)
   }
 
-  // 3. Las pantallas: componentes de Faro DS con el aspecto cambiado.
+  // 3. Las pantallas.
   for (const p of pantallas) {
-    const fuente = fuenteDe(p.archivo)
-    const delDs = importadosDelDs(fuente)
-    recorrer(fuente, (n) => {
-      if (!esJsx(n) || !delDs.has(n.tagName.getText())) return
-      const etiqueta = n.tagName.getText()
-      for (const { clase, nodo } of clasesDe(n)) {
-        const limpia = sinPrefijos(clase)
-        const mano = valoresAMano(clase).length > 0
-        if (!mano && SOLO_COLOCAN_FUERA.some((r) => r.test(limpia))) continue
-        fallo({ pantalla: p.nombre }, `<${etiqueta}> lleva «${clase}», que le cambia el aspecto (${sitio(nodo)}).`)
-      }
-      const estilo = atributo(n, 'style')
-      if (estilo) fallo({ pantalla: p.nombre }, `<${etiqueta}> lleva style, que le cambia el aspecto (${sitio(estilo)}).`)
-    })
+    for (const { mensaje } of aspectosCambiados(fuenteDe(p.archivo))) fallo({ pantalla: p.nombre }, mensaje)
   }
 
   return {

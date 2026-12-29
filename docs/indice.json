@@ -263,6 +263,10 @@
       "description": "calcula el contraste de los colores y genera `docs/contraste.md`."
     },
     {
+      "path": "scripts/contrast-lib.mjs",
+      "description": "las cuentas del contraste, que comparten `scripts/contrast.mjs` y el servidor MCP."
+    },
+    {
       "path": "scripts/figma-map.mjs",
       "description": "genera `docs/figma-map.md`."
     },
@@ -273,6 +277,38 @@
     {
       "path": "scripts/docs-dev.mjs",
       "description": "abre a la vez Storybook y la web de documentación."
+    },
+    {
+      "path": "mcp/",
+      "description": "el servidor MCP: las herramientas con las que un agente consulta Faro DS sin adivinar. Cómo se conecta y qué hace cada una está en `mcp/README.md`."
+    },
+    {
+      "path": "mcp/server.mjs",
+      "description": "el servidor, con la lista de sus herramientas y sus instrucciones."
+    },
+    {
+      "path": "mcp/revisar.mjs",
+      "description": "revisa un trozo de código o un contrato con las reglas de `scripts/checks/` y de `docs/accesibilidad.md`."
+    },
+    {
+      "path": "mcp/documentacion.mjs",
+      "description": "dibuja las páginas de `docs-site/paginas/` y las pasa a texto."
+    },
+    {
+      "path": "mcp/buscar.mjs",
+      "description": "el buscador de tokens y de páginas, con palabras normales."
+    },
+    {
+      "path": "mcp/leer.mjs",
+      "description": "lo que comparten las herramientas para leer los archivos en el momento."
+    },
+    {
+      "path": "mcp/test.mjs",
+      "description": "arranca el servidor y llama a cada herramienta. Es lo que ejecuta `npm run mcp:test`."
+    },
+    {
+      "path": ".mcp.json",
+      "description": "le dice a Claude Code cómo arrancar el servidor MCP."
     },
     {
       "path": ".claude/skills/",
@@ -743,6 +779,14 @@
       "description": "rellena los días que faltan en el histórico, pasando los checks de hoy sobre el código de cada día (con `-- --todo`, vuelve a calcular los reconstruidos)."
     },
     {
+      "command": "npm run mcp",
+      "description": "arranca el servidor MCP, con el que un agente consulta Faro DS. Claude Code lo arranca solo, con `.mcp.json`."
+    },
+    {
+      "command": "npm run mcp:test",
+      "description": "arranca el servidor MCP y llama a cada herramienta para ver que contesta bien."
+    },
+    {
       "command": "npm run contrast",
       "description": "genera `docs/contraste.md` (con `-- --check`, solo comprueba)."
     },
@@ -761,6 +805,52 @@
     {
       "command": "npm run build-storybook",
       "description": null
+    }
+  ],
+  "mcp": [
+    {
+      "name": "faro_get_index",
+      "description": "Todo lo que hay en Faro DS y dónde está: carpetas, componentes, tokens, skills, checks, documentos y comandos. Es la primera que hay que llamar, al empezar cualquier tarea. Con part devuelve solo una parte."
+    },
+    {
+      "name": "faro_list_components",
+      "description": "Los componentes que existen, con su propósito, su estado y la línea con la que se importan. Úsala antes de montar o cambiar una interfaz, para elegir entre los que hay y no inventarte ninguno."
+    },
+    {
+      "name": "faro_get_contracts",
+      "description": "El contrato entero de cada componente que se le pide, todos en una sola llamada: props, estados, tokens, accesibilidad, reglas de uso y cómo se escriben sus textos. Úsala después de elegir los componentes y antes de escribir código con ellos."
+    },
+    {
+      "name": "faro_get_relations",
+      "description": "De un componente, qué componentes usa, quién lo usa y qué tokens usa. De un token, qué componentes lo usan. Úsala antes de cambiar o de retirar un componente o un token, para saber a qué más afecta."
+    },
+    {
+      "name": "faro_search_tokens",
+      "description": "El token, su clase de Tailwind y su valor a partir de palabras normales en español, como «fondo de error» o «texto suave». Úsala siempre que necesites un color, una medida, una letra, un redondeo o una sombra, en vez de escribir el valor a mano. Si no hay ninguno, lo dice."
+    },
+    {
+      "name": "faro_get_prop_map",
+      "description": "Cómo se llaman las props y los valores de variant en Faro DS, y qué nombres están prohibidos. Úsala antes de ponerle nombre a una prop, o con name para saber si uno vale y cuál es el correcto."
+    },
+    {
+      "name": "faro_get_docs",
+      "description": "Una página de la web de documentación (componentes, tokens o métricas), con su texto y con lo que enseñan sus bloques, y su ruta. Úsala para entender por qué algo es así, ver cuándo usar un componente o cómo se calcula una métrica. Para las props exactas, usa faro_get_contracts."
+    },
+    {
+      "name": "faro_get_metrics",
+      "description": "Cómo está Faro DS hoy (el estado de cada componente, la accesibilidad, el uso de tokens, Figma, los evals y la auditoría), cómo ha cambiado cada número y desde cuándo hay datos. Úsala para saber si un componente está listo para usarse, qué le falta o si algo ha mejorado."
+    },
+    {
+      "name": "faro_validate_contract",
+      "description": "Revisa un contrato nuevo antes de guardarlo: que no le falte ningún campo, que cada valor sea de los que se aceptan, que las props se llamen como toca y que los tokens existan. Dice cada problema y cómo arreglarlo. Úsala al escribir o cambiar un contrato, hasta que no quede ningún error."
+    },
+    {
+      "name": "faro_validate_snippet",
+      "description": "Revisa un trozo de código de React antes de escribirlo: valores a mano, props y nombres que no valen, y los fallos de accesibilidad que se ven en el código (nombres, imágenes, encabezados, foco y contraste). Dice cada problema, en qué línea y cómo arreglarlo. Pásale siempre el código antes de entregarlo y repite hasta que no quede ningún error."
+    },
+    {
+      "name": "faro_get_done",
+      "description": "La lista de lo que tiene que cumplir todo lo nuevo (un componente, una pantalla o un prototipo) antes de darlo por terminado. Úsala siempre antes de entregar cualquier código y repasa cada punto."
     }
   ]
 }

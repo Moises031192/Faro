@@ -60,6 +60,18 @@ export function contratoDe(componente) {
 /* ---------- TypeScript ---------- */
 
 let compilador
+/** Código que no está en ningún archivo, como si estuviera en su ruta: ruta → texto. */
+const sueltos = new Map()
+
+/**
+ * Añade un trozo de código al programa de TypeScript sin escribirlo en el disco, para pasarle las
+ * mismas reglas que a un archivo. Lo usa el servidor MCP (mcp/revisar.mjs).
+ */
+export function anadirCodigo(archivo, texto) {
+  sueltos.set(enRaiz(archivo), texto)
+  compilador = undefined
+}
+
 /** El programa de TypeScript con todo src/, para seguir una clase hasta donde se escribe. */
 export function typescript() {
   if (!compilador) {
@@ -68,7 +80,13 @@ export function typescript() {
       {},
       { ...ts.sys, onUnRecoverableConfigFileDiagnostic: () => {} },
     )
-    const programa = ts.createProgram(config.fileNames, config.options)
+    const host = ts.createCompilerHost(config.options)
+    const { fileExists, readFile, getSourceFile } = host
+    host.fileExists = (f) => sueltos.has(f) || fileExists(f)
+    host.readFile = (f) => sueltos.get(f) ?? readFile(f)
+    host.getSourceFile = (f, ...resto) =>
+      sueltos.has(f) ? ts.createSourceFile(f, sueltos.get(f), ts.ScriptTarget.ES2022, true, ts.ScriptKind.TSX) : getSourceFile(f, ...resto)
+    const programa = ts.createProgram([...new Set([...config.fileNames, ...sueltos.keys()])], config.options, host)
     compilador = { programa, checker: programa.getTypeChecker() }
   }
   return compilador
