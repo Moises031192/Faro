@@ -99,7 +99,7 @@ const DETALLES = {
         ],
       })),
     },
-  /** Las cuatro partes que lee un agente. */
+  /** Las cinco partes que lee un agente. */
   ai: ({ ai }) =>
     ai && {
       nombre: 'Nota de cada parte que lee un agente',

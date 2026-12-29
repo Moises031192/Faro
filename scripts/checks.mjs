@@ -4,6 +4,8 @@
 //   - metrics/metrics.json   lo mismo en datos, con las notas de las páginas de Datos de
 //                            Storybook (scripts/checks/notas.mjs) y un histórico por fecha;
 //   - docs/relaciones.json   quién usa a quién y qué tokens usa cada componente;
+//   - docs/indice.json       dónde está cada cosa (scripts/checks/indice.mjs), y la lista de sus
+//                            partes en AGENTS.md;
 //   - docs/contraste.md      lo reescribe el check de accesibilidad.
 //
 // Cinco checks miran los componentes y dan su estado y sus notas. El sexto, librerias, mira todo
@@ -26,6 +28,7 @@ import { comprobar as accesibilidad } from './checks/accesibilidad.mjs'
 import { comprobar as contracts } from './checks/contracts.mjs'
 import { comprobar as drift } from './checks/drift.mjs'
 import { calcularEstados } from './checks/estado.mjs'
+import { calcularIndice, conListaAlDia, INDICE } from './checks/indice.mjs'
 import { componentes, enRaiz, existe, leer, leerJson, pintar, raiz } from './checks/lib.mjs'
 import { comprobar as librerias } from './checks/librerias.mjs'
 import { calcularNotas, resumenDelDia } from './checks/notas.mjs'
@@ -41,6 +44,7 @@ const DOC = 'docs/componentes.md'
 const METRICAS = 'metrics/metrics.json'
 const RELACIONES = 'docs/relaciones.json'
 const CONTRASTE = 'docs/contraste.md'
+const AGENTS = 'AGENTS.md'
 
 /** Pasa los tests de los componentes: archivo → { passed, mensaje }. */
 async function pasarTests() {
@@ -172,15 +176,31 @@ for (const [nombre, e] of Object.entries(estados)) {
 }
 for (const encargo of sinLinea) console.log(`  · evals/prompts/${encargo}.md no dice qué componentes usa («**Componentes que usa:** …»).`)
 
+// La fecha del ordenador, no la de Londres: a las 00:30 en Madrid ya es el día siguiente.
+const ahora = new Date()
+const hoy = [ahora.getFullYear(), ahora.getMonth() + 1, ahora.getDate()].map((n) => String(n).padStart(2, '0')).join('-')
+
+// Al medir un día pasado (--entrada) no se toca el índice: cuenta el que hubiera ese día.
+const indice = archivoDeEntrada ? null : calcularIndice({ estados })
+const agentsAntes = existe(AGENTS) ? leer(AGENTS) : ''
+const agentsAlDia = indice && conListaAlDia(agentsAntes, indice)
+// Se escriben antes de calcular las notas, que los leen.
+if (indice && !soloComprobar) {
+  const conCabecera = {
+    $description: 'Todo lo que hay en Faro DS y dónde está, generado por «npm run checks». No se edita a mano. Una descripción en null es que su archivo no la tiene.',
+    generatedAt: hoy,
+    ...indice,
+  }
+  await writeFile(enRaiz(INDICE), `${JSON.stringify(conCabecera, null, 2)}\n`)
+  if (agentsAlDia !== null) await writeFile(enRaiz(AGENTS), agentsAlDia)
+}
+
 const notas = calcularNotas({ checks, estados })
 console.log('\nNotas (de 0 a 100; — es que no se ha podido medir):')
 for (const [area, nota] of Object.entries(notas.health)) console.log(`  ${area.padEnd(10)} ${nota ?? '—'}`)
 
 /* ---------- Escribir ---------- */
 
-// La fecha del ordenador, no la de Londres: a las 00:30 en Madrid ya es el día siguiente.
-const ahora = new Date()
-const hoy = [ahora.getFullYear(), ahora.getMonth() + 1, ahora.getDate()].map((n) => String(n).padStart(2, '0')).join('-')
 /** La entrada de un día en el histórico. Un check que no ha podido terminar no tiene fallos que contar. */
 const entradaDe = (date) => ({
   date,
@@ -202,9 +222,13 @@ const numerosDe = (m) => (m?.health ? resumenDelDia(m) : null)
 
 if (soloComprobar) {
   const relacionesAntes = existe(RELACIONES) ? leerJson(RELACIONES).components : null
+  const { $description: _, generatedAt: __, ...indiceAntes } = existe(INDICE) ? leerJson(INDICE) : {}
   desfasado = [
     [DOC, existe(DOC) && leer(DOC) === doc],
     [RELACIONES, JSON.stringify(relacionesAntes) === JSON.stringify(relaciones)],
+    [INDICE, JSON.stringify(indiceAntes) === JSON.stringify(indice)],
+    // Sin las marcas no hay lista que comparar: eso lo cuenta la nota de Preparación para IA.
+    [AGENTS, agentsAlDia === null || agentsAlDia === agentsAntes],
     [CONTRASTE, contrasteAntes === leer(CONTRASTE)],
     // Solo los números que enseñan las páginas de Datos; la fecha y los detalles pueden variar.
     [METRICAS, JSON.stringify(numerosDe(existe(METRICAS) ? leerJson(METRICAS) : null)) === JSON.stringify(numerosDe(notas))],
@@ -230,7 +254,7 @@ if (soloComprobar) {
   await writeFile(enRaiz(DOC), doc)
   await writeFile(enRaiz(METRICAS), `${JSON.stringify(metricas, null, 2)}\n`)
   await writeFile(enRaiz(RELACIONES), `${JSON.stringify(mapa, null, 2)}\n`)
-  console.log(`\nEscritos ${DOC}, ${METRICAS} y ${RELACIONES}.`)
+  console.log(`\nEscritos ${DOC}, ${METRICAS}, ${RELACIONES}, ${INDICE} y la lista de sus partes en ${AGENTS}.`)
 }
 
 const malos = todos.filter((c) => c.fallos.length > 0)

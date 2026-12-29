@@ -770,8 +770,17 @@
           "id": "agents",
           "label": "AGENTS.md",
           "how": "Comprobaciones que pasa: que existe, que CLAUDE.md lo carga, que cada archivo y cada comando que nombra existen y que apunta todos los ADR.",
-          "passed": 56,
-          "total": 56,
+          "passed": 45,
+          "total": 45,
+          "missing": [],
+          "score": 100
+        },
+        {
+          "id": "index",
+          "label": "Índice",
+          "how": "Comprobaciones que pasa: que existe, que están todos los componentes, que cada archivo y cada comando que nombra existen, que AGENTS.md dice que se lee primero y que su lista coincide con las partes del índice.",
+          "passed": 160,
+          "total": 160,
           "missing": [],
           "score": 100
         },

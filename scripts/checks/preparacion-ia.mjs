@@ -1,7 +1,8 @@
-// Si un agente de IA puede leer Faro DS: existen y están al día AGENTS.md, los contratos, el
-// mapa de props y las skills. Cada parte es una lista de comprobaciones y su nota es el
-// porcentaje que pasa.
+// Si un agente de IA puede leer Faro DS: existen y están al día AGENTS.md, el índice, los
+// contratos, el mapa de props y las skills. Cada parte es una lista de comprobaciones y su nota
+// es el porcentaje que pasa.
 import { readdirSync } from 'node:fs'
+import { conListaAlDia, INDICE } from './indice.mjs'
 import { componentes, enRaiz, existe, leer, leerJson, prestados } from './lib.mjs'
 
 /** Un archivo que ese día existía de verdad, no uno prestado por scripts/historico.mjs. */
@@ -37,13 +38,18 @@ function lista() {
   }
 }
 
+/**
+ * Lo que se puede nombrar aunque no esté: src/screens/ no existe si no hay pantallas (git no
+ * guarda carpetas vacías), docs-web/ solo está donde se ha generado y los intentos de un eval
+ * trabajan sin evals/.
+ */
+const puedeFaltar = (ruta) => /^(?:src\/screens|docs-web)\/?$/.test(ruta) || (ruta.startsWith('evals/') && !existe('evals'))
+
 /** Que un documento no nombre archivos ni comandos que ya no existen. */
 function mirarReferencias(l, texto, donde) {
   const { scripts } = leerJson('package.json')
   for (const ruta of rutasQueNombra(texto)) {
-    // src/screens/ no existe si no hay pantallas (git no guarda carpetas vacías) y los
-    // intentos de un eval trabajan sin evals/.
-    if (/^src\/screens\/?$/.test(ruta) || (ruta.startsWith('evals/') && !existe('evals'))) continue
+    if (puedeFaltar(ruta)) continue
     l.mirar(existe(ruta), `${donde} nombra ${ruta}, que no existe.`)
   }
   for (const c of comandosQueNombra(texto)) l.mirar(c in scripts, `${donde} nombra «npm run ${c}», que no existe.`)
@@ -60,6 +66,31 @@ function agents() {
     for (const f of adrs) l.mirar(texto.includes(`docs/adr/${f}`), `docs/adr/${f} no está en su lista de decisiones.`)
   }
   return l.resultado('agents', 'AGENTS.md', 'Comprobaciones que pasa: que existe, que CLAUDE.md lo carga, que cada archivo y cada comando que nombra existen y que apunta todos los ADR.')
+}
+
+/** Todos los textos de un JSON con su clave: [clave, texto]. */
+const textosDe = (valor, clave = '') =>
+  typeof valor === 'string' ? [[clave, valor]] : Object.entries(valor ?? {}).flatMap(([k, v]) => textosDe(v, Array.isArray(valor) ? clave : k))
+
+function elIndice() {
+  const l = lista()
+  const existia = estaba(INDICE)
+  const indice = existia ? leerJson(INDICE) : {}
+  l.mirar(existia, `no existe ${INDICE}.`)
+  for (const c of componentes) l.mirar(Boolean(indice.components?.[c.nombre]), `le falta el componente ${c.nombre}.`)
+
+  // Lo que nombra en un campo propio (la ruta de un archivo) y lo que nombra en sus frases.
+  const textos = textosDe(indice)
+  const rutas = textos.filter(([clave]) => ['path', 'file', 'contract', 'stories', 'test'].includes(clave)).map(([, ruta]) => ruta)
+  for (const ruta of new Set(rutas)) if (!puedeFaltar(ruta)) l.mirar(existe(ruta), `nombra ${ruta}, que no existe.`)
+  const frases = textos.filter(([clave]) => clave === 'description' || clave === 'command').map(([, texto]) => texto)
+  mirarReferencias(l, frases.join('\n'), 'una de sus frases')
+
+  const agents = estaba('AGENTS.md') ? leer('AGENTS.md') : ''
+  const primerPaso = /^## Antes de escribir código\n+1\. (.+)$/m.exec(agents)?.[1] ?? ''
+  l.mirar(/lee primero/i.test(primerPaso) && primerPaso.includes(INDICE), `el paso 1 de «Antes de escribir código» de AGENTS.md no dice que se lee primero ${INDICE}.`)
+  l.mirar(existia && conListaAlDia(agents, indice) === agents, 'la lista de «Dónde está cada cosa» de AGENTS.md no coincide con las partes del índice.')
+  return l.resultado('index', 'Índice', 'Comprobaciones que pasa: que existe, que están todos los componentes, que cada archivo y cada comando que nombra existen, que AGENTS.md dice que se lee primero y que su lista coincide con las partes del índice.')
 }
 
 function contratos(check) {
@@ -101,5 +132,5 @@ function skills() {
   return l.resultado('skills', 'Skills', 'Comprobaciones que pasan: que cada skill tiene su nombre y dice cuándo usarla, y que los archivos y comandos que nombra existen.')
 }
 
-/** Las cuatro partes, cada una con { id, label, how, passed, total, missing }. */
-export const revisarLectura = ({ contracts, propMap }) => [agents(), contratos(contracts), mapaDeProps(propMap), skills()]
+/** Las cinco partes, cada una con { id, label, how, passed, total, missing }. */
+export const revisarLectura = ({ contracts, propMap }) => [agents(), elIndice(), contratos(contracts), mapaDeProps(propMap), skills()]
