@@ -101,11 +101,12 @@ const LUGARES = {
   'scripts/docs-dev.mjs': 'abre a la vez Storybook y la web de documentación.',
 
   // El servidor MCP
-  'mcp/': 'el servidor MCP: las herramientas con las que un agente consulta Faro DS sin adivinar. Cómo se conecta y qué hace cada una está en `mcp/README.md`.',
+  'mcp/': 'el servidor MCP: las herramientas con las que un agente consulta Faro DS sin adivinar y abre tickets. Cómo se conecta y qué hace cada una está en `mcp/README.md`.',
   'mcp/server.mjs': 'el servidor, con la lista de sus herramientas y sus instrucciones.',
   'mcp/revisar.mjs': 'revisa un trozo de código o un contrato con las reglas de `scripts/checks/` y de `docs/accesibilidad.md`.',
   'mcp/documentacion.mjs': 'dibuja las páginas de `docs-site/paginas/` y las pasa a texto.',
   'mcp/buscar.mjs': 'el buscador de tokens y de páginas, con palabras normales.',
+  'mcp/tickets.mjs': 'abre los tickets de `ds_create_ticket` en GitHub, después de mirar que no estén repetidos.',
   'mcp/leer.mjs': 'lo que comparten las herramientas para leer los archivos en el momento.',
   'mcp/test.mjs': 'arranca el servidor y llama a cada herramienta. Es lo que ejecuta `npm run mcp:test`.',
   '.mcp.json': 'le dice a Claude Code cómo arrancar el servidor MCP.',
@@ -114,6 +115,7 @@ const LUGARES = {
   '.claude/skills/': 'las skills del proyecto, como `tokens-to-figma`.',
   'CLAUDE.md': 'lo que carga Claude Code al empezar: el manual para agentes de IA.',
   '.github/workflows/checks.yml': 'lo que se comprueba solo en cada PR.',
+  '.github/workflows/tickets.yml': 'pone sus etiquetas a los tickets que abre `ds_create_ticket`.',
   '.storybook/': 'la configuración de Storybook.',
   'package.json': 'los comandos y las dependencias.',
   'package-lock.json': 'la versión exacta de cada dependencia. Lo escribe `npm install`; no se edita a mano.',

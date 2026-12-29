@@ -1,0 +1,30 @@
+# Pone sus etiquetas a los tickets que abre la herramienta ds_create_ticket del servidor MCP.
+# Hace falta porque GitHub ignora las etiquetas de quien solo tiene permiso de lectura.
+name: Tickets
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  etiquetar:
+    if: contains(github.event.issue.body, '<!-- ds-ticket {')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # La descripción la escribe cualquiera: solo se compara con los tipos que hay, nunca se ejecuta.
+      - name: Poner las etiquetas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DESCRIPCION: ${{ github.event.issue.body }}
+          RUTA: repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/labels
+        run: |
+          for tipo in "no funciona" "variante" "mejora" "componente nuevo"; do
+            if [[ "$DESCRIPCION" == *"<!-- ds-ticket {\"type\":\"$tipo\""* ]]; then
+              gh api "$RUTA" --method POST -f "labels[]=ticket" -f "labels[]=$tipo" --silent
+              exit 0
+            fi
+          done

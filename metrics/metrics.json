@@ -779,8 +779,8 @@
           "id": "index",
           "label": "Índice",
           "how": "Comprobaciones que pasa: que existe, que están todos los componentes, que cada archivo y cada comando que nombra existen, que AGENTS.md dice que se lee primero y que su lista coincide con las partes del índice.",
-          "passed": 175,
-          "total": 175,
+          "passed": 177,
+          "total": 177,
           "missing": [],
           "score": 100
         },
