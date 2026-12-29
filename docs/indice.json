@@ -295,6 +295,10 @@
       "description": "el servidor MCP: las herramientas con las que un agente consulta Faro DS sin adivinar y abre tickets, y los comandos para usar Faro DS desde otro proyecto. Cómo se conecta y qué hace cada una está en `mcp/README.md`."
     },
     {
+      "path": "mcp/arrancar.mjs",
+      "description": "lo que ejecuta Claude Code en este repositorio: instala las dependencias si faltan, como en la nube, y arranca el servidor."
+    },
+    {
       "path": "mcp/server.mjs",
       "description": "el servidor, con la lista de sus herramientas y sus instrucciones."
     },
@@ -337,6 +341,10 @@
     {
       "path": ".mcp.json",
       "description": "le dice a Claude Code cómo arrancar el servidor MCP."
+    },
+    {
+      "path": ".claude/settings.json",
+      "description": "los ajustes de Claude Code para este repositorio: cuánto espera a que arranque el servidor MCP."
     },
     {
       "path": ".claude/skills/",

@@ -107,6 +107,7 @@ const LUGARES = {
 
   // El servidor MCP
   'mcp/': 'el servidor MCP: las herramientas con las que un agente consulta Faro DS sin adivinar y abre tickets, y los comandos para usar Faro DS desde otro proyecto. Cómo se conecta y qué hace cada una está en `mcp/README.md`.',
+  'mcp/arrancar.mjs': 'lo que ejecuta Claude Code en este repositorio: instala las dependencias si faltan, como en la nube, y arranca el servidor.',
   'mcp/server.mjs': 'el servidor, con la lista de sus herramientas y sus instrucciones.',
   'mcp/cli.mjs': 'lo que se ejecuta desde otro proyecto con `npx`: el servidor, `init` o `check`.',
   'mcp/init.mjs': 'prepara otro proyecto para usar Faro DS.',
@@ -120,6 +121,7 @@ const LUGARES = {
   '.mcp.json': 'le dice a Claude Code cómo arrancar el servidor MCP.',
 
   // Las skills y la configuración
+  '.claude/settings.json': 'los ajustes de Claude Code para este repositorio: cuánto espera a que arranque el servidor MCP.',
   '.claude/skills/': 'las skills del proyecto, como `tokens-to-figma`.',
   'CLAUDE.md': 'lo que carga Claude Code al empezar: el manual para agentes de IA.',
   '.github/workflows/checks.yml': 'lo que se comprueba solo en cada PR.',
