@@ -41,6 +41,8 @@ Hace falta tener [Node](https://nodejs.org) 22.12 o más nuevo, el programa con 
 
 Ejecuta `npm install` y abre Claude Code. Encuentra el servidor solo, porque lee `.mcp.json`, y la primera vez pregunta si te fías de él.
 
+En una sesión de Claude Code en la nube no hay que instalar nada: `arrancar.mjs` instala las dependencias si faltan. La primera conexión tarda un poco más, y por eso `.claude/settings.json` le da a Claude Code tres minutos de espera (`MCP_TIMEOUT`) en vez de los 30 segundos de siempre. La sesión tiene que llevar un solo repositorio: con varios, la nube no lee `.mcp.json`.
+
 ### Desde el repositorio de otro producto
 
 - **Para trabajar con Faro DS en ese producto**, usa `init`, el paso 1 de arriba. Quien se descargue después el proyecto solo tiene que ejecutar `npm install`.
@@ -186,6 +188,7 @@ Todo va por `gh api`, nunca por `gh issue` ni `gh label`: esas usan otra vía (G
 
 | Archivo | Qué hace |
 | --- | --- |
+| `arrancar.mjs` | Lo que ejecuta Claude Code en este repositorio: instala las dependencias si faltan y arranca el servidor. |
 | `cli.mjs` | Lo que se ejecuta con `npx`: el servidor, `init` o `check`. |
 | `init.mjs` | Prepara otro proyecto. |
 | `check.mjs` | Revisa las pantallas de otro proyecto. |

@@ -2,7 +2,7 @@
   "mcpServers": {
     "faro-ds": {
       "command": "node",
-      "args": ["mcp/server.mjs"]
+      "args": ["mcp/arrancar.mjs"]
     }
   }
 }
