@@ -126,8 +126,12 @@ describe('Los demás bloques', () => {
   })
 
   it.each(['primitive', 'semantic', 'component'] as const)('TablaDeTokens enseña todos los de %s, sin nada pendiente', (nivel) => {
-    render(<TablaDeTokens nivel={nivel} />)
-    for (const t of tokens.filter((x) => x.ruta.startsWith(`${nivel}.`))) expect(screen.getAllByText(t.ruta).length).toBeGreaterThan(0)
+    const { container } = render(<TablaDeTokens nivel={nivel} />)
+    // Se lee la tabla una vez: buscar cada token por separado la recorre entera cientos de veces.
+    const textos = new Set([...container.querySelectorAll('*')].map((e) => e.textContent))
+    const rutas = tokens.map((t) => t.ruta).filter((r) => r.startsWith(`${nivel}.`))
+    expect(rutas.length).toBeGreaterThan(0)
+    expect(rutas.filter((r) => !textos.has(r))).toEqual([])
     expect(screen.queryByText('Pendiente')).toBeNull()
   })
 
