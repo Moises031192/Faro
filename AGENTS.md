@@ -137,7 +137,7 @@ Todo está en [`docs/indice.json`](docs/indice.json), que se lee primero. Estas 
 
 | ADR | Qué decide | Estado |
 | --- | --- | --- |
-| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué es Faro DS, qué queda fuera y sus principios | Aceptado (lo cambian el ADR-002, el ADR-004, el ADR-005 y el ADR-010) |
+| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué es Faro DS, quién lo puede usar, qué queda fuera y sus principios | Aceptado (lo cambian el ADR-002, el ADR-004, el ADR-005 y el ADR-010) |
 | [ADR-002 · Tokens en tres niveles, nombre de los colores y solo modo claro](docs/adr/002-tokens-tres-niveles.md) | Cómo se organizan y se nombran los tokens, y que no hay modo oscuro | Aceptado (lo cambia el ADR-003) |
 | [ADR-003 · Roles `brand` y `error`, y el anillo de foco sin role](docs/adr/003-roles-brand-error.md) | Los nombres de dos roles de color y del token del anillo de foco | Aceptado (lo cambia el ADR-005) |
 | [ADR-004 · El CSS generado y las clases de Tailwind de los tokens](docs/adr/004-css-generado.md) | Qué archivos genera `npm run tokens` y cómo se forman las clases | Aceptado |
@@ -147,4 +147,3 @@ Todo está en [`docs/indice.json`](docs/indice.json), que se lee primero. Estas 
 | [ADR-008 · El estado de cada componente se calcula](docs/adr/008-estado-de-componentes.md) | Los estados `draft`, `beta`, `stable` y `deprecated`, qué pide cada uno y que solo `deprecated` se pone a mano | Aceptado |
 | [ADR-009 · Qué repara Claude solo y qué decide una persona](docs/adr/009-autorreparacion.md) | Qué arregla Claude solo cuando falla un check o la auditoría encuentra algo, y qué decide siempre una persona | Aceptado |
 | [ADR-010 · shadcn/ui y Radix, solo en la web de documentación](docs/adr/010-shadcn-en-la-documentacion.md) | Que `docs-site/` puede usar shadcn/ui y Radix cuando falta un componente en Faro DS, y que está prohibido en cualquier otro sitio | Aceptado |
-| [ADR-011 · Faro DS se puede usar desde otros proyectos](docs/adr/011-usar-faro-ds-en-otros-proyectos.md) | Que otros proyectos instalan Faro DS desde GitHub con las mismas reglas, y que lo que hay en él lo sigue decidiendo Faro | Propuesto (cambiaría el ADR-001) |
