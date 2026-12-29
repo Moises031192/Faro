@@ -1,6 +1,6 @@
 ---
 name: ds-component-creator
-description: Crea un componente nuevo de Faro DS de principio a fin (contrato, tokens, vista previa, código, historias, test, revisión de accesibilidad y Figma, en ese orden) y para tres veces (contrato, tokens y vista previa) hasta que una persona lo apruebe. Úsala cuando se pida «crea el componente Select», «necesitamos un Checkbox», «añade un Avatar al design system», «escribe el contrato de un componente nuevo» o cuando a una pantalla le falte una pieza que Faro DS no tiene. No es para cambiar un componente que ya existe ni para añadirle una variante o una prop, ni para revisar solo la accesibilidad (ds-a11y-checker), ni para pasar a Figma un componente que ya está hecho (components-to-figma).
+description: Crea un componente nuevo de Faro DS de principio a fin (contrato, tokens, vista previa, código, historias, test, revisión de accesibilidad, Figma y su página de documentación, en ese orden) y para tres veces (contrato, tokens y vista previa) hasta que una persona lo apruebe. Úsala cuando se pida «crea el componente Select», «necesitamos un Checkbox», «añade un Avatar al design system», «escribe el contrato de un componente nuevo» o cuando a una pantalla le falte una pieza que Faro DS no tiene. No es para cambiar un componente que ya existe ni para añadirle una variante o una prop, ni para revisar solo la accesibilidad (ds-a11y-checker), ni para pasar a Figma un componente que ya está hecho (components-to-figma), ni para documentarlo (create-documentation).
 ---
 
 # ds-component-creator
@@ -12,8 +12,8 @@ no un componente ya terminado.
 ## Alcance
 
 - **Crea un componente nuevo cada vez**: su contrato, sus tokens, su código, sus
-  historias, su test, su sitio en Figma y su fila en la tabla de estado. Si lleva dentro
-  otro componente que todavía no existe, ese va antes, con su propia PR.
+  historias, su test, su sitio en Figma y su página de documentación. Si lleva dentro otro
+  componente que todavía no existe, ese va antes, con su propia PR.
 - **Para tres veces y espera**: con el contrato (paso 2), con los tokens (paso 3) y con la
   vista previa (paso 4). En esas tres cosas decide una persona («Permisos» de
   `AGENTS.md`).
@@ -21,8 +21,9 @@ no un componente ya terminado.
   una prop de uno que ya está, se propone eso (paso 1) y esta skill termina.
 - **No añade dependencias.** El componente se hace desde cero, con React, Tailwind y
   Tabler Icons.
-- **Se apoya en otras skills** y no repite lo que hacen: `ds-a11y-checker` (paso 8) y
-  `tokens-to-figma`, `icons-to-figma` y `components-to-figma` (paso 9).
+- **Se apoya en otras skills** y no repite lo que hacen: `ds-a11y-checker` (paso 8),
+  `tokens-to-figma`, `icons-to-figma` y `components-to-figma` (paso 9), y
+  `create-documentation` (paso 11).
 
 ### Cómo se para
 
@@ -261,7 +262,9 @@ atributos llegan a su sitio. El teclado y el anillo se prueban en `Teclado`, no 
 - En `src/components/index.ts`, en orden alfabético: el componente y sus tipos. El `import`
   del contrato tiene que funcionar tal como está escrito.
 - Las historias y el test lo importan desde `@/components`, como lo hará una pantalla.
-- Pasan `npm run lint`, `npm run build` y `npm test`.
+- Pasan `npm run lint`, `npm run build` y `npm test`. **Hasta el paso 11 solo pueden fallar
+  dos tests**, los de `docs-site/layout/layout.test.tsx` que piden la página del componente:
+  se arreglan al documentarlo. No los cambies ni los saltes.
 
 ### 8. Revisar la accesibilidad
 
@@ -287,15 +290,22 @@ Si no hay ningún conector de Figma, o pide iniciar sesión, díselo a la person
 este paso sin hacer y sigue con el paso 10. El componente **no está terminado**: dilo así
 en la PR y en el resumen.
 
-### 10. Actualizar el estado
+### 10. Pasar los checks
 
-- Ejecuta `npm run checks`. Calcula el estado del componente y escribe su fila en
-  `docs/componentes.md`, que no se edita a mano. Si sale `draft`, la tabla «Qué falta» dice
-  por qué: arréglalo y vuelve a ejecutarlo. Las reglas están en el
+- Ejecuta `npm run checks`. Calcula el estado del componente y escribe él solo los archivos
+  generados. Si sale `draft`, `docs/componentes.md` dice qué falta: arréglalo y vuelve a
+  ejecutarlo. Las reglas están en el
   [ADR-008](../../../docs/adr/008-estado-de-componentes.md).
+
+### 11. Documentarlo
+
+- Usa la skill **`create-documentation`** con el componente, en esta misma rama y en esta
+  misma PR. Va al final porque la página lee lo que han dejado los pasos anteriores.
+- Lo que la página marque como pendiente y sea de esta PR (la historia `Playground`, una
+  regla del contrato) se arregla en su paso. Lo demás se apunta en la PR.
 - Pasa todo una última vez: `npm run lint`, `npm run tokens -- --check`,
-  `npm run contrast -- --check`, `npm run figma-map -- --check`, `npm run build` y
-  `npm test`.
+  `npm run contrast -- --check`, `npm run figma-map -- --check`, `npm run build`,
+  `npm test`, `npm run docs` y `npm run checks -- --check`.
 - Cierra el Storybook que hayas abierto tú, y quita el borrador de la PR
   (`gh pr ready`). **Fusionarla lo decide una persona.**
 
@@ -307,8 +317,8 @@ Una PR, abierta en borrador en el paso 2 y lista para revisar al final, con:
 - Sus tokens en `tokens/tokens.json`, con el CSS y la documentación generados.
 - `src/components/<Componente>.tsx`, sus historias y su test, exportado en `index.ts`.
 - El componente en Figma y en `figma/components.json`.
-- Lo que haya escrito `npm run checks`: su fila en `docs/componentes.md`, `metrics/` y
-  `docs/relaciones.json`.
+- Su página, `docs-site/paginas/componentes/<componente>.mdx`.
+- Los archivos generados por `npm run checks`.
 - En la descripción: para qué sirve, la captura de la vista previa, qué se aprobó en cada
   parada, el informe de accesibilidad, las decisiones tomadas y lo que no se ha podido
   comprobar.
@@ -336,6 +346,9 @@ Antes de terminar, comprueba que:
 - [ ] `ds-a11y-checker` no deja ningún ❌.
 - [ ] Está en Figma, con sus variables y sus iconos, o se ha dicho que falta.
 - [ ] `npm run checks` se ha ejecutado y el componente no está en `draft`.
+- [ ] Tiene su página de documentación, hecha con `create-documentation`, y lo que haya
+      quedado pendiente está en la PR.
 - [ ] No se ha añadido ninguna dependencia.
 - [ ] Pasan `npm run lint`, `npm run tokens -- --check`, `npm run contrast -- --check`,
-      `npm run figma-map -- --check`, `npm run build` y `npm test`.
+      `npm run figma-map -- --check`, `npm run build`, `npm test`, `npm run docs` y
+      `npm run checks -- --check`.
