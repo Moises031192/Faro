@@ -1,0 +1,766 @@
+{
+  "$description": "Todo lo que hay en Faro DS y dónde está, generado por «npm run checks». No se edita a mano. Una descripción en null es que su archivo no la tiene.",
+  "generatedAt": "2026-12-29",
+  "places": [
+    {
+      "path": "src/components/",
+      "description": "los componentes, con sus historias y sus tests."
+    },
+    {
+      "path": "src/components/index.ts",
+      "description": "exporta todos los componentes y sus tipos; se importan desde `@/components`."
+    },
+    {
+      "path": "src/screens/",
+      "description": "las pantallas de Faro. Si no hay ninguna, la carpeta no existe."
+    },
+    {
+      "path": "src/ejemplos/",
+      "description": "fuera del sistema. Guarda la pantalla de antes de las reglas, que no se copia ni se comprueba."
+    },
+    {
+      "path": "src/stories/",
+      "description": "las páginas de Storybook que no son de un componente, como Datos/Evals, que pinta los resultados de `evals/`, y Datos/Estado de componentes, Datos/Salud del DS, Datos/Accesibilidad, Datos/Figma, Datos/Preparación para IA y Datos/Uso, que pintan `metrics/metrics.json`."
+    },
+    {
+      "path": "src/stories/teclado.ts",
+      "description": "las ayudas para escribir la historia «Teclado» de cada componente."
+    },
+    {
+      "path": "src/styles/",
+      "description": "el CSS de los tokens."
+    },
+    {
+      "path": "src/styles/tokens.css",
+      "description": "una variable CSS por token. Generado por `npm run tokens`; no se edita a mano."
+    },
+    {
+      "path": "src/styles/theme.css",
+      "description": "las clases de Tailwind de los tokens. Generado por `npm run tokens`; no se edita a mano."
+    },
+    {
+      "path": "src/index.css",
+      "description": "carga Tailwind y el CSS de los tokens."
+    },
+    {
+      "path": "src/lib/cn.ts",
+      "description": "junta clases de CSS y descarta las vacías; no resuelve conflictos entre ellas."
+    },
+    {
+      "path": "src/test/setup.ts",
+      "description": "prepara el navegador simulado de los tests."
+    },
+    {
+      "path": "src/main.tsx",
+      "description": "arranca la app de prueba."
+    },
+    {
+      "path": "src/App.tsx",
+      "description": "la app de prueba, con su lista de páginas."
+    },
+    {
+      "path": "src/ComponentsPreview.tsx",
+      "description": "la página de la app de prueba que enseña los componentes."
+    },
+    {
+      "path": "src/TailwindTokens.tsx",
+      "description": "la página de la app de prueba que enseña los valores de Tailwind."
+    },
+    {
+      "path": "index.html",
+      "description": "el HTML de la app de prueba."
+    },
+    {
+      "path": "public/",
+      "description": "los archivos que se sirven tal cual, como el icono de la pestaña."
+    },
+    {
+      "path": "contracts/",
+      "description": "un contrato por componente."
+    },
+    {
+      "path": "contracts/contract.schema.json",
+      "description": "qué campos lleva un contrato."
+    },
+    {
+      "path": "tokens/tokens.json",
+      "description": "todos los tokens."
+    },
+    {
+      "path": "tokens/README.md",
+      "description": "cómo se construyen, se nombran y se usan los tokens."
+    },
+    {
+      "path": "tokens/contrast-pairs.json",
+      "description": "qué parejas de colores se comprueban."
+    },
+    {
+      "path": "README.md",
+      "description": "la presentación de Faro DS: qué es, cómo se instala y cómo se contribuye."
+    },
+    {
+      "path": "docs/tokens.md",
+      "description": "la clase de Tailwind de cada token. Generado por `npm run tokens`; no se edita a mano."
+    },
+    {
+      "path": "docs/contraste.md",
+      "description": "el contraste de cada pareja de colores. Generado por `npm run contrast`; no se edita a mano."
+    },
+    {
+      "path": "docs/componentes.md",
+      "description": "el estado de cada componente. Generado por `npm run checks`; no se edita a mano."
+    },
+    {
+      "path": "docs/relaciones.json",
+      "description": "qué componentes usa cada uno, quién lo usa y qué tokens usa. Generado por `npm run checks`; no se edita a mano."
+    },
+    {
+      "path": "docs/prop-map.md",
+      "description": "los nombres de props y variantes."
+    },
+    {
+      "path": "docs/accesibilidad.md",
+      "description": "las reglas de accesibilidad y sus checklists."
+    },
+    {
+      "path": "docs/audit.md",
+      "description": "la auditoría inicial del design system, de donde salen los errores típicos."
+    },
+    {
+      "path": "docs/auditoria.md",
+      "description": "la última auditoría de uso de Faro DS. La escribe la skill `ds-audit`; no se edita a mano."
+    },
+    {
+      "path": "docs/figma-map.md",
+      "description": "qué propiedad de Figma le toca a cada prop. Generado por `npm run figma-map`; no se edita a mano."
+    },
+    {
+      "path": "docs/adr/",
+      "description": "las decisiones."
+    },
+    {
+      "path": "metrics/metrics.json",
+      "description": "el estado y las notas en datos, con un histórico por fecha. Generado por `npm run checks`, salvo `usageAudit`, el resumen de la auditoría de uso, que lo escribe `ds-audit`; no se edita a mano."
+    },
+    {
+      "path": "evals/",
+      "description": "los encargos que miden cuántas veces acierta Claude con Faro DS. **Solo se lee para corregir un intento, nunca al construir**: dentro están las respuestas."
+    },
+    {
+      "path": "figma/variables.json",
+      "description": "el registro de la última vez que se pasaron los tokens a Figma; lo escribe `tokens-to-figma`."
+    },
+    {
+      "path": "figma/components.json",
+      "description": "los componentes que ya están en Figma, con su clave y sus propiedades; lo escribe `components-to-figma`."
+    },
+    {
+      "path": "figma/reglas.json",
+      "description": "las reglas para convertir cada prop del código en una propiedad de Figma."
+    },
+    {
+      "path": "docs-site/",
+      "description": "la web de documentación, en http://localhost:4000 con `npm run docs:dev`. Cómo se escribe una página y qué se cambia en cada carpeta está en `docs-site/README.md`."
+    },
+    {
+      "path": "docs-site/bloques/",
+      "description": "los bloques con los que se montan las páginas de documentación. Qué hace cada uno y de dónde lee está en su `README.md`."
+    },
+    {
+      "path": "docs-site/tema/",
+      "description": "los fondos, los anchos y los espacios de la web, que apuntan a los tokens."
+    },
+    {
+      "path": "docs-site/layout/",
+      "description": "lo común a todas las páginas: la barra, el buscador, el menú, el banner y las secciones."
+    },
+    {
+      "path": "docs-site/paginas/",
+      "description": "un archivo `.mdx` por página. Se editan a mano."
+    },
+    {
+      "path": "docs-site/plantillas/",
+      "description": "las plantillas de las páginas de componente, de tokens y de métricas. La de componente la usa la skill `create-documentation`, que deja las páginas en `docs-site/paginas/componentes/`."
+    },
+    {
+      "path": "docs-site/ui/",
+      "description": "los componentes de shadcn/ui que faltan en Faro DS. Solo se usan en `docs-site/` (ADR-010)."
+    },
+    {
+      "path": "docs-site/index.html",
+      "description": "el HTML de la web de documentación."
+    },
+    {
+      "path": "docs-site/main.tsx",
+      "description": "arranca la web de documentación: mira la dirección, carga su página y la dibuja."
+    },
+    {
+      "path": "docs-site/mdx.ts",
+      "description": "cómo se convierte un `.mdx` en una página, con su banner y sus secciones."
+    },
+    {
+      "path": "docs-web/",
+      "description": "la web ya generada por `npm run docs`. No se sube al repositorio ni se edita a mano."
+    },
+    {
+      "path": "scripts/",
+      "description": "los programas que hay detrás de los comandos."
+    },
+    {
+      "path": "scripts/checks.mjs",
+      "description": "ejecuta los checks, calcula el estado de los componentes y escribe los archivos generados."
+    },
+    {
+      "path": "scripts/checks/",
+      "description": "un check por regla crítica, el cálculo del estado de los componentes y el de las notas (`notas.mjs`)."
+    },
+    {
+      "path": "scripts/checks/lib.mjs",
+      "description": "lo que comparten los checks: dónde está cada archivo y qué componentes y pantallas hay."
+    },
+    {
+      "path": "scripts/checks/estado.mjs",
+      "description": "calcula el estado de cada componente."
+    },
+    {
+      "path": "scripts/checks/notas.mjs",
+      "description": "calcula las notas de las páginas de Datos de Storybook."
+    },
+    {
+      "path": "scripts/checks/preparacion-ia.mjs",
+      "description": "comprueba si un agente de IA puede leer Faro DS, para la nota de Preparación para IA."
+    },
+    {
+      "path": "scripts/checks/auditoria.mjs",
+      "description": "comprueba qué hallazgos de `docs/audit.md` siguen abiertos."
+    },
+    {
+      "path": "scripts/checks/reglas-accesibilidad.mjs",
+      "description": "reparte los fallos de accesibilidad entre las cuatro reglas comprobadas."
+    },
+    {
+      "path": "scripts/checks/relaciones.mjs",
+      "description": "calcula `docs/relaciones.json`."
+    },
+    {
+      "path": "scripts/historico.mjs",
+      "description": "rellena los días que faltan en el histórico de `metrics/metrics.json`."
+    },
+    {
+      "path": "scripts/build-tokens.mjs",
+      "description": "genera el CSS de los tokens y `docs/tokens.md`."
+    },
+    {
+      "path": "scripts/tokens-lib.mjs",
+      "description": "las reglas para convertir los tokens en CSS y en clases de Tailwind."
+    },
+    {
+      "path": "scripts/tokens-lib.d.mts",
+      "description": "los tipos de `scripts/tokens-lib.mjs`, para usarlo desde TypeScript."
+    },
+    {
+      "path": "scripts/contrast.mjs",
+      "description": "calcula el contraste de los colores y genera `docs/contraste.md`."
+    },
+    {
+      "path": "scripts/figma-map.mjs",
+      "description": "genera `docs/figma-map.md`."
+    },
+    {
+      "path": "scripts/check-screens.mjs",
+      "description": "avisa si el componente de una pantalla se llama igual que su archivo."
+    },
+    {
+      "path": "scripts/docs-dev.mjs",
+      "description": "abre a la vez Storybook y la web de documentación."
+    },
+    {
+      "path": ".claude/skills/",
+      "description": "las skills del proyecto, como `tokens-to-figma`."
+    },
+    {
+      "path": "CLAUDE.md",
+      "description": "lo que carga Claude Code al empezar: el manual para agentes de IA."
+    },
+    {
+      "path": ".github/workflows/checks.yml",
+      "description": "lo que se comprueba solo en cada PR."
+    },
+    {
+      "path": ".storybook/",
+      "description": "la configuración de Storybook."
+    },
+    {
+      "path": "package.json",
+      "description": "los comandos y las dependencias."
+    },
+    {
+      "path": "package-lock.json",
+      "description": "la versión exacta de cada dependencia. Lo escribe `npm install`; no se edita a mano."
+    },
+    {
+      "path": "vite.config.ts",
+      "description": "la configuración de la app de prueba y del alias `@/`."
+    },
+    {
+      "path": "vite.docs.config.ts",
+      "description": "la configuración de la web de documentación."
+    },
+    {
+      "path": "vitest.config.ts",
+      "description": "la configuración de los tests."
+    },
+    {
+      "path": "eslint.config.js",
+      "description": "las reglas con las que se revisa el código."
+    },
+    {
+      "path": "tsconfig.json",
+      "description": "la configuración de TypeScript, que reúne las otras dos."
+    },
+    {
+      "path": "tsconfig.app.json",
+      "description": "la configuración de TypeScript para `src/` y la web de documentación."
+    },
+    {
+      "path": "tsconfig.node.json",
+      "description": "la configuración de TypeScript para los archivos de configuración."
+    },
+    {
+      "path": ".gitignore",
+      "description": "lo que no se sube al repositorio."
+    }
+  ],
+  "components": {
+    "Badge": {
+      "file": "src/components/Badge.tsx",
+      "contract": "contracts/badge.json",
+      "stories": "src/components/Badge.stories.tsx",
+      "test": "src/components/badge.test.tsx",
+      "import": "import { Badge } from '@/components'",
+      "status": "stable",
+      "figmaKey": "4ada164e84d3f5979ac00797f6156c1419fea481"
+    },
+    "Button": {
+      "file": "src/components/Button.tsx",
+      "contract": "contracts/button.json",
+      "stories": "src/components/Button.stories.tsx",
+      "test": "src/components/button.test.tsx",
+      "import": "import { Button } from '@/components'",
+      "status": "stable",
+      "figmaKey": "22a32f8f7c942dc2c3579ec6b64b4ec40354401c"
+    },
+    "Card": {
+      "file": "src/components/Card.tsx",
+      "contract": "contracts/card.json",
+      "stories": "src/components/Card.stories.tsx",
+      "test": "src/components/card.test.tsx",
+      "import": "import { Card } from '@/components'",
+      "status": "stable",
+      "figmaKey": "39b7e1e22b773e74d0f4b5a0d893cb734c594db5"
+    },
+    "Dialog": {
+      "file": "src/components/Dialog.tsx",
+      "contract": "contracts/dialog.json",
+      "stories": "src/components/Dialog.stories.tsx",
+      "test": "src/components/dialog.test.tsx",
+      "import": "import { Dialog } from '@/components'",
+      "status": "stable",
+      "figmaKey": "8060e16600fd15b39c980564b6ae1f0253c418b1"
+    },
+    "Input": {
+      "file": "src/components/Input.tsx",
+      "contract": "contracts/input.json",
+      "stories": "src/components/Input.stories.tsx",
+      "test": "src/components/input.test.tsx",
+      "import": "import { Input } from '@/components'",
+      "status": "stable",
+      "figmaKey": "0efee8ff14d83b1a4061d6f3b42e57349da35822"
+    },
+    "Switch": {
+      "file": "src/components/Switch.tsx",
+      "contract": "contracts/switch.json",
+      "stories": "src/components/Switch.stories.tsx",
+      "test": "src/components/switch.test.tsx",
+      "import": "import { Switch } from '@/components'",
+      "status": "stable",
+      "figmaKey": "b7d04e00912c74142dfc2d704d5d67c677d664fb"
+    },
+    "Textarea": {
+      "file": "src/components/Textarea.tsx",
+      "contract": "contracts/textarea.json",
+      "stories": "src/components/Textarea.stories.tsx",
+      "test": "src/components/textarea.test.tsx",
+      "import": "import { Textarea } from '@/components'",
+      "status": "stable",
+      "figmaKey": "7745dc7faccd3459abb383b73d32b2875cc6ee33"
+    },
+    "Toast": {
+      "file": "src/components/Toast.tsx",
+      "contract": "contracts/toast.json",
+      "stories": "src/components/Toast.stories.tsx",
+      "test": "src/components/toast.test.tsx",
+      "import": "import { Toast } from '@/components'",
+      "status": "stable",
+      "figmaKey": "dd9bd295e7502d72627a39f3eb8bbb2397359575"
+    }
+  },
+  "tokens": {
+    "file": "tokens/tokens.json",
+    "description": "Faro DS · tokens en DTCG. «primitive» guarda los valores en bruto; «semantic» da un papel a cada valor con alias a primitive; «component» dice qué usa cada parte de cada componente, con alias a semantic. Colores, tamaños y familias de primitive copiados de Tailwind CSS 4, salvo color.brand y la familia Inter, que son de la marca Faro.",
+    "levels": [
+      {
+        "name": "primitive",
+        "description": null,
+        "groups": [
+          {
+            "name": "primitive.color",
+            "description": "Paletas de Tailwind 4 copiadas tal cual (oklch), más el blanco puro. El hex es la conversión a sRGB, para herramientas que no leen oklch.",
+            "tokens": "white black.40 brand.50 brand.100 brand.200 brand.300 brand.400 brand.500 brand.600 brand.700 brand.800 brand.900 brand.950 gray.50 gray.100 gray.200 gray.300 gray.400 gray.500 gray.600 gray.700 gray.800 gray.900 gray.950 blue.50 blue.100 blue.200 blue.300 blue.400 blue.500 blue.600 blue.700 blue.800 blue.900 blue.950 red.50 red.100 red.200 red.300 red.400 red.500 red.600 red.700 red.800 red.900 red.950 orange.50 orange.100 orange.200 orange.300 orange.400 orange.500 orange.600 orange.700 orange.800 orange.900 orange.950 green.50 green.100 green.200 green.300 green.400 green.500 green.600 green.700 green.800 green.900 green.950"
+          },
+          {
+            "name": "primitive.spacing",
+            "description": "100 = 4px (0,25rem).",
+            "tokens": "0 100 150 200 300 400 500 600 800 1000 1200 1600 2000 2400 050"
+          },
+          {
+            "name": "primitive.radius",
+            "description": "Misma escala que spacing: 100 = 4px. full es un radio tan grande que deja los extremos totalmente redondos.",
+            "tokens": "0 100 150 200 300 400 600 050 full"
+          },
+          {
+            "name": "primitive.border-width",
+            "description": "Nombres de Tailwind: 1 = 1px.",
+            "tokens": "0 1 2 4 8"
+          },
+          {
+            "name": "primitive.font-family",
+            "description": "Familias de letra.",
+            "tokens": "sans mono"
+          },
+          {
+            "name": "primitive.font-size",
+            "description": "Tamaños de letra de Tailwind, con sus mismos nombres.",
+            "tokens": "xs sm base lg xl 2xl 3xl 4xl 5xl"
+          },
+          {
+            "name": "primitive.font-weight",
+            "description": "Grosores de letra, con su número CSS como nombre.",
+            "tokens": "400 500 600 700"
+          },
+          {
+            "name": "primitive.line-height",
+            "description": "Misma escala que spacing: 100 = 4px (0,25rem).",
+            "tokens": "400 500 600 700 800 900 1000 1200"
+          },
+          {
+            "name": "primitive.icon-size",
+            "description": "Tamaños de icono. Misma escala que spacing: 400 = 16px.",
+            "tokens": "300 350 400 450 500 600"
+          },
+          {
+            "name": "primitive.stroke-width",
+            "description": "Grosores de línea de los iconos de Tabler, en píxeles. El nombre es el grosor por 100: 200 = 2px.",
+            "tokens": "175 200 225"
+          },
+          {
+            "name": "primitive.shadow",
+            "description": "Solo las piezas para montar sombras: desplazamiento, desenfoque y color.",
+            "tokens": "offset.0 offset.100 offset.200 offset.400 offset.600 offset.800 blur.0 blur.100 blur.200 blur.400 blur.800 blur.1600 color.5 color.10 color.25"
+          },
+          {
+            "name": "primitive.breakpoint",
+            "description": "Anchos de pantalla de Tailwind (sm, md, lg, xl y 2xl).",
+            "tokens": "100 200 300 400 500"
+          },
+          {
+            "name": "primitive.container",
+            "description": "Anchos máximos de un bloque de contenido, los de Tailwind (sm, md y lg).",
+            "tokens": "100 200 300"
+          }
+        ]
+      },
+      {
+        "name": "semantic",
+        "description": "Capa semantic: el papel de cada valor en la interfaz. Cada token es un alias a un token primitive.",
+        "groups": [
+          {
+            "name": "semantic.color",
+            "description": "Colores con la fórmula [category].[element].[role].[modifier].[state]. Ver tokens/README.md.",
+            "tokens": "background.neutral.default background.neutral.subtle background.neutral.strong background.neutral.inverted background.neutral.hover background.neutral.pressed background.neutral.disabled background.brand.default background.brand.subtle background.brand.hover background.brand.pressed background.info.default background.info.subtle background.success.default background.success.subtle background.warning.default background.warning.subtle background.error.default background.error.subtle background.error.hover background.error.pressed text.neutral.default text.neutral.subtle text.neutral.inverted text.neutral.disabled text.brand.default text.brand.inverted text.info.default text.info.inverted text.success.default text.success.inverted text.warning.default text.warning.inverted text.error.default text.error.inverted icon.neutral.default icon.neutral.subtle icon.neutral.inverted icon.neutral.disabled icon.brand.default icon.brand.inverted icon.info.default icon.info.inverted icon.success.default icon.success.inverted icon.warning.default icon.warning.inverted icon.error.default icon.error.inverted border.neutral.default border.neutral.strong border.brand.default border.info.default border.success.default border.warning.default border.error.default border.focus backdrop.neutral.default"
+          },
+          {
+            "name": "semantic.typography",
+            "description": "Estilos de texto. Cada estilo tiene un token en font-size, line-height y font-weight.",
+            "tokens": "font-size.display font-size.heading font-size.title font-size.body font-size.label font-size.caption line-height.display line-height.heading line-height.title line-height.body line-height.label line-height.caption font-weight.display font-weight.heading font-weight.title font-weight.body font-weight.label font-weight.caption"
+          },
+          {
+            "name": "semantic.space",
+            "description": "Tallas de espacio para huecos, márgenes y rellenos.",
+            "tokens": "none 2xs xs sm md lg xl 2xl 3xl 4xl"
+          },
+          {
+            "name": "semantic.radius",
+            "description": "Tallas de radio para redondear esquinas.",
+            "tokens": "none sm md lg xl full"
+          },
+          {
+            "name": "semantic.border-width",
+            "description": "Grosores de borde.",
+            "tokens": "default strong focus"
+          },
+          {
+            "name": "semantic.size",
+            "description": "Tallas de alto (y ancho) fijo de las piezas, como el alto de un botón o de una etiqueta.",
+            "tokens": "xs sm md lg xl"
+          },
+          {
+            "name": "semantic.content-width",
+            "description": "Anchos máximos de un bloque de contenido, para que las líneas y los formularios no se estiren en pantallas anchas.",
+            "tokens": "sm md lg"
+          },
+          {
+            "name": "semantic.icon-size",
+            "description": "Tallas de icono.",
+            "tokens": "xs sm md lg xl"
+          },
+          {
+            "name": "semantic.icon-stroke",
+            "description": "Grosores de línea de los iconos.",
+            "tokens": "light default strong"
+          },
+          {
+            "name": "semantic.elevation",
+            "description": "Sombras montadas con las piezas de primitive.shadow: las que elevan una superficie sobre la página y la del aro blanco del anillo de foco.",
+            "tokens": "sm md lg focus"
+          }
+        ]
+      },
+      {
+        "name": "component",
+        "description": "Capa component: qué valor usa cada parte de cada componente de src/components. Cada token es un alias a un token semantic.",
+        "groups": [
+          {
+            "name": "component.button",
+            "description": "Tokens de Button. Los colores siguen la fórmula de los semánticos con el componente delante; las medidas van por tamaño (sm, md, lg) o en default si solo hay una.",
+            "tokens": "background.brand.default background.brand.hover background.brand.pressed background.neutral.default background.neutral.hover background.neutral.pressed background.neutral.disabled background.error.default background.error.hover background.error.pressed text.brand.inverted text.neutral.default text.neutral.disabled text.error.inverted icon.brand.inverted icon.neutral.default icon.neutral.disabled icon.error.inverted border.neutral.strong border.focus border-width.default border-width.focus padding-x.sm padding-x.md padding-x.lg height.sm height.md height.lg gap.sm gap.md gap.lg radius.default font-size.sm font-size.md font-size.lg line-height.sm line-height.md line-height.lg font-weight.default icon-size.sm icon-size.md icon-size.lg icon-stroke.default elevation.focus"
+          },
+          {
+            "name": "component.input",
+            "description": "Tokens de Input. Además del campo, tiene tres partes: la etiqueta (label), el mensaje de ayuda o de error (message) y el icono.",
+            "tokens": "background.neutral.default background.neutral.disabled text.neutral.default text.neutral.subtle text.neutral.disabled text.error.default icon.neutral.subtle icon.error.default border.neutral.strong border.error.default border.focus border-width.default border-width.focus padding-x.default height.sm height.md height.lg gap.default gap.label gap.message radius.sm radius.md radius.lg font-size.sm font-size.md font-size.lg font-size.label font-size.message line-height.sm line-height.md line-height.lg line-height.label line-height.message font-weight.default font-weight.label font-weight.message icon-size.sm icon-size.md icon-size.lg icon-stroke.default elevation.focus"
+          },
+          {
+            "name": "component.card",
+            "description": "Tokens de Card. Partes: el cuerpo, la cabecera (icono, título y descripción) y el pie.",
+            "tokens": "background.neutral.default background.brand.subtle text.neutral.default text.neutral.subtle icon.brand.default border.neutral.default border.brand.hover border.focus border-width.default border-width.focus padding.default padding.footer gap.default gap.description radius.default radius.icon icon-box.default font-size.title font-size.description line-height.title line-height.description font-weight.title font-weight.description icon-size.default icon-stroke.default elevation.default elevation.hover elevation.focus"
+          },
+          {
+            "name": "component.badge",
+            "description": "Tokens de Badge. Cada role de color corresponde a una variante: neutral, info, success, warning y error.",
+            "tokens": "background.neutral.subtle background.info.subtle background.success.subtle background.warning.subtle background.error.subtle text.neutral.default text.info.default text.success.default text.warning.default text.error.default icon.neutral.default icon.info.default icon.success.default icon.warning.default icon.error.default border.neutral.default border.info.default border.success.default border.warning.default border.error.default border-width.default padding-x.sm padding-x.md height.sm height.md gap.sm gap.md radius.default font-size.sm font-size.md line-height.sm line-height.md font-weight.default icon-size.sm icon-size.md icon-stroke.default"
+          },
+          {
+            "name": "component.textarea",
+            "description": "Tokens de Textarea, el campo de texto de varias líneas. Como Input, tiene la etiqueta (label) y el mensaje de ayuda o de error (message).",
+            "tokens": "background.neutral.default background.neutral.disabled text.neutral.default text.neutral.subtle text.neutral.disabled text.error.default border.neutral.strong border.error.default border.focus border-width.default border-width.focus padding-x.default padding-y.sm padding-y.md padding-y.lg gap.label gap.message radius.sm radius.md radius.lg font-size.sm font-size.md font-size.lg font-size.label font-size.message line-height.sm line-height.md line-height.lg line-height.label line-height.message font-weight.default font-weight.label font-weight.message elevation.focus"
+          },
+          {
+            "name": "component.dialog",
+            "description": "Tokens de Dialog, la ventana que se abre encima de la pantalla. Partes: el velo (backdrop), el panel, la cabecera (título, descripción y botón de cerrar), el cuerpo y el pie con las acciones.",
+            "tokens": "background.neutral.default backdrop.neutral.default text.neutral.default text.neutral.subtle padding.default padding.viewport gap.default gap.header gap.description gap.footer radius.default content-width.sm content-width.md content-width.lg font-size.title font-size.description font-size.body line-height.title line-height.description line-height.body font-weight.title font-weight.description font-weight.body elevation.default"
+          },
+          {
+            "name": "component.toast",
+            "description": "Tokens de Toast, el aviso breve que aparece sobre la pantalla. Partes: la caja, el icono de la variante, el título, la descripción, la acción y el botón de cerrar.",
+            "tokens": "background.neutral.default text.neutral.default text.neutral.subtle icon.neutral.subtle icon.info.default icon.success.default icon.warning.default icon.error.default border.neutral.default border-width.default padding.default gap.default gap.description gap.action radius.default content-width.default font-size.title font-size.description line-height.title line-height.description font-weight.title font-weight.description icon-size.default icon-stroke.default elevation.default"
+          },
+          {
+            "name": "component.switch",
+            "description": "Tokens de Switch. La bolita se pinta con los tokens de icon.",
+            "tokens": "background.neutral.default background.neutral.hover background.neutral.disabled background.brand.default background.brand.hover text.neutral.default text.neutral.disabled icon.neutral.subtle icon.neutral.disabled icon.brand.inverted border.neutral.strong border.focus border-width.default border-width.focus padding.default gap.default width.default height.default radius.default icon-size.default font-size.label line-height.label font-weight.label elevation.focus"
+          }
+        ]
+      }
+    ]
+  },
+  "skills": [
+    {
+      "name": "components-to-figma",
+      "file": ".claude/skills/components-to-figma/SKILL.md",
+      "description": "Pasa un componente de Faro DS del código a Figma, en su propia página, con las propiedades que dice docs/figma-map.md, el aspecto de su historia principal de Storybook, sus variantes en una cuadrícula agrupada por niveles y todo enlazado a variables, estilos de texto e iconos, con el conector de Figma que esté conectado (el MCP de Figma o figma-cli). Úsala cuando se pida «pasa el Button a Figma», «crea el componente Card en Figma», «sincroniza el Input con Figma», «actualiza el componente de Figma» o después de cambiar un componente, su contrato o su historia para que Figma diga lo mismo que el código. Requiere haber ejecutado antes tokens-to-figma e icons-to-figma. No es para los tokens (tokens-to-figma), ni para los iconos (icons-to-figma), ni para crear el contrato de un componente (ds-component-creator)."
+    },
+    {
+      "name": "create-documentation",
+      "file": ".claude/skills/create-documentation/SKILL.md",
+      "description": "Crea la página de documentación de un componente de Faro DS en docs-site/paginas/componentes/ a partir de lo que ya dicen su contrato, su código, sus tokens y los ADR, con bloques que leen los datos en directo y sin inventar nada (lo que falta se marca como pendiente). Úsala cuando se pida «documenta el Button», «crea la página de documentación del Card», «falta la documentación del Switch», «¿a la página del Input le falta algún bloque?» o después de crear un componente nuevo con ds-component-creator. Si la página ya existe no la reescribe, solo avisa de los bloques que le faltan. No es para crear un componente ni su contrato (ds-component-creator), ni para revisar su accesibilidad (ds-a11y-checker), ni para pasarlo a Figma (components-to-figma)."
+    },
+    {
+      "name": "ds-a11y-checker",
+      "file": ".claude/skills/ds-a11y-checker/SKILL.md",
+      "description": "Revisa la accesibilidad de un componente (src/components) o de una pantalla (src/screens) de Faro DS con las cuatro reglas comprobadas de docs/accesibilidad.md (contraste, teclado y foco visible, nombre accesible, y encabezados en orden y texto alternativo), da un informe por regla y arregla lo que no tenga que decidir una persona (un contraste que falla, siempre se propone). Úsala cuando se pida «revisa la accesibilidad del Button», «¿esta pantalla es accesible?», «pasa el checklist de accesibilidad», «¿se puede usar con el teclado?», «comprueba el contraste de esta pantalla» o «arregla los fallos de accesibilidad», y antes de dar por terminado un componente, una pantalla o un prototipo nuevos o que cambien lo que se ve o lo que se pulsa. No es para crear un componente (ds-component-creator) ni para pasar nada a Figma (tokens-to-figma, icons-to-figma, components-to-figma)."
+    },
+    {
+      "name": "ds-audit",
+      "file": ".claude/skills/ds-audit/SKILL.md",
+      "description": "Audita cómo se usa Faro DS en las pantallas (src/screens) y dentro de los propios componentes (src/components) y escribe el informe en docs/auditoria.md, con una nota de la A a la F por categoría, los hallazgos comprobados uno a uno, el porcentaje de uso por pantalla y los componentes que más fricción dan, y el resumen en metrics/metrics.json. Úsala cuando se pida «audita el design system», «¿qué componentes no se usan?», «¿cuánto de cada pantalla está hecho con Faro DS?», «busca botones hechos a mano», «¿hay clases de tokens que no existen?», «¿se cumplen las reglas de uso?» o «compara con la última auditoría», y de vez en cuando, después de añadir varias pantallas. No arregla nada. No es para revisar la accesibilidad (ds-a11y-checker), ni para crear el componente que falte (ds-component-creator), ni para comparar con Figma (npm run checks)."
+    },
+    {
+      "name": "ds-component-creator",
+      "file": ".claude/skills/ds-component-creator/SKILL.md",
+      "description": "Crea un componente nuevo de Faro DS de principio a fin (contrato, tokens, vista previa, código, historias, test, revisión de accesibilidad, Figma y su página de documentación, en ese orden) y para tres veces (contrato, tokens y vista previa) hasta que una persona lo apruebe. Úsala cuando se pida «crea el componente Select», «necesitamos un Checkbox», «añade un Avatar al design system», «escribe el contrato de un componente nuevo» o cuando a una pantalla le falte una pieza que Faro DS no tiene. No es para cambiar un componente que ya existe ni para añadirle una variante o una prop, ni para revisar solo la accesibilidad (ds-a11y-checker), ni para pasar a Figma un componente que ya está hecho (components-to-figma), ni para documentarlo (create-documentation)."
+    },
+    {
+      "name": "icons-to-figma",
+      "file": ".claude/skills/icons-to-figma/SKILL.md",
+      "description": "Pasa a una página Icons de Figma, como componentes de 24 × 24 px, los iconos de Tabler Icons que usan los componentes de Faro DS (src/components) y los de sus historias que pida components-to-figma como contenido de ejemplo, y solo esos, en versión outline, con el conector de Figma que esté conectado (el MCP de Figma o figma-cli). Úsala cuando se pida «pasa los iconos a Figma», «monta la página Icons», «sincroniza los iconos con Figma», cuando un componente empiece a usar un icono nuevo, cuando components-to-figma diga que le falta un icono de una historia, o antes de components-to-figma, que necesita los iconos para el intercambio de instancia. Requiere haber ejecutado antes tokens-to-figma. No es para los tokens (eso es tokens-to-figma) ni para los componentes (eso es components-to-figma)."
+    },
+    {
+      "name": "tokens-to-figma",
+      "file": ".claude/skills/tokens-to-figma/SKILL.md",
+      "description": "Pasa todos los tokens de Faro DS a Figma como variables, estilos de texto y una página Fundamentos, con el conector de Figma que esté conectado (el MCP de Figma o figma-cli). Úsala cuando se pida «pasa los tokens a Figma», «sincroniza las variables con Figma», «actualiza Figma con los tokens», «monta los Fundamentos en Figma», o después de cambiar tokens/tokens.json y ejecutar npm run tokens, para que Figma diga lo mismo que el código. No es para los iconos (eso es icons-to-figma) ni para los componentes (eso es components-to-figma)."
+    }
+  ],
+  "checks": [
+    {
+      "name": "raw-values",
+      "rule": 1,
+      "file": "scripts/checks/raw-values.mjs",
+      "description": "ningún valor visual escrito a mano."
+    },
+    {
+      "name": "prop-map",
+      "rule": 2,
+      "file": "scripts/checks/prop-map.mjs",
+      "description": "los componentes y sus contratos cumplen el mapa de props (docs/prop-map.md, obligatorio por el ADR-005)."
+    },
+    {
+      "name": "contracts",
+      "rule": 3,
+      "file": "scripts/checks/contracts.mjs",
+      "description": "cada componente tiene su contrato y el código lo cumple."
+    },
+    {
+      "name": "accesibilidad",
+      "rule": 4,
+      "file": "scripts/checks/accesibilidad.mjs",
+      "description": "las reglas comprobadas de docs/accesibilidad.md."
+    },
+    {
+      "name": "drift",
+      "rule": 5,
+      "file": "scripts/checks/drift.mjs",
+      "description": "Figma dice lo mismo que el código (ADR-007)."
+    },
+    {
+      "name": "librerias",
+      "rule": 6,
+      "file": "scripts/checks/librerias.mjs",
+      "description": "shadcn/ui y Radix solo se usan en docs-site/ (docs/adr/010-shadcn-en-la-documentacion.md)."
+    }
+  ],
+  "documents": [
+    {
+      "file": "docs/accesibilidad.md",
+      "description": "Accesibilidad en Faro DS"
+    },
+    {
+      "file": "docs/audit.md",
+      "description": "Auditoría del design system"
+    },
+    {
+      "file": "docs/auditoria.md",
+      "description": "Auditoría de uso de Faro DS"
+    },
+    {
+      "file": "docs/componentes.md",
+      "description": "Estado de los componentes"
+    },
+    {
+      "file": "docs/contraste.md",
+      "description": "Contraste de los colores"
+    },
+    {
+      "file": "docs/figma-map.md",
+      "description": "Props del código en Figma"
+    },
+    {
+      "file": "docs/prop-map.md",
+      "description": "Mapa de props"
+    },
+    {
+      "file": "docs/relaciones.json",
+      "description": "Mapa del design system, generado por «npm run checks». No se edita a mano. uses: qué componentes usa; usedBy: quién lo usa; timesUsed: cuántas veces aparece en otros componentes y en pantallas; tokens: los que usa su código."
+    },
+    {
+      "file": "docs/tokens.md",
+      "description": "Tokens y clases de Tailwind"
+    }
+  ],
+  "commands": [
+    {
+      "command": "npm run dev",
+      "description": "abre la app de prueba."
+    },
+    {
+      "command": "npm run build",
+      "description": "comprueba los tipos y construye la app."
+    },
+    {
+      "command": "npm run lint",
+      "description": "revisa el código y ejecuta `npm run props` y `npm run screens`."
+    },
+    {
+      "command": "npm test",
+      "description": "pasa los tests."
+    },
+    {
+      "command": "npm run props",
+      "description": "compara las props con el mapa de props."
+    },
+    {
+      "command": "npm run screens",
+      "description": "avisa si el componente de una pantalla se llama igual que su archivo."
+    },
+    {
+      "command": "npm run tokens",
+      "description": "genera el CSS y `docs/tokens.md` (con `-- --check`, solo comprueba)."
+    },
+    {
+      "command": "npm run checks",
+      "description": "ejecuta los seis checks, calcula el estado de cada componente y escribe los archivos generados (con `-- --check`, no los escribe: falla si no están al día). Necesita Google Chrome."
+    },
+    {
+      "command": "npm run docs",
+      "description": "genera la web de documentación en `docs-web/`."
+    },
+    {
+      "command": "npm run docs:dev",
+      "description": "abre a la vez Storybook y la web de documentación, siempre en http://localhost:4000."
+    },
+    {
+      "command": "npm run historico",
+      "description": "rellena los días que faltan en el histórico, pasando los checks de hoy sobre el código de cada día (con `-- --todo`, vuelve a calcular los reconstruidos)."
+    },
+    {
+      "command": "npm run contrast",
+      "description": "genera `docs/contraste.md` (con `-- --check`, solo comprueba)."
+    },
+    {
+      "command": "npm run figma-map",
+      "description": "genera `docs/figma-map.md` (con `-- --check`, solo comprueba)."
+    },
+    {
+      "command": "npm run preview",
+      "description": null
+    },
+    {
+      "command": "npm run storybook",
+      "description": "abre Storybook."
+    },
+    {
+      "command": "npm run build-storybook",
+      "description": null
+    }
+  ]
+}

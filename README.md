@@ -30,6 +30,7 @@ React con TypeScript y Vite, Tailwind para los estilos y Tabler Icons para los i
 | Componentes, con sus historias y sus tests | [`src/components/`](src/components/) (se importan desde `@/components`) |
 | Estado de cada componente | [`docs/componentes.md`](docs/componentes.md) (generada) |
 | Qué componente usa a cuál, y qué tokens | [`docs/relaciones.json`](docs/relaciones.json) (generada) |
+| **Índice** de todo el design system: dónde está cada cosa y para qué sirve | [`docs/indice.json`](docs/indice.json) (generado) |
 | Contratos de los componentes (una ficha por componente) | [`contracts/`](contracts/) |
 | Tokens y cómo se construyen | [`tokens/tokens.json`](tokens/tokens.json) y [`tokens/README.md`](tokens/README.md) |
 | Tabla de tokens y clases de Tailwind | [`docs/tokens.md`](docs/tokens.md) (generada) |

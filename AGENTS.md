@@ -25,14 +25,15 @@ Todo lo que se haga aquí debe servir a esa app: interfaces claras, accesibles y
 
 ## Antes de escribir código
 
-1. **Lee entero el contrato** de cada componente que vas a usar o cambiar, en `contracts/`. No te quedes en las props: las reglas de uso (`guidelines` y `content`) están al final del archivo.
-2. **Usa los nombres de [`docs/prop-map.md`](docs/prop-map.md)** para cada prop y cada valor de `variant` (ADR-005).
-3. **Pasa el checklist de [`docs/accesibilidad.md`](docs/accesibilidad.md)** de cada regla que toque lo que vas a hacer.
-4. **Antes de crear un componente nuevo, busca uno parecido** en `src/components/`. Si hace la misma función, añade una variante o una prop al que existe. Si hace otra función, aunque se parezca (un acordeón no es un desplegable), crea uno nuevo.
+1. **Lee primero [`docs/indice.json`](docs/indice.json).**
+2. **Lee entero el contrato** de cada componente que vas a usar o cambiar, en `contracts/`. No te quedes en las props: las reglas de uso (`guidelines` y `content`) están al final del archivo.
+3. **Usa los nombres de [`docs/prop-map.md`](docs/prop-map.md)** para cada prop y cada valor de `variant` (ADR-005).
+4. **Pasa el checklist de [`docs/accesibilidad.md`](docs/accesibilidad.md)** de cada regla que toque lo que vas a hacer.
+5. **Antes de crear un componente nuevo, busca uno parecido** en `src/components/`. Si hace la misma función, añade una variante o una prop al que existe. Si hace otra función, aunque se parezca (un acordeón no es un desplegable), crea uno nuevo.
 
 ## Reglas críticas
 
-Se comprueban con `npm run checks`, que tiene un check por regla en `scripts/checks/`: `raw-values`, `prop-map`, `contracts`, `accesibilidad`, `drift` y `librerias`, en este orden. Si una falla, se corrige el código; no se apunta como excepción.
+Se comprueban con `npm run checks`, que tiene un check por regla. Si una falla, se corrige el código; no se apunta como excepción.
 
 1. **Sin valores escritos a mano**: todo color, medida, radio, letra, sombra o icono sale de un token (ADR-001, principio 1). Lo resume la columna «Solo tokens» de [`docs/componentes.md`](docs/componentes.md).
 2. **Solo nombres de [`docs/prop-map.md`](docs/prop-map.md)**, nunca uno de su columna «Prohibido». Lo comprueba `npm run props`.
@@ -77,42 +78,17 @@ El detalle está en [`docs/adr/009-autorreparacion.md`](docs/adr/009-autorrepara
 
 ## Dónde está cada cosa
 
-- `src/components/`: los componentes, con sus historias y sus tests.
-- `src/screens/`: las pantallas de Faro.
-- `src/ejemplos/`: fuera del sistema. Guarda la pantalla de antes de las reglas, que no se copia ni se comprueba.
-- `src/stories/`: las páginas de Storybook que no son de un componente, como Datos/Evals, que pinta los resultados de `evals/`, y Datos/Estado de componentes, Datos/Salud del DS, Datos/Accesibilidad, Datos/Figma, Datos/Preparación para IA y Datos/Uso, que pintan `metrics/metrics.json`.
-- `contracts/`: un contrato por componente.
-- `contracts/contract.schema.json`: qué campos lleva un contrato.
-- `tokens/tokens.json`: todos los tokens.
-- `tokens/README.md`: cómo se construyen, se nombran y se usan los tokens.
-- `tokens/contrast-pairs.json`: qué parejas de colores se comprueban.
-- `src/styles/tokens.css`, `src/styles/theme.css` y `docs/tokens.md`: generados por `npm run tokens`; no se editan a mano.
-- `docs/contraste.md`: generado por `npm run contrast`; no se edita a mano.
-- `docs/componentes.md`: el estado de cada componente. Generado por `npm run checks`; no se edita a mano.
-- `docs/relaciones.json`: qué componentes usa cada uno, quién lo usa y qué tokens usa. Generado por `npm run checks`; no se edita a mano.
-- `metrics/metrics.json`: el estado y las notas en datos, con un histórico por fecha. Generado por `npm run checks`, salvo `usageAudit`, el resumen de la auditoría de uso, que lo escribe `ds-audit`; no se edita a mano.
-- `scripts/checks/`: un check por regla crítica, el cálculo del estado de los componentes y el de las notas (`notas.mjs`).
-- `scripts/historico.mjs`: rellena los días que faltan en el histórico de `metrics/metrics.json`.
-- `.github/workflows/checks.yml`: lo que se comprueba solo en cada PR.
-- `docs/prop-map.md`: los nombres de props y variantes.
-- `docs/accesibilidad.md`: las reglas de accesibilidad y sus checklists.
-- `docs/audit.md`: la auditoría inicial del design system, de donde salen los errores típicos.
-- `docs/auditoria.md`: la última auditoría de uso de Faro DS. La escribe la skill `ds-audit`; no se edita a mano.
-- `docs/adr/`: las decisiones.
-- `evals/`: los encargos que miden cuántas veces acierta Claude con Faro DS. **Solo se lee para corregir un intento, nunca al construir**: dentro están las respuestas.
-- `docs-site/`: la web de documentación, en http://localhost:4000 con `npm run docs:dev`. Cómo se escribe una página y qué se cambia en cada carpeta está en [`docs-site/README.md`](docs-site/README.md).
-- `docs-site/bloques/`: los bloques con los que se montan las páginas de documentación. Qué hace cada uno y de dónde lee está en su `README.md`.
-- `docs-site/tema/`: los fondos, los anchos y los espacios de la web, que apuntan a los tokens.
-- `docs-site/layout/`: lo común a todas las páginas: la barra, el buscador, el menú, el banner y las secciones.
-- `docs-site/paginas/`: un archivo `.mdx` por página. Se editan a mano.
-- `docs-site/plantillas/`: las plantillas de las páginas de componente, de tokens y de métricas. La de componente la usa la skill `create-documentation`, que deja las páginas en `docs-site/paginas/componentes/`.
-- `docs-site/ui/`: los componentes de shadcn/ui que faltan en Faro DS. Solo se usan en `docs-site/` (ADR-010).
-- `docs-web/`: la web ya generada por `npm run docs`. No se sube al repositorio ni se edita a mano.
-- `.claude/skills/`: las skills del proyecto, como `tokens-to-figma`.
-- `figma/variables.json`: el registro de la última vez que se pasaron los tokens a Figma; lo escribe `tokens-to-figma`.
-- `figma/components.json`: los componentes que ya están en Figma, con su clave y sus propiedades; lo escribe `components-to-figma`.
-- `figma/reglas.json`: las reglas para convertir cada prop del código en una propiedad de Figma.
-- `docs/figma-map.md`: generado por `npm run figma-map`; no se edita a mano.
+Todo está en [`docs/indice.json`](docs/indice.json), que se lee primero. Estas son sus partes:
+
+<!-- partes:inicio · esta lista la escribe npm run checks; no se edita a mano -->
+- `places`: cada carpeta y cada archivo, y para qué sirve.
+- `components`: cada componente, con su archivo, su contrato, sus historias, su test, cómo se importa, su estado y su clave de Figma.
+- `tokens`: los tokens, por nivel y por grupo, con la descripción de cada grupo.
+- `skills`: las skills y cuándo se usa cada una.
+- `checks`: los checks, qué mira cada uno y el número de la regla crítica que comprueba.
+- `documents`: los documentos de `docs/`, con su título.
+- `commands`: los comandos y qué hace cada uno.
+<!-- partes:fin -->
 
 ## Comandos
 
@@ -145,7 +121,8 @@ El detalle está en [`docs/adr/009-autorreparacion.md`](docs/adr/009-autorrepara
 ## Mantenimiento
 
 - Cuando crees o cambies algo, actualiza en la misma PR su propio archivo: el contrato, los tokens, la skill o el ADR.
-- En AGENTS.md solo se añade una línea en «Dónde está cada cosa» si hay un archivo nuevo y una fila en «Decisiones» si hay un ADR nuevo. Nunca se copia lo que ya está en otro archivo.
+- Una carpeta o un archivo nuevo se añade, con su descripción, a la lista del índice (`LUGARES`, en `scripts/checks/indice.mjs`), no a AGENTS.md.
+- En AGENTS.md solo se añade una fila en «Decisiones» si hay un ADR nuevo. Nunca se copia lo que ya está en otro archivo.
 
 ## Decisiones
 

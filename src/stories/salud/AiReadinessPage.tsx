@@ -24,7 +24,7 @@ export function AiReadinessPage({ data = metricas }: AiReadinessPageProps) {
       <Section title="Las notas">
         <CardGrid>
           <FigureCard title="Preparación para IA" value={<Score value={ai.score} />} how="La media de las otras dos. Si falta una, no hay nota." />
-          <FigureCard title="Puede leerlo" value={<Score value={ai.reads.score} />} how="La media de cuatro partes: AGENTS.md, contratos, mapa de props y skills." />
+          <FigureCard title="Puede leerlo" value={<Score value={ai.reads.score} />} how="La media de cinco partes: AGENTS.md, índice, contratos, mapa de props y skills." />
           <FigureCard
             title="Lo usa bien"
             value={<Score value={ai.uses.score} />}
