@@ -1,7 +1,7 @@
 // Lo que comparten las herramientas del MCP: leer los archivos del repositorio en el momento en
 // que se llaman, sin guardar nada de una vez para otra.
 import { spawn } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -11,6 +11,17 @@ export const enRaiz = (ruta) => path.join(raiz, ruta)
 export const existe = (ruta) => existsSync(enRaiz(ruta))
 export const leer = (ruta) => readFileSync(enRaiz(ruta), 'utf8')
 export const leerJson = (ruta) => JSON.parse(leer(ruta))
+
+/** Cómo se importa Faro DS desde otro proyecto: import { Button } from 'faro-ds'. */
+export const PAQUETE = leerJson('package.json').name
+/**
+ * El proyecto desde el que se usa, si es otro. null: se está trabajando en el propio Faro DS.
+ * Claude Code arranca el servidor en la carpeta del proyecto.
+ */
+export const otroProyecto = (carpeta = process.cwd()) => {
+  const relativa = path.relative(realpathSync(raiz), realpathSync(carpeta))
+  return relativa.startsWith('..') || path.isAbsolute(relativa) ? realpathSync(carpeta) : null
+}
 
 /** Lo que hay bajo un encabezado «## …», hasta el siguiente del mismo nivel. */
 export const seccion = (texto, titulo) =>
@@ -33,7 +44,7 @@ export const sinComillas = (texto) => texto.replaceAll('`', '')
  */
 export function ejecutar(archivo, entrada) {
   return new Promise((ok, mal) => {
-    const proceso = spawn(process.execPath, [enRaiz(archivo)], { cwd: raiz, stdio: ['pipe', 'pipe', 'pipe'] })
+    const proceso = spawn(process.execPath, [enRaiz(archivo)], { stdio: ['pipe', 'pipe', 'pipe'] })
     let salida = ''
     let errores = ''
     proceso.stdout.setEncoding('utf8').on('data', (d) => (salida += d))

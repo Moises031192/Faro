@@ -104,11 +104,11 @@ function notasDeEvals() {
 
 /* ---------- Preparación para IA ---------- */
 
-function notasDeIa(checks, evals) {
+function notasDeIa(checks, evals, testDelMcp) {
   const contracts = checks.find((c) => c.id === 'contracts')
   const propMap = checks.find((c) => c.id === 'prop-map')
   if (contracts.roto || propMap.roto) return null
-  const partes = revisarLectura({ contracts, propMap })
+  const partes = revisarLectura({ contracts, propMap, testDelMcp })
   const lee = media(partes.map((p) => porcentaje(p.passed, p.total)))
   const usa = evals?.score ?? null
   return {
@@ -152,12 +152,12 @@ function estadoMedio(checks, estados) {
 }
 
 /** Lo que leen las páginas de Datos. */
-export function calcularNotas({ checks, estados }) {
+export function calcularNotas({ checks, estados, testDelMcp }) {
   const de = (id) => checks.find((c) => c.id === id)
   const a11y = notasDeAccesibilidad(de('accesibilidad'))
   const figma = notasDeFigma(de('drift'))
   const evals = notasDeEvals()
-  const ai = notasDeIa(checks, evals)
+  const ai = notasDeIa(checks, evals, testDelMcp)
   const marca = existe('tokens/tokens.json') ? tokensDeMarca(leerJson('tokens/tokens.json')) : []
   return {
     health: {

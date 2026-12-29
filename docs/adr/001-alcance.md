@@ -6,6 +6,8 @@
   `tokens/tokens.json` en lugar del bloque `@theme` de `src/index.css`
 - **Actualizado:** 22 de diciembre de 2026: la tabla del resumen dice qué check o qué eval
   comprueba cada principio. Los principios no cambian
+- **Actualizado:** 29 de diciembre de 2026: otros proyectos pueden usar Faro DS («Alcance»). Se
+  cambia aquí de forma excepcional, porque así lo ha pedido Moisés, en vez de con un ADR nuevo
 - **Autor:** Moisés ([@Moises031192](https://github.com/Moises031192))
 
 > Un ADR (*Architecture Decision Record*, «registro de decisión») es un documento corto
@@ -57,8 +59,12 @@ no haya reglas escritas. Este ADR fija esas reglas.
 
 **Dentro del alcance:**
 
-- **Una sola app: Faro.** Faro DS existe para servir a esta app, no como librería
-  genérica para otros productos.
+- **Primero, Faro.** Faro DS existe para servir a esta app. Qué componentes, variantes y
+  tokens hay se decide por lo que necesita Faro, no para ser una librería genérica.
+- **Otros proyectos lo pueden usar tal como es.** Lo instalan desde GitHub, sin publicarlo
+  en npm, y pasan las mismas reglas que las pantallas de Faro (`faro-ds check`). Si les
+  falta algo, lo piden con un ticket y lo decide una persona. Cómo se hace está en
+  [`mcp/README.md`](../../mcp/README.md).
 - **Una sola marca.** Una identidad visual, sin versiones para otras empresas ni
   personalizaciones de marca.
 - **Solo web, con React.** El sistema se diseña primero para el móvil (pantalla pequeña)
@@ -298,6 +304,8 @@ cumple Claude). Está al día a 22 de diciembre de 2026.
   una barra para escribir: hoy tiene `<h1>`, `<p>` y una burbuja hechos a mano.
 - **Doble trabajo en el diseño de cada color**, porque cada token necesita un valor
   claro y otro oscuro que cumplan los contrastes.
+- **Cambiar un componente puede afectar a otros proyectos.** Lo frena que cada uno sigue con
+  la versión que instaló hasta que la actualiza.
 - **Menos libertad puntual.** Si una pantalla necesita algo que el sistema no tiene, hay
   que añadirlo al sistema primero, aunque sea más lento que escribir una clase a mano.
 

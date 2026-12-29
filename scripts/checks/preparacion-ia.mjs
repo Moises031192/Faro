@@ -1,5 +1,5 @@
 // Si un agente de IA puede leer Faro DS: existen y están al día AGENTS.md, el índice, los
-// contratos, el mapa de props y las skills. Cada parte es una lista de comprobaciones y su nota
+// contratos, el mapa de props y las skills, y el servidor MCP funciona. Cada parte es una lista de comprobaciones y su nota
 // es el porcentaje que pasa.
 import { readdirSync } from 'node:fs'
 import { conListaAlDia, INDICE } from './indice.mjs'
@@ -8,7 +8,7 @@ import { componentes, enRaiz, existe, leer, leerJson, prestados } from './lib.mj
 /** Un archivo que ese día existía de verdad, no uno prestado por scripts/historico.mjs. */
 const estaba = (ruta) => existe(ruta) && !prestados.includes(ruta)
 
-const RAICES = /^(?:\.\/)?(?:src|contracts|docs|tokens|scripts|figma|evals|metrics|mcp|\.claude|\.github|\.storybook)\//
+const RAICES = /^(?:\.\/)?(?:src|contracts|docs|tokens|scripts|figma|evals|metrics|mcp|paquete|\.claude|\.github|\.storybook)\//
 // Un nombre de ejemplo («src/components/Nombre.tsx», «contracts/<nombre>.json») no es una ruta.
 const DE_EJEMPLO = /[<>{}*…$|\s]|nombre|\bX\b|NN|XXX/i
 
@@ -132,5 +132,13 @@ function skills() {
   return l.resultado('skills', 'Skills', 'Comprobaciones que pasan: que cada skill tiene su nombre y dice cuándo usarla, y que los archivos y comandos que nombra existen.')
 }
 
-/** Las cinco partes, cada una con { id, label, how, passed, total, missing }. */
-export const revisarLectura = ({ contracts, propMap }) => [agents(), elIndice(), contratos(contracts), mapaDeProps(propMap), skills()]
+/** El servidor MCP: que Claude Code lo encuentre y que conteste bien (npm run mcp:test, que pasa scripts/checks.mjs). */
+function mcp(test) {
+  const l = lista()
+  l.mirar(estaba('.mcp.json'), 'no existe .mcp.json, y sin él Claude Code no encuentra el servidor.')
+  l.mirar(Boolean(test?.passed), `npm run mcp:test no pasa: ${test?.mensaje ?? 'no se ha podido ejecutar.'}`)
+  return l.resultado('mcp', 'MCP', 'Comprobaciones que pasa: que existe .mcp.json, con el que Claude Code encuentra el servidor, y que npm run mcp:test pasa, es decir, que cada herramienta contesta bien.')
+}
+
+/** Las seis partes, cada una con { id, label, how, passed, total, missing }. */
+export const revisarLectura = ({ contracts, propMap, testDelMcp }) => [agents(), elIndice(), contratos(contracts), mapaDeProps(propMap), skills(), mcp(testDelMcp)]

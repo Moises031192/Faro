@@ -60,6 +60,8 @@ export function contratoDe(componente) {
 /* ---------- TypeScript ---------- */
 
 let compilador
+let anterior
+const leidos = new Map()
 /** Código que no está en ningún archivo, como si estuviera en su ruta: ruta → texto. */
 const sueltos = new Map()
 
@@ -69,6 +71,8 @@ const sueltos = new Map()
  */
 export function anadirCodigo(archivo, texto) {
   sueltos.set(enRaiz(archivo), texto)
+  // Solo cambia ese archivo: los demás ya están leídos y se aprovechan.
+  anterior = compilador?.programa ?? anterior
   compilador = undefined
 }
 
@@ -84,9 +88,14 @@ export function typescript() {
     const { fileExists, readFile, getSourceFile } = host
     host.fileExists = (f) => sueltos.has(f) || fileExists(f)
     host.readFile = (f) => sueltos.get(f) ?? readFile(f)
-    host.getSourceFile = (f, ...resto) =>
-      sueltos.has(f) ? ts.createSourceFile(f, sueltos.get(f), ts.ScriptTarget.ES2022, true, ts.ScriptKind.TSX) : getSourceFile(f, ...resto)
-    const programa = ts.createProgram([...new Set([...config.fileNames, ...sueltos.keys()])], config.options, host)
+    host.getSourceFile = (f, ...resto) => {
+      if (sueltos.has(f)) {
+        const antes = leidos.get(f)
+        if (antes?.text !== sueltos.get(f)) leidos.set(f, ts.createSourceFile(f, sueltos.get(f), ts.ScriptTarget.ES2022, true, ts.ScriptKind.TSX))
+      } else if (!leidos.has(f)) leidos.set(f, getSourceFile(f, ...resto))
+      return leidos.get(f)
+    }
+    const programa = ts.createProgram([...new Set([...config.fileNames, ...sueltos.keys()])], config.options, host, anterior)
     compilador = { programa, checker: programa.getTypeChecker() }
   }
   return compilador

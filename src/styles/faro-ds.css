@@ -1,0 +1,5 @@
+/* Lo que carga otro proyecto para usar Faro DS: @import 'faro-ds/styles.css'. Es el mismo CSS que
+   el de este repositorio, y le dice a Tailwind dónde están las clases de los componentes, porque
+   Tailwind no mira dentro de node_modules. */
+@import '../index.css';
+@source '../../paquete/index.js';

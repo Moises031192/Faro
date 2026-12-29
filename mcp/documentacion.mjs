@@ -9,11 +9,13 @@ import { JSDOM } from 'jsdom'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
-import { tituloDe } from '../docs-site/layout/texto.ts'
 import { buscar, raices } from './buscar.mjs'
-import { contestar, enRaiz, leer, raiz } from './leer.mjs'
+import { contestar, enRaiz, leer, otroProyecto, raiz } from './leer.mjs'
 
 /* ---------- De lo dibujado a texto ---------- */
+
+/** Un enlace a Storybook, que solo se abre en el ordenador de quien tiene el repositorio. */
+const llevaAStorybook = (url) => Boolean(otroProyecto() && url?.startsWith('http://localhost'))
 
 const EN_LINEA = /^(?:a|abbr|b|br|code|em|i|kbd|s|small|span|strong|sub|sup|time)$/
 
@@ -31,6 +33,7 @@ function enLinea(nodo) {
   const dentro = juntar([...nodo.childNodes].map(enLinea))
   if (etiqueta === 'code' && !nodo.closest('pre')) return `\`${dentro}\``
   if (etiqueta === 'strong') return `**${dentro}**`
+  if (etiqueta === 'a' && llevaAStorybook(nodo.getAttribute('href'))) return ''
   if (etiqueta === 'a' && nodo.getAttribute('href')) return `[${dentro}](${nodo.getAttribute('href')})`
   // Dos bloques seguidos dentro de una celda o de un punto no se pegan.
   return EN_LINEA.test(etiqueta) ? dentro : ` ${dentro} `
@@ -44,7 +47,7 @@ function bloques(nodo) {
   const etiqueta = nodo.localName
   const titulo = /^h([1-6])$/.exec(etiqueta)
   if (titulo) return [`${'#'.repeat(Number(titulo[1]))} ${linea(nodo)}`]
-  if (etiqueta === 'iframe') return [`[${nodo.getAttribute('title')}](${nodo.getAttribute('src')})`]
+  if (etiqueta === 'iframe') return llevaAStorybook(nodo.getAttribute('src')) ? [] : [`[${nodo.getAttribute('title')}](${nodo.getAttribute('src')})`]
   if (etiqueta === 'pre') return [`\`\`\`\n${nodo.textContent.trimEnd()}\n\`\`\``]
   if (etiqueta === 'table') {
     const filas = [...nodo.rows].map((f) => `| ${[...f.cells].map((c) => linea(c).replaceAll('|', '\\|')).join(' | ')} |`)
@@ -79,11 +82,35 @@ const aTexto = (html) =>
 
 /* ---------- Las páginas ---------- */
 
+// Lo de Storybook y el menú de la web, que no salen en el texto de una página. Son librerías
+// que solo se instalan en el repositorio de Faro DS (ADR-010): desde otro proyecto no están.
+const SOLO_EN_FARO = ['@storybook/react-vite', 'storybook/internal/csf', 'cmdk', 'radix-ui']
+const instalada = (libreria) => {
+  try {
+    import.meta.resolve(libreria)
+    return true
+  } catch {
+    return false
+  }
+}
+/** Pone un hueco en el sitio de esas librerías, si no están instaladas. */
+const sinLoQueNoSeVe = {
+  name: 'faro-sin-lo-que-no-se-ve',
+  enforce: 'pre',
+  resolveId(id) {
+    if (!SOLO_EN_FARO.includes(id)) return null
+    return instalada(id) ? null : '\0faro-hueco'
+  },
+  load: (id) => (id === '\0faro-hueco' ? "export const toId = () => ''\nexport const storyNameFromExport = (nombre) => nombre" : null),
+}
+
 async function dibujar() {
   const temporal = await mkdtemp(path.join(tmpdir(), 'faro-mcp-'))
   const vite = await createServer({
     configFile: enRaiz('vite.docs.config.ts'),
-    configLoader: 'native',
+    // En memoria: Node no lee TypeScript dentro de node_modules, que es donde está desde otro proyecto.
+    configLoader: 'runner',
+    plugins: [sinLoQueNoSeVe],
     logLevel: 'silent',
     cacheDir: temporal,
     appType: 'custom',
@@ -91,6 +118,7 @@ async function dibujar() {
     server: { middlewareMode: true, watch: null, hmr: false, ws: false },
   })
   try {
+    const { tituloDe } = await vite.ssrLoadModule('/layout/texto.ts')
     const paginas = []
     for (const archivo of globSync('docs-site/paginas/**/*.mdx', { cwd: raiz }).sort()) {
       const { default: Pagina } = await vite.ssrLoadModule(`/${archivo.replace(/^docs-site\//, '')}`)

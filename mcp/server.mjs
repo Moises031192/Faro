@@ -13,7 +13,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
 import { aplanar, valorCss } from '../scripts/tokens-lib.mjs'
 import { buscar, raices } from './buscar.mjs'
-import { ejecutar, enRaiz, existe, filasDeTabla, leer, leerJson, seccion, sinComillas } from './leer.mjs'
+import { ejecutar, enRaiz, existe, filasDeTabla, leer, leerJson, otroProyecto, PAQUETE, raiz, seccion, sinComillas } from './leer.mjs'
 import { crearTicket, TIPOS } from './tickets.mjs'
 
 /* ---------- Componentes ---------- */
@@ -202,7 +202,10 @@ function getPropMap({ name }) {
 function getDone() {
   const texto = seccion(leer('AGENTS.md'), 'Antes de terminar')
   if (!texto) throw new Error('AGENTS.md no tiene la sección «Antes de terminar».')
-  return texto
+  if (!otroProyecto()) return texto
+  return `${texto}
+
+Estás en otro proyecto, y los comandos «npm run …» de esta lista solo existen en el repositorio de Faro DS. En su lugar, pasa \`npx --no ${PAQUETE} check\`, si el proyecto tiene instalado Faro DS, y los tests y la construcción de este proyecto.`
 }
 
 /* ---------- Métricas ---------- */
@@ -364,7 +367,7 @@ export const HERRAMIENTAS = [
       code: z.string().min(1).describe('El código: un archivo entero o un trozo de JSX.'),
       kind: z.enum(['screen', 'component']).default('screen').describe('screen si es una pantalla o un prototipo hecho con Faro DS; component si es el código de un componente de Faro DS.'),
     },
-    run: ({ code, kind }) => ejecutar('mcp/revisar.mjs', { code, kind }),
+    run: ({ code, kind }) => ejecutar('mcp/revisar.mjs', { code, kind, project: otroProyecto() }),
   },
   {
     name: 'faro_get_done',
@@ -407,8 +410,17 @@ export const INSTRUCCIONES = `Faro DS es el design system de Faro, una app de sa
 5. Antes de entregar cualquier código, sin excepción: llama a faro_get_done y cumple su lista, y pasa el código por faro_validate_snippet. Corrige lo que diga y vuelve a pasarlo hasta que valid sea true. Si no has podido hacerlo, dilo.
 6. Cuando alguien diga que quiere crear un ticket, pedir algo al design system o avisar de un problema, usa ds_create_ticket con el resumen de la conversación. Nunca la llames sin que la persona lo haya pedido: si crees que hace falta un ticket, proponlo y espera. Al terminar, dale el número y el enlace. Si no se ha creado, di por qué.`
 
+const DESDE_FUERA = `
+
+Estás trabajando en otro proyecto, que usa Faro DS como paquete:
+- Los componentes se importan de «${PAQUETE}», nunca de «@/components».
+- Los archivos que nombran estas herramientas (contracts/, docs/, src/…) están en ${raiz}. Léelos si hace falta, pero no los cambies: lo que falte se pide con ds_create_ticket, si la persona quiere.`
+
+/** Desde otro proyecto, los componentes se importan del paquete. */
+const comoSeImporta = (texto) => (otroProyecto() ? texto.replaceAll('@/components', PAQUETE) : texto)
+
 export function crearServidor() {
-  const servidor = new McpServer({ name: 'faro-ds', version: leerJson('package.json').version }, { instructions: INSTRUCCIONES })
+  const servidor = new McpServer({ name: 'faro-ds', version: leerJson('package.json').version }, { instructions: INSTRUCCIONES + (otroProyecto() ? DESDE_FUERA : '') })
   for (const { name, title, description, input, run, writes = false } of HERRAMIENTAS) {
     servidor.registerTool(
       name,
@@ -416,7 +428,9 @@ export function crearServidor() {
       async (argumentos) => {
         try {
           const respuesta = await run(argumentos, { agente: servidor.server.getClientVersion()?.name ?? 'No lo ha dicho' })
-          return { content: [{ type: 'text', text: typeof respuesta === 'string' ? respuesta : JSON.stringify(respuesta) }] }
+          const texto = typeof respuesta === 'string' ? respuesta : JSON.stringify(respuesta)
+          // Lo que dice el revisor habla del código de la persona: se deja como está.
+          return { content: [{ type: 'text', text: name === 'faro_validate_snippet' ? texto : comoSeImporta(texto) }] }
         } catch (e) {
           return { isError: true, content: [{ type: 'text', text: `${name} no ha podido ${writes ? 'terminar' : 'contestar'}: ${e.message}` }] }
         }
@@ -426,7 +440,10 @@ export function crearServidor() {
   return servidor
 }
 
-// Solo se arranca si se ejecuta este archivo, no si se importa para leer HERRAMIENTAS.
+export const arrancar = () => crearServidor().connect(new StdioServerTransport())
+
+// Solo se arranca si se ejecuta este archivo, no si se importa: mcp/cli.mjs lo arranca él, y
+// scripts/checks/indice.mjs solo lee HERRAMIENTAS.
 if (process.argv[1] && existe('mcp/server.mjs') && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
-  await crearServidor().connect(new StdioServerTransport())
+  await arrancar()
 }

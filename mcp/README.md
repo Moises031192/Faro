@@ -1,5 +1,31 @@
 # El servidor MCP de Faro DS
 
+## Cómo se consume este DS
+
+Son tres pasos. El primero se hace una vez; los otros dos funcionan solos.
+
+### 1. Preparar el proyecto
+
+En la carpeta del proyecto que va a usar Faro DS:
+
+```bash
+npx --allow-git=root github:Moises031192/Faro init
+```
+
+Instala Faro DS, conecta el MCP, le explica al agente cómo se trabaja y añade la revisión de cada PR. Al terminar dice qué ha hecho y si queda algo a mano. Sube esos cambios al repositorio del proyecto.
+
+### 2. Pedir las cosas con normalidad
+
+Abre Claude Code en esa carpeta y pide lo que necesites: «haz la pantalla de mis citas». No hay que nombrar Faro DS: el agente consulta el MCP él solo, porque lo dice el `AGENTS.md` del proyecto. Para pedir algo que falta o avisar de un fallo, díselo también: «crea un ticket».
+
+### 3. La garantía
+
+Un agente se puede olvidar de consultar el MCP. Por eso, en cada PR del proyecto se pasa `faro-ds check`, que revisa todas las pantallas con las mismas reglas, accesibilidad incluida. Si algo no cumple, la PR sale en rojo y dice en qué línea y cómo se arregla.
+
+Para que nadie pueda fusionar una PR en rojo, hay que marcar esa revisión como obligatoria en GitHub: en el repositorio del proyecto, **Settings → Rules → Rulesets**, una regla para `main` con **Require status checks to pass** y `ds-check`.
+
+## Qué es el servidor MCP
+
 MCP es el protocolo con el que un agente de IA usa herramientas de fuera. Este servidor le da once para consultar Faro DS (qué componentes hay, cómo se usan, qué token toca y si el código que ha escrito cumple las reglas) y una para abrir un ticket cuando algo falla o falta. Así no tiene que adivinar nada.
 
 - **No guarda copias.** Cada herramienta lee, en el momento en que se la llama, los archivos que ya existen. Si cambia un contrato, la siguiente respuesta ya lo lleva.
@@ -7,18 +33,94 @@ MCP es el protocolo con el que un agente de IA usa herramientas de fuera. Este s
 
 ## Cómo se conecta
 
-Hace falta haber ejecutado antes `npm install`.
+Hace falta tener [Node](https://nodejs.org) 22.12 o más nuevo, el programa con el que se ejecuta. Trae `npx`, que descarga Faro DS de GitHub y lo ejecuta sin instalar nada más.
 
-- **Claude Code** lo encuentra solo, porque lee `.mcp.json`. La primera vez pregunta si te fías de él.
-- **Claude Code en otro proyecto**: descarga este repositorio, ejecuta en él `npm install` y conéctalo una vez, con la ruta completa de tu copia:
+`--allow-git=root` da permiso a npm para descargar algo de GitHub. Desde npm 12 es obligatorio; en las versiones anteriores no hace falta, pero no molesta.
+
+### En este repositorio
+
+Ejecuta `npm install` y abre Claude Code. Encuentra el servidor solo, porque lee `.mcp.json`, y la primera vez pregunta si te fías de él.
+
+### Desde el repositorio de otro producto
+
+- **Para trabajar con Faro DS en ese producto**, usa `init`, el paso 1 de arriba. Quien se descargue después el proyecto solo tiene que ejecutar `npm install`.
+- **Solo para consultarlo**, sin instalar nada en el proyecto, ejecuta esto una vez. Vale para todas tus carpetas:
 
   ```bash
-  claude mcp add --scope user faro-ds -- node /ruta/completa/a/Faro/mcp/server.mjs
+  claude mcp add --scope user faro-ds -- npx -y --allow-git=root github:Moises031192/Faro
   ```
 
-- **Otro agente**: dile que ejecute `node` con la ruta completa de `mcp/server.mjs`. Da igual desde qué carpeta.
+### Desde Claude Desktop
 
-`npm run mcp` lo arranca a mano. Se queda esperando a que un agente le hable, así que parece que no hace nada: se cierra con Ctrl + C. Para conectarlo a un agente usa `node mcp/server.mjs` y no `npm run mcp`, que añade a la respuesta líneas que el agente no entiende.
+1. Ejecuta esto una vez en la Terminal, para que la primera descarga, que tarda alrededor de medio minuto, ya esté hecha:
+
+   ```bash
+   npx -y --allow-git=root github:Moises031192/Faro --help
+   ```
+
+2. En Claude Desktop, abre **Settings → Developer → Edit Config**. Se abre la carpeta de un archivo que se llama `claude_desktop_config.json`.
+3. Ábrelo con un editor de texto y deja esto. Si ya hay otros servidores, añade solo la parte de `faro-ds` junto a ellos:
+
+   ```json
+   {
+     "mcpServers": {
+       "faro-ds": {
+         "command": "npx",
+         "args": ["-y", "--allow-git=root", "github:Moises031192/Faro"]
+       }
+     }
+   }
+   ```
+
+4. Cierra Claude Desktop del todo y vuelve a abrirlo. Prueba a preguntar: «¿Qué componentes tiene Faro DS?».
+
+Si dice que no encuentra `npx`, ejecuta `which npx` en la Terminal y pon lo que conteste en `command`, en lugar de `npx`.
+
+### A mano
+
+`npm run mcp` arranca el servidor en este repositorio. Se queda esperando a que un agente le hable, así que parece que no hace nada: se cierra con Ctrl + C. Para conectarlo a un agente usa `node mcp/server.mjs` y no `npm run mcp`, que añade a la respuesta líneas que el agente no entiende.
+
+## Qué hace `init`
+
+| Qué | Para qué |
+| --- | --- |
+| Instala `faro-ds` y lo que necesita (iconos y Tailwind) | Poder escribir `import { Button } from 'faro-ds'` y usar los tokens. |
+| `.npmrc` | Deja que npm instale Faro DS desde GitHub. |
+| `.mcp.json` | Conecta el MCP. Si ya hay otros servidores, los respeta. |
+| `AGENTS.md` y `CLAUDE.md` | Le dicen al agente que use siempre el MCP, que antes de terminar cumpla `faro_get_done` y pase el código por `faro_validate_snippet`, y que los tickets se abren con `ds_create_ticket`. Si `AGENTS.md` ya existe, añade su parte al final. |
+| `.github/workflows/ds-check.yml` | Pasa `faro-ds check` en cada PR. |
+| El CSS principal y la configuración de Vite | Cargan los estilos. Si el proyecto no usa Vite, dice qué falta. |
+
+- **Se puede repetir** sin miedo: lo que ya está bien no se toca.
+- **Solo sabe trabajar con npm.** Si el proyecto usa pnpm, Yarn o Bun, lo dice y no cambia nada. Los pasos a mano son los de la tabla.
+- **Para tener la última versión de Faro DS**, ejecuta `npm install github:Moises031192/Faro`. Hasta entonces, el proyecto sigue con la que instaló.
+
+## Qué hace `check`
+
+```bash
+npx --no faro-ds check
+```
+
+Revisa todos los archivos `.tsx` y `.jsx` del proyecto, menos los tests y las historias, con las reglas de [`faro_validate_snippet`](#qué-revisa-faro_validate_snippet). Con nombres de archivo detrás, revisa solo esos. Los errores lo hacen fallar; los avisos, no. En GitHub, cada problema sale también en su línea de la PR.
+
+`--no` hace que use la versión que instaló el proyecto y que nunca descargue otra cosa que se llame igual. Sin instalar nada, se puede pasar con `npx --allow-git=root github:Moises031192/Faro check`.
+
+En un proyecto que ya tenía pantallas, lo normal es que al principio falle: hay que arreglarlas, o poner en `ds-check.yml` solo los archivos que ya estén pasados a Faro DS.
+
+## Si el repositorio es privado
+
+Hoy Faro DS es público y cualquiera puede instalarlo. Si un día pasa a ser privado, solo podrá quien tenga acceso, y hay que invitarle al repositorio. Cómo se hace depende de dónde esté:
+
+| Dónde está | Cómo se invita | Qué puede hacer |
+| --- | --- | --- |
+| **En una organización** | **Settings → Collaborators and teams**, con el rol **Read** (solo lectura). | Instalarlo, usar el MCP y abrir tickets. No puede cambiar nada. |
+| **En una cuenta personal**, como ahora | **Settings → Collaborators**. Aquí no existe el rol Read: quien entra puede también escribir. | Todo lo anterior y subir cambios. Por eso hay que proteger `main`. |
+
+**Cómo proteger `main` en una cuenta personal**: en **Settings → Rules → Rulesets**, crea una regla para `main` que exija una PR (**Require a pull request before merging**) y una aprobación (**Required approvals: 1**). Así nadie cambia Faro DS sin que alguien lo revise. En un repositorio privado, GitHub solo aplica estas reglas con un plan de pago.
+
+**Con el rol Read no se puede cambiar nada, pero sí abrir tickets**, porque un ticket es una Issue de GitHub, y para abrirla basta con poder ver el repositorio. Las etiquetas las pone después el propio repositorio.
+
+Cada persona necesita que git pueda entrar en GitHub desde su ordenador: `gh auth login` y después `gh auth setup-git`. El `check` de las PR también tendrá que poder descargar Faro DS: hace falta un token con permiso de lectura guardado como secreto en el otro proyecto. Eso `init` no lo prepara.
 
 ## Las herramientas
 
@@ -84,6 +186,9 @@ Todo va por `gh api`, nunca por `gh issue` ni `gh label`: esas usan otra vía (G
 
 | Archivo | Qué hace |
 | --- | --- |
+| `cli.mjs` | Lo que se ejecuta con `npx`: el servidor, `init` o `check`. |
+| `init.mjs` | Prepara otro proyecto. |
+| `check.mjs` | Revisa las pantallas de otro proyecto. |
 | `server.mjs` | Las herramientas, con su descripción, y las instrucciones para el agente. |
 | `leer.mjs` | Lee los archivos en el momento. |
 | `buscar.mjs` | El buscador de tokens y de páginas. |
@@ -98,4 +203,6 @@ Para añadir una herramienta, ponla en `HERRAMIENTAS` de `server.mjs`, con una d
 npm run mcp:test
 ```
 
-Arranca el servidor, llama a cada herramienta, también con cosas que no existen, y comprueba que no ha cambiado ningún archivo. No abre ninguna Issue: para `ds_create_ticket` usa un `gh` de mentira.
+Arranca el servidor, llama a cada herramienta, también con cosas que no existen, y comprueba que no ha cambiado ningún archivo. No abre ninguna Issue: para `ds_create_ticket` usa un `gh` de mentira. `init` y `check` se prueban en una carpeta temporal, con un npm de mentira.
+
+Lo que use el servidor, `init` o `check` tiene que estar en `dependencies` de `package.json`, no en `devDependencies`: si no, falta al usarlo desde otro proyecto. La prueba lo comprueba.

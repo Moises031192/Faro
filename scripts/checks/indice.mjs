@@ -27,6 +27,7 @@ const LUGARES = {
   'src/styles/': 'el CSS de los tokens.',
   'src/styles/tokens.css': 'una variable CSS por token. Generado por `npm run tokens`; no se edita a mano.',
   'src/styles/theme.css': 'las clases de Tailwind de los tokens. Generado por `npm run tokens`; no se edita a mano.',
+  'src/styles/faro-ds.css': 'el CSS que carga otro proyecto para usar Faro DS.',
   'src/index.css': 'carga Tailwind y el CSS de los tokens.',
   'src/lib/cn.ts': 'junta clases de CSS y descarta las vacías; no resuelve conflictos entre ellas.',
   'src/test/setup.ts': 'prepara el navegador simulado de los tests.',
@@ -79,6 +80,9 @@ const LUGARES = {
   'docs-site/mdx.ts': 'cómo se convierte un `.mdx` en una página, con su banner y sus secciones.',
   'docs-web/': 'la web ya generada por `npm run docs`. No se sube al repositorio ni se edita a mano.',
 
+  // Lo que instalan otros proyectos
+  'paquete/': 'los componentes ya traducidos a JavaScript, que es lo que importan otros proyectos con `faro-ds`. Generado por `npm run paquete`; no se edita a mano.',
+
   // Los scripts
   'scripts/': 'los programas que hay detrás de los comandos.',
   'scripts/checks.mjs': 'ejecuta los checks, calcula el estado de los componentes y escribe los archivos generados.',
@@ -98,11 +102,15 @@ const LUGARES = {
   'scripts/contrast-lib.mjs': 'las cuentas del contraste, que comparten `scripts/contrast.mjs` y el servidor MCP.',
   'scripts/figma-map.mjs': 'genera `docs/figma-map.md`.',
   'scripts/check-screens.mjs': 'avisa si el componente de una pantalla se llama igual que su archivo.',
+  'scripts/paquete.mjs': 'genera `paquete/`.',
   'scripts/docs-dev.mjs': 'abre a la vez Storybook y la web de documentación.',
 
   // El servidor MCP
-  'mcp/': 'el servidor MCP: las herramientas con las que un agente consulta Faro DS sin adivinar y abre tickets. Cómo se conecta y qué hace cada una está en `mcp/README.md`.',
+  'mcp/': 'el servidor MCP: las herramientas con las que un agente consulta Faro DS sin adivinar y abre tickets, y los comandos para usar Faro DS desde otro proyecto. Cómo se conecta y qué hace cada una está en `mcp/README.md`.',
   'mcp/server.mjs': 'el servidor, con la lista de sus herramientas y sus instrucciones.',
+  'mcp/cli.mjs': 'lo que se ejecuta desde otro proyecto con `npx`: el servidor, `init` o `check`.',
+  'mcp/init.mjs': 'prepara otro proyecto para usar Faro DS.',
+  'mcp/check.mjs': 'revisa las pantallas de otro proyecto con las reglas de Faro DS.',
   'mcp/revisar.mjs': 'revisa un trozo de código o un contrato con las reglas de `scripts/checks/` y de `docs/accesibilidad.md`.',
   'mcp/documentacion.mjs': 'dibuja las páginas de `docs-site/paginas/` y las pasa a texto.',
   'mcp/buscar.mjs': 'el buscador de tokens y de páginas, con palabras normales.',

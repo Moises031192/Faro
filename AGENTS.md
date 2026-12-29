@@ -53,7 +53,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - [ ] Solo usa componentes de Faro DS, importados desde `@/components`.
 - [ ] Solo usa tokens y nombres de `docs/prop-map.md` (`npm run lint` pasa).
 - [ ] Cumple las cuatro reglas comprobadas de `docs/accesibilidad.md`: contraste, teclado, nombre accesible y lector de pantalla.
-- [ ] Pasan `npm run tokens -- --check`, `npm run build` y `npm test`.
+- [ ] Pasan `npm run tokens -- --check`, `npm run paquete -- --check`, `npm run build` y `npm test`.
 - [ ] Pasa `npm run checks`, y lo que escribe va en la misma PR.
 
 ## Permisos
@@ -107,6 +107,7 @@ Todo está en [`docs/indice.json`](docs/indice.json), que se lee primero. Estas 
 - `npm run tokens`: genera el CSS y `docs/tokens.md` (con `-- --check`, solo comprueba).
 - `npm run mcp`: arranca el servidor MCP, con el que un agente consulta Faro DS y abre tickets. Claude Code lo arranca solo, con `.mcp.json`.
 - `npm run mcp:test`: arranca el servidor MCP y llama a cada herramienta para ver que contesta bien, sin abrir ningún ticket de verdad.
+- `npm run paquete`: genera en `paquete/` los componentes que importan otros proyectos (con `-- --check`, solo comprueba). Se pasa al cambiar un componente.
 - `npm run contrast`: genera `docs/contraste.md` (con `-- --check`, solo comprueba).
 - `npm run figma-map`: genera `docs/figma-map.md` (con `-- --check`, solo comprueba).
 
@@ -136,7 +137,7 @@ Todo está en [`docs/indice.json`](docs/indice.json), que se lee primero. Estas 
 
 | ADR | Qué decide | Estado |
 | --- | --- | --- |
-| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué es Faro DS, qué queda fuera y sus principios | Aceptado (lo cambian el ADR-002, el ADR-004, el ADR-005 y el ADR-010) |
+| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué es Faro DS, quién lo puede usar, qué queda fuera y sus principios | Aceptado (lo cambian el ADR-002, el ADR-004, el ADR-005 y el ADR-010) |
 | [ADR-002 · Tokens en tres niveles, nombre de los colores y solo modo claro](docs/adr/002-tokens-tres-niveles.md) | Cómo se organizan y se nombran los tokens, y que no hay modo oscuro | Aceptado (lo cambia el ADR-003) |
 | [ADR-003 · Roles `brand` y `error`, y el anillo de foco sin role](docs/adr/003-roles-brand-error.md) | Los nombres de dos roles de color y del token del anillo de foco | Aceptado (lo cambia el ADR-005) |
 | [ADR-004 · El CSS generado y las clases de Tailwind de los tokens](docs/adr/004-css-generado.md) | Qué archivos genera `npm run tokens` y cómo se forman las clases | Aceptado |

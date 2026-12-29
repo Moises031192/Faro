@@ -39,6 +39,10 @@
       "description": "las clases de Tailwind de los tokens. Generado por `npm run tokens`; no se edita a mano."
     },
     {
+      "path": "src/styles/faro-ds.css",
+      "description": "el CSS que carga otro proyecto para usar Faro DS."
+    },
+    {
       "path": "src/index.css",
       "description": "carga Tailwind y el CSS de los tokens."
     },
@@ -203,6 +207,10 @@
       "description": "la web ya generada por `npm run docs`. No se sube al repositorio ni se edita a mano."
     },
     {
+      "path": "paquete/",
+      "description": "los componentes ya traducidos a JavaScript, que es lo que importan otros proyectos con `faro-ds`. Generado por `npm run paquete`; no se edita a mano."
+    },
+    {
       "path": "scripts/",
       "description": "los programas que hay detrás de los comandos."
     },
@@ -275,16 +283,32 @@
       "description": "avisa si el componente de una pantalla se llama igual que su archivo."
     },
     {
+      "path": "scripts/paquete.mjs",
+      "description": "genera `paquete/`."
+    },
+    {
       "path": "scripts/docs-dev.mjs",
       "description": "abre a la vez Storybook y la web de documentación."
     },
     {
       "path": "mcp/",
-      "description": "el servidor MCP: las herramientas con las que un agente consulta Faro DS sin adivinar y abre tickets. Cómo se conecta y qué hace cada una está en `mcp/README.md`."
+      "description": "el servidor MCP: las herramientas con las que un agente consulta Faro DS sin adivinar y abre tickets, y los comandos para usar Faro DS desde otro proyecto. Cómo se conecta y qué hace cada una está en `mcp/README.md`."
     },
     {
       "path": "mcp/server.mjs",
       "description": "el servidor, con la lista de sus herramientas y sus instrucciones."
+    },
+    {
+      "path": "mcp/cli.mjs",
+      "description": "lo que se ejecuta desde otro proyecto con `npx`: el servidor, `init` o `check`."
+    },
+    {
+      "path": "mcp/init.mjs",
+      "description": "prepara otro proyecto para usar Faro DS."
+    },
+    {
+      "path": "mcp/check.mjs",
+      "description": "revisa las pantallas de otro proyecto con las reglas de Faro DS."
     },
     {
       "path": "mcp/revisar.mjs",
@@ -749,6 +773,10 @@
     {
       "command": "npm run build",
       "description": "comprueba los tipos y construye la app."
+    },
+    {
+      "command": "npm run paquete",
+      "description": "genera en `paquete/` los componentes que importan otros proyectos (con `-- --check`, solo comprueba). Se pasa al cambiar un componente."
     },
     {
       "command": "npm run lint",
