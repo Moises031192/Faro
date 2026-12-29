@@ -40,8 +40,11 @@ jobs:
       - name: Tipos y construcción (npm run build)
         if: ${{ !cancelled() }}
         run: npm run build
+      - name: Web de documentación (npm run docs)
+        if: ${{ !cancelled() }}
+        run: npm run docs
       # El Chrome que necesita el check de accesibilidad ya viene en ubuntu-latest.
-      - name: Los cinco checks (npm run checks -- --check)
+      - name: Los seis checks (npm run checks -- --check)
         if: ${{ !cancelled() }}
         run: npm run checks -- --check
       # La tabla de docs/componentes.md, en la página de resumen de la ejecución. Si no está al

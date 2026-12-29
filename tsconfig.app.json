@@ -5,7 +5,7 @@
     "useDefineForClassFields": true,
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "ESNext",
-    "types": ["vite/client"],
+    "types": ["vite/client", "mdx"],
     "skipLibCheck": true,
 
     "moduleResolution": "bundler",
@@ -26,5 +26,7 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "docs-site"]
+  "include": ["src", "docs-site"],
+  /* Lo ejecuta Node al generar la web: lo comprueba tsconfig.node.json. */
+  "exclude": ["docs-site/mdx.ts"]
 }

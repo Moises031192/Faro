@@ -1,0 +1,24 @@
+import { Metrica, TablaDeMetrica } from '../../bloques'
+import { Rejilla } from '../../layout'
+
+# Preparación para IA
+
+Si un agente de IA puede leer Faro DS y si, después de leerlo, lo usa bien.
+
+## Hoy y su evolución
+
+<Rejilla>
+  <Metrica nombre="health.ai" />
+  <Metrica nombre="ai.reads" />
+  <Metrica nombre="ai.uses" />
+</Rejilla>
+
+## Lo que lee un agente
+
+<TablaDeMetrica detalle="ai" />
+
+## Cómo se calcula
+
+- La nota es la media de otras dos: si puede leerlo y si lo usa bien. Si falta una, no hay nota.
+- **Puede leerlo** es la media de las cuatro partes de la tabla. Se mira que nada falte ni se contradiga, no si los textos se entienden.
+- **Lo usa bien** es la nota de [Evals](/metricas/evals/).

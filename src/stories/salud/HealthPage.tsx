@@ -95,7 +95,7 @@ export function HealthPage({ data = metricas }: HealthPageProps) {
             <TrendChart label="Fallos de los checks" points={serie(history, fallosDelDia)} />
             <div className="mt-space-sm">
               <HowItWorks>
-                Suma de los fallos de los cinco checks de <code>npm run checks</code>.
+                Suma de los fallos de los cinco checks de <code>npm run checks</code> que miran los componentes.
                 {incompletos.length > 0 &&
                   (completo
                     ? ` El de Figma se suma desde el ${fecha(completo.date)}: antes no había nada en Figma con lo que comparar.`

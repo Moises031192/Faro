@@ -1,0 +1,19 @@
+import { Metrica, TablaDeMetrica } from '../../bloques'
+
+# Evals
+
+Cuántas veces acierta Claude al montar una pantalla con Faro DS. Un eval es un encargo que se le pide varias veces, siempre empezando de cero.
+
+## Hoy y su evolución
+
+<Metrica nombre="health.evals" />
+
+## Cada encargo
+
+<TablaDeMetrica detalle="evals" />
+
+## Cómo se calcula
+
+- De cada encargo cuenta el porcentaje de intentos que acierta en su última ronda. La nota es la media de los encargos.
+- Un intento acierta solo si cumple todo su checklist y lo ha revisado una persona.
+- Son pocos intentos por encargo, así que un fallo mueve mucho la nota.

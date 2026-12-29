@@ -1,5 +1,5 @@
 // Calcula el estado de cada componente según docs/adr/008-estado-de-componentes.md, a partir
-// de lo que han encontrado los cinco checks, los tests y los evals.
+// de lo que han encontrado los cinco checks que miran los componentes, los tests y los evals.
 import { readdirSync } from 'node:fs'
 import { componentes, contratoDe, enRaiz, existe, leer, leerJson, valoresDelTexto } from './lib.mjs'
 

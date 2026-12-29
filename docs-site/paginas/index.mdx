@@ -1,0 +1,40 @@
+import { IconComponents, IconHeartbeat, IconPalette, IconReportAnalytics } from '@tabler/icons-react'
+import { Card } from '@/components'
+import { Rejilla } from '../layout'
+
+# Faro DS
+
+El design system de Faro, la app de salud: los componentes, los tokens y las reglas con los que se construyen sus pantallas para que sean claras, accesibles y calmadas.
+
+## Lo más usado
+
+<Rejilla>
+  <Card
+    interactive
+    href="/componentes/"
+    iconStart={IconComponents}
+    title="Componentes"
+    description="Todos, con un ejemplo en vivo, cuándo usarlos, sus props y sus reglas."
+  />
+  <Card
+    interactive
+    href="/tokens/como-crear-tokens/"
+    iconStart={IconPalette}
+    title="Tokens"
+    description="Los colores, las medidas y las letras con nombre propio, y cómo crear uno."
+  />
+  <Card
+    interactive
+    href="/metricas/estado-de-los-componentes/"
+    iconStart={IconHeartbeat}
+    title="Estado de los componentes"
+    description="Cuáles están listos para usarse y qué le falta a cada uno."
+  />
+  <Card
+    interactive
+    href="/metricas/"
+    iconStart={IconReportAnalytics}
+    title="Métricas"
+    description="Cómo está Faro DS hoy y cómo ha cambiado día a día."
+  />
+</Rejilla>
