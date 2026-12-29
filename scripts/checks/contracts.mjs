@@ -54,11 +54,27 @@ function exportadosEnElIndice() {
   )
 }
 
+/**
+ * Las reglas que se le pueden pasar a un contrato sin mirar el código: devuelve una función que
+ * da [{ mensaje, error?, token? }]. `error` es el del validador. Lo usan el check y el servidor MCP.
+ */
+export function revisorDeContratos() {
+  const validar = new Ajv2020({ allErrors: true, strict: false, verbose: true }).compile(leerJson(`contracts/${ESQUEMA}`))
+  const tokens = new Set(aplanar(leerJson('tokens/tokens.json')).map((t) => t.ruta))
+  return {
+    esquema: (contrato) =>
+      // «if» solo repite lo que ya dicen los demás errores.
+      validar(contrato) ? [] : validar.errors.filter((e) => e.keyword !== 'if').map((error) => ({ error, mensaje: `${explicar(error)}.` })),
+    tokens: (contrato) =>
+      (Array.isArray(contrato.tokens) ? contrato.tokens : [])
+        .filter((token) => !tokens.has(token))
+        .map((token) => ({ token, mensaje: `el token «${token}» del contrato no existe en tokens/tokens.json.` })),
+  }
+}
+
 export async function comprobar() {
   const fallos = []
-  const ajv = new Ajv2020({ allErrors: true, strict: false })
-  const validar = ajv.compile(leerJson(`contracts/${ESQUEMA}`))
-  const tokens = new Set(aplanar(leerJson('tokens/tokens.json')).map((t) => t.ruta))
+  const revisor = revisorDeContratos()
   const exportados = exportadosEnElIndice()
   const clases = clasesDeTokens()
 
@@ -79,10 +95,7 @@ export async function comprobar() {
       fallo(`${c.contrato} no es un JSON válido: ${e.message}`)
       continue
     }
-    if (!validar(contrato)) {
-      // «if» solo repite lo que ya dicen los demás errores.
-      for (const e of validar.errors.filter((x) => x.keyword !== 'if')) fallo(`${c.contrato}: ${explicar(e)}.`)
-    }
+    for (const { mensaje } of revisor.esquema(contrato)) fallo(`${c.contrato}: ${mensaje}`)
     if (contrato.name !== c.nombre) fallo(`${c.contrato}: name es «${contrato.name}» y el componente se llama «${c.nombre}».`)
     if (contrato.file !== c.archivo) fallo(`${c.contrato}: file es «${contrato.file}» y el archivo es «${c.archivo}».`)
 
@@ -109,9 +122,7 @@ export async function comprobar() {
     }
 
     const declarados = Array.isArray(contrato.tokens) ? contrato.tokens : []
-    for (const token of declarados) {
-      if (!tokens.has(token)) fallo(`el token «${token}» del contrato no existe en tokens/tokens.json.`)
-    }
+    for (const { mensaje } of revisor.tokens(contrato)) fallo(mensaje)
     for (const token of tokensDelCodigo(c, clases)) {
       if (token.startsWith('component.') && !declarados.includes(token)) fallo(`el código usa el token «${token}» y el contrato no lo nombra.`)
     }

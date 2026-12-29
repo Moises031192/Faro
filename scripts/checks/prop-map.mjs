@@ -73,6 +73,37 @@ for (const [correcto, prohibido] of filasDeTabla('2. Valores de `variant`')) {
   for (const n of prohibidos(prohibido)) valorProhibido.set(n, nombre(correcto))
 }
 
+/**
+ * Qué incumple una prop: [{ mensaje, correcto }]. `correcto` es el nombre o el valor que toca, si
+ * el mapa lo dice. Lo usan el check y el servidor MCP.
+ */
+export function problemasDeProp(prop, { esIcono = false, valores = [] } = {}) {
+  const lista = []
+  if (propProhibida.has(prop)) {
+    lista.push({ correcto: propProhibida.get(prop), mensaje: `la prop «${prop}» está prohibida; se llama «${propProhibida.get(prop)}».` })
+  }
+  if (esIcono && prop !== 'iconStart' && prop !== 'iconEnd') {
+    lista.push({ correcto: 'iconStart', mensaje: `la prop «${prop}» recibe un icono; se llama «iconStart» o «iconEnd».` })
+  }
+  for (const valor of valores) {
+    if (valoresVariant.has(valor)) continue
+    const correcto = valorProhibido.get(valor)
+    lista.push({
+      correcto,
+      mensaje: correcto
+        ? `el valor «${valor}» de variant está prohibido; es «${correcto}».`
+        : `el valor «${valor}» de variant no está en la sección 2 del mapa.`,
+    })
+  }
+  return lista
+}
+
+/** Lo que hay que mirar de una prop, según lo que dice de ella un contrato. */
+export const opcionesDelContrato = ({ name, type }) => ({
+  esIcono: /TablerIcon/.test(type),
+  valores: name === 'variant' ? [...String(type).matchAll(/'([^']+)'/g)].map((m) => m[1]) : [],
+})
+
 /* ---------- Comprobar ---------- */
 
 export async function comprobar() {
@@ -80,24 +111,7 @@ export async function comprobar() {
   const duenoDe = (archivo) => componentes.find((c) => c.archivo === archivo || c.contrato === archivo)?.nombre
   const fallo = (donde, mensaje) => fallos.push({ componente: duenoDe(donde), mensaje: `${mensaje} (${donde})` })
 
-  function revisarProp(donde, prop, { esIcono = false, valores = [] } = {}) {
-    if (propProhibida.has(prop)) {
-      fallo(donde, `la prop «${prop}» está prohibida; se llama «${propProhibida.get(prop)}».`)
-    }
-    if (esIcono && prop !== 'iconStart' && prop !== 'iconEnd') {
-      fallo(donde, `la prop «${prop}» recibe un icono; se llama «iconStart» o «iconEnd».`)
-    }
-    for (const valor of valores) {
-      if (valoresVariant.has(valor)) continue
-      const correcto = valorProhibido.get(valor)
-      fallo(
-        donde,
-        correcto
-          ? `el valor «${valor}» de variant está prohibido; es «${correcto}».`
-          : `el valor «${valor}» de variant no está en la sección 2 del mapa.`,
-      )
-    }
-  }
+  const revisar = (donde, prop, opciones) => problemasDeProp(prop, opciones).forEach(({ mensaje }) => fallo(donde, mensaje))
 
   // Componentes: las props de cada «XProps» exportado, con TypeScript.
   const carpeta = enRaiz('src/components')
@@ -133,7 +147,7 @@ export async function comprobar() {
           vistas.add(prop.name)
           const tipoProp = checker.getNonNullableType(checker.getTypeOfSymbol(prop))
           const textoTipo = checker.typeToString(tipoProp)
-          revisarProp(path.relative(raiz, archivo), prop.name, {
+          revisar(path.relative(raiz, archivo), prop.name, {
             esIcono: /TablerIcon|ForwardRefExoticComponent<IconProps/.test(textoTipo),
             valores: prop.name === 'variant' ? literales(tipoProp) : [],
           })
@@ -148,10 +162,7 @@ export async function comprobar() {
   )) {
     const contrato = JSON.parse(await readFile(enRaiz('contracts', archivo), 'utf8'))
     for (const prop of contrato.props ?? []) {
-      revisarProp(`contracts/${archivo}`, prop.name, {
-        esIcono: /TablerIcon/.test(prop.type),
-        valores: prop.name === 'variant' ? [...prop.type.matchAll(/'([^']+)'/g)].map((m) => m[1]) : [],
-      })
+      revisar(`contracts/${archivo}`, prop.name, opcionesDelContrato(prop))
     }
   }
 

@@ -88,6 +88,7 @@ Todo está en [`docs/indice.json`](docs/indice.json), que se lee primero. Estas 
 - `checks`: los checks, qué mira cada uno y el número de la regla crítica que comprueba.
 - `documents`: los documentos de `docs/`, con su título.
 - `commands`: los comandos y qué hace cada uno.
+- `mcp`: las herramientas del servidor MCP y cuándo se usa cada una.
 <!-- partes:fin -->
 
 ## Comandos
@@ -104,6 +105,8 @@ Todo está en [`docs/indice.json`](docs/indice.json), que se lee primero. Estas 
 - `npm run props`: compara las props con el mapa de props.
 - `npm run screens`: avisa si el componente de una pantalla se llama igual que su archivo.
 - `npm run tokens`: genera el CSS y `docs/tokens.md` (con `-- --check`, solo comprueba).
+- `npm run mcp`: arranca el servidor MCP, con el que un agente consulta Faro DS. Claude Code lo arranca solo, con `.mcp.json`.
+- `npm run mcp:test`: arranca el servidor MCP y llama a cada herramienta para ver que contesta bien.
 - `npm run contrast`: genera `docs/contraste.md` (con `-- --check`, solo comprueba).
 - `npm run figma-map`: genera `docs/figma-map.md` (con `-- --check`, solo comprueba).
 

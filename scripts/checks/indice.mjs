@@ -95,9 +95,20 @@ const LUGARES = {
   'scripts/tokens-lib.mjs': 'las reglas para convertir los tokens en CSS y en clases de Tailwind.',
   'scripts/tokens-lib.d.mts': 'los tipos de `scripts/tokens-lib.mjs`, para usarlo desde TypeScript.',
   'scripts/contrast.mjs': 'calcula el contraste de los colores y genera `docs/contraste.md`.',
+  'scripts/contrast-lib.mjs': 'las cuentas del contraste, que comparten `scripts/contrast.mjs` y el servidor MCP.',
   'scripts/figma-map.mjs': 'genera `docs/figma-map.md`.',
   'scripts/check-screens.mjs': 'avisa si el componente de una pantalla se llama igual que su archivo.',
   'scripts/docs-dev.mjs': 'abre a la vez Storybook y la web de documentación.',
+
+  // El servidor MCP
+  'mcp/': 'el servidor MCP: las herramientas con las que un agente consulta Faro DS sin adivinar. Cómo se conecta y qué hace cada una está en `mcp/README.md`.',
+  'mcp/server.mjs': 'el servidor, con la lista de sus herramientas y sus instrucciones.',
+  'mcp/revisar.mjs': 'revisa un trozo de código o un contrato con las reglas de `scripts/checks/` y de `docs/accesibilidad.md`.',
+  'mcp/documentacion.mjs': 'dibuja las páginas de `docs-site/paginas/` y las pasa a texto.',
+  'mcp/buscar.mjs': 'el buscador de tokens y de páginas, con palabras normales.',
+  'mcp/leer.mjs': 'lo que comparten las herramientas para leer los archivos en el momento.',
+  'mcp/test.mjs': 'arranca el servidor y llama a cada herramienta. Es lo que ejecuta `npm run mcp:test`.',
+  '.mcp.json': 'le dice a Claude Code cómo arrancar el servidor MCP.',
 
   // Las skills y la configuración
   '.claude/skills/': 'las skills del proyecto, como `tokens-to-figma`.',
@@ -204,6 +215,15 @@ function losComandos() {
   })
 }
 
+/**
+ * Las herramientas del servidor MCP, con la descripción que lee un agente. Se importa aquí dentro
+ * porque scripts/historico.mjs usa estos scripts con el código de días en los que no había MCP.
+ */
+async function lasHerramientas() {
+  const { HERRAMIENTAS } = await import('../../mcp/server.mjs')
+  return HERRAMIENTAS.map(({ name, description }) => ({ name, description }))
+}
+
 /* ---------- Las partes ---------- */
 
 /** Las partes del índice, en orden: cómo se llama, qué frase la explica en AGENTS.md y de dónde sale. */
@@ -215,6 +235,7 @@ const PARTES = [
   { name: 'checks', frase: 'los checks, qué mira cada uno y el número de la regla crítica que comprueba.', calcular: losChecks },
   { name: 'documents', frase: 'los documentos de `docs/`, con su título.', calcular: losDocumentos },
   { name: 'commands', frase: 'los comandos y qué hace cada uno.', calcular: losComandos },
+  { name: 'mcp', frase: 'las herramientas del servidor MCP y cuándo se usa cada una.', calcular: lasHerramientas },
 ]
 
 const PROHIBIDO = /AGENTS\.md|indice\.(?:json|mjs)/
@@ -230,8 +251,9 @@ function sinNombrarse(texto) {
 }
 
 /** El índice, sin la fecha. Necesita el estado de cada componente (estado.mjs). */
-export function calcularIndice({ estados }) {
-  const partes = Object.fromEntries(PARTES.map((p) => [p.name, p.calcular({ estados })]))
+export async function calcularIndice({ estados }) {
+  const partes = {}
+  for (const p of PARTES) partes[p.name] = await p.calcular({ estados })
   return JSON.parse(JSON.stringify(partes), (clave, valor) => (clave === 'description' && valor ? sinNombrarse(valor) : valor))
 }
 

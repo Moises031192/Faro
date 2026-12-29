@@ -19,6 +19,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { promisify } from 'node:util'
 import { chromium } from 'playwright-core'
+import { sinMinimo } from '../contrast-lib.mjs'
 import { aplanar } from '../tokens-lib.mjs'
 import { crearReglas, reglaDeAxe } from './reglas-accesibilidad.mjs'
 import { componentes, contratoDe, enRaiz, existe, leer, leerJson, pantallas, prestados, raiz, siEsElPrincipal } from './lib.mjs'
@@ -40,7 +41,7 @@ function contraste(fallos, reglas) {
   const usa = componentes.map((c) => [c.nombre, new Set((contratoDe(c)?.tokens ?? []).map((t) => String(valor.get(t)).replace(/^\{semantic\.|\}$/g, '')))])
 
   for (const p of parejas.values()) {
-    if (p.delante.endsWith('.disabled')) continue
+    if (sinMinimo(p.delante)) continue
     const mensaje = `${p.delante} sobre ${p.fondo} tiene un contraste de ${p.ratio} y necesita ${p.minimo}.`
     const duenos = usa.filter(([, colores]) => colores.has(p.delante) && colores.has(p.fondo))
     for (const [componente] of duenos) reglas.apuntar(componente, 'contrast', p.pasa, mensaje)

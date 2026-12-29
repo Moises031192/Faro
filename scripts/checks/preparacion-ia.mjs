@@ -8,7 +8,7 @@ import { componentes, enRaiz, existe, leer, leerJson, prestados } from './lib.mj
 /** Un archivo que ese día existía de verdad, no uno prestado por scripts/historico.mjs. */
 const estaba = (ruta) => existe(ruta) && !prestados.includes(ruta)
 
-const RAICES = /^(?:\.\/)?(?:src|contracts|docs|tokens|scripts|figma|evals|metrics|\.claude|\.github|\.storybook)\//
+const RAICES = /^(?:\.\/)?(?:src|contracts|docs|tokens|scripts|figma|evals|metrics|mcp|\.claude|\.github|\.storybook)\//
 // Un nombre de ejemplo («src/components/Nombre.tsx», «contracts/<nombre>.json») no es una ruta.
 const DE_EJEMPLO = /[<>{}*…$|\s]|nombre|\bX\b|NN|XXX/i
 
